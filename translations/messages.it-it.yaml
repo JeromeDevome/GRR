@@ -58,6 +58,7 @@ admin_access_site: 'Accesso ai siti ristretti'
 admin_accueil: 'Pannello di controllo'
 admin_admin_site: 'Amministrazione dei siti'
 admin_admin_site_explain: "Oltre ai suoi diritti normali, l'amministratore di un sito ha la possibilità di gestire interamente un sito: creazione, cancellazione, modifica di un dominio o di una risorsa, aggiunta e rimozione di gestori delle prenotazioni, amministratore di domini, gestione delle email automatiche."
+admin_application_interne: 'Applicazione interna'
 admin_backup_recommande: 'Si raccomanda di effettuare preventivamente un backup del database'
 admin_book_room: 'Accesso alla prenotazione di risorse ristrette'
 admin_calend: 'Prenotazione a blocchi'
@@ -130,7 +131,7 @@ admin_mails: 'Personalizzazione email'
 admin_maj: 'Versione e aggiornamento'
 admin_menu_arearoom: 'Campi e risorse'
 admin_menu_auth: 'Autenticazione e ldap'
-admin_menu_connexion_externe: 'Connessioni esterne'
+admin_menu_connexion_externe: 'Connessioni applicazioni'
 admin_menu_general: Generale
 admin_menu_mail: Email
 admin_menu_page: 'Impostazioni'
@@ -1529,6 +1530,7 @@ verif_reservation_auto0: "L'attività automatica viene attivata una volta al gio
 verif_reservation_auto1: "L'attività automatica viene attivata dall'esecuzione dello script « verif_auto_grr.php ». (richiede la possibilità di programmare l'esecuzione automatica e periodica dello script verif_auto_grr.php)"
 verif_reservation_auto2: "Password utilizzata per l'esecuzione dello script verif_auto_grr.php (solo se hai scelto la 2ª opzione)"
 verif_reservation_auto3: 'Percorso completo della cartella di installazione di GRR (solo se hai scelto la 2ª opzione e se utilizzi lo script verif_auto_grr.php come attività cron)'
+verif_reservation_auto_mdp_requis: 'L''eliminazione automatica delle prenotazioni richiede una password: parametri non salvati.'
 verif_reservation_auto_save_err: 'Errore durante la registrazione di verif_reservation_auto !'
 version: Versione
 via_fichier: 'Tramite un file'
@@ -1622,3 +1624,12 @@ mail_type_reinit_mdp: 'Password dimenticata'
 mail_desc_reinit_mdp: "Email inviata all'utente che richiede la reimpostazione della password. Codici disponibili: %identifiant%, %nom%, %prenom%, %lienreinit% (link di reimpostazione), %dureevalidite% (in minuti), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
 reinit_mdp_admin_duree: 'Durata di validità del link (in minuti, da 5 a 1440)'
 reinit_mdp_admin_duree_erreur: 'La durata di validità del link deve essere compresa tra 5 e 1440 minuti.'
+api_admin_titre: 'API REST'
+api_admin_explain: 'L''API REST consente alle applicazioni (app mobile, strumenti interni…) di consultare i planning e gestire le prenotazioni per conto di un utente, con i suoi diritti. Ogni applicazione ottiene un token con il nome utente e la password GRR dell''utente.'
+api_admin_activer: 'Attiva l''API REST'
+api_admin_url: 'Indirizzo dell''API:'
+api_admin_https: 'Utilizzare l''API solo in HTTPS: credenziali e token vengono inviati a ogni richiesta.'
+api_admin_duree: 'Durata di validità dei token (in giorni, da 1 a 365)'
+api_admin_duree_erreur: 'La durata di validità dei token deve essere compresa tra 1 e 365 giorni.'
+api_admin_nb_jetons: 'Token attivi:'
+api_admin_revoquer: 'Revoca tutti i token al salvataggio (tutte le applicazioni dovranno riconnettersi)'

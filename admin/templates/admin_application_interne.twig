@@ -1,0 +1,98 @@
+{% extends 'layout.twig' %}
+
+{% import 'messagesysteme.twig' as msgSyst %}
+{% import 'champs.twig' as form %}
+
+{% block css %}
+{% endblock %}
+
+{% block content %}
+	<div class="row">
+		<form action="?p=admin_application_interne" method="post" class="col col-12">
+			<input type="hidden" name="p" value="admin_application_interne" />
+			<input type="hidden" name="submit" value="1" />
+
+			<div class="col col-12">
+
+				<!-- API REST -->
+				<div class="card col-12">
+					<div class="card-header">
+						<h3 class="card-title">
+							<i class="fas fa-plug"></i> {{ trad.api_admin_titre }}
+						</h3>
+					</div>
+					<div class="card-body">
+
+						<p>{{ trad.api_admin_explain }}</p>
+
+						{{ form.switch('api_actif', trad.api_admin_activer, settings.api_actif, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+
+						<div id="aff_dyn_api" {% if not settings.api_actif %}style="display:none"{% endif %}>
+							<p>{{ trad.api_admin_url }} <code>{{ d.apiUrl }}</code></p>
+							<p class="text-muted">{{ trad.api_admin_https }}</p>
+							{{ form.input('api_token_duree', trad.api_admin_duree, settings.api_token_duree|default(30), {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min: 1, max: 365, require: 1}) }}
+							<p>{{ trad.api_admin_nb_jetons }} <b>{{ d.apiNbJetons }}</b></p>
+							{{ form.switch('api_revoquer', trad.api_admin_revoquer, 0, {classGroup: 'col-12 custom-switch-on-danger', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						</div>
+					</div>
+				</div>
+
+				<!-- Suppression automatique des réservations (verif_auto_grr.php) -->
+				<div class="card col-12">
+					<div class="card-header">
+						<h3 class="card-title">
+							<i class="fas fa-clock"></i> {{ trad.suppression_automatique_des_reservations }}
+						</h3>
+					</div>
+					<div class="card-body">
+						<p>{{ trad.Explications_suppression_automatique_des_reservations|raw }}</p>
+						<input type="radio" name="verif_reservation_auto" value="0" id="label_6a" {% if settings.verif_reservation_auto != 1 %} checked {% endif %} /> <label for="label_6a">{{ trad.verif_reservation_auto0 }}</label><br>
+						<input type="radio" name="verif_reservation_auto" value="1" id="label_6b" {% if settings.verif_reservation_auto == 1 %} checked {% endif %} /> <label for="label_6b">{{ trad.verif_reservation_auto1 }}</label><br>
+						<br>
+						<div id="aff_dyn_verif_auto" {% if settings.verif_reservation_auto != 1 %}style="display:none"{% endif %}>
+							{{ form.input('motdepasse_verif_auto_grr', trad.verif_reservation_auto2, settings.motdepasse_verif_auto_grr, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-8', classDivInput: 'col col-sm-4 control-label', type: 'password'}) }}
+							{{ form.input('chemin_complet_grr', trad.verif_reservation_auto3, settings.chemin_complet_grr, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-8', classDivInput: 'col col-sm-4 control-label'}) }}
+						</div>
+					</div>
+				</div>
+
+				<!-- Sauvegarde automatique -->
+				<div class="card col-12">
+					<div class="card-header">
+						<h3 class="card-title">
+							<i class="fas fa-database"></i> {{ trad.execution_automatique_backup }}
+						</h3>
+					</div>
+					<div class="card-body">
+						<p>{{ trad.execution_automatique_backup_explications|raw }}</p>
+						{{ form.input('motdepasse_backup', trad.execution_automatique_backup_mdp, settings.motdepasse_backup, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'password'}) }}
+					</div>
+				</div>
+
+			</div><!-- /.col 12 -->
+
+			<!-- Enregistrer -->
+			<button type="submit" name="ok" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+				<i class="fas fa-save"></i> {{ trad.save }}
+			</button>
+
+		</form>
+	</div><!-- /.row -->
+
+{% endblock %}
+
+{% block javascript %}
+	<script type="text/javascript">
+		$(function(){
+			// Afficher/masquer la section de l'API REST
+			$('input[name="api_actif"]').on('change', function() {
+				$('#aff_dyn_api')[$(this).is(':checked') ? 'slideDown' : 'slideUp']();
+			});
+
+			// Afficher/masquer mot de passe et chemin de la suppression automatique
+			$('input[name="verif_reservation_auto"]').on('change', function() {
+				$('#aff_dyn_verif_auto')[$(this).val() == 1 ? 'slideDown' : 'slideUp']();
+			});
+		})
+	</script>
+{% endblock %}

@@ -58,6 +58,7 @@ admin_access_site: 'Accès aux sites restreints'
 admin_accueil: 'Tableau de bord'
 admin_admin_site: 'Administration des sites'
 admin_admin_site_explain: "En plus de ses droits normaux, l'administrateur d'un site a la possibilité de gérer entièrement un site : création, suppression, modification d'un domaine ou d'une ressource, ajout et suppression de gestionnaires des réservations, d'administrateurs de domaines, gestion des mails automatiques."
+admin_application_interne: 'Application interne'
 admin_backup_recommande: 'Nous recommandons de faire une sauvegarde de la base de données au préalable'
 admin_book_room: 'Accès à la réservation des ressources restreintes'
 admin_calend: 'Réservation/Suppression en blocs'
@@ -131,7 +132,7 @@ admin_mails: 'Personnalisation mails'
 admin_maj: 'Version et mise à jour'
 admin_menu_arearoom: 'Domaines et ressources'
 admin_menu_auth: 'Authentification et ldap'
-admin_menu_connexion_externe: 'Connexions externes'
+admin_menu_connexion_externe: 'Connexions applications'
 admin_menu_general: Général
 admin_menu_mail: Mails
 admin_menu_page: 'Paramétrage'
@@ -1530,6 +1531,7 @@ verif_reservation_auto0: 'La tâche automatique est déclenchée une fois par jo
 verif_reservation_auto1: "La tâche automatique est déclenchée par l'exécution du script « verif_auto_grr.php ». (nécessite la possibilité de programmer l'exécution automatique et périodique du script verif_auto_grr.php)"
 verif_reservation_auto2: "Mot de passe utilisé pour l'exécution du script verif_auto_grr.php (uniquement si vous avez choisi la 2ème option)"
 verif_reservation_auto3: "Chemin complet du dossier d'installation de GRR (uniquement si vous avez choisi la 2ème option et si vous utilisez le script verif_auto_grr.php en tache cron)"
+verif_reservation_auto_mdp_requis: 'La suppression automatique des réservations requiert un mot de passe : paramètres non enregistrés.'
 verif_reservation_auto_save_err: "Erreur lors de l'enregistrement de verif_reservation_auto !"
 version: Version
 via_fichier: 'Via un fichier'
@@ -1623,3 +1625,12 @@ mail_type_reinit_mdp: 'Mot de passe oublié'
 mail_desc_reinit_mdp: "Mail envoyé à l'utilisateur qui demande la réinitialisation de son mot de passe. Codes disponibles : %identifiant%, %nom%, %prenom%, %lienreinit% (lien de réinitialisation), %dureevalidite% (en minutes), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
 reinit_mdp_admin_duree: 'Durée de validité du lien (en minutes, de 5 à 1440)'
 reinit_mdp_admin_duree_erreur: 'La durée de validité du lien doit être comprise entre 5 et 1440 minutes.'
+api_admin_titre: 'API REST'
+api_admin_explain: 'L''API REST permet à des applications (application mobile, outils internes…) de consulter les plannings et de gérer les réservations au nom d''un utilisateur, avec ses droits. Chaque application obtient un jeton avec l''identifiant et le mot de passe GRR de l''utilisateur.'
+api_admin_activer: 'Activer l''API REST'
+api_admin_url: 'Adresse de l''API :'
+api_admin_https: 'Utilisez l''API uniquement en HTTPS : les identifiants et les jetons transitent dans chaque requête.'
+api_admin_duree: 'Durée de validité des jetons (en jours, de 1 à 365)'
+api_admin_duree_erreur: 'La durée de validité des jetons doit être comprise entre 1 et 365 jours.'
+api_admin_nb_jetons: 'Jetons actifs :'
+api_admin_revoquer: 'Révoquer tous les jetons à l''enregistrement (toutes les applications devront se reconnecter)'

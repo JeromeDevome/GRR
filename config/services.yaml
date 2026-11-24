@@ -12,3 +12,14 @@ services:
 
     Devome\Grr\EventListener\:
         resource: ../src/Devome/Grr/EventListener/
+
+    Devome\Grr\Api\:
+        resource: ../src/Devome/Grr/Api/
+        exclude:
+            - ../src/Devome/Grr/Api/ApiException.php
+            - ../src/Devome/Grr/Api/ApiUser.php
+            - ../src/Devome/Grr/Api/Controller/
+
+    Devome\Grr\Api\Controller\:
+        resource: ../src/Devome/Grr/Api/Controller/
+        tags: ['controller.service_arguments']

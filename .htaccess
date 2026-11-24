@@ -60,6 +60,10 @@ ErrorDocument 504 /%{reqenv:GRR_BASE}erreur.php
     # Chemin de base de l'installation sans "/" initial (ex. SITE/GRR/), utilisé par ErrorDocument
     RewriteCond %{REQUEST_URI}::$0 ^/(.*?)(.*)::\2$
     RewriteRule ^.*$ - [E=GRR_BASE:%1]
+    # API REST : transmettre l'en-tête Authorization à PHP (PHP-FPM / CGI le suppriment sinon)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^api/v[0-9]+(?:/.*)?$ public/index.php [QSA,L]
     RewriteRule ^compte(?:/.*)?$ public/index.php [QSA,L]
     RewriteRule ^reservation(?:/.*)?$ public/index.php [QSA,L]
     RewriteRule ^app\.php$ public/index.php [QSA,L]

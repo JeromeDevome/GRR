@@ -179,8 +179,6 @@ if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
 	$liste[] = 'admin_infos';
 if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
 	$liste[] = 'admin_nettoyage_bdd';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_config3';
 foreach ($menuAdminComplNiv2Divers as list($droit, $lien, $icone)) {
 	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
 		$liste[] = $lien;
@@ -190,6 +188,8 @@ afficheLienNiveau2("admin_menu_various", "fa fa-database",$liste,$iN2++);
 
 // Connexion externe
 $liste = array();
+if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
+	$liste[] = 'admin_application_interne';
 if ( (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && ((!isset($sso_restrictions)) || ($ldap_restrictions == false)) )
 	$liste[] = 'admin_config_ldap';
 if ( (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && ((!isset($sso_restrictions)) || ($sso_restrictions == false)) )

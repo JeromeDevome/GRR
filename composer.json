@@ -27,7 +27,10 @@
         "symfony/translation": "~7.4"
     },
     "scripts": {
-        "test": "php tests/symfony_smoke.php"
+        "test": [
+            "php tests/symfony_smoke.php",
+            "php tests/api_smoke.php"
+        ]
     },
     "config": {
       "platform": {

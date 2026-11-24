@@ -1,3 +1,18 @@
+# API REST : importée en premier pour que /api/v1/... ne soit jamais capté par les routes des pages
+api:
+    resource: ../src/Devome/Grr/Api/Controller/
+    type: attribute
+    prefix: /api/v1
+
+# Même API quand GRR est installé dans un sous-dossier non détecté (ex. /GRR/api/v1/...)
+api_subdirectory:
+    resource: ../src/Devome/Grr/Api/Controller/
+    type: attribute
+    prefix: /{projectPath}/api/v1
+    name_prefix: subdir_
+    requirements:
+        projectPath: '.+'
+
 controllers:
     resource: ../src/Devome/Grr/Controller/
     type: attribute

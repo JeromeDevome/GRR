@@ -1444,7 +1444,7 @@ function execute_maj4($version_old_bdd, $version_grr_bdd)
 		$result_inter = '';
 	}
 
-	if (intval($version_old_bdd) < 400012) // Version GRR 4.7.0
+	if (intval($version_old_bdd) < 400012) // Version GRR 5.0.0
 	{
 
 		$result_inter .= Setting0or1('ActiveModeDiagnostic');
@@ -1488,6 +1488,9 @@ function execute_maj4($version_old_bdd, $version_grr_bdd)
 
 		$del = traiteRequete("DELETE from ".TABLE_PREFIX."_setting where NAME='remplissage_description_breve'");
 		$del = traiteRequete("DELETE from ".TABLE_PREFIX."_setting where NAME='remplissage_description_complete'");
+
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_api_token (id int(11) NOT NULL AUTO_INCREMENT, login varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', token_hash char(64) NOT NULL, empreinte char(64) NOT NULL default '', nom varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', date_creation int(11) NOT NULL default '0', date_utilisation int(11) NOT NULL default '0', date_expiration int(11) NOT NULL default '0', ip varchar(45) NOT NULL default '', PRIMARY KEY (id), UNIQUE KEY token_hash (token_hash), KEY login (login));");
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_api_echec (ip varchar(45) NOT NULL default '', date int(11) NOT NULL default '0', KEY ip_date (ip, date));");
 
 
 		if ($result_inter == '')
