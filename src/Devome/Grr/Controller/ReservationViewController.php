@@ -577,7 +577,7 @@ final class ReservationViewController
         // Données de la périodicité
         if ($repeat_id != 0)
         {
-            $res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time FROM ".TABLE_PREFIX."_repeat WHERE id=$repeat_id");
+            $res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time, vacances, feries FROM ".TABLE_PREFIX."_repeat WHERE id=$repeat_id");
             if (!$res)
                 fatal_error(0, grr_sql_error());
             if (grr_sql_count($res) == 1)
@@ -590,6 +590,8 @@ final class ReservationViewController
                 $start_time 	= $row6[4];
                 $end_time 		= $row6[5];
                 $duration 		= $row6[5] - $row6[4];
+                $resa['horsVacances'] = (intval($row6[6]) == 2);
+                $resa['horsFeries'] = (intval($row6[7]) == 2);
             }
             grr_sql_free($res);
             if ($enable_periods == 'y')

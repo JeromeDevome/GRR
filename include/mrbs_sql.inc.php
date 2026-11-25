@@ -486,8 +486,10 @@ function mrbsCreateSingleEntry($id, $starttime, $endtime, $entry_type, $repeat_i
  *   0        - An error occured while inserting the entry
  *   non-zero - The entry's ID
  */
-function mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks,$overload_data, $rep_jour_c, $courrier, $nbparticipantmax)
+function mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks,$overload_data, $rep_jour_c, $courrier, $nbparticipantmax, $filtres = array(0, 0))
 {
+	$vacances = isset($filtres[0]) ? intval($filtres[0]) : 0;
+	$feries = isset($filtres[1]) ? intval($filtres[1]) : 0;
 	$overload_data_string = "";
 	$area_id = mrbsGetAreaIdFromRoomId($room_id);
 	$overload_fields_list = mrbsOverloadGetFieldslist($area_id);
@@ -509,7 +511,7 @@ function mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $r
 			$overload_data_string .= $begin_string.urlencode($overload_data[$id_field]).$end_string;
 		}
 	}
-	$sql = "INSERT INTO ".TABLE_PREFIX."_repeat (start_time, end_time, rep_type, end_date, rep_opt, room_id, create_by, beneficiaire, beneficiaire_ext, type, name, description, rep_num_weeks, overload_desc, jours, courrier, nbparticipantmax) VALUES ($starttime, $endtime,  $rep_type, $rep_enddate, '$rep_opt', $room_id,   '".SecuChaine::ProtectDataSql($creator)."','".SecuChaine::ProtectDataSql($beneficiaire)."','".SecuChaine::ProtectDataSql($beneficiaire_ext)."', '".SecuChaine::ProtectDataSql($type)."', '".SecuChaine::ProtectDataSql($name)."', '".SecuChaine::ProtectDataSql($description)."', '$rep_num_weeks','".SecuChaine::ProtectDataSql($overload_data_string)."',".$rep_jour_c." , ".$courrier.", '".SecuChaine::ProtectDataSql($nbparticipantmax)."')";
+	$sql = "INSERT INTO ".TABLE_PREFIX."_repeat (start_time, end_time, rep_type, end_date, rep_opt, room_id, create_by, beneficiaire, beneficiaire_ext, type, name, description, rep_num_weeks, overload_desc, jours, courrier, nbparticipantmax, vacances, feries) VALUES ($starttime, $endtime,  $rep_type, $rep_enddate, '$rep_opt', $room_id,   '".SecuChaine::ProtectDataSql($creator)."','".SecuChaine::ProtectDataSql($beneficiaire)."','".SecuChaine::ProtectDataSql($beneficiaire_ext)."', '".SecuChaine::ProtectDataSql($type)."', '".SecuChaine::ProtectDataSql($name)."', '".SecuChaine::ProtectDataSql($description)."', '$rep_num_weeks','".SecuChaine::ProtectDataSql($overload_data_string)."',".$rep_jour_c." , ".$courrier.", '".SecuChaine::ProtectDataSql($nbparticipantmax)."', ".$vacances.", ".$feries.")";
 	if (grr_sql_command($sql) < 0)
 		return 0;
 	return grr_sql_insert_id();
@@ -605,13 +607,30 @@ function get_day_of_month($time, $rep_month_abs1, $rep_month_abs2)
  * $rep_opt  - The repeat entrys
  * $max_ittr - After going through this many entrys assume an error has occured
  * *$rep_jour_c - Le jour cycle d'une réservation, si aucun 0
+ * $filtres  - array(vacances, feries) : 0 = tous les jours, 1 = uniquement ces jours, 2 = hors ces jours
  *
  * Returns:
  *   empty     - The entry does not repeat
  *   an array  - This is a list of start times of each of the repeat entrys
  */
-function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2)
+function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtres = array(0, 0))
 {
+	$filtreVacances = isset($filtres[0]) ? intval($filtres[0]) : 0;
+	$filtreFeries = isset($filtres[1]) ? intval($filtres[1]) : 0;
+	// retourne true si le jour (timestamp à minuit) doit être retenu selon les filtres vacances / fériés
+	$jourRetenu = function ($jour) use ($filtreVacances, $filtreFeries) {
+		if ($filtreVacances == 1 || $filtreVacances == 2) {
+			$estVacances = (bool) isSchoolHoliday($jour);
+			if (($filtreVacances == 1 && !$estVacances) || ($filtreVacances == 2 && $estVacances))
+				return false;
+		}
+		if ($filtreFeries == 1 || $filtreFeries == 2) {
+			$estFerie = (bool) isHoliday($jour);
+			if (($filtreFeries == 1 && !$estFerie) || ($filtreFeries == 2 && $estFerie))
+				return false;
+		}
+		return true;
+	};
 	$sec   = date("s", $time);
 	$min   = date("i", $time);
 	$hour  = date("G", $time);
@@ -627,7 +646,7 @@ function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr,
 		if ($time > $enddate)
 			break;
 		$time2 = mktime(0, 0, 0, $month, $day, $year);
-		if (!(est_hors_reservation($time2,$area)))
+		if (!(est_hors_reservation($time2,$area)) && $jourRetenu($time2))
 		{
 			$entrys_return[$k] = $time;
 			$k++;
@@ -670,6 +689,8 @@ function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr,
 				$day   = date("d", $table['DAY']);
 				$month = date("m", $table['DAY']);
 				$year  = date("Y", $table['DAY']);
+				if (!$jourRetenu(mktime(0, 0, 0, $month, $day, $year)))
+					continue;
 				$tableFinale[$kk] = mktime($hour, $min, $sec, $month, $day, $year);
 				$kk++;
 			}
@@ -707,11 +728,11 @@ function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr,
  *   0        - An error occured while inserting the entry
  *   non-zero - The entry's ID
  */
-function mrbsCreateRepeatingEntrys($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks, $option_reservation,$overload_data, $moderate, $rep_jour_c, $courrier, $nbparticipantmax, $rep_month_abs1, $rep_month_abs2, $ignore=array())
+function mrbsCreateRepeatingEntrys($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks, $option_reservation,$overload_data, $moderate, $rep_jour_c, $courrier, $nbparticipantmax, $rep_month_abs1, $rep_month_abs2, $ignore=array(), $filtres=array(0, 0))
 {
 	global $max_rep_entrys, $id_first_resa;
 	$area = mrbsGetRoomArea($room_id);
-	$reps1 = mrbsGetRepeatEntryList($starttime, $rep_enddate, $rep_type, $rep_opt, $max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2);
+	$reps1 = mrbsGetRepeatEntryList($starttime, $rep_enddate, $rep_type, $rep_opt, $max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtres);
 	$reps = array_diff($reps1, $ignore); // supprime les entrées à ignorer (par chevauchement avec des réservations à conserver)
   	$reps = array_values($reps); // réindexe le tableau
 
@@ -723,7 +744,7 @@ function mrbsCreateRepeatingEntrys($starttime, $endtime, $rep_type, $rep_enddate
 		$id_first_resa = grr_sql_insert_id();
 		return;
 	}
-	$ent = mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks,$overload_data, $rep_jour_c, $courrier, $nbparticipantmax);
+	$ent = mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks,$overload_data, $rep_jour_c, $courrier, $nbparticipantmax, $filtres);
 	if ($ent)
 	{
 		$diff = $endtime - $starttime;

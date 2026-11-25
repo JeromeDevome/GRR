@@ -413,7 +413,7 @@ final class ReservationEditController
 
               if ($entry_type >= 1) // entrée associée à une périodicité
               {
-                $sql = "SELECT rep_type, start_time, end_date, rep_opt, rep_num_weeks, end_time, type, name, beneficiaire, description
+                $sql = "SELECT rep_type, start_time, end_date, rep_opt, rep_num_weeks, end_time, type, name, beneficiaire, description, vacances, feries
                 FROM ".TABLE_PREFIX."_repeat WHERE id='".SecuChaine::ProtectDataSql($rep_id)."'";
                 $res = grr_sql_query($sql);
                 if (!$res)
@@ -423,6 +423,11 @@ final class ReservationEditController
                 $row = grr_sql_row($res, 0);
                 grr_sql_free($res);
                 $rep_type = $row[0];
+                // filtres vacances / fériés enregistrés avec la série (sauf s'ils sont renvoyés par le formulaire)
+                if (!isset($_REQUEST['vacances']))
+                  $vacances = intval($row[10]);
+                if (!isset($_REQUEST['feries']))
+                  $feries = intval($row[11]);
                 if ($rep_type == 2) // périodicité chaque semaine, etc.
                   $rep_num_weeks = $row[4];
                 if ($rep_type == 7) // périodicité X Y du mois
@@ -971,6 +976,10 @@ final class ReservationEditController
                     $d['repHTML'] .= '<p><b>'.$this->translator->trans("date").$this->translator->trans("deux_points").'</b> '.$start_date.'</p>'."\n";
                     $d['repHTML'] .= '<p><b>'.$this->translator->trans("duration").'</b> '.$duration .' '. $dur_units.'</p>'."\n";
                     $d['repHTML'] .= '<p><b>'.$this->translator->trans('rep_end_date').'</b> '.$rep_end_date.'</p>'."\n";
+                    if (isset($feries) && $feries == 2)
+                      $d['repHTML'] .= '<p>'.$this->translator->trans('rep_hors_feries').'</p>'."\n";
+                    if (isset($vacances) && $vacances == 2)
+                      $d['repHTML'] .= '<p>'.$this->translator->trans('rep_hors_vacances').'</p>'."\n";
                 }
               }
             }
@@ -986,6 +995,8 @@ final class ReservationEditController
             $d['type_affichage_reser'] = $type_affichage_reser;
             $d['rep_day'] = $rep_day;
             $d['rep_num_weeks'] = $rep_num_weeks;
+            $d['feries'] = isset($feries) ? intval($feries) : 0;
+            $d['vacances'] = isset($vacances) ? intval($vacances) : 0;
 
             if (isset($_GET["copier"]))
               $d['copier'] = 1;

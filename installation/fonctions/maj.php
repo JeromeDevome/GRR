@@ -1492,6 +1492,12 @@ function execute_maj4($version_old_bdd, $version_grr_bdd)
 		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_api_token (id int(11) NOT NULL AUTO_INCREMENT, login varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', token_hash char(64) NOT NULL, empreinte char(64) NOT NULL default '', nom varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', date_creation int(11) NOT NULL default '0', date_utilisation int(11) NOT NULL default '0', date_expiration int(11) NOT NULL default '0', ip varchar(45) NOT NULL default '', PRIMARY KEY (id), UNIQUE KEY token_hash (token_hash), KEY login (login));");
 		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_api_echec (ip varchar(45) NOT NULL default '', date int(11) NOT NULL default '0', KEY ip_date (ip, date));");
 
+		$exists = grr_sql_query1("SHOW COLUMNS FROM ".TABLE_PREFIX."_repeat LIKE 'vacances'");
+		if ($exists == -1)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_repeat ADD vacances TINYINT(1) NOT NULL DEFAULT '0' AFTER nbparticipantmax;");
+		$exists = grr_sql_query1("SHOW COLUMNS FROM ".TABLE_PREFIX."_repeat LIKE 'feries'");
+		if ($exists == -1)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_repeat ADD feries TINYINT(1) NOT NULL DEFAULT '0' AFTER vacances;");
 
 		if ($result_inter == '')
 			$result .= formatresult("Ok !","<span style='color:green;'>","</span>");

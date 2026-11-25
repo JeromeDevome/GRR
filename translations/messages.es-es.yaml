@@ -1188,6 +1188,8 @@ remplissage_description_complete2: 'La rúbrica "descripción completa" está oc
 remplissage_description_complete_msg: 'Relleno de la rúbrica "descripción completa" en el formulario de reserva'
 renommer: 'Puede renombrar el archivo manualmente'
 rep_end_date: 'Fecha de fin de la periodicidad:'
+rep_hors_feries: 'Excepto días festivos'
+rep_hors_vacances: 'Excepto vacaciones escolares'
 rep_freq: 'Frecuencia:'
 rep_rep_day: 'Día para la periodicidad:'
 rep_rep_days: 'Días para la periodicidad:'

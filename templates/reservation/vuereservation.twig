@@ -266,6 +266,16 @@
                     <th>{{'rep_end_date'|trans}}</th>
                     <td>{{resa.finPeriode}}</td>
                 </tr>
+                {% if resa.horsFeries %}
+                <tr>
+                    <td colspan="2">{{'rep_hors_feries'|trans}}</td>
+                </tr>
+                {% endif %}
+                {% if resa.horsVacances %}
+                <tr>
+                    <td colspan="2">{{'rep_hors_vacances'|trans}}</td>
+                </tr>
+                {% endif %}
                 {% if d.lienPeriodeModifier %}
                 <tr>
                     <td colspan="2">

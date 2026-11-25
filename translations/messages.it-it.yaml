@@ -1193,6 +1193,8 @@ remplissage_description_complete2: 'La sezione "descrizione completa" è nascost
 remplissage_description_complete_msg: 'Compilazione della sezione "descrizione completa" nel modulo di prenotazione'
 renommer: 'È possibile rinominare il file manualmente'
 rep_end_date: 'Data di fine periodicità:'
+rep_hors_feries: 'Esclusi i giorni festivi'
+rep_hors_vacances: 'Escluse le vacanze scolastiche'
 rep_freq: 'Frequenza :'
 rep_rep_day: 'Giorno per la periodicità:'
 rep_rep_days: 'Giorni per la periodicità:'

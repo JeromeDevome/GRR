@@ -1182,6 +1182,8 @@ remplissage_description_complete2: 'Die Rubrik "Vollständige Beschreibung" ist 
 remplissage_description_complete_msg: 'Ausfüllen des Feldes "Vollständige Beschreibung" im Reservierungsformular'
 renommer: 'You Sie können die Datei manuell umbenennen'
 rep_end_date: 'Enddatum der Periode:'
+rep_hors_feries: 'Außer Feiertage'
+rep_hors_vacances: 'Außer Schulferien'
 rep_freq: 'Häufigkeit:'
 rep_rep_day: 'Tag:'
 rep_rep_days: 'Tage für die Periodizität:'

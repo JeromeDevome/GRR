@@ -365,6 +365,23 @@
 							</div>
 						</div>
 
+						{% if settings.show_feries == 1 or settings.show_holidays == 1 %}
+						<div class="F">
+							{% if settings.show_feries == 1 %}
+							<div>
+								<input name="feries" id="rep_hors_feries" type="checkbox" value="2" class="form-check-input" {% if d.feries == 2 %}checked{% endif %} />
+								<label for="rep_hors_feries" class="form-check-label">{{'rep_hors_feries'|trans}}</label>
+							</div>
+							{% endif %}
+							{% if settings.show_holidays == 1 %}
+							<div>
+								<input name="vacances" id="rep_hors_vacances" type="checkbox" value="2" class="form-check-input" {% if d.vacances == 2 %}checked{% endif %} />
+								<label for="rep_hors_vacances" class="form-check-label">{{'rep_hors_vacances'|trans}}</label>
+							</div>
+							{% endif %}
+						</div>
+						{% endif %}
+
 						<div class="F">
 							<b>{{'rep_end_date'|trans}}</b>
 							{{d.jQuery_DatePickerRepEnd|raw}}
