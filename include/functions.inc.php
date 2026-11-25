@@ -287,8 +287,8 @@ function check_password_difficult($pwd)
 		if(Settings::get("pass_simple") == "1")
 		{
 			$pwdMin = strtolower($pwd);
-			$prefixeChemin = cheminDetermination($niveauDossier);
-			$fichier = $prefixeChemin."include/most_used_passwords.txt";
+			// Chemin absolu : le dossier courant varie (racine, admin/, public/ sous Symfony)
+			$fichier = __DIR__."/most_used_passwords.txt";
 
 			if (file_exists($fichier))
 				$listeMdp = file($fichier, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -2779,10 +2779,10 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 	global $vocab, $niveauDossier, $locale, $weekstarts, $enable_periods, $periods_name;
 
 	$message_erreur = '';
-	$prefixeChemin = cheminDetermination($niveauDossier);
 
-	require_once $prefixeChemin.'include/mail.class.php';
-	require_once $prefixeChemin.'include/pages.class.php';
+	// Chemins absolus : le dossier courant varie (racine, admin/, public/ sous Symfony)
+	require_once __DIR__.'/mail.class.php';
+	require_once __DIR__.'/pages.class.php';
 
 	if (!Pages::load())
 		grr_fin_page('Erreur chargement pages');
