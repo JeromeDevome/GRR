@@ -3,9 +3,9 @@
  * validation.php
  * script de redirection vers view_entry pour validation
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-02-19 18:24$
+ * Dernière modification : $Date: 2026-12-01 18:46$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -47,7 +47,7 @@ if (isset($_GET['id'])) // appel initial
 		start_page_w_header('', '', '', "with_session");
 		echo '<h1>'.get_vocab("accessdenied").'</h1>';
 		echo '<p class="avertissement larger">'.get_vocab("invalid_entry_id").'</p>';
-		echo '<p class="center"><a class="btn btn-default" type="button" href="'.page_accueil().'">'.get_vocab("back").'</a></p>';
+		echo '<p class="center"><a class="btn btn-light" type="button" href="'.page_accueil().'">'.get_vocab("back").'</a></p>';
 		end_page();
 		die();
 	}	
@@ -59,7 +59,7 @@ if (isset($_GET['id'])) // appel initial
             start_page_w_header('', '', '', "with_session");
             echo '<h1>'.get_vocab("accessdenied").'</h1>';
             echo '<p class="avertissement larger">'.get_vocab("norights").'</p>';
-            echo '<p class="center"><a class="btn btn-default" type="button" href="'.page_accueil().'">'.get_vocab("back").'</a></p>';
+            echo '<p class="center"><a class="btn btn-light" type="button" href="'.page_accueil().'">'.get_vocab("back").'</a></p>';
             end_page();
             die();
         }

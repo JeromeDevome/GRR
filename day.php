@@ -3,7 +3,7 @@
  * day.php
  * Permet l'affichage de la page planning en mode d'affichage "jour".
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-11-01 09:27$
+ * Dernière modification : $Date: 2026-12-01 18:39$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -390,8 +390,8 @@ ORDER BY start_time";
                     if ($ress['show_comment'] == "y" && $_GET['pview'] != 1 && ($ress['comment_room'] != "") && ($ress['comment_room'] != -1))
                         $dcell .= '<div class="center">'.$ress['comment_room'].'</div>'.PHP_EOL;
                     $dcell .= '<span id="boutonSelection'.$ress['id'].'" style="display:none;">'.PHP_EOL;
-                    $dcell .= '<input type="button" class="btn btn-default btn-xs" title="'.htmlspecialchars(get_vocab("see_week_for_this_room")).'" onclick="javascript: location.href=\'week.php?year='.$year.'&amp;month='.$month.'&amp;day='.$day.'&amp;room='.$ress['id'].'\';" value="'.get_vocab('week').'"/>'.PHP_EOL;
-                    $dcell .= '<input type="button" class="btn btn-default btn-xs" title="'.htmlspecialchars(get_vocab("see_month_for_this_room")).'" onclick="javascript: location.href=\'month.php?year='.$year.'&amp;month='.$month.'&amp;day='.$day.'&amp;room='.$ress['id'].'\';" value="'.get_vocab('month').'"/>'.PHP_EOL;
+                    $dcell .= '<input type="button" class="btn btn-light btn-xs" title="'.htmlspecialchars(get_vocab("see_week_for_this_room")).'" onclick="javascript: location.href=\'week.php?year='.$year.'&amp;month='.$month.'&amp;day='.$day.'&amp;room='.$ress['id'].'\';" value="'.get_vocab('week').'"/>'.PHP_EOL;
+                    $dcell .= '<input type="button" class="btn btn-light btn-xs" title="'.htmlspecialchars(get_vocab("see_month_for_this_room")).'" onclick="javascript: location.href=\'month.php?year='.$year.'&amp;month='.$month.'&amp;day='.$day.'&amp;room='.$ress['id'].'\';" value="'.get_vocab('month').'"/>'.PHP_EOL;
                     $dcell .= '</span>'.PHP_EOL;
                     $dcell .= '</th>'.PHP_EOL;
                     $Thead[] = $dcell;
@@ -470,17 +470,17 @@ if ((!isset($_GET['pview'])) || ($_GET['pview'] != 1))
 { // menu de navigation dans les jours avant/après en tête du planning
     echo "<div class='ligne23'>";
     if ($room_back == 'all'){
-        echo '<div class="left">',PHP_EOL,'<button class="btn btn-default btn-xs" onclick="javascript: location.href=\'day.php?year='.$yy.'&amp;month='.$ym.'&amp;day='.$yd.'&amp;area='.$area.'\';"> <span class="fas fa-backward"></span> ',get_vocab("daybefore"),'</button>','</div>',PHP_EOL;
+        echo '<div class="left">',PHP_EOL,'<button class="btn btn-light btn-xs" onclick="javascript: location.href=\'day.php?year='.$yy.'&amp;month='.$ym.'&amp;day='.$yd.'&amp;area='.$area.'\';"> <span class="fas fa-backward"></span> ',get_vocab("daybefore"),'</button>','</div>',PHP_EOL;
     }
     else {
-        echo '<div class="left">',PHP_EOL,'<button class="btn btn-default btn-xs" onclick="javascript: location.href=\'day.php?year='.$yy.'&amp;month='.$ym.'&amp;day='.$yd.'&amp;area='.$area.'&amp;room='.$room_back.'\';"> <span class="fas fa-backward"></span> ',get_vocab("daybefore"),'</button>','</div>',PHP_EOL;
+        echo '<div class="left">',PHP_EOL,'<button class="btn btn-light btn-xs" onclick="javascript: location.href=\'day.php?year='.$yy.'&amp;month='.$ym.'&amp;day='.$yd.'&amp;area='.$area.'&amp;room='.$room_back.'\';"> <span class="fas fa-backward"></span> ',get_vocab("daybefore"),'</button>','</div>',PHP_EOL;
     }    
     include "include/trailer.inc.php";
     if ($room_back == 'all'){
-        echo '<div class="right">',PHP_EOL,'<button class="btn btn-default btn-xs" onclick="javascript: location.href=\'day.php?year='.$ty.'&amp;month='.$tm.'&amp;day='.$td.'&amp;area='.$area.'\';">  '.get_vocab('dayafter').'  <span class="fas fa-forward"></span></button>','</div>',PHP_EOL;
+        echo '<div class="right">',PHP_EOL,'<button class="btn btn-light btn-xs" onclick="javascript: location.href=\'day.php?year='.$ty.'&amp;month='.$tm.'&amp;day='.$td.'&amp;area='.$area.'\';">  '.get_vocab('dayafter').'  <span class="fas fa-forward"></span></button>','</div>',PHP_EOL;
     }
     else{
-        echo '<div class="right">',PHP_EOL,'<button class="btn btn-default btn-xs" onclick="javascript: location.href=\'day.php?year='.$ty.'&amp;month='.$tm.'&amp;day='.$td.'&amp;area='.$area.'&amp;room='.$room_back.'\';">  '.get_vocab('dayafter').'  <span class="fas fa-forward"></span></button>','</div>',PHP_EOL;
+        echo '<div class="right">',PHP_EOL,'<button class="btn btn-light btn-xs" onclick="javascript: location.href=\'day.php?year='.$ty.'&amp;month='.$tm.'&amp;day='.$td.'&amp;area='.$area.'&amp;room='.$room_back.'\';">  '.get_vocab('dayafter').'  <span class="fas fa-forward"></span></button>','</div>',PHP_EOL;
     }
     echo "</div>".PHP_EOL;
 }
@@ -488,8 +488,8 @@ echo "<div>".PHP_EOL;
 if ((!isset($_GET['pview'])) || ($_GET['pview'] != 1))
 { // afficher ou cacher le menu
     echo "<div class=\"left\"> ";
-    echo "<div id='voir'><button class=\"btn btn-default btn-sm\" onClick=\"afficheMenuHG($alt)\" title='".get_vocab('show_left_menu')."'><span class=\"fas fa-bars fa-2x\"></span></button></div> ";
-    echo "<div id='cacher'><button class=\"btn btn-default btn-sm\" onClick=\"afficheMenuHG(0)\" title='".get_vocab('hide_left_menu')."'><span class=\"fas fa-bars fa-2x fa-rotate-90\"></span></button></div> "; 
+    echo "<div id='voir'><button class=\"btn btn-light btn-sm\" onClick=\"afficheMenuHG($alt)\" title='".get_vocab('show_left_menu')."'><span class=\"fas fa-bars fa-2x\"></span></button></div> ";
+    echo "<div id='cacher'><button class=\"btn btn-light btn-sm\" onClick=\"afficheMenuHG(0)\" title='".get_vocab('hide_left_menu')."'><span class=\"fas fa-bars fa-2x fa-rotate-90\"></span></button></div> "; 
     echo "</div>";
 }
 echo '<h4>' . ucfirst($this_area_name).' - '.get_vocab("all_areas");
@@ -504,7 +504,7 @@ echo '<br>'.ucfirst(utf8_strftime($dformat, $am7)).'</h4>'.PHP_EOL;
 if (isset($_GET['precedent']))
 {
     if ($_GET['pview'] == 1 && $_GET['precedent'] == 1)
-        echo '<span id="lienPrecedent"><button class="btn btn-default btn-xs" onclick="javascript:history.back();">Précedent</button></span>'.PHP_EOL;
+        echo '<span id="lienPrecedent"><button class="btn btn-light btn-xs" onclick="javascript:history.back();">Précedent</button></span>'.PHP_EOL;
 }
 echo "</div>";
 echo '</div>'.PHP_EOL;

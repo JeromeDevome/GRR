@@ -3,9 +3,9 @@
  * login.php
  * interface de connexion
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-03-23 11:29$
+ * Dernière modification : $Date: 2026-12-01 18:42$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -233,7 +233,7 @@ if (Settings::get('mail_etat_destinataire') == 3){
     $month = date("m");
     $year = date("Y");
     echo '<p class="center">';
-    echo '<input class="btn btn-default" type="submit" rel="popup_name" value="'.'Envoyer une demande de réservation'.'" onClick="javascript:location.href=\'contactFormulaire.php?day=',$day,'&amp;month=',$month,'&amp;year=',$year,'\'" />',PHP_EOL;
+    echo '<input class="btn btn-light" type="submit" rel="popup_name" value="'.'Envoyer une demande de réservation'.'" onClick="javascript:location.href=\'contactFormulaire.php?day=',$day,'&amp;month=',$month,'&amp;year=',$year,'\'" />',PHP_EOL;
     echo '</p>';
 }
 if (Settings::get("webmaster_email") != "")

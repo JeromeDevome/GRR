@@ -2,7 +2,7 @@
 /**
  * include/functions.inc.php
  * fichier Bibliothèque de fonctions de GRR
- * Dernière modification : $Date: 2026-11-01 09:34$
+ * Dernière modification : $Date: 2026-12-01 18:40$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -2178,7 +2178,7 @@ function pageHeader2($day = '', $month = '', $year = '', $type_session = 'with_s
       $res = grr_sql_query1($sql);
       if ((( $res == 1 && $type_session == "no_session" ) || ( ( $res == 1 || $res == 2) && $type_session == "with_session" && (authGetUserLevel(getUserName(), -1, 'area')) == 1  ) )&& acces_formulaire_reservation())
       {
-        echo '<div class="contactformulaire">',PHP_EOL,'<input class="btn btn-default" type="submit" rel="popup_name" value="'.get_vocab('reserver').'" onClick="javascript:location.href=\'contactFormulaire.php?day=',$day,'&amp;month=',$month,'&amp;year=',$year,'\'" >',PHP_EOL,'</div>',PHP_EOL;
+        echo '<div class="contactformulaire">',PHP_EOL,'<input class="btn btn-light" type="submit" rel="popup_name" value="'.get_vocab('reserver').'" onClick="javascript:location.href=\'contactFormulaire.php?day=',$day,'&amp;month=',$month,'&amp;year=',$year,'\'" >',PHP_EOL,'</div>',PHP_EOL;
       }
       // Administration
       if ($type_session == "with_session")
@@ -2555,7 +2555,7 @@ function genDateSelector($prefix, $day, $month, $year, $option)
     $year = date("Y");
   if ($day != "")
   {
-    $selector_data .= "<select class='btn btn-default btn-xs' name=\"{$prefix}day\" id=\"{$prefix}day\">\n";
+    $selector_data .= "<select class='btn btn-light btn-xs' name=\"{$prefix}day\" id=\"{$prefix}day\">\n";
     for ($i = 1; $i <= 31; $i++)
     {
       if ($i < 10)
@@ -2565,7 +2565,7 @@ function genDateSelector($prefix, $day, $month, $year, $option)
     }
     $selector_data .= "</select>";
   }
-  $selector_data .= "<select class='btn btn-default btn-xs' name=\"{$prefix}month\" id=\"{$prefix}month\">\n";
+  $selector_data .= "<select class='btn btn-light btn-xs' name=\"{$prefix}month\" id=\"{$prefix}month\">\n";
   for ($i = 1; $i <= 12; $i++)
   {
     $m = utf8_strftime("%b", mktime(0, 0, 0, $i, 1, $year));
@@ -2579,7 +2579,7 @@ function genDateSelector($prefix, $day, $month, $year, $option)
     }
   }
   $selector_data .=  "</select>";
-  $selector_data .=  "<select class='btn btn-default btn-xs' name=\"{$prefix}year\" id=\"{$prefix}year\">\n";
+  $selector_data .=  "<select class='btn btn-light btn-xs' name=\"{$prefix}year\" id=\"{$prefix}year\">\n";
   $min = date("Y", Settings::get("begin_bookings"));
   if ($option == "more_years")
     $min = date("Y") - $nb_year_calendar;
@@ -2840,7 +2840,7 @@ function print_header($day = '', $month = '', $year = '', $type_session = 'with_
 
       if ( ( $res == 1 && $type_session == "no_session" ) || ( ( $res == 1 || $res == 2) && $type_session == "with_session" && (authGetUserLevel(getUserName(), -1, 'area')) == 1  ) )
       {
-        echo '<td class="contactformulaire">',PHP_EOL,'<input class="btn btn-default" type="submit" rel="popup_name" value="'.get_vocab('reserver').'" onClick="javascript:location.href=\'contactFormulaire.php?day=',$day,'&amp;month=',$month,'&amp;year=',$year,'\'" >',PHP_EOL,'</td>',PHP_EOL;
+        echo '<td class="contactformulaire">',PHP_EOL,'<input class="btn btn-light" type="submit" rel="popup_name" value="'.get_vocab('reserver').'" onClick="javascript:location.href=\'contactFormulaire.php?day=',$day,'&amp;month=',$month,'&amp;year=',$year,'\'" >',PHP_EOL,'</td>',PHP_EOL;
       }
       // Administration
       if ($type_session == "with_session")
@@ -3964,7 +3964,7 @@ function make_site_item_html($link, $current_site, $year, $month, $day, $user)
         }
         else
         {
-          $out[] = "<input type=\"button\" class=\"btn btn-default btn-lg btn-block item\" name=\"".$site['id']."\" value=\"".htmlspecialchars($site['sitename'])." \" onclick=\"location.href='$link2';\" />".PHP_EOL;
+          $out[] = "<input type=\"button\" class=\"btn btn-light btn-lg btn-block item\" name=\"".$site['id']."\" value=\"".htmlspecialchars($site['sitename'])." \" onclick=\"location.href='$link2';\" />".PHP_EOL;
         }
       }
       $out_html = '<br />'.PHP_EOL.'<div class="panel panel-default">'.PHP_EOL.'<div class="panel-heading">'.get_vocab('sites').get_vocab('deux_points').'</div>'.PHP_EOL.'<div class="panel-body">'.PHP_EOL.'<form class="ressource" id="site_001" action="'.$_SERVER['PHP_SELF'].'">';
@@ -4037,10 +4037,10 @@ function make_area_item_html( $link, $current_site, $current_area, $year, $month
           if ($current_area == $row['id']) /* Couleur du domaine selectionné*/
             $out_html .= '<input class="btn btn-primary btn-lg btn-block item_select" name="'.$row['id'].'" value="'.htmlspecialchars($row['area_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
           else
-            $out_html .= '<input class="btn btn-default btn-lg btn-block item " name="'.$row['id'].'" value="'.htmlspecialchars($row['area_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
+            $out_html .= '<input class="btn btn-light btn-lg btn-block item " name="'.$row['id'].'" value="'.htmlspecialchars($row['area_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
         }
         else
-          $out_html .= '<input class="btn btn-default btn-lg btn-block item" name="'.$row['id'].'" value="'.htmlspecialchars($row['area_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
+          $out_html .= '<input class="btn btn-light btn-lg btn-block item" name="'.$row['id'].'" value="'.htmlspecialchars($row['area_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
       }
     }
   }
@@ -4079,18 +4079,18 @@ function make_room_item_html($link, $current_area, $current_room, $year, $month,
         {
           if (isset($all_ressource) && $all_ressource == 0)
             $out_html .= '<input id="item_select" class="btn btn-primary btn-lg btn-block item_select" name="all_room" value="'.get_vocab("all_rooms").'" onclick="location.href=\''.$link_all_room.'\' ;"/>'.PHP_EOL;
-          $out_html .= '<input class="btn btn-default btn-lg btn-block item" type="button" name="'.$row['id'].'" value="'.htmlspecialchars($row['room_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
+          $out_html .= '<input class="btn btn-light btn-lg btn-block item" type="button" name="'.$row['id'].'" value="'.htmlspecialchars($row['room_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
           $all_ressource = 1;
         }
         else //changed (Ajout de type = " button pr gerer saut de ligne " 
         {
           if (isset($all_ressource) && $all_ressource == 0)
-            $out_html .= '<input class="btn btn-default btn-lg btn-block item" type="button" name="all_room" value="'.get_vocab("all_rooms").'" onclick="location.href=\''.$link_all_room.'\' ;"/>'.PHP_EOL;
+            $out_html .= '<input class="btn btn-light btn-lg btn-block item" type="button" name="all_room" value="'.get_vocab("all_rooms").'" onclick="location.href=\''.$link_all_room.'\' ;"/>'.PHP_EOL;
           $all_ressource = 1;
           if ($current_room == $row['id'])
             $out_html .= '<input class="btn btn-primary btn-lg btn-block item_select" type="button" name="'.$row['id'].'" value="'.htmlspecialchars($row['room_name']).'" onclick="location.href=\''.$link2.'\';"/>'.PHP_EOL;
           else
-            $out_html .= '<input class="btn btn-default btn-lg btn-block item" type="button" name="'.$row['id'].'" value="'.htmlspecialchars($row['room_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
+            $out_html .= '<input class="btn btn-light btn-lg btn-block item" type="button" name="'.$row['id'].'" value="'.htmlspecialchars($row['room_name']).'" onclick="location.href=\''.$link2.'\' ;"/>'.PHP_EOL;
         }
       }
     }

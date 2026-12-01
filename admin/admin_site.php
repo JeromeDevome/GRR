@@ -3,7 +3,7 @@
  * admin_site.php
  * Interface d'accueil de Gestion des sites de l'application GRR
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-03-16 18:11$
+ * Dernière modification : $Date: 2026-12-01 17:54$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -164,8 +164,9 @@ else{
 $nb_sites = count($Sites);
 
 // print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
 affiche_pop_up($msg,'admin');
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include_once('admin_col_gauche2.php');
 // colonne de droite
@@ -205,7 +206,7 @@ elseif(($action == 'create')||($action == 'update')){ // afficher le formulaire
   if($action == 'create')
 		echo '<h2>'.get_vocab('addsite').'</h2>';
   elseif($action == 'update')
-    echo '<h2>'.get_vocab('modifier site').'</h2>';
+    echo '<h2>'.get_vocab('modifier_site').'</h2>';
   else
     showAccessDenied($back);
   // le formulaire
@@ -227,7 +228,7 @@ elseif(($action == 'create')||($action == 'update')){ // afficher le formulaire
 	if($action == 'update')
     echo '<input type="hidden" name="id" value="'.$id_site.'" />';
   echo '<input class="btn btn-success" type="submit" name="save" value="'.get_vocab('save').'" />';
-  echo '<a class="btn btn-default" href="./admin_site.php" >'.get_vocab('back').'</a>';
+  echo '<a class="btn btn-light" href="./admin_site.php" >'.get_vocab('back').'</a>';
   echo '</div></form>';
   echo get_vocab("required");
 }
@@ -236,10 +237,11 @@ elseif(($action == 'delete')&& !$confirm){ // confirmer la suppression
   echo '<h2>'.get_vocab('supprimer_site').'</h2>';
   echo '<h2>'.get_vocab('sure').'</h2>';
   echo '<p><a class="btn btn-danger" href="admin_site.php?action=delete&amp;id='.$id_site.'&amp;confirm=1">'.get_vocab('YES').'!</a>';
-  echo '<a class="btn btn-default" href="admin_site.php?action=delete&amp;id='.$id_site.'&amp;confirm=0">' . get_vocab('NO').'!</a></p>';
+  echo '<a class="btn btn-light" href="admin_site.php?action=delete&amp;id='.$id_site.'&amp;confirm=0">' . get_vocab('NO').'!</a></p>';
   echo '</div>';
 }
 // fin de l'affichage de la colonne de droite
 echo "</div>\n";
+echo "</div>";
 end_page();
 ?>

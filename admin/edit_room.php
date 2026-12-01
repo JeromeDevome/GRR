@@ -3,7 +3,7 @@
  * ./admin/edit_room.php
  * Interface de creation/modification des ressources de l'application GRR
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-03-16 18:16$
+ * Dernière modification : $Date: 2026-12-01 18:14$
  * @author    Laurent Delineau & JeromeB & Marc-Henri PAMISEU & Yan Naessens & Daniel Antelme
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -460,13 +460,14 @@ if ((isset($change_done)) && (!isset($ok)))
 }
 // page formulaire
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
 /*print_r($_POST);
 echo "<br/>";
 print_r($_GET);
 echo "<br/>";
 print_r($Room);*/
 affiche_pop_up($msg,"admin");
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 echo "<div class=\"col-md-9 col-sm-8 col-xs-12\">";
 echo "<h2>".get_vocab("match_area").get_vocab('deux_points')." ".$area_name."<br />".$titre_action."</h2>\n";
@@ -553,18 +554,18 @@ echo "<h2>".get_vocab("match_area").get_vocab('deux_points')." ".$area_name."<br
   echo ">".get_vocab("visu_fiche_description6")."</option>\n</select></td></tr>\n";
   // Accès restreint
   echo "<tr><td>".get_vocab("access").get_vocab("deux_points")."<br /><em>".get_vocab("who_can_book_explain")."</em></td>\n";
-  echo "<td><input type=\"checkbox\" name=\"who_can_book\"";
+  echo "<td><input type=\"checkbox\" class='form-check-input' name=\"who_can_book\"";
   if ($Room["who_can_book"] == 0)
     echo " checked ";
   echo " /></td>\n";
   echo "</tr>";
   // Declarer ressource indisponible
-  echo "<tr><td>".get_vocab("declarer_ressource_indisponible")."<br /><i>".get_vocab("explain_max_booking")."</i></td><td><input type=\"checkbox\" name=\"statut_room\" ";
+  echo "<tr><td>".get_vocab("declarer_ressource_indisponible")."<br /><i>".get_vocab("explain_max_booking")."</i></td><td><input type=\"checkbox\" class='form-check-input' name=\"statut_room\" ";
   if ($Room['statut_room'] == "0")
     echo " checked ";
   echo "/></td></tr>\n";
   // Afficher la fiche de presentation de la ressource
-  echo "<tr><td>".get_vocab("montrer_fiche_presentation_ressource")."</td><td><input type=\"checkbox\" name=\"show_fic_room\" ";
+  echo "<tr><td>".get_vocab("montrer_fiche_presentation_ressource")."</td><td><input type=\"checkbox\" class='form-check-input' name=\"show_fic_room\" ";
   if ($Room['show_fic_room'] == "y")
     echo " checked ";
   echo "/><a href='javascript:centrerpopup(\"../view_room.php?id_room=$room\",600,480,\"scrollbars=yes,statusbar=no,resizable=yes\")' title=\"".get_vocab("fiche_ressource")."\"><span class=\"fas fa-search\"></span></a></td></tr>\n";
@@ -573,11 +574,11 @@ echo "<h2>".get_vocab("match_area").get_vocab('deux_points')." ".$area_name."<br
   echo "<tr><td>".get_vocab("supprimer_image_ressource").get_vocab("deux_points");
   if (@file_exists($nom_picture))
   {
-    echo "<b>$nom_picture</b></td><td><input type=\"checkbox\" name=\"sup_img\" /></td></tr>";}
+    echo "<b>$nom_picture</b></td><td><input type=\"checkbox\" class='form-check-input' name=\"sup_img\" /></td></tr>";}
   else
-    echo "<b>".get_vocab("nobody")."</b></td><td><input type=\"checkbox\" disabled=\"disabled\" name=\"sup_img\" /></td></tr>";
+    echo "<b>".get_vocab("nobody")."</b></td><td><input type=\"checkbox\" class='form-check-input' disabled=\"disabled\" name=\"sup_img\" /></td></tr>";
   // affichage description complète
-  echo "<tr><td>".get_vocab("Afficher_description_complete_dans_titre_plannings")."</td>\n<td><input type=\"checkbox\" name=\"show_comment\" ";
+  echo "<tr><td>".get_vocab("Afficher_description_complete_dans_titre_plannings")."</td>\n<td><input type=\"checkbox\" class='form-check-input' name=\"show_comment\" ";
   if ($Room['show_comment'] == "y")
     echo " checked ";
   echo "/></td></tr>\n";
@@ -621,12 +622,12 @@ echo "<h2>".get_vocab("match_area").get_vocab('deux_points')." ".$area_name."<br
   echo "<table class='table table-bordered'>\n";
   echo "<tr><td>".get_vocab("type_affichage_reservation").get_vocab("deux_points")."</td>\n";
   echo "<td>";
-  echo "<label><input type=\"radio\" name=\"type_affichage_reser\" value=\"0\" ";
+  echo "<label><input type=\"radio\" class='form-check-input' name=\"type_affichage_reser\" value=\"0\" ";
   if (($Room["type_affichage_reser"]) == 0)
     echo " checked ";
   echo "/>";
   echo get_vocab("affichage_reservation_duree");
-  echo "</label><br /><label><input type=\"radio\" name=\"type_affichage_reser\" value=\"1\" ";
+  echo "</label><br /><label><input type=\"radio\" class='form-check-input' name=\"type_affichage_reser\" value=\"1\" ";
   if (($Room["type_affichage_reser"]) == 1)
     echo " checked ";
   echo "/>";
@@ -673,17 +674,17 @@ echo "<h2>".get_vocab("match_area").get_vocab('deux_points')." ".$area_name."<br
   echo "<tr><td>".get_vocab("msg_option_de_reservation")."</td><td><input class=\"form-control\" type=\"text\" name=\"delais_option_reservation\" size=\"5\" value=\"".clean_input($Room["delais_option_reservation"])."\" /></td></tr>\n";
 // Les demandes de reservations sont moderées
   echo "<tr><td>".get_vocab("msg_moderation_reservation").get_vocab("deux_points");
-  echo "</td>" ."<td><input type='checkbox' name='moderate' ";
+  echo "</td>" ."<td><input type='checkbox' class='form-check-input' name='moderate' ";
   if ($Room['moderate'])
     echo 'checked ';
   echo " /></td></tr>\n";
 // L'utilisateur peut reserver dans le passe
-  echo "<tr><td>".get_vocab("allow_action_in_past")."<br /><i>".get_vocab("allow_action_in_past_explain")."</i></td><td><input type=\"checkbox\" name=\"allow_action_in_past\" value=\"y\" ";
+  echo "<tr><td>".get_vocab("allow_action_in_past")."<br /><i>".get_vocab("allow_action_in_past_explain")."</i></td><td><input type=\"checkbox\" class='form-check-input' name=\"allow_action_in_past\" value=\"y\" ";
   if ($Room["allow_action_in_past"] == 'y')
     echo " checked ";
   echo " /></td></tr>\n";
 // L'utilisateur ne peut pas modifier ou supprimer ses propres reservations
-  echo "<tr><td>".get_vocab("dont_allow_modify")."</td><td><input type=\"checkbox\" name=\"dont_allow_modify\" value=\"y\" ";
+  echo "<tr><td>".get_vocab("dont_allow_modify")."</td><td><input type=\"checkbox\" class='form-check-input' name=\"dont_allow_modify\" value=\"y\" ";
   if ($Room["dont_allow_modify"] == 'y')
     echo " checked ";
   echo " /></td></tr>\n";
@@ -706,12 +707,12 @@ echo "<h2>".get_vocab("match_area").get_vocab('deux_points')." ".$area_name."<br
   echo ">".get_vocab("tous_les_utilisateurs")."</option>\n
 </select></td></tr>\n";
 // Activer la fonctionnalite "ressource empruntee/restituee"
-echo "<tr><td>".get_vocab("activer_fonctionalite_ressource_empruntee_restituee")."</td><td><input type=\"checkbox\" name=\"active_ressource_empruntee\" ";
+echo "<tr><td>".get_vocab("activer_fonctionalite_ressource_empruntee_restituee")."</td><td><input type=\"checkbox\" class='form-check-input' name=\"active_ressource_empruntee\" ";
 if ($Room['active_ressource_empruntee'] == "y")
   echo " checked ";
 echo "/></td></tr>\n";
 // Activer la gestion des clés
-  echo "<tr><td>".get_vocab("activer_fonctionalite_gestion_cle")."</td><td><input type=\"checkbox\" name=\"active_cle\" ";
+  echo "<tr><td>".get_vocab("activer_fonctionalite_gestion_cle")."</td><td><input type=\"checkbox\" class='form-check-input' name=\"active_cle\" ";
   if ($Room['active_cle'] == "y")
     echo " checked ";
   echo "/></td></tr>\n";
@@ -750,6 +751,7 @@ echo "/></td></tr>\n";
   echo "</form>";
   echo "</div>";
 // }
+echo "</div>";
 echo "</div>";
 end_page();
 exit;

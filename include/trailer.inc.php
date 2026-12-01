@@ -2,7 +2,7 @@
 /**
  * trailer.inc.php
  * script de bas de page html
- * Dernière modification : $Date: 2026-03-16 18:20$
+ * Dernière modification : $Date: 2026-12-01 18:46$
  * @author    JeromeB & Laurent Delineau & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -21,7 +21,7 @@ if ((!isset($_GET['pview']) || ($_GET['pview'] != 1)) && (isset($affiche_pview) 
 {
 	if (Settings::get("pview_new_windows") == 1)
 	{
-		$s = "<button type=\"button\" class=\"btn btn-default btn-xs\" onclick=\"";
+		$s = "<button type=\"button\" class=\"btn btn-light btn-xs\" onclick=\"";
 		$s .= "javascript:window.open(";
 		$s .= "'".traite_grr_url($grr_script_name)."?";
 		if (isset($_SERVER['QUERY_STRING']) && ($_SERVER['QUERY_STRING'] != ''))
@@ -30,7 +30,7 @@ if ((!isset($_GET['pview']) || ($_GET['pview'] != 1)) && (isset($affiche_pview) 
 	}
 	else
 	{
-		$s = "<button type=\"button\" class=\"btn btn-default btn-xs\" onclick=\"";
+		$s = "<button type=\"button\" class=\"btn btn-light btn-xs\" onclick=\"";
 		$s .= "   javascript:location.href=";
 		$s .= "'".traite_grr_url($grr_script_name)."?";
 		if (isset($_SERVER['QUERY_STRING']) && ($_SERVER['QUERY_STRING'] != ''))

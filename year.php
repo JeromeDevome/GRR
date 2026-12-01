@@ -3,7 +3,7 @@
  * year.php
  * Interface d'accueil avec affichage par mois sur plusieurs mois des réservations de toutes les ressources d'un domaine
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-03-16 18:22$
+ * Dernière modification : $Date: 2026-12-01 18:47$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -426,7 +426,7 @@ if (isset($_GET['precedent']))
 	if ($_GET['pview'] == 1 && $_GET['precedent'] == 1)
 	{
 		echo '<span id="lienPrecedent">'.PHP_EOL;
-		echo '<button class="btn btn-default btn-xs" onclick="javascript:history.back();">Précedent</button>'.PHP_EOL;
+		echo '<button class="btn btn-light btn-xs" onclick="javascript:history.back();">Précedent</button>'.PHP_EOL;
 		echo '</span>'.PHP_EOL;
 	}
 }

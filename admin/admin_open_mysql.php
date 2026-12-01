@@ -3,9 +3,9 @@
  * admin_open_mysql.php
  * script de restauration d'une sauvegarde
  * ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-10-26 11:16$
+ * Dernière modification : $Date: 2026-12-01 18:35$
  * @author    JeromeB & Laurent Delineau & Sylvain Payeur & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -104,7 +104,7 @@ elseif($cas == 1){
   start_page_w_header("", "", "", $type="with_session");
   echo "<div class=\"container\">".PHP_EOL;
   echo "<div class='alert alert-warning center'>".$msg."</div>";
-  echo "<br /><a class='btn btn-default' type='button' href=\"admin_config4.php\">".get_vocab("back")."</a>";
+  echo "<br /><a class='btn btn-light' type='button' href=\"admin_config4.php\">".get_vocab("back")."</a>";
   echo "</div>".PHP_EOL;
 }
 elseif($cas == 4){
@@ -112,7 +112,7 @@ elseif($cas == 4){
   echo "<div class='container center'>";
   echo "<div class='alert alert-info'>".$out_html."</div>";
   echo "<h3>La restauration est terminée !</h3>" ;
-  echo "<br /><a class='btn btn-default' type='button' href='../login.php'>".get_vocab("msg_logout3")."</a>";
+  echo "<br /><a class='btn btn-light' type='button' href='../login.php'>".get_vocab("msg_logout3")."</a>";
   echo "</div>".PHP_EOL;
   }
 else{
@@ -122,12 +122,12 @@ else{
   echo "<div class=\"container\">".PHP_EOL;
   if($cas == 2){
     echo "<div class='alert alert-warning center'>".$msg."</div>";
-    echo "<br /><a class=\"btn btn-default\" type=\"button\" href=\"admin_config4.php\">".get_vocab("back")."</a>";
+    echo "<br /><a class=\"btn btn-light\" type=\"button\" href=\"admin_config4.php\">".get_vocab("back")."</a>";
   }
   elseif($cas = 3){
     echo "<div class='alert alert-info'>".$out_html."</div>";
     echo "<h1>".get_vocab("sure")."</h1>";
-		echo "<h1><a class=\"btn btn-danger\" type=\"button\" href=\"admin_open_mysql.php?file_name=$file_name\">".get_vocab("YES")."!</a>&nbsp;&nbsp;<a class=\"btn btn-default\" type=\"button\" href=\"admin_config4.php\">".get_vocab("NO") . "!</a></h1>";
+		echo "<h1><a class=\"btn btn-danger\" type=\"button\" href=\"admin_open_mysql.php?file_name=$file_name\">".get_vocab("YES")."!</a>&nbsp;&nbsp;<a class=\"btn btn-light\" type=\"button\" href=\"admin_config4.php\">".get_vocab("NO") . "!</a></h1>";
   }
   echo "</div></div>".PHP_EOL;
 }

@@ -3,7 +3,7 @@
  * admin_config5.php
  * Interface permettant à l'administrateur la configuration des modules internes : Multisite, Jours Cycles, Export XML, Ckeditor
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 11:39$
+ * Dernière modification : $Date: 2026-11-12 15:32$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -94,7 +94,7 @@ if (isset($_GET['use_fckeditor']))
 		$msg.= get_vocab('save_err')." use_fckeditor !<br />";
 }
 
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
 if($msg != ""){
   affiche_pop_up($msg,"admin");
 } 
@@ -103,6 +103,7 @@ elseif(isset($_GET['ok']))
 	$msg = get_vocab("message_records");
 	affiche_pop_up($msg, "admin");
 }
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 
 echo "<div class='col-md-9 col-sm-8 col-xs-12'>";
@@ -196,5 +197,5 @@ echo "\n<div id=\"fixe\" ><input class=\"btn btn-primary\" type=\"submit\" name=
 echo "<input type=\"hidden\" value=\"5\" name=\"page_config\" /></div>\n";
 echo "</form>";
 // fin de l'affichage de la colonne de droite et de la page
-echo "</div></section></body></html>";
+echo "</div></div></section></body></html>";
 ?>

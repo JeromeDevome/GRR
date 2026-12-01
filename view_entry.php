@@ -3,7 +3,7 @@
  * view_entry.php
  * Interface de visualisation d'une réservation
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-11-01 09:43$
+ * Dernière modification : $Date: 2026-12-01 18:46$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @author    Eric Lemeur pour les champs additionnels de type checkbox
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
@@ -928,7 +928,7 @@ if ($fin_session == 'n'){
 if ((Settings::get("display_level_view_entry") == '1')||($mode == 'page')||($mode == 'valide')) // si mode page, on ferme le container
 {
   if ($back != "")
-    echo '<a class="btn btn-default" type="button" href="'.$back.'">'.get_vocab("returnprev").'</a>'.PHP_EOL;
+    echo '<a class="btn btn-light" type="button" href="'.$back.'">'.get_vocab("returnprev").'</a>'.PHP_EOL;
   echo '</div>',PHP_EOL;
 }
 ?>

@@ -3,7 +3,7 @@
  * admin_accueil
  * Interface d'accueil de l'administration des domaines et des ressources
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-11-05 10:16$
+ * Dernière modification : $Date: 2026-12-01 18:32$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -51,7 +51,7 @@ echo'            <p style="font-size:40pt">';
 echo'                <i>GRR !</i>';
 echo'            </p>';
 // bouton sauvegarde
-echo '<a href="admin_save_mysql.php?flag_connect=yes" class="btn btn-default">'.get_vocab("submit_backup").'</a>';
+echo '<a href="admin_save_mysql.php?flag_connect=yes" class="btn btn-light">'.get_vocab("submit_backup").'</a>';
 // réservations à modérer
 if ($nbAModerer > 0)
 { 

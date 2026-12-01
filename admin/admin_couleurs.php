@@ -3,7 +3,7 @@
  * admin_couleurs.php
  * Interface permettant à l'administrateur la personnalisation de certaines couleurs
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2026-11-06 11:41$
+ * Dernière modification : $Date: 2026-12-01 18:34$
  * @author    Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -69,7 +69,9 @@ $champs_couleur=array('header_bgcolor' => '--header-bgcolor'
 ,'focus_btn_primary_bordcolor' => '--focus-btn-primary-bordcolor'
 ,'focus_btn_primary_color' => '--focus-btn-primary-color'
 ,'ssmenuadm_actif_bg' => '--ssmenuadm-actif-bg'
-,'ssmenuadm_actif_color' => '--ssmenuadm-actif-color');// NOTE: Pour JavaScript, on n'a pas le droit au '-' dans un nom de variable
+,'ssmenuadm_actif_color' => '--ssmenuadm-actif-color'
+);
+// NOTE: Pour JavaScript, on n'a pas le droit au '-' dans un nom de variable
 // liste des couleurs par défaut, ce sont celles du modèle "default"
 $dc=array('header_bgcolor' => '#FFF'
 ,'header_text' => '#337AB7'
@@ -403,7 +405,7 @@ echo '<p><b><span id="testssmenuadm_actif" class="larger">'.get_vocab('ssmenuadm
 echo '</p>';
 echo "<div class='center'>";
 echo '<a class="btn btn-danger" type="button" href="./admin_accueil.php" style="font-variant: small-caps;">'.get_vocab("welcome").'</a>';
-echo '<a class="btn btn-default" type="button" href="admin_couleurs.php?theme=defaut" style="font-variant: small-caps;">'.get_vocab('default').'</a>';
+echo '<a class="btn btn-light" type="button" href="admin_couleurs.php?theme=defaut" style="font-variant: small-caps;">'.get_vocab('default').'</a>';
 echo '<a class="btn btn-info" type="button" href="admin_couleurs.php?theme=perso" style="font-variant: small-caps;">'.get_vocab('theme_perso').'</a>';
 echo '<input class="btn btn-primary" type="submit" name="record" value="'.get_vocab('save').'" style="font-variant: small-caps;"/>'.PHP_EOL;
 echo "</div>";

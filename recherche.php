@@ -3,9 +3,9 @@
  * recherche.php
  * interface permettant la recherche de ressources disponibles dans un domaine
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-11-18 16:02$
+ * Dernière modification : $Date: 2026-12-01 18:45$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -243,8 +243,8 @@ if(isset($_GET["choix"]) || ($id_site != -1) || ($id_area != -1)){
 // choix initial
 else{
   echo "<div class='center'>";
-  echo "<a class='btn btn-default' href=\"./recherche.php?choix=ressource\">".get_vocab("recherche_choix_r")."</a>";
-  echo "<a class='btn btn-default' href=\"./report.php\">".get_vocab("recherche_choix_s")."</a>";
+  echo "<a class='btn btn-light' href=\"./recherche.php?choix=ressource\">".get_vocab("recherche_choix_r")."</a>";
+  echo "<a class='btn btn-light' href=\"./report.php\">".get_vocab("recherche_choix_s")."</a>";
   echo "</div>";
 }
 end_page();

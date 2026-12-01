@@ -3,7 +3,7 @@
  * admin_room.php
  * Interface d'accueil de Gestion des domaines et ressources de l'application GRR
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-27 11:05 $
+ * Dernière modification : $Date: 2026-12-01 18:13 $
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -155,13 +155,14 @@ elseif((isset($id_area))&&($id_area == -1)){
 }
 // code HTML
 //print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
 // Afffichage d'un éventuel message
 if (isset($_GET['msg']))
 {
   $msg = $_GET['msg'];
   affiche_pop_up($msg,"admin");
 }
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // Affichage de la colonne de droite
@@ -173,8 +174,8 @@ if (Settings::get("module_multisite") == "Oui")
   if ($nb_site > 1)
   {
     echo '<form id="liste_site" action="'.$_SERVER['PHP_SELF'].'">
-          <label>'.get_vocab('sites').get_vocab('deux_points').
-          '<select name="id_site" onchange="site_go()">
+          <label class="form-label"><b>'.get_vocab('sites').get_vocab('deux_points').
+          '</b><select name="id_site" onchange="site_go()">
             <option value="-1">'.get_vocab('choose_a_site').'</option>'."\n";
     foreach($Sites as $row)
     {
@@ -184,8 +185,8 @@ if (Settings::get("module_multisite") == "Oui")
       echo '>'.htmlspecialchars($row['sitename']);
       echo '</option>'."\n";
     }
-    echo '</select></label>
-    <script type="text/javascript">
+    echo '</select></label>';
+    echo '<script type="text/javascript">
   <!--
       function site_go()
       {
@@ -194,8 +195,8 @@ if (Settings::get("module_multisite") == "Oui")
         location.href = destination;
       }
   // -->
-    </script>
-    </form>';
+    </script>';
+    echo '</form>';
   }
   elseif($nb_site == 0)
   {
@@ -360,7 +361,8 @@ if (count($Areas) != 0)
 }
 echo  "</table>\n";
 // fin de l'affichage de la colonne de droite
-echo "</div>";
+echo "</div>".PHP_EOL;
+echo "</div>".PHP_EOL;
 // et de la page 
 end_page();
 ?>

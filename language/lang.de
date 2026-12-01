@@ -1,7 +1,7 @@
 <?php
 # GRR : fichier de langue allemande
 # GRR: Traduction : JeromeB & Karsten Schinkel & Jean-Yves Migeon & Paul Friedli
-# Last modification : 2026-11-06
+# Last modification : 2026-12-01
 # Charset (jeu de caractères) utilisé dans l'en-tête des pages HTML
 $charset_html = "utf-8";
 $vocab = array();
@@ -788,7 +788,11 @@ $vocab["invalid_parameters"] = "Unzulässige Parameter";
 $vocab["invalid_search"] = "Suche ungültig.";
 $vocab["invalid_test_mail_address"] = "Die Test-E-Mail-Adresse ist ungültig.";
 $vocab["ip_adr"] = "IP-Adresse des Kunden";
-$vocab["ip_adr_explain"] = "Bemerkung zur IP-Adresse des Kunden: Wenn die IP-Adresse des Kundenrechners mit dieser Adresse identisch ist, wird diese Domäne zur Basisdomäne. Folgendes wird übrigens dabei vorausgesetzt: 1) der Administrator hat keine Basisdomäne auf der allgemeinen Konfigurationsseite definiert, 2) der Benutzer hat keine ihm eigene Basisdomäne auf der Verwaltungsseite seines Kontos definiert.";
+$vocab["ip_adr_explain"] = "Bemerkung zur IP-Adresse des Kunden:<br/>
+Wenn die IP-Adresse des Kundenrechners mit dieser Adresse identisch ist, wird diese Domäne zur Basisdomäne.<br/>
+Folgendes wird übrigens dabei vorausgesetzt:<br/>
+1. der Administrator hat keine Basisdomäne auf der allgemeinen Konfigurationsseite definiert,<br/>
+2. der Benutzer hat keine ihm eigene Basisdomäne auf der Verwaltungsseite seines Kontos definiert.";
 $vocab["ip_adress"] = "IP-Adresse";
 $vocab["ip_autorise_save_err"] = "Fehler beim Speichern ip_autorise !";
 $vocab["is_not_numeric"] = "Sie müssen eine Zahl angeben.";

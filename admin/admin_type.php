@@ -3,7 +3,7 @@
  * admin_type.php
  * Interface de gestion des types de réservations
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-03-16 18:12$
+ * Dernière modification : $Date: 2026-12-01 18:37$
  * @author    JeromeB & Laurent Delineau & Yan Naessens & J.-P. Gay
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -96,7 +96,8 @@ if ($res)
 	}
 }
 // code HTML
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 echo "<div class='col-md-9 col-sm-8 col-xs-12'>";
 affiche_pop_up($msg,"admin");
@@ -179,5 +180,5 @@ if ($nb_lignes > 0)
     echo "</b></div>";
 	}
 // fin de l'affichage de la colonne de droite et de la page
-echo "</div></section></body></html>";
+echo "</div></div></section></body></html>";
 ?>

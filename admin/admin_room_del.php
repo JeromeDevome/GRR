@@ -3,9 +3,9 @@
  * admin_room_del
  * Interface de suppression d'un domaine ou d'une ressource : confirmation puis suppression
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-10-28 16:23$
+ * Dernière modification : $Date: 2026-12-01 18:36$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -131,7 +131,7 @@ start_page_w_header("", "", "", $type="with_session");
 echo "<div class=\"container\">";
 if($cas == 1){
   echo "<p class='avertissement larger'>".get_vocab('delarea')."</p>";
-  echo "<p><a class='btn btn-default' href=\"admin_room.php?id_area=$id_area&amp;id_site=$id_site\">" . get_vocab('back') . "</a></p></div>";
+  echo "<p><a class='btn btn-light' href=\"admin_room.php?id_area=$id_area&amp;id_site=$id_site\">" . get_vocab('back') . "</a></p></div>";
 }
 if($cas == 0){
   // demande confirmation car les réservations vont être supprimées
@@ -146,7 +146,7 @@ if($cas == 0){
   echo "<h1 class='center'>" . get_vocab("sure") . "</h1>";
   echo "<p class='center larger'>";
   echo "<a class=\"btn btn-danger\" type=\"button\" href=\"admin_room_del.php?type=room&amp;room=$room&amp;confirm=Y&amp;id_area=$id_area\">".get_vocab("YES")."!</a>";
-  echo "&nbsp;&nbsp;<a class=\"btn btn-default\" type=\"button\" href=\"admin_room.php?id_area=$id_area\">".get_vocab("NO") . "!</a>";
+  echo "&nbsp;&nbsp;<a class=\"btn btn-light\" type=\"button\" href=\"admin_room.php?id_area=$id_area\">".get_vocab("NO") . "!</a>";
   echo "</p>";
 }
 echo "</div>";

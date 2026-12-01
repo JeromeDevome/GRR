@@ -1,7 +1,7 @@
 <?php
 # GRR : fichier de langue italienne
 # GRR: Translations provided by JeromeB & Marc HENNETIER & Antony AUDOUARD
-# Last modification : 2026-11-06
+# Last modification : 2026-12-01
 # Charset (jeu de caractères) utilisé dans l'en-tête des pages HTML
 $charset_html = "utf-8";
 $vocab = array();
@@ -850,11 +850,11 @@ $vocab["invalid_parameters"] = "Dati errati";
 $vocab["invalid_search"] = "Ricerca non valida.";
 $vocab["invalid_test_mail_address"] = "L'indirizzo email di prova non è valido";
 $vocab["ip_adr"] = "Dominio predefinito per il seguente indirizzo IP client";
-$vocab["ip_adr_explain"] = "Note sull'indirizzo IP del client:
-1) Sono accettati intervalli di indirizzi del tipo 192.168.1.0/24.
-2) Se l'indirizzo IP della macchina client corrisponde a questo indirizzo, questo dominio diventa il dominio predefinito.
-Ciò presuppone inoltre che:
-- l'amministratore non abbia definito un dominio predefinito nella pagina di configurazione generale,
+$vocab["ip_adr_explain"] = "Note sull'indirizzo IP del client:<br/>
+1) Sono accettati intervalli di indirizzi del tipo 192.168.1.0/24.<br/>
+2) Se l'indirizzo IP della macchina client corrisponde a questo indirizzo, questo dominio diventa il dominio predefinito.<br/>
+Ciò presuppone inoltre che:<br/>
+- l'amministratore non abbia definito un dominio predefinito nella pagina di configurazione generale,<br/>
 - l'utente non abbia definito un dominio predefinito proprio nella pagina di gestione del suo account.";
 $vocab["ip_adress"] = "Indirizzo IP";
 $vocab["ip_autorise_save_err"] = "Errore durante la registrazione di ip_autorise !";

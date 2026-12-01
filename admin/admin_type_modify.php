@@ -3,9 +3,9 @@
  * admin_type_modify.php
  * interface de création/modification des types de réservations
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-11-03 19:06$
+ * Dernière modification : $Date: 2026-12-01 18:22$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -152,7 +152,8 @@ if ($res)
     }
 
 // code HTML
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 echo "<div class=\"col-md-9 col-sm-8 col-xs-12\">";
 affiche_pop_up($msg,"admin");
@@ -253,6 +254,7 @@ echo "<table class='table-bordered'>\n";
     echo "<input class=\"btn btn-primary\" type=\"submit\" name=\"change_type_and_back\" value=\"".get_vocab("save_and_back")."\" />";
     echo "</div>";
 echo '</form>';
+echo '</div>';
 echo '</div>';
 ?>
 <script>

@@ -1,6 +1,6 @@
 <?php
 # GRR: fichier de langue française
-# Last modification : 2026-11-06
+# Last modification : 2026-11-13
 # Charset (jeu de caractères) utilisé dans l'en-tête des pages HTML
 $charset_html = "utf-8";
 $vocab = array();
@@ -818,12 +818,12 @@ $vocab["invalid_parameters"] = "Données incorrectes";
 $vocab["invalid_search"] = "Recherche non valide.";
 $vocab["invalid_test_mail_address"] = "L'adresse mail de test n'est pas valide";
 $vocab["ip_adr"] = "Domaine par défaut pour l'adresse IP client suivante";
-$vocab["ip_adr_explain"] = "Remarques sur l'adresse IP client :
-1) Les plages d'adresse du type 192.168.1.0/24 sont acceptées.
-2) Si l'adresse IP de la machine cliente est conforme à cette adresse, ce domaine devient le domaine par défaut.
-Cela suppose par ailleurs que :
-- l'administrateur n'a pas défini un domaine par défaut dans la page de configuration générale,
-- l'utilisateur n'a pas défini un domaine par défaut qui lui est propre dans la page de gestion de son compte.";
+$vocab["ip_adr_explain"] = "Remarques sur l'adresse IP client :<br/>
+1) Les plages d'adresse du type 192.168.1.0/24 sont acceptées.<br/>
+2) Si l'adresse IP de la machine cliente est conforme à cette adresse, ce domaine devient le domaine par défaut.<br/>
+Cela suppose par ailleurs que :<br/>
+- l'administrateur n'a pas défini un domaine par défaut dans la page de configuration générale,<br/>
+- l'utilisateur n'a pas défini un domaine par défaut qui lui est propre dans la page de gestion de son compte.<br/>";
 $vocab["ip_adress"] = "Adresse IP";
 $vocab["ip_autorise_save_err"] = "Erreur lors de l'enregistrement de ip_autorise !";
 $vocab["is_not_numeric"] = "vous devez spécifier un nombre.";
@@ -1019,7 +1019,7 @@ $vocab["modify_booking"] = " a modifié la réservation de ";
 $vocab["modify_succeed"] = "Les modifications ont été enregistrées avec succès.";
 $vocab["Module_Ext_Gestion"] = "Gestion des modules externes";
 $vocab["Module_Ext_Import"] = "Import d'un module externe";
-$vocab["Module_Ext_Import_Description"] = "Vous pouvez importer un module, cependant nous ne pouvons pas assurer : la compatibilité avec GRR, les conséquences de l'installation (lenteur, piratage, bug...), soyez vigilant. Selectionner un fichier :";
+$vocab["Module_Ext_Import_Description"] = "Vous pouvez importer un module, cependant nous ne pouvons pas assurer : la compatibilité avec GRR, les conséquences de l'installation (lenteur, piratage, bug...), soyez vigilant.<br/> Selectionner un fichier :";
 $vocab["module_info_missing"] = "Impossible de trouver le fichier d'installation ou d'infos !\n";
 $vocab["Module_Int_Gestion"] = "Gestion des modules internes";
 $vocab["module_not_installed"] = "Le module n\'a pas pu être installé\n";
@@ -1631,4 +1631,4 @@ $vocab["YES"] = "OUI";
 $vocab["you_have_not_entered"] = "Vous n\'avez pas saisi ";
 $vocab["Your_email"] = "Votre adresse de courriel";
 $vocab["YourPhoneNr"] = "Votre numéro de téléphone";
-$vocab["zip_import_err"] = "Le module n\'a pas pu être importé : la seule extension autorisée est zip.\n";
+$vocab["zip_import_err"] = "Le module n'a pas pu être importé : la seule extension autorisée est zip.";

@@ -1,7 +1,7 @@
 <?php
 # GRR : fichier de langue espagnole
 # GRR: Traduction By JeromeB
-# Last modification : 2026-11-06
+# Last modification : 2026-12-01
 # Charset (jeu de caractères) utilisé dans l'en-tête des pages HTML
 $charset_html = "utf-8";
 $vocab = array();
@@ -855,10 +855,10 @@ $vocab["invalid_parameters"] = "Datos incorrectos";
 $vocab["invalid_search"] = "Búsqueda no válida.";
 $vocab["invalid_test_mail_address"] = "La dirección de correo electrónico de prueba no es válida.";
 $vocab["ip_adr"] = "Dirección IP cliente";
-$vocab["ip_adr_explain"] = "Observación sobre la dirección IP cliente :
-Si la dirección IP de la máquina cliente es idéntica a esta dirección, este campo se convierte en el campo por defecto.
-Se supone por otra parte que :
-1) el administrador no definió un campo por defecto en la página de configuración general,
+$vocab["ip_adr_explain"] = "Observación sobre la dirección IP cliente :<br/>
+Si la dirección IP de la máquina cliente es idéntica a esta dirección, este campo se convierte en el campo por defecto.<br/>
+Se supone por otra parte que :<br/>
+1) el administrador no definió un campo por defecto en la página de configuración general,<br/>
 2) el usuario no definió su propio campo por defecto en la página de gestión de su cuenta.";
 $vocab["ip_adress"] = "Dirección IP";
 $vocab["ip_autorise_save_err"] = "Error al guardar ip_autorise !";

@@ -1,7 +1,7 @@
 <?php
 # GRR: fichier de langue anglaise
 # GRR: Translations provided by: JeromeB & Patricia Gaubert-Dubois et Yan Naessens
-# Last modification : 2026-11-06
+# Last modification : 2026-11-12
 # Charset (jeu de caractères) utilisé dans l'en-tête des pages HTML
 $charset_html = "utf-8";
 $vocab = array();
@@ -785,7 +785,10 @@ $vocab["invalid_parameters"] = "Invalid parameters";
 $vocab["invalid_search"] = "Invalid search.";
 $vocab["invalid_test_mail_address"] = "The test email address is not valid";
 $vocab["ip_adr"] = "Client's IP address";
-$vocab["ip_adr_explain"] = "Notice : if client's address IP is identical to this address, this field becomes the field by default. That supposes in addition that: 1) the administrator did not define a field by default in the page of general configuration, 2) the user did not define a field by default in its account's management page";
+$vocab["ip_adr_explain"] = "Notice : if client's address IP is identical to this address, this field becomes the field by default.<br/>
+That supposes in addition that:<br/>
+1. the administrator did not define a field by default in the page of general configuration,<br/>
+2. the user did not define a field by default in its account's management page";
 $vocab["ip_adress"] = "IP address";
 $vocab["ip_autorise_save_err"] = "Error saving ip_autorise !";
 $vocab["is_not_numeric"] = "A number is required.";
@@ -974,7 +977,7 @@ $vocab["modify_booking"] = " has modified the reservation of ";
 $vocab["modify_succeed"] = "The changes have been successfully saved.";
 $vocab["Module_Ext_Gestion"] = "Management of external modules";
 $vocab["Module_Ext_Import"] = "Import of an external module";
-$vocab["Module_Ext_Import_Description"] = "You can import a module, however we cannot ensure: compatibility with GRR, the consequences of the installation (slowness, hacking, bug ...), be careful. Select a file";
+$vocab["Module_Ext_Import_Description"] = "You can import a module, however we cannot ensure: compatibility with GRR, the consequences of the installation (slowness, hacking, bug ...), be careful. Select a file:";
 $vocab["module_info_missing"] = "Could not find installation or info file! ";
 $vocab["Module_Int_Gestion"] = "Internal module management";
 $vocab["module_not_installed"] = "The module could not be installed ";

@@ -3,7 +3,7 @@
  * admin_config4.php
  * Interface permettant à l'administrateur la configuration de certains paramètres généraux (sécurité, connexions)
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-11-06 16:36$
+ * Dernière modification : $Date: 2026-11-06 16:54$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -124,10 +124,10 @@ echo "\n<hr /><h3>".get_vocab("execution_automatique_backup")."</h3>";
 echo "<p>".get_vocab("execution_automatique_backup_explications")."</p>";
 echo "<div class='row'>";
 echo "<div class='col'>";
-echo "\n<label class='form-label' >".get_vocab("execution_automatique_backup_mdp").get_vocab("deux_points")."</label>";
+echo "\n<label class='form-label' for='mdp_backup' >".get_vocab("execution_automatique_backup_mdp").get_vocab("deux_points")."</label>";
 echo "</div>";
 echo "<div class='col'>";
-echo "\n<input class=\"form-control\" type=\"password\" name=\"motdepasse_backup\" value=\"".Settings::get("motdepasse_backup")."\" size=\"20\" autocomplete='off' />";
+echo "\n<input class=\"form-control\" type=\"password\" name=\"motdepasse_backup\" id='mdp_backup' value=\"".Settings::get("motdepasse_backup")."\" size=\"20\" autocomplete='off' />";
 echo "</div>";
 echo "</div>";
 //

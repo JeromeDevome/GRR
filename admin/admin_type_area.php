@@ -3,7 +3,7 @@
  * admin_type_area.php
  * interface de gestion des types de réservations pour un domaine
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-01-26 16:36$
+ * Dernière modification : $Date: 2026-12-01 18:37$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -103,7 +103,8 @@ else{
   $msg = get_vocab('failed_to_acquire');
 }
 // code HTML
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 affiche_pop_up($msg,"admin");
 echo "<div class=\"col-md-9 col-sm-8 col-xs-12\">";
@@ -114,7 +115,7 @@ if ($nb_lignes > 0)
   echo "<form action=\"admin_type_area.php\" id=\"type\" method=\"get\">\n";
   if (authGetUserLevel(getUserName(),-1) >= 6){
     echo "<p>";
-    echo "<a class='btn btn-default' href=\"admin_type_modify.php?id=0\">".get_vocab("display_add_type")."</a>";
+    echo "<a class='btn btn-light' href=\"admin_type_modify.php?id=0\">".get_vocab("display_add_type")."</a>";
     echo "</p>";
   }
   echo "<p>".get_vocab("explications_active_type")."</p>";
@@ -134,10 +135,10 @@ if ($nb_lignes > 0)
     echo "<td>".$row[1]."</td>\n";
     echo "<td style=\"background-color:".$row[3]."; color:".$row[4]."\">".$row[1]."</td>\n";
     echo "<td>".$row[2]."</td>\n";
-    echo "<td><input type=\"checkbox\" name=\"".$key."\" value=\"y\" ";
+    echo "<td><input type=\"checkbox\" class='form-check-input' name=\"".$key."\" value=\"y\" ";
     if($row['valide']) echo "checked";
     echo  " /></td>";
-    echo "<td><input type=\"radio\" name=\"id_type_par_defaut\" value=\"".$key."\" ";
+    echo "<td><input type=\"radio\" class='form-check-input' name=\"id_type_par_defaut\" value=\"".$key."\" ";
     if($row['defaut']) echo "checked";
     echo " /></td>";
     echo "</tr>";
@@ -148,17 +149,18 @@ if ($nb_lignes > 0)
   echo "<td> </td>\n";
   echo "<td> </td>\n";
   echo "<td> </td>\n";
-  echo "<td><input type=\"radio\" name=\"id_type_par_defaut\" value=\"-1\" ";
+  echo "<td><input type=\"radio\" class='form-check-input' name=\"id_type_par_defaut\" value=\"-1\" ";
   if($aucun_type_par_defaut) echo "checked";
   echo " />".$vocab["nobody"]."    </td>";
   echo "</tr>";
   echo "</table>";
   echo "<div class='center'><input type=\"hidden\" name=\"id_area\" value=\"".$id_area."\" />";
-  echo "<input class='btn btn-default' type=\"submit\" name=\"valider\" value=\"".get_vocab("save")."\" />\n";
-  echo "&nbsp;<input class='btn btn-default' type=\"submit\" name=\"change_done\" value=\"".get_vocab("back")."\" />";
+  echo "<input class='btn btn-light' type=\"submit\" name=\"valider\" value=\"".get_vocab("save")."\" />\n";
+  echo "&nbsp;<input class='btn btn-light' type=\"submit\" name=\"change_done\" value=\"".get_vocab("back")."\" />";
   echo "</div>";
   echo "</form>\n";
 }
+echo "</div>";
 echo "</div>";
 end_page();
 ?>

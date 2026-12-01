@@ -3,7 +3,7 @@
  * my_account.php
  * Interface permettant à l'utilisateur de gérer son compte dans l'application GRR
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:21$
+ * Dernière modification : $Date: 2026-12-01 18:45$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -464,7 +464,7 @@ function menu_resa($login,$span,$dformat){
   echo get_vocab('resa_menu_explain');
   echo '<form class="form-inline" action="my_account.php" method="POST">'.PHP_EOL;
   echo '<input type="hidden" name="valid" value="resa" />'.PHP_EOL;
-  echo '<input class="btn btn-default" type="submit" value="'.get_vocab('goto').'" />'.PHP_EOL;
+  echo '<input class="btn btn-light" type="submit" value="'.get_vocab('goto').'" />'.PHP_EOL;
   echo '<label class="radio-inline"><input type="radio" name="span" value=0';
   if ($span == 0)
     echo ' checked';

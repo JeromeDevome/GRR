@@ -3,7 +3,7 @@
  * edit_area.php
  * Interface de creation/modification des domaines de l'application GRR
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 11:47$
+ * Dernière modification : $Date: 2026-12-01 18:15$
  * @author    Laurent Delineau & JeromeB & Marc-Henri PAMISEU & Yan Naessens & Daniel Antelme
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -377,7 +377,7 @@ else{
 $avertissement = get_vocab("avertissement_change_type");
 
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
 //print_r($Area);
 /*print_r($_POST);
 echo "<br/>";
@@ -385,6 +385,7 @@ print_r($_GET);
 echo $id_site;
 print_r($Sites);*/
 affiche_pop_up($msg,"admin");
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 echo "<div class=\"col-md-9 col-sm-8 col-xs-12\">";
 echo "<h2>".$titre_action."</h2>";
@@ -405,7 +406,7 @@ echo "<tr><td>".get_vocab("order_display").get_vocab("deux_points")."</td>\n";
 echo "<td><input class=\"form-control\" type=\"text\" name=\"area_order\" size=\"1\" value=\"".clean_input($Area["order_display"])."\" /></td></tr>\n";
 // Acces restreint ou non ?
 echo "<tr><td>".get_vocab("access").get_vocab("deux_points")."</td>\n";
-echo "<td><input type=\"checkbox\" name=\"access\"";
+echo "<td><input type=\"checkbox\" class='form-check-input' name=\"access\"";
 if ($Area["access"] == 'r')
   echo " checked ";
 echo " /></td></tr>\n";
@@ -459,22 +460,22 @@ echo "<tr><td>".get_vocab("cocher_jours_a_afficher")."</td>\n";
 echo "<td>\n";
 for ($i = 0; $i < 7; $i++)
 {
-  echo "<label><input name=\"display_day[".$i."]\" type=\"checkbox\"";
+  echo "<div class='form-check'><label class='form-check-label'><input name=\"display_day[".$i."]\" type=\"checkbox\" class='form-check-input' ";
   if (substr($Area["display_days"], $i, 1) == 'y')
     echo " checked ";
-  echo " />" . day_name($i) . "</label><br />\n";
+  echo " />" . day_name($i) . "</label></div>\n";
 }
 echo "</td></tr></table>\n";
 
 // Configuration plages horaires ou créneaux prédéfinis
 echo "<h3>".get_vocab("type_de_creneaux")."</h3>";
-echo "<div class='left'>";
 echo "<p class=\"bg-warning\">".get_vocab("avertissement_change_type")."</p>";
-echo "<label><input type=\"radio\" name=\"enable_periods\" value=\"n\" onclick=\"bascule()\" ";
+echo "<div class='left form-check'>";
+echo "<label class='form-check-label'><input type=\"radio\" class='form-check-input' name=\"enable_periods\" value=\"n\" onclick=\"bascule()\" ";
 if ($Area["enable_periods"] == 'n')
   echo " checked ";
 echo " />".get_vocab("creneaux_de_reservation_temps")."</label><br />";
-echo "<label><input type=\"radio\" name=\"enable_periods\" value=\"y\" onclick=\"bascule()\" ";
+echo "<label class='form-check-label'><input type=\"radio\" class='form-check-input' name=\"enable_periods\" value=\"y\" onclick=\"bascule()\" ";
 if ($Area["enable_periods"] == 'y')
   echo " checked ";
 echo " />".get_vocab("creneaux_de_reservation_pre_definis")."</label></div>";
@@ -546,14 +547,14 @@ echo "<tr><td>".get_vocab("duree_par_defaut_reservation_area").get_vocab("deux_p
 echo "<td><input class=\"form-control\" type=\"text\" name=\"duree_par_defaut_reservation_area\" size=\"5\" value=\"".clean_input($Area["duree_par_defaut_reservation_area"])."\" /></td></tr>\n";
 // Format d'affichage du temps : valeur 0 pour un affichage sur 12 heures et valeur 1 pour un affichage sur 24 heures.
 echo "<tr><td>".get_vocab("twentyfourhour_format_area").get_vocab("deux_points")."</td>\n";
-echo "<td><label><input type=\"radio\" name=\"twentyfourhour_format_area\" value=\"0\" ";
+echo "<td><div class='form-check'><label class='form-check-label'><input type=\"radio\" class='form-check-input' name=\"twentyfourhour_format_area\" value=\"0\" ";
 if ($Area['twentyfourhour_format_area'] == 0)
   echo " checked ";
-echo " />".get_vocab("twentyfourhour_format_12")."</label>\n<br />";
-echo "<label><input type=\"radio\" name=\"twentyfourhour_format_area\" value=\"1\" ";
+echo " />".get_vocab("twentyfourhour_format_12")."</label>\n<br/>";
+echo "<label class='form-check-label'><input type=\"radio\" class='form-check-input' name=\"twentyfourhour_format_area\" value=\"1\" ";
 if ($Area['twentyfourhour_format_area'] == 1)
   echo " checked ";
-echo " />".get_vocab("twentyfourhour_format_24")."</label>\n";
+echo " />".get_vocab("twentyfourhour_format_24")."</label></div>\n";
 echo "</td></tr>\n";
 // L'utilisateur ne peut reserver qu'une duree limitee (-1 desactivee), exprimee en minutes
 echo "<tr><td>".get_vocab("duree_max_resa_area").get_vocab("deux_points")."</td>\n";
@@ -566,7 +567,7 @@ echo "</table>";
 echo "<h3>".get_vocab('ajout_fichier_joint')."</h3>";
 echo "<table class='table table-bordered'>";
 echo "<tr><td>".get_vocab("ajout_fichier_joint_explain")."</td>\n";
-echo "<td><input type=\"checkbox\" name=\"access_file\" value='1' ";
+echo "<td><input type=\"checkbox\" class='form-check-input' name=\"access_file\" value='1' ";
 if ($Area["access_file"] == 1)
   echo " checked ";
 echo "</td></tr>\n";
@@ -638,6 +639,7 @@ echo "<input class=\"btn btn-primary\" type=\"submit\" name=\"change_area_and_ba
 echo "</div>\n";
 echo "</form>";
 echo "</div>";
+echo "</div>".PHP_EOL;
 echo "</section></body>"
 ?>
 <script type="text/javascript">
