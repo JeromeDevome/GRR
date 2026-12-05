@@ -303,7 +303,7 @@ for ($cday = 1; $cday <= $days_in_month; $cday++)
                         // On n'affiche la fiche résa que si elle n'est pas confidentielle ou si on est l'auteur de la résa ou un gestionnaire
                         if($acces_fiche_reservation[$da[$cday]["id_room"][$i]])
                         {
-                            if($da[$cday]["resa_confidentielle"][$i] == 1 && getUserName() != $da[$cday]["beneficiaire"][$i] && SecuAccess::UserLevel(getUserName(),$da[$cday]["room"]) < 3)
+                            if($da[$cday]["resa_confidentielle"][$i] == 1 && getUserName() != $da[$cday]["beneficiaire"][$i] && SecuAccess::UserLevel(getUserName(),$da[$cday]["id_room"][$i]) < 3)
                                 $ficheResa = false;
                         }
 
