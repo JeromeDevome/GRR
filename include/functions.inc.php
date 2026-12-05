@@ -3841,9 +3841,9 @@ function get_planning_area_values($id_area)
 	$res = grr_sql_query($sql);
 	if (!$res)
 	{
-		// fatal_error(0, grr_sql_error());
-		include "trailer.inc.php";
-		exit;
+		// Erreur SQL détaillée dans le journal, message générique à l'écran (au lieu d'une page blanche)
+		error_log("GRR get_planning_area_values : ".grr_sql_error());
+		fatal_error(0, get_vocab('error_area').$id_area.get_vocab('not_found'), false);
 	}
 	$row_ = grr_sql_row($res, 0);
 	$nb_display_day = 0;
@@ -3924,9 +3924,9 @@ function verify_confirm_reservation()
 		$res = grr_sql_query("select id from ".TABLE_PREFIX."_room where delais_option_reservation > 0");
 		if (!$res)
 		{
-			//fatal_error(0, grr_sql_error());
-			include "trailer.inc.php";
-			exit;
+			// Ne pas bloquer l'affichage de la page : la vérification sera retentée au prochain chargement
+			error_log("GRR verify_confirm_reservation : ".grr_sql_error());
+			return;
 		}
 		else
 		{
@@ -3935,9 +3935,8 @@ function verify_confirm_reservation()
 				$res2 = grr_sql_query("select id from ".TABLE_PREFIX."_entry where option_reservation < '".$date_now."' and option_reservation != '-1' and room_id='".$row[0]."' and supprimer != 1");
 				if (!$res2)
 				{
-					//fatal_error(0, grr_sql_error());
-					include "trailer.inc.php";
-					exit;
+					error_log("GRR verify_confirm_reservation : ".grr_sql_error());
+					return;
 				}
 				else
 				{
@@ -3957,8 +3956,7 @@ function verify_confirm_reservation()
 		}
 		if (!Settings::set("date_verify_reservation", $date_now))
 		{
-			echo $vocab['save_err']." date_verify_reservation !<br />";
-			die();
+			error_log("GRR verify_confirm_reservation : ".get_vocab('save_err')." date_verify_reservation");
 		}
 	}
 }
@@ -3977,8 +3975,9 @@ function verify_retard_reservation()
 		$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_room");
 		if (!$res)
 		{
-			include "trailer.inc.php";
-			exit;
+			// Ne pas bloquer l'affichage de la page : la vérification sera retentée au prochain chargement
+			error_log("GRR verify_retard_reservation : ".grr_sql_error());
+			return;
 		}
 		else
 		{
@@ -3987,8 +3986,8 @@ function verify_retard_reservation()
 				$res2 = grr_sql_query("SELECT id from ".TABLE_PREFIX."_entry WHERE statut_entry='e' AND end_time < '".$date_now."' AND room_id='".$row[0]."'");
 				if (!$res2)
 				{
-					include "trailer.inc.php";
-					exit;
+					error_log("GRR verify_retard_reservation : ".grr_sql_error());
+					return;
 				}
 				else
 				{
@@ -3999,8 +3998,7 @@ function verify_retard_reservation()
 		}
 		if (!Settings::set("date_verify_reservation2", $date_now))
 		{
-			echo $vocab['save_err']." date_verify_reservation2 !<br />";
-			die();
+			error_log("GRR verify_retard_reservation : ".get_vocab('save_err')." date_verify_reservation2");
 		}
 	}
 }
