@@ -1922,7 +1922,7 @@ function synchro_groupe($idGroupe, $action)
 				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_site jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_site = $row2[0] AND jg.idgroupes = $idGroupe";
 				$res3 = grr_sql_query($sql3);
 
-				for ($i = 0; ($row3 = grr_sql_row($res3, $i)); $i++)
+				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_site (login, id_site, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
 					if (grr_sql_command($sql) < 0)
@@ -1946,7 +1946,7 @@ function synchro_groupe($idGroupe, $action)
 				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_area jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_area = $row2[0] AND jg.idgroupes = $idGroupe";
 				$res3 = grr_sql_query($sql3);
 
-				for ($i = 0; ($row3 = grr_sql_row($res3, $i)); $i++)
+				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_area (login, id_area, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
 					if (grr_sql_command($sql) < 0)
@@ -1970,7 +1970,7 @@ function synchro_groupe($idGroupe, $action)
 				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_room jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_room = $row2[0] AND jg.idgroupes = $idGroupe";
 				$res3 = grr_sql_query($sql3);
 
-				for ($i = 0; ($row3 = grr_sql_row($res3, $i)); $i++)
+				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_userbook_room (login, id_room, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
 					if (grr_sql_command($sql) < 0)
