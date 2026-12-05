@@ -38,6 +38,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
     private int $defaultLifetime;
 
     private static \Closure $syncItem;
+    private static \Closure $setExpiryMetadata;
 
     /**
      * @param CacheItemPoolInterface[] $adapters        The ordered list of adapters used to fetch cached items
@@ -87,6 +88,22 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
             null,
             CacheItem::class
         );
+        self::$setExpiryMetadata ??= \Closure::bind(
+            static function (CacheItemInterface $item) {
+                if (!$item instanceof CacheItem) {
+                    return;
+                }
+
+                if ($item->expiry) {
+                    // keep the expiry so that it can be restored when the item is propagated to previous adapters
+                    $item->newMetadata[CacheItem::METADATA_EXPIRY] = $item->expiry;
+                } else {
+                    unset($item->newMetadata[CacheItem::METADATA_EXPIRY]);
+                }
+            },
+            null,
+            CacheItem::class
+        );
     }
 
     public function get(string $key, callable $callback, ?float $beta = null, ?array &$metadata = null): mixed
@@ -125,7 +142,6 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
 
     public function getItem(mixed $key): CacheItem
     {
-        $syncItem = self::$syncItem;
         $misses = [];
 
         foreach ($this->adapters as $i => $adapter) {
@@ -133,7 +149,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
 
             if ($item->isHit()) {
                 while (0 <= --$i) {
-                    $this->adapters[$i]->save($syncItem($item, $misses[$i], $this->defaultLifetime));
+                    $this->adapters[$i]->save((self::$syncItem)($item, $misses[$i], $this->defaultLifetime));
                 }
 
                 return $item;
@@ -236,6 +252,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
     {
         $saved = true;
         $i = $this->adapterCount;
+        (self::$setExpiryMetadata)($item);
 
         while ($i--) {
             $saved = $this->adapters[$i]->save($item) && $saved;
@@ -248,6 +265,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, PruneableInterfa
     {
         $saved = true;
         $i = $this->adapterCount;
+        (self::$setExpiryMetadata)($item);
 
         while ($i--) {
             $saved = $this->adapters[$i]->saveDeferred($item) && $saved;

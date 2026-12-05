@@ -189,7 +189,7 @@ class PhpDocExtractor implements PropertyDescriptionExtractorInterface, Property
         }
 
         try {
-            $docBlock = $this->docBlockFactory->create($reflectionConstructor, $this->contextFactory->createFromReflector($reflectionConstructor));
+            $docBlock = $this->docBlockFactory->create($reflectionConstructor, $this->createFromReflector($this->getDeclaringTrait($reflectionConstructor) ?? $reflectionConstructor->getDeclaringClass()));
 
             return [$this->filterDocBlockParams($docBlock, $property), $reflectionConstructor->class];
         } catch (\InvalidArgumentException) {
@@ -214,6 +214,11 @@ class PhpDocExtractor implements PropertyDescriptionExtractorInterface, Property
 
         if (isset($this->docBlocks[$propertyHash])) {
             return $this->docBlocks[$propertyHash];
+        }
+
+        if (1000 < \count($this->docBlocks)) {
+            // stop memory leak if there are many keys
+            $this->docBlocks = \array_slice($this->docBlocks, 500, null, true);
         }
 
         try {
@@ -265,7 +270,8 @@ class PhpDocExtractor implements PropertyDescriptionExtractorInterface, Property
         $reflector = $reflectionProperty->getDeclaringClass();
 
         foreach ($reflector->getTraits() as $trait) {
-            if ($trait->hasProperty($property)) {
+            // a class can declare a property of its traits again, with another doc comment
+            if ($trait->hasProperty($property) && $trait->getProperty($property)->getDocComment() === $reflectionProperty->getDocComment()) {
                 return $this->getDocBlockFromProperty($trait->getName(), $property, $reflector->isTrait() ? $originalClass : $reflector->getName());
             }
         }
@@ -282,9 +288,8 @@ class PhpDocExtractor implements PropertyDescriptionExtractorInterface, Property
     /**
      * @return array{DocBlock, string, string}|null
      */
-    private function getDocBlockFromMethod(string $class, string $ucFirstProperty, int $type, ?string $originalClass = null): ?array
+    private function getDocBlockFromMethod(string $class, string $ucFirstProperty, int $type): ?array
     {
-        $originalClass ??= $class;
         $prefixes = self::ACCESSOR === $type ? $this->accessorPrefixes : $this->mutatorPrefixes;
         $prefix = null;
         $method = null;
@@ -323,18 +328,20 @@ class PhpDocExtractor implements PropertyDescriptionExtractorInterface, Property
             return null;
         }
 
-        $reflector = $method->getDeclaringClass();
+        $declaringClass = $method->class;
 
-        foreach ($reflector->getTraits() as $trait) {
-            if ($trait->hasMethod($methodName)) {
-                return $this->getDocBlockFromMethod($trait->getName(), $ucFirstProperty, $type, $reflector->isTrait() ? $originalClass : $reflector->getName());
+        // a method that implements an abstract trait method uses the docblock of the trait when its own docblock has no tag for the type, for example when PHP gives it the docblock of a "use" statement
+        if (!str_contains((string) $method->getDocComment(), self::ACCESSOR === $type ? '@return' : '@param')) {
+            foreach ($method->getDeclaringClass()->getTraits() as $trait) {
+                if ($trait->hasMethod($method->name) && $trait->getMethod($method->name)->isAbstract()) {
+                    $method = $trait->getMethod($method->name);
+                    break;
+                }
             }
         }
 
         try {
-            $declaringClass = $reflector->isTrait() ? $originalClass : $reflector->getName();
-
-            return [$this->docBlockFactory->create($method, $this->createFromReflector($reflector)), $prefix, $declaringClass];
+            return [$this->docBlockFactory->create($method, $this->createFromReflector($this->getDeclaringTrait($method) ?? $method->getDeclaringClass())), $prefix, $declaringClass];
         } catch (\InvalidArgumentException|\RuntimeException) {
             return null;
         }
@@ -354,6 +361,24 @@ class PhpDocExtractor implements PropertyDescriptionExtractorInterface, Property
         $this->contexts[$cacheKey] = $this->contextFactory->createFromReflector($reflector);
 
         return $this->contexts[$cacheKey];
+    }
+
+    /**
+     * Finds the trait where a method is written, since reflection gives the class using the trait as its declaring class.
+     */
+    private function getDeclaringTrait(\ReflectionMethod $method, ?\ReflectionClass $class = null): ?\ReflectionClass
+    {
+        foreach (($class ?? $method->getDeclaringClass())->getTraits() as $trait) {
+            if ($declaringTrait = $this->getDeclaringTrait($method, $trait)) {
+                return $declaringTrait;
+            }
+
+            if ($trait->getFileName() === $method->getFileName() && $trait->getStartLine() <= $method->getStartLine() && $method->getEndLine() <= $trait->getEndLine()) {
+                return $trait;
+            }
+        }
+
+        return null;
     }
 
     private function resolveClassKeywords(Type $type, string $class, ?string $declaringClass): Type
