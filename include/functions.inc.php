@@ -604,8 +604,15 @@ function nb_connecte() {
 function resaToModerate($user)
 {
     $resas = array();
+    $userLevel = max(
+        SecuAccess::UserLevel($user, -1),
+        SecuAccess::UserLevel($user, -1, 'area')
+    );
 
-    if (SecuAccess::UserLevel($user,-1) > 5) // admin général
+    if ($userLevel < 3)
+        return $resas;
+
+    if ($userLevel > 5) // admin général
     {
         if (Settings::get("module_multisite") == "Oui")
         {
@@ -653,7 +660,7 @@ function resaToModerate($user)
             AND (
                 e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
-                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_user_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
                 r.area_id IN (
                     SELECT jsa2.id_area
@@ -674,7 +681,7 @@ function resaToModerate($user)
             AND (
                 e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
-                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_user_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
                 r.area_id IN (
                     SELECT jsa.id_area
@@ -1905,6 +1912,11 @@ function show_colour_keyTwig($area_id)
 
 function synchro_groupe($idGroupe, $action)
 {
+	// idgroupes = 0 désigne les droits attribués individuellement : ne jamais les synchroniser (ils seraient supprimés)
+	$idGroupe = intval($idGroupe);
+	if ($idGroupe <= 0)
+		return;
+
 	if($action == 0 || $action == 1)
 	{
 		// Sites restreints
