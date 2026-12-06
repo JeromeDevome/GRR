@@ -21,8 +21,7 @@ class Hook{
 	public static function Actifs(){
 		global $modulesActifs;
 
-		$modulesActifs2 = array();
-		$modulesActifs2 = $modulesActifs;
+		$modulesActifs2 = is_array($modulesActifs) ? $modulesActifs : array();
 
 		$sql = "SELECT `nom` FROM ".TABLE_PREFIX."_modulesext WHERE `actif` = 1;";
 		$res = grr_sql_query($sql);

@@ -329,6 +329,8 @@ if (($fin_session == 'n') && ($userName!='') && (SecuAccess::UserLevel($userName
 			if (grr_sql_command($upd) < 0)
 				fatal_error(0, grr_sql_error());
 		}
+		if (isset($_GET["envoyer_mail"]))
+			hook_reservation($id, 7); // relance de retard : modules (ex. Teams), même sans mails automatiques
 		if ((isset($_GET["envoyer_mail"])) && (Settings::get("automatic_mail") == 'yes'))
 		{
 			$_SESSION['session_message_error'] = send_mail($id, 7, $dformat);

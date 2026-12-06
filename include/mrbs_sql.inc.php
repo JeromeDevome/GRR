@@ -125,6 +125,7 @@ function grrDelEntryInConflict($room_id, $starttime, $endtime, $ignore, $repigno
 	{
 		if (Settings::get("automatic_mail") == 'yes')
 			$_SESSION['session_message_error'] = send_mail($row[0],3,$dformat);
+		hook_reservation($row[0], 3);
 		$result = mrbsDelEntry(getUserName(), $row[0], NULL , 1);
 	}
 	if ($flag == 1)
@@ -906,7 +907,10 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 	}
 	// Avant d'effacer la réservation, on procède à la notification par mail, uniquement si la salle n'a pas déjà été modérée.
 	if ($send_mail=="yes")
+	{
 		send_mail($_id,6,$dformat,$tab_id_moderes);
+		hook_reservation($_id, 6);
+	}
 	//moderation de la ressource
 	if ($_moderate != 1)
 	{

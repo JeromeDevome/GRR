@@ -749,6 +749,9 @@ try {
 						$message_error = send_mail($id_first_resa, 1, $dformat);
 				}*/
 			}
+			// Modules (ex. notifications Teams), indépendamment des mails automatiques
+			if (isset($id_first_resa) && ($id_first_resa != 0))
+				hook_reservation($id_first_resa, (isset($id) && ($id != 0)) ? 2 : ($send_mail_moderate ? 5 : 1));
             mrbsDelEntry(getUserName(), $id, 1, 1);
 		}
 		else // Réservation unique
@@ -764,6 +767,7 @@ try {
 			{
 				$id = grr_sql_insert_id();
 				insertLogResa($id, 1, 'Création via calendrier');
+				hook_reservation($id, $send_mail_moderate ? 5 : 1);
 				if (Settings::get("automatic_mail") == 'yes' && $envoy_notif == 1)
 				{
 					if ($send_mail_moderate)
@@ -775,6 +779,7 @@ try {
 			else // Modification réservation unique
 			{
 				insertLogResa($id, 2, $differenceAvAp);
+				hook_reservation($id, $send_mail_moderate ? 5 : 2);
 				if (Settings::get("automatic_mail") == 'yes' && $envoy_notif == 1)
 				{
 					if ($send_mail_moderate)

@@ -52,6 +52,7 @@ if ($info = mrbsGetEntryInfo($id))
 	}
 	if (Settings::get("automatic_mail") == 'yes')
 		$_SESSION['session_message_error'] = send_mail($id,3,$dformat);
+	hook_reservation($id, 3); // avant la suppression : le module lit encore la réservation
     // traitement des réservations modérées : envoie un mail au modérateur
 	// ! Sup en version 4.5.2 car doublons dans l'envois au modérateur
 /* if ($info['moderate'] != 0){ // cette réservation est à modérer ou a été modérée

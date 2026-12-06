@@ -2686,6 +2686,45 @@ function make_room_item_html($link, $current_area, $current_room, $year, $month,
     }
 }
 // end make_room_item_html
+
+/**
+ * Point d'accroche "hookReservation" pour les modules : appelé à chaque événement de réservation,
+ * que les mails automatiques soient activés ou non.
+ * Le module lit le contexte dans la variable globale $hookReservation = array('id', 'action', 'repeat_id').
+ * @param integer $id_entry : identifiant de la réservation (doit encore exister en base : appeler AVANT une suppression)
+ * @param integer $action : mêmes codes que send_mail() (1 création ... 7 retard)
+ */
+function hook_reservation($id_entry, $action)
+{
+	global $hookReservation;
+	static $dejaNotifie = array();
+
+	$id_entry = intval($id_entry);
+	$action = intval($action);
+	if ($id_entry <= 0 || $action < 1 || $action > 7)
+		return;
+	if (!class_exists('Hook'))
+	{
+		if (!is_file(__DIR__.'/hook.class.php'))
+			return;
+		include_once __DIR__.'/hook.class.php';
+	}
+	// Une seule notification par série et par action au cours d'une même requête
+	$repeat_id = intval(grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = '".$id_entry."'"));
+	$cle = ($repeat_id > 0) ? 'r'.$repeat_id.'-'.$action : 'e'.$id_entry.'-'.$action;
+	if (isset($dejaNotifie[$cle]))
+		return;
+	$dejaNotifie[$cle] = true;
+
+	$hookReservation = array('id' => $id_entry, 'action' => $action, 'repeat_id' => max(0, $repeat_id));
+	try {
+		Hook::Appel('hookReservation');
+	} catch (Throwable $e) {
+		error_log("GRR hookReservation : ".$e->getMessage()); // un module ne doit jamais bloquer la réservation
+	}
+	$hookReservation = NULL;
+}
+
 /**
  * @param integer $action
  * $action = 1 -> Création
@@ -3944,6 +3983,7 @@ function verify_confirm_reservation()
 					{
 						if (Settings::get("automatic_mail") == 'yes')
 							$_SESSION['session_message_error'] = send_mail($row2[0],4,$dformat);
+						hook_reservation($row2[0], 4);
 						// On efface la réservation
 						grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id=" . $row2[0]);
 						insertLogResa($row2[0], 5, "Délai de confirmation est dépassé");
@@ -3970,7 +4010,8 @@ function verify_retard_reservation()
 	$month = date("m");
 	$year  = date("Y");
 	$date_now = mktime(0, 0, 0, $month, $day, $year);
-	if (((Settings::get("date_verify_reservation2") == "") || (Settings::get("date_verify_reservation2") < $date_now )) && (Settings::get("automatic_mail") == 'yes'))
+	// Exécutée même sans mails automatiques : les modules sont notifiés via hook_reservation()
+	if ((Settings::get("date_verify_reservation2") == "") || (Settings::get("date_verify_reservation2") < $date_now ))
 	{
 		$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_room");
 		if (!$res)
@@ -3992,7 +4033,11 @@ function verify_retard_reservation()
 				else
 				{
 					for ($j = 0; ($row2 = grr_sql_row($res2, $j)); $j++)
-						$_SESSION['session_message_error'] = send_mail($row2[0], 7, $dformat);
+						{
+							if (Settings::get("automatic_mail") == 'yes')
+								$_SESSION['session_message_error'] = send_mail($row2[0], 7, $dformat);
+							hook_reservation($row2[0], 7);
+						}
 				}
 			}
 		}

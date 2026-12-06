@@ -277,7 +277,7 @@ foreach ($iter as $fileinfo) {
 						}
 					}
 
-					$modulesext[] = array('nom' => $module_nom, 'dossier' => $dossier, 'description' => $module_description, 'version' => $module_version, 'auteur' => $module_autheur, 'copyright' => $module_copyright, 'activation' => $activation, 'lienActivation' => $lienActivation);
+					$modulesext[] = array('nom' => $module_nom, 'dossier' => $dossier, 'description' => $module_description, 'version' => $module_version, 'auteur' => $module_autheur, 'copyright' => $module_copyright, 'activation' => $activation, 'lienActivation' => $lienActivation, 'configurable' => ($activation == 3 && is_file('../personnalisation/modules/'.$dossier.'/admin.php')));
 
 				} else{
 					$modulesext[] = array('nom' => '', 'dossier' => $dossier, 'description' => "Impossible de lire le fichier", 'version' => "", 'auteur' => "", 'copyright' => "", 'activation' => "");

@@ -111,6 +111,9 @@
 												</div>
 											  </div>
 											{% endif %}
+											{% if module.configurable %}
+												<a href="?p=admin_module&amp;m={{ module.dossier|url_encode }}">Configurer</a>
+											{% endif %}
 										</td>
 									</tr>
 								{% endfor %}
