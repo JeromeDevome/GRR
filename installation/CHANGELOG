@@ -1,3 +1,21 @@
+Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
+[Ajout] Modules : hook "hookReservation" appelé à chaque événement d'une réservation (création, modification, suppression, modération, retard) - 239460c63 - @JeromeDevome
+[Ajout] Modules : hook "hookTachesAuto" exécuté avec les tâches automatiques (verif_auto_grr.php) - 239460c63 - @JeromeDevome
+[Ajout] Modules : page de configuration d'un module depuis l'administration (lien "Configurer") - 239460c63 - @JeromeDevome
+[Correction] Formulaire de réservation : la restriction "qui peut réserver" d'une ressource et l'accès restreint au domaine n'étaient pas contrôlés à l'enregistrement - @JeromeDevome
+[Correction] Sécurité : injections SQL et contrôles d'accès dans l'administration - 6e0b7a209 & 201f86554 - @JeromeDevome & @adityasunny06help-coder
+[Correction] Réservations à modérer : prise en compte des administrateurs du domaine - 201f86554 - @JeromeDevome
+[Correction] Synchronisation des groupes : une seule ressource était attribuée - ad38ef3da & 201f86554 - @JeromeDevome & @Andrianarivelo
+[Correction] Accès refusé à un administrateur de site lors de la création d'un domaine - 13c844a90 - @JeromeDevome
+[Correction] Erreur 500 dans la vue mois_all avec des réservations confidentielles - dedd72899 - @JeromeDevome
+[Correction] Page blanche en cas d'erreur SQL lors des vérifications automatiques ou du chargement d'un domaine - 782dafbb2 - @JeromeDevome
+[Correction] Retour à la ligne en trop devant le lien de la réservation dans les mails - fd7c5d3fe - @JeromeDevome & @spidero
+[Correction] Erreur lors de l'inscription d'un participant - 84603a0c0 - @JeromeDevome
+[Correction] Remplacement d'une image portant le même nom - 02f22a0fa - @JeromeDevome
+[Correction] Vue semaine_all : calcul des jours au changement d'heure - 32e1be2b7 - @JeromeDevome
+[Modification] Date d'ouverture par défaut à l'installation - 4e31242b2 & c053535ff - @JeromeDevome
+[Modification] Mise à jour symfony, phpmailer, pdfmake et librairies JS - 2c1abc797 & 2b73b74b2 & 48a9751c3 & c49c8a6d8 - @JeromeDevome
+
 Version 4.6.8 - 26/10/2026 Généré par @JeromeDevome
 [Ajout] Vue réservation : Ajout liens vers le planning de la ressource ou du domaine à la bonne date - b9dfdd860 - @robiinho & @JeromeDevome
 [Ajout] Possible d'actualiser un captcha - c524208fb - @JeromeDevome
