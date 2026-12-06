@@ -583,6 +583,21 @@ try {
             $d['err_type'] = 'booking_room_out';
             throw new Exception('erreur');
         }
+        // Ressource restreinte (« qui peut réserver ») : mêmes règles que le planning
+        // (sans ce contrôle, choisir la ressource dans le formulaire contournait la restriction)
+        $who_can_book_room = intval(grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id = '".intval($room_id)."'"));
+        if (($who_can_book_room != 1) && (SecuAccess::UserLevel($user, $room_id) < 3) && !SecuAccess::UserBookingResourceRestrict($user, $room_id))
+        {
+            $d['err_type'] = 'booking_room_out';
+            throw new Exception('erreur');
+        }
+        // Domaine à accès restreint : contrôle pour chaque ressource, pas seulement pour la première
+        if (SecuAccess::UserArea($user, mrbsGetRoomArea($room_id)) == 0)
+        {
+            $d['err_type'] = "accessdenied";
+            $d['err_msg'] = get_vocab("norights");
+            throw new Exception('erreur');
+        }
     }
     if (isset($id) && ($id != 0)){
         if (!SecuAccess::IsAllowedToModifyResa($user, $id)){
