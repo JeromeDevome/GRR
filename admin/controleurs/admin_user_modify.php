@@ -77,7 +77,7 @@ if ($valid == "yes")
 	$reg_style = isset($_GET["default_css"]) ? $_GET["default_css"] : "default";
 	$reg_list = isset($_GET["area_list_format"]) ? $_GET["area_list_format"] : "item";
 	$reg_langue = isset($_GET["default_language"]) ? $_GET["default_language"] : "fr-fr";
-	$groupes_select = isset($_GET["groupes"]) ? $_GET["groupes"] : NULL;
+	$groupes_select = (isset($_GET["groupes"]) && is_array($_GET["groupes"])) ? array_filter(array_map('intval', $_GET["groupes"])) : NULL;
 	if ($reg_source != "local")
 		$reg_password = "";
 	if ($reg_etat == "")
@@ -187,7 +187,7 @@ if ($valid == "yes")
 						$user_login = $new_login;
 
 						// Groupes
-						$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$new_login'";
+						$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='".SecuChaine::ProtectDataSql($new_login)."'";
 						if (grr_sql_command($sql) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 
@@ -196,7 +196,7 @@ if ($valid == "yes")
 							{
 								if ($valeur != '')
 								{
-									$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= '$new_login', idgroupes = '$valeur'";
+									$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= '".SecuChaine::ProtectDataSql($new_login)."', idgroupes = '$valeur'";
 									if (grr_sql_command($sql) < 0)
 										fatal_error(1, "<p>" . grr_sql_error());
 								}

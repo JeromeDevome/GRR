@@ -36,7 +36,7 @@ if ((isset($_GET['action_del'])) && isset($_GET['js_confirmed']) && ($_GET['js_c
 //
 if ((isset($_GET['action_del'])) and (isset($_GET['js_confirmed'])) and ($_GET['js_confirmed'] == 1))
 {
-	$id = $_GET['groupe_del'];
+	$id = intval($_GET['groupe_del']);
 
 	$sql = "DELETE FROM ".TABLE_PREFIX."_groupes WHERE idgroupes='$id'";
 	if (grr_sql_command($sql) < 0)
@@ -52,7 +52,7 @@ if ((isset($_GET['action_del'])) and (isset($_GET['js_confirmed'])) and ($_GET['
 // Synchro Groupe
 if (isset($_GET['groupe_sync']))
 {
-	$id = $_GET['groupe_sync'];
+	$id = intval($_GET['groupe_sync']);
 	synchro_groupe($id, 0);
 }
 

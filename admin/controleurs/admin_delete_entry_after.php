@@ -15,6 +15,8 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
+// Administrateur de domaine au minimum ; la suppression est ensuite limitée aux domaines administrés (voir plus bas)
+SecuAccess::CheckAccess(4, $back);
 
 $grr_script_name = "admin_delete_entry_after.php";
 
@@ -35,6 +37,8 @@ if(isset($_POST['delete'])) {
 	for($i=0;$i < $nb_areas;$i++)
 		if(isset($_POST["area".$i])){
 			$areai = SecuChaine::Alphanumeric($_POST["area".$i]);
+			if (SecuAccess::UserLevel(getUserName(), intval($areai), 'area') < 4) // uniquement les domaines administrés
+				continue;
 			$rooms=grr_sql_query("SELECT id, room_name FROM ".TABLE_PREFIX."_room WHERE `area_id`='".SecuChaine::ProtectDataSql($areai)."'");
 			for ($j = 0; ($row = grr_sql_row($rooms, $j)); $j++) 
 				if(grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry WHERE `start_time`>=".SecuChaine::ProtectDataSql($starttime)." AND `room_id`=".SecuChaine::ProtectDataSql($row[0])))

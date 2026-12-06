@@ -18,12 +18,12 @@
 
 $grr_script_name = "admin_access_area.php";
 
-$id_area = isset($_POST["id_area"]) ? $_POST["id_area"] : (isset($_GET["id_area"]) ? $_GET["id_area"] : NULL);
+$id_area = isset($_POST["id_area"]) ? intval($_POST["id_area"]) : (isset($_GET["id_area"]) ? intval($_GET["id_area"]) : NULL);
 if (!isset($id_area))
 	settype($id_area,"integer");
-$reg_user_login = isset($_POST["reg_user_login"]) ? $_POST["reg_user_login"] : NULL;
-$reg_groupe = isset($_POST["reg_groupe"]) ? $_POST["reg_groupe"] : NULL;
-$reg_multi_user_login = isset($_POST["reg_multi_user_login"]) ? $_POST["reg_multi_user_login"] : NULL;
+$reg_user_login = isset($_POST["reg_user_login"]) ? SecuChaine::ProtectDataSql($_POST["reg_user_login"]) : NULL;
+$reg_groupe = isset($_POST["reg_groupe"]) ? intval($_POST["reg_groupe"]) : NULL;
+$reg_multi_user_login = (isset($_POST["reg_multi_user_login"]) && is_array($_POST["reg_multi_user_login"])) ? array_map(array('SecuChaine', 'ProtectDataSql'), $_POST["reg_multi_user_login"]) : array();
 $test_user =  isset($_POST["reg_multi_user_login"]) ? "multi" : (isset($_POST["reg_user_login"]) ? "simple" : NULL);
 $action = isset($_GET["action"]) ? $_GET["action"] : NULL;
 if($action == NULL)
@@ -126,7 +126,7 @@ if ($action == "add_groupe")
 		}
 		else
 		{
-			if ($reg_groupe != '')
+			if ($reg_groupe > 0)
 			{
 				$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_area SET idgroupes= '$reg_groupe', id_area = '$id_area'";
 				if (grr_sql_command($sql) < 0)
@@ -151,7 +151,7 @@ if ($action=='del_user')
 		exit();
 	}
 	unset($login_user);
-	$login_user = $_GET["login_user"];
+	$login_user = SecuChaine::ProtectDataSql(isset($_GET["login_user"]) ? $_GET["login_user"] : '');
 	$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE (login='$login_user' and id_area = '$id_area')";
 	if (grr_sql_command($sql) < 0)
 		fatal_error(1, "<p>" . grr_sql_error());
@@ -169,7 +169,7 @@ if ($action=='del_user')
 		exit();
 	}
 	unset($login_user);
-	$groupe = $_GET["groupe"];
+	$groupe = isset($_GET["groupe"]) ? intval($_GET["groupe"]) : 0;
 	$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE (idgroupes='$groupe' and id_area = '$id_area')";
 	if (grr_sql_command($sql) < 0)
 		fatal_error(1, "<p>" . grr_sql_error());

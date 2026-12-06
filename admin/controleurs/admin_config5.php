@@ -15,6 +15,8 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
+// Page réservée aux administrateurs généraux (contrôle propre à la page : la porte d'admin.php laisse passer les gestionnaires d'utilisateurs)
+SecuAccess::CheckAccess(6, $back);
 
 get_vocab_admin("admin_config1");
 get_vocab_admin("admin_config2");
@@ -89,11 +91,22 @@ if (isset($_GET['module_multisite']))
 
 // Installation, Activation, Désactivation
 if (isset($_GET['activation'])) {
-	
-	$iter = $_GET['activation'];
 
-	$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = '".$iter."';";
-	$res = grr_sql_query($sql);
+	// Liste blanche : nom de dossier simple, existant dans personnalisation/modules (ni SQL, ni ../ possibles)
+	$iter = is_string($_GET['activation']) ? $_GET['activation'] : '';
+	if (!preg_match('/^[A-Za-z0-9_-]+$/', $iter) || !is_dir('../personnalisation/modules/'.$iter))
+	{
+		$iter = '';
+		$d['enregistrement'] = 3;
+		$d['msgToast'] = get_vocab('adm_cfg5_msg0');
+	}
+
+	$res = false;
+	if ($iter != '')
+	{
+		$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = '".SecuChaine::ProtectDataSql($iter)."';";
+		$res = grr_sql_query($sql);
+	}
 
 	if ($res)
 	{
@@ -101,9 +114,9 @@ if (isset($_GET['activation'])) {
 		if($nb > 0){
 			$row = grr_sql_row($res, 0);
 			if($row[1] == 0){
-				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '1' WHERE `nom` = '".$iter."'");
+				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '1' WHERE `nom` = '".SecuChaine::ProtectDataSql($iter)."'");
 			} else{
-				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '0' WHERE `nom` = '".$iter."'");
+				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '0' WHERE `nom` = '".SecuChaine::ProtectDataSql($iter)."'");
 			}
 		} else{
 			if(is_file('../personnalisation/modules/'.$iter.'/installation.php') && is_file('../personnalisation/modules/'.$iter.'/infos.php')){
@@ -245,7 +258,7 @@ foreach ($iter as $fileinfo) {
 					}
 					else
 					{
-						$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = '".$dossier."';";
+						$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = '".SecuChaine::ProtectDataSql($dossier)."';";
 						$res = grr_sql_query($sql);
 						if ($res)
 						{

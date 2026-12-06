@@ -25,7 +25,7 @@ if ((SecuAccess::UserLevel(getUserName(), -1) < 6) && (SecuAccess::UserLevel(get
 	exit();
 }
 
-$idgroupe = isset($_GET["idgroupe"]) && $_GET["idgroupe"] != '' ? $_GET["idgroupe"] : 0;
+$idgroupe = isset($_GET["idgroupe"]) ? intval($_GET["idgroupe"]) : 0;
 $valid = isset($_GET["valid"]) ? $_GET["valid"] : NULL;
 
 $user_nom = '';
@@ -60,7 +60,7 @@ if ($valid == "yes")
 		if ($idgroupe == 0)
 		{
 
-			$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".$reg_nom."'";
+			$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".SecuChaine::ProtectDataSql($reg_nom)."'";
 			$res = grr_sql_query($sql);
 			$nombreligne = grr_sql_count ($res);
 			if ($nombreligne != 0)
@@ -83,7 +83,7 @@ if ($valid == "yes")
 		// Modification d'un groupe
 		else
 		{
-			$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".$reg_nom."' AND idgroupes <> '".$idgroupe."'";
+			$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".SecuChaine::ProtectDataSql($reg_nom)."' AND idgroupes <> '".$idgroupe."'";
 			$res = grr_sql_query($sql);
 			$nombreligne = grr_sql_count ($res);
 			if ($nombreligne != 0)

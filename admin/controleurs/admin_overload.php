@@ -87,7 +87,7 @@ if ($action == "add")
 	}
 	if ($arearight == true)
 	{
-		$sql = "INSERT INTO ".TABLE_PREFIX."_overload (id_area, fieldname, fieldtype, obligatoire, confidentiel, fieldlist, affichage, overload_mail, mail_spec) VALUES ($id_area, '".SecuChaine::ProtectDataSql($fieldname)."', '".SecuChaine::ProtectDataSql($fieldtype)."', '".$obligatoire."', '".$confidentiel."', '".SecuChaine::ProtectDataSql($fieldlist)."', '".$affichage."', '".$overload_mail."', '".$mail_spec."');";
+		$sql = "INSERT INTO ".TABLE_PREFIX."_overload (id_area, fieldname, fieldtype, obligatoire, confidentiel, fieldlist, affichage, overload_mail, mail_spec) VALUES ($id_area, '".SecuChaine::ProtectDataSql($fieldname)."', '".SecuChaine::ProtectDataSql($fieldtype)."', '".$obligatoire."', '".$confidentiel."', '".SecuChaine::ProtectDataSql($fieldlist)."', '".$affichage."', '".$overload_mail."', '".SecuChaine::ProtectDataSql($mail_spec)."');";
 		if (grr_sql_command($sql) < 0)
 			fatal_error(0, "$sql \n\n" . grr_sql_error());
 	}
@@ -102,6 +102,7 @@ if ($action == "delete")
 		$id_overload = $_POST["id_overload"];
 	else
 		$id_overload = "";
+	settype($id_overload,"integer"); // comme pour l'action "change" : la requête ci-dessous n'est pas entre quotes
 	$sql = "SELECT id_area FROM ".TABLE_PREFIX."_overload WHERE id=$id_overload;";
 	$resquery = grr_sql_query($sql);
 	if (!$resquery)

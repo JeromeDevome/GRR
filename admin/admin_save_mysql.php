@@ -37,7 +37,8 @@ if (isset($_GET['mdp']))
 	if (!Settings::load())
 		die("Erreur chargement settings");
 
-	if ((($_GET['mdp'] != Settings::get("motdepasse_backup")) || (Settings::get("motdepasse_backup")== '' )))
+	// Comparaison en temps constant ; un mot de passe vide n'est jamais accepté
+	if ((Settings::get("motdepasse_backup") == '') || !is_string($_GET['mdp']) || !hash_equals((string)Settings::get("motdepasse_backup"), $_GET['mdp']))
 	{
 		if (!isset($argv[1]))
 			echo begin_page("backup", $page = "no_session")."<p>";

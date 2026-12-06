@@ -18,8 +18,8 @@
 
 $grr_script_name = "admin_email_manager.php";
 
-$id_area = isset($_GET["id_area"]) ? $_GET["id_area"] : NULL;
-$room = isset($_GET["room"]) ? $_GET["room"] : NULL;
+$id_area = isset($_GET["id_area"]) ? intval($_GET["id_area"]) : NULL;
+$room = isset($_GET["room"]) ? intval($_GET["room"]) : NULL;
 if (isset($room))
 	settype($room,"integer");
 if (!isset($id_area))
@@ -40,10 +40,10 @@ if (isset($_POST['mail1']))
 		die();
 	}
 }
-$reg_admin_login = isset($_GET["reg_admin_login"]) ? $_GET["reg_admin_login"] : NULL;
+$reg_admin_login = isset($_GET["reg_admin_login"]) ? SecuChaine::ProtectDataSql($_GET["reg_admin_login"]) : NULL;
 $action = isset($_GET["action"]) ? $_GET["action"] : NULL;
 $typemodif = isset($_GET["typemodif"]) ? $_GET["typemodif"] : NULL;
-$valeur = isset($_GET["valeur"]) ? $_GET["valeur"] : 0;
+$valeur = isset($_GET["valeur"]) ? intval($_GET["valeur"]) : 0;
 $msg='';
 
 if ($action && $reg_admin_login)

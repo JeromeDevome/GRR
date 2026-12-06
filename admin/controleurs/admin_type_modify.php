@@ -42,14 +42,17 @@ $trad['SousTitrePage'] = 'Administration';
 $ok = NULL;
 SecuAccess::CheckAccess(6, $back);
 // Initialisation
-$id_type = isset($_GET["id_type"]) ? $_GET["id_type"] : 0;
+$id_type = isset($_GET["id_type"]) ? intval($_GET["id_type"]) : 0;
 $type_name = isset($_GET["type_name"]) ? $_GET["type_name"] : NULL;
 $order_display = isset($_GET["order_display"]) ? $_GET["order_display"] : NULL;
-$type_letter = isset($_GET["type_letter"]) ? $_GET["type_letter"] : NULL;
-$couleur_hexa = isset($_GET["couleurhexa"]) ? $_GET["couleurhexa"] : NULL;
-$couleur_txt = isset($_GET["couleurtexte"]) ? $_GET["couleurtexte"] : NULL;
-$couleur_icone = isset($_GET["couleuricone"]) ? $_GET["couleuricone"] : NULL;
-$disponible = isset($_GET["disponible"]) ? $_GET["disponible"] : NULL;
+// Lettre : 1 ou 2 lettres majuscules (A..ZZ)
+$type_letter = isset($_GET["type_letter"]) ? substr(preg_replace('/[^A-Z]/', '', strtoupper($_GET["type_letter"])), 0, 2) : NULL;
+// Couleurs : code hexadécimal uniquement (une valeur vide garde la valeur par défaut)
+$couleur_hexa = (isset($_GET["couleurhexa"]) && $_GET["couleurhexa"] != '') ? SecuChaine::ValideCouleur($_GET["couleurhexa"]) : NULL;
+$couleur_txt = (isset($_GET["couleurtexte"]) && $_GET["couleurtexte"] != '') ? SecuChaine::ValideCouleur($_GET["couleurtexte"]) : NULL;
+$couleur_icone = (isset($_GET["couleuricone"]) && $_GET["couleuricone"] != '') ? SecuChaine::ValideCouleur($_GET["couleuricone"]) : NULL;
+// Disponibilité : valeurs proposées par le formulaire uniquement
+$disponible = (isset($_GET["disponible"]) && in_array($_GET["disponible"], array('2', '3', '5'), true)) ? $_GET["disponible"] : NULL;
 
 if (isset($_GET["change_type_and_back"]))
 {

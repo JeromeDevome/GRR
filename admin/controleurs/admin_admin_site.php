@@ -18,9 +18,9 @@
 
 $grr_script_name = "admin_admin_site.php";
 
-$id_site = isset($_POST["id_site"]) ? $_POST["id_site"] : (isset($_GET["id_site"]) ? $_GET["id_site"] : NULL);
+$id_site = isset($_POST["id_site"]) ? intval($_POST["id_site"]) : (isset($_GET["id_site"]) ? intval($_GET["id_site"]) : NULL);
 if (empty($id_site))
-	$id_site = get_default_site();
+	$id_site = intval(get_default_site());
 if (!isset($id_site))
 	settype($id_site, "integer");
 
@@ -31,8 +31,8 @@ if (Settings::get("module_multisite") != "Oui")
 	exit();
 }
 
-$reg_admin_login = isset($_GET["reg_admin_login"]) ? $_GET["reg_admin_login"] : NULL;
-$reg_multi_admin_login = isset($_POST["reg_multi_admin_login"]) ? $_POST["reg_multi_admin_login"] : NULL;
+$reg_admin_login = isset($_GET["reg_admin_login"]) ? SecuChaine::ProtectDataSql(SecuChaine::CleanLogin($_GET["reg_admin_login"])) : NULL;
+$reg_multi_admin_login = (isset($_POST["reg_multi_admin_login"]) && is_array($_POST["reg_multi_admin_login"])) ? array_map(function($l) { return SecuChaine::ProtectDataSql(SecuChaine::CleanLogin($l)); }, $_POST["reg_multi_admin_login"]) : array();
 $test_user =  isset($_POST["reg_multi_admin_login"]) ? "multi" : (isset($_GET["reg_admin_login"]) ? "simple" : NULL);
 $action = isset($_GET["action"]) ? $_GET["action"] : NULL;
 
@@ -87,7 +87,7 @@ if ($action)
 	if ($action == "del_admin")
 	{
 		unset($login_admin);
-		$login_admin = $_GET["login_admin"];
+		$login_admin = SecuChaine::ProtectDataSql(isset($_GET["login_admin"]) ? $_GET["login_admin"] : '');
 		$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE (login='$login_admin' and id_site = '$id_site')";
 		if (grr_sql_command($sql) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
@@ -132,7 +132,7 @@ $is_admin = 'yes';
 		for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
 		{
 			$is_admin = 'yes';
-			$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site WHERE (id_site='".$id_site."' and login='".$row2[0]."')";
+			$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site WHERE (id_site='".$id_site."' and login='".SecuChaine::ProtectDataSql($row2[0])."')";
 			$res3 = grr_sql_query($sql3);
 			$nombre = grr_sql_count($res3);
 			if ($nombre == 0)

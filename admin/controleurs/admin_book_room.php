@@ -22,9 +22,9 @@ $grr_script_name = "admin_book_room.php";
 $ok = NULL;
 $id_room = isset($_POST["id_room"]) ? $_POST["id_room"] : (isset($_GET["id_room"]) ? $_GET["id_room"] : -1);
 $d['id_room'] = intval(SecuChaine::CleanInput($id_room));
-$reg_user_login = isset($_POST["reg_user_login"]) ? $_POST["reg_user_login"] : NULL;
-$reg_groupe = isset($_POST["reg_groupe"]) ? $_POST["reg_groupe"] : NULL;
-$reg_multi_user_login = isset($_POST["reg_multi_user_login"]) ? $_POST["reg_multi_user_login"] : NULL;
+$reg_user_login = isset($_POST["reg_user_login"]) ? SecuChaine::ProtectDataSql($_POST["reg_user_login"]) : NULL;
+$reg_groupe = isset($_POST["reg_groupe"]) ? intval($_POST["reg_groupe"]) : NULL;
+$reg_multi_user_login = (isset($_POST["reg_multi_user_login"]) && is_array($_POST["reg_multi_user_login"])) ? array_map(array('SecuChaine', 'ProtectDataSql'), $_POST["reg_multi_user_login"]) : array();
 $actionPost =  isset($_POST["action"]) ? $_POST["action"] : NULL;
 $action = isset($_GET["action"]) ? $_GET["action"] : NULL;
 $user_name = getUserName();
@@ -127,7 +127,7 @@ if ($actionPost == "add_groupe")
 		}
 		else
 		{
-			if ($reg_groupe != '')
+			if ($reg_groupe > 0)
 			{
 				$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_room SET idgroupes= '$reg_groupe', id_room = '".$d['id_room']."'";
 				if (grr_sql_command($sql) < 0)
@@ -152,7 +152,7 @@ if ($action=='del_user')
 		exit();
 	}
 	unset($login_user);
-	$login_user = SecuChaine::CleanInput($_GET["login_user"]);
+	$login_user = SecuChaine::ProtectDataSql(SecuChaine::CleanInput(isset($_GET["login_user"]) ? $_GET["login_user"] : ''));
 	$sql = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE (login='$login_user' and id_room = '".$d['id_room']."')";
 	if (grr_sql_command($sql) < 0)
 		fatal_error(1, "<p>" . grr_sql_error());
@@ -169,17 +169,20 @@ if ($action=='del_user')
 		exit();
 	}
 	unset($login_user);
-	$groupe = $_GET["groupe"];
-	$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_room WHERE (idgroupes='$groupe' and id_room = '".$d['id_room']."')";
-	if (grr_sql_command($sql) < 0)
-		fatal_error(1, "<p>" . grr_sql_error());
-	else
+	$groupe = isset($_GET["groupe"]) ? intval($_GET["groupe"]) : 0;
+	if ($groupe > 0)
 	{
-		$d['enregistrement'] = 1;
-		$d['msgToast'] = get_vocab("del_user_succeed");
-	}
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_room WHERE (idgroupes='$groupe' and id_room = '".$d['id_room']."')";
+		if (grr_sql_command($sql) < 0)
+			fatal_error(1, "<p>" . grr_sql_error());
+		else
+		{
+			$d['enregistrement'] = 1;
+			$d['msgToast'] = get_vocab("del_user_succeed");
+		}
 
-	synchro_groupe($groupe, 1);
+		synchro_groupe($groupe, 1);
+	}
 }
 
 // première étape : choisir parmi les ressources restreintes
@@ -241,7 +244,7 @@ if ($d['id_room'] != -1)
         }
 
     // Groupes ayant accès a la ressource restreinte
-	$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_room j WHERE (j.id_room='$id_room' and g.idgroupes=j.idgroupes)  order by g.nom";
+	$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_room j WHERE (j.id_room='".$d['id_room']."' and g.idgroupes=j.idgroupes)  order by g.nom";
 	$res = grr_sql_query($sql);
 	$nombre = grr_sql_count($res);
 
@@ -252,7 +255,7 @@ if ($d['id_room'] != -1)
 		}
 
 	// Groupes pouvant être ajouté
-	$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_room WHERE id_room = '$id_room') order by nom";
+	$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_room WHERE id_room = '".$d['id_room']."') order by nom";
 	$res = grr_sql_query($sql);
 	$d['nbUserAjoutable'] = grr_sql_count($res);
 	if ($res)

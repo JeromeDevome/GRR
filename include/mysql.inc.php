@@ -88,6 +88,11 @@ function grr_sql_query1($sql, $types = NULL, $params = NULL)
     try{
         if(($types == NULL)&&($params == NULL)){
             $res = mysqli_query($GLOBALS['db_c'], $sql);
+            if ($res === false) // requête en échec : ne pas planter (TypeError sur mysqli_free_result)
+            {
+                error_log("GRR grr_sql_query1 : ".mysqli_error($GLOBALS['db_c']));
+                return -1;
+            }
             if(($res->num_rows != 1)||($res->field_count != 1)||(($r = $res->fetch_row()[0]) == ""))
               $r = -1;
             mysqli_free_result($res);
@@ -105,7 +110,7 @@ function grr_sql_query1($sql, $types = NULL, $params = NULL)
             $stmt->close();
             return($r);
         }
-    } catch(Exception $e) {
+    } catch(Throwable $e) {
         error_log($e -> getMessage());
         return -1;
     }
@@ -129,7 +134,7 @@ function grr_sql_query($sql, $types = NULL, $params = NULL)
             $res = $stmt->get_result();
             $stmt->close();
         }
-    } catch(Exception $e) {
+    } catch(Throwable $e) {
         error_log($e -> getMessage());
         return 0;
     }

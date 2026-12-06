@@ -15,6 +15,8 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
+// Page réservée aux administrateurs généraux (contrôle propre à la page : la porte d'admin.php laisse passer les gestionnaires d'utilisateurs)
+SecuAccess::CheckAccess(6, $back);
 $grr_script_name = "admin_type.php";
 
 $trad = $vocab;
@@ -29,12 +31,13 @@ $trad['TitrePage'] = $trad['admin_type'];
 $trad['SousTitrePage'] = 'Administration';
 
 // Action supression
-if ((isset($_GET['action_del'])) && ($_GET['jsconfirmed'] == 1) && ($_GET['action_del'] = 'yes'))
+if (isset($_GET['action_del']) && isset($_GET['jsconfirmed']) && ($_GET['jsconfirmed'] == 1) && ($_GET['action_del'] == 'yes') && isset($_GET['type_del']) && (intval($_GET['type_del']) > 0))
 {
+	$type_del = intval($_GET['type_del']);
 	// faire le test si il existe une réservation en cours avec ce type de réservation
-	$type_id = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$_GET['type_del']."'");
-	$test1 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE type= '".$type_id."'");
-	$test2 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_repeat WHERE type= '".$type_id."'");
+	$type_id = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$type_del."'");
+	$test1 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE type= '".SecuChaine::ProtectDataSql($type_id)."'");
+	$test2 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_repeat WHERE type= '".SecuChaine::ProtectDataSql($type_id)."'");
 	if (($test1 != 0) || ($test2 != 0))
 	{
 		$d['enregistrement'] = 3;
@@ -42,10 +45,10 @@ if ((isset($_GET['action_del'])) && ($_GET['jsconfirmed'] == 1) && ($_GET['actio
 	}
 	else
 	{
-		$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id='".$_GET['type_del']."'";
+		$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id='".$type_del."'";
 		if (grr_sql_command($sql) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_type='".$_GET['type_del']."'";
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_type='".$type_del."'";
 		if (grr_sql_command($sql) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 

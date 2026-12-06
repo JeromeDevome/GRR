@@ -18,14 +18,14 @@
 
 $grr_script_name = "admin_right_admin.php";
 
-$id_area = isset($_POST["id_area"]) ? $_POST["id_area"] : (isset($_GET["id_area"]) ? $_GET["id_area"] : NULL);
+$id_area = isset($_POST["id_area"]) ? intval($_POST["id_area"]) : (isset($_GET["id_area"]) ? intval($_GET["id_area"]) : NULL);
 if (!isset($id_area))
 	settype($id_area,"integer");
 
 SecuAccess::CheckAccess(6, $back);
 
-$reg_admin_login = isset($_POST["reg_admin_login"]) ? $_POST["reg_admin_login"] : NULL;
-$reg_multi_admin_login = isset($_POST["reg_multi_admin_login"]) ? $_POST["reg_multi_admin_login"] : NULL;
+$reg_admin_login = isset($_POST["reg_admin_login"]) ? SecuChaine::ProtectDataSql(SecuChaine::CleanLogin($_POST["reg_admin_login"])) : NULL;
+$reg_multi_admin_login = (isset($_POST["reg_multi_admin_login"]) && is_array($_POST["reg_multi_admin_login"])) ? array_map(function($l) { return SecuChaine::ProtectDataSql(SecuChaine::CleanLogin($l)); }, $_POST["reg_multi_admin_login"]) : array();
 $test_user =  isset($_POST["reg_multi_admin_login"]) ? "multi" : (isset($_POST["reg_admin_login"]) ? "simple" : NULL);
 $action = isset($_GET["action"]) ? $_GET["action"] : NULL;
 $msg = '';
@@ -70,7 +70,7 @@ if ($action)
 {
 	if ($action == "del_admin")
 	{
-		unset($login_admin); $login_admin = $_GET["login_admin"];
+		unset($login_admin); $login_admin = SecuChaine::ProtectDataSql(isset($_GET["login_admin"]) ? $_GET["login_admin"] : '');
 		$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login='$login_admin' and id_area = '$id_area')";
 		if (grr_sql_command($sql) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
@@ -114,7 +114,7 @@ $res = grr_sql_query($sql);
 
 if ($res) for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
 {
-	$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (id_area='".$id_area."' AND login='".$row2[0]."')";
+	$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (id_area='".$id_area."' AND login='".SecuChaine::ProtectDataSql($row2[0])."')";
 	$res3 = grr_sql_query($sql3);
 	$nombre = grr_sql_count($res3);
 	if ($nombre != 0)

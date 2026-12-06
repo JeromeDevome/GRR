@@ -52,7 +52,7 @@ function create_site($id_site)
 	}
 	// Initialisation des variables du formulaire
 	if (!isset($id_site))
-		$site['id_site'] = isset($_POST['id']) ? $_POST['id'] :  NULL;
+		$site['id_site'] = isset($_POST['id']) ? intval($_POST['id']) :  NULL;
 	if (!isset($sitecode))
 		$sitecode = isset($_POST['sitecode']) ? $_POST['sitecode'] : NULL;
 	if (!isset($access))
@@ -234,7 +234,7 @@ function update_site($id)
 	else // Sinon, il faut valider le formulaire
 	{
 		if (!isset($id))
-			$id = isset($_POST['id']) ? $_POST['id'] :  NULL;
+			$id = isset($_POST['id']) ? intval($_POST['id']) :  NULL;
 		if (!isset($sitecode))
 			$sitecode = isset($_POST['sitecode']) ? $_POST['sitecode'] : NULL;
 		if (!isset($acces))
@@ -298,6 +298,12 @@ function update_site($id)
 
 function delete_site($id)
 {
+	$id = intval($id);
+	if ($id <= 0)
+	{
+		read_sites();
+		return;
+	}
 		grr_sql_command("delete from ".TABLE_PREFIX."_site where id='".$id."'");
 		grr_sql_command("delete from ".TABLE_PREFIX."_j_site_area where id_site='".$id."'");
 		grr_sql_command("delete from ".TABLE_PREFIX."_j_group_site where id_site='".$id."'");
@@ -322,14 +328,16 @@ function check_right($id)
 	get_vocab_admin('NO');
 	get_vocab_admin('confirm_del');
 
-	if (SecuAccess::UserLevel(getUserName(), -1, 'site') < 4)
+	// Gestion des sites réservée aux administrateurs généraux (comme le menu) : un administrateur de site ne doit pas créer/modifier/supprimer les autres sites
+	if (SecuAccess::UserLevel(getUserName(), -1, 'area') < 6)
 	{
 		showAccessDenied($back);
 		exit();
 	}
 
 	// Lecture des paramètres passés à la page
-	$id_site = isset($_POST['id']) ? $_POST['id'] : (isset($_GET['id']) ? $_GET['id'] : NULL);
+	// id : entier uniquement (NULL si absent, utilisé par create_site)
+	$id_site = isset($_POST['id']) ? intval($_POST['id']) : (isset($_GET['id']) ? intval($_GET['id']) : NULL);
 	$action = isset($_POST['action']) ? $_POST['action'] : (isset($_GET['action']) ? $_GET['action'] : NULL);
 
 	if ($action == NULL)
