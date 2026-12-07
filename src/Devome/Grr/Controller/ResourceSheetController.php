@@ -3,6 +3,7 @@
 namespace Devome\Grr\Controller;
 
 use Devome\Grr\Service\GrrApplicationContext;
+use Devome\Grr\Service\ResourcePicture;
 use SecuAccess;
 use Settings;
 use Symfony\Component\HttpFoundation\Request;
@@ -82,14 +83,7 @@ final class ResourceSheetController
             'SELECT max_booking FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId
         );
 
-        $imageDirectory = $context['gcDossierImg'] ?? null;
-        if (is_string($imageDirectory) && $imageDirectory !== '') {
-            $imageKey = hash('ripemd128', $resource['id'].Settings::get('tokenprivee'));
-            $imagePath = './personnalisation/'.$imageDirectory.'/ressources/'.$resource['id'].'-'.$imageKey.'/'.$resource['picture_room'];
-            if (is_file(dirname(__DIR__, 4).'/'.$imagePath)) {
-                $d['lienImage'] = $imagePath;
-            }
-        }
+        $d['lienImage'] = ResourcePicture::url($resource, $context['gcDossierImg'] ?? null);
 
         return new Response(
             $this->twig->render('ressourcefiche.twig', [
