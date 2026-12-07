@@ -120,9 +120,13 @@ class Import {
                     {
                         $tab = explode(".", $doc_file['name']);
                         $ext = strtolower($tab[1]);
-                        if (@file_exists($dest."img_".$nom.".".$extSafe))
-                            @unlink($dest."img_".$nom.".".$extSafe);
-                        rename($dest.$doc_file['name'],$dest."img_".$nom.".".$extSafe);
+                        /* si le fichier envoyé porte déjà le nom final, il n'y a rien à renommer (et surtout rien à supprimer) */
+                        if ($doc_file['name'] !== "img_".$nom.".".$extSafe)
+                        {
+                            if (@file_exists($dest."img_".$nom.".".$extSafe))
+                                @unlink($dest."img_".$nom.".".$extSafe);
+                            rename($dest.$doc_file['name'],$dest."img_".$nom.".".$extSafe);
+                        }
                         @chmod($dest."img_".$nom.".".$extSafe, 0666);
                         $picture_room = "img_".$nom.".".$extSafe;
                     }
