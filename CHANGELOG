@@ -84,6 +84,11 @@ Sous-version 3.5.2f
     modification : sécurisation de l'accès au script
     modification : filtrage des données
     modification : calcul du chemin de retour après une action sur les fichiers joints
+Sous-version 3.5.2g
+    correctifs : préfixe de table, variable manquante, syntaxe
+    correctif : coloration de la cellule si le nombre de participants maximum est atteint
+    correctif : suppression/réservation en blocs si le multisite n'est pas activé
+
 
 -----
 --
