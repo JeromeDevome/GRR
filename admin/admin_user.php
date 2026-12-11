@@ -3,7 +3,7 @@
  * admin_user.php
  * interface de gestion des utilisateurs de l'application GRR
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:14$
+ * Dernière modification : $Date: 2026-12-11 11:22$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -331,7 +331,8 @@ else{
   $msg = get_vocab('failed_to_acquire');
 }
 // code html
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 if (isset($mess) and ($mess != ""))
 	echo "<p>".$mess."</p>";
@@ -428,18 +429,18 @@ if (authGetUserLevel($user_id, -1, 'user') != 1)
 echo "<form action=\"admin_user.php\" method=\"get\">\n";
 echo "<table class='table table-noborder'>\n";
 echo "<tr>\n<td><input type=\"submit\" value=\"".get_vocab('goto').get_vocab('deux_points')."\" /></td>";
-echo "<td>".get_vocab("display_all_user.php")."&nbsp;<input type=\"radio\" name=\"display\" value=\"tous\"";
+echo "<td>".get_vocab("display_all_user.php")."&nbsp;<input type=\"radio\" class='form-check-input' name=\"display\" value=\"tous\"";
 if ($display == 'tous')
 	echo " checked";
 echo " /></td>";
 echo "<td>";
 echo get_vocab("display_user_on.php");
-echo '&nbsp;<input type="radio" name="display" value="actifs" ';
+echo '&nbsp;<input type="radio" class="form-check-input" name="display" value="actifs" ';
 if ($display == 'actifs') {echo " checked";}
 echo ' /></td>';
 echo '<td>';
 echo get_vocab("display_user_off.php");
-echo '&nbsp;<input type="radio" name="display" value="inactifs" ';
+echo '&nbsp;<input type="radio" class="form-check-input" name="display" value="inactifs" ';
 if ($display == 'inactifs') {echo " checked";}
 echo ' /></td>';
 echo '</tr>
@@ -478,6 +479,7 @@ foreach($col as $key => $row)
 }
 echo "</tbody></table>";
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 // Affichage d'un pop-up
 affiche_pop_up($msg,"admin");

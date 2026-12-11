@@ -3,7 +3,7 @@
  * admin_type_modify.php
  * interface de création/modification des types de réservations
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-12-01 18:22$
+ * Dernière modification : $Date: 2026-12-10 16:25$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -147,7 +147,7 @@ $res = grr_sql_query("SELECT type_letter FROM ".TABLE_PREFIX."_type_area ");
 $types_predef = array();
 if ($res)
     foreach($res as $t){
-        if (($change_type == 'modif')&&($t['type_letter'] != $row['type_letter']))
+        //if (($change_type == 'modif')&&($t['type_letter'] != $row['type_letter']))
             $types_predef[] = $t['type_letter'];
     }
 

@@ -3,7 +3,7 @@
  * admin_config_calend1.php
  * Interface permettant à l'administrateur la configuration des paramètres pour le module Jours Cycles
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 11:39$
+ * Dernière modification : $Date: 2026-12-11 11:01$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -35,7 +35,8 @@ if (isset($_GET['jourDebut']))
 // Configurations du nombre de jours par Jours_Cycles et du premier jour du premier Jours_Cycles
 //
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -87,5 +88,5 @@ echo "<div id=\"fixe\" style=\"text-align:center;\"><input type=\"submit\" value
 echo "<div><input type=\"hidden\" value=\"1\" name=\"page_calend\" /></div>\n";
 echo "</form>";
 // fin de l'affichage de la colonne de droite et de la page
-echo "</div></section></body></html>";
+echo "</div></div></section></body></html>";
 ?>

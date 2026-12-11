@@ -3,7 +3,7 @@
  * admin_calend_vacances_feries.php
  * Interface permettant la définiton des jours fériés ou de vacances
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 16:37$
+ * Dernière modification : $Date: 2026-12-11 10:53$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -185,7 +185,8 @@ else
             }
         else echo "ne devrait pas arriver";
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // affichage de la colonne de droite
@@ -319,6 +320,7 @@ elseif($action == 'definirVacances'){
 
 }
  // fin de l'affichage de la colonne de droite
+echo "</div>\n";
 echo "</div>\n";
 // et de la page
 end_page();

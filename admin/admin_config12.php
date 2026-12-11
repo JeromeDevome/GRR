@@ -3,7 +3,7 @@
  * admin_config12.php
  * Interface permettant à l'administrateur la configuration de certains paramètres d'affichage
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2026-11-05 11:07$
+ * Dernière modification : $Date: 2026-12-10 17:43$
  * @author    Laurent Delineau & JeromeB &  Bouteillier Nicolas & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -312,21 +312,21 @@ echo '<p>'.get_vocab('explain_default_parameter').'</p>'.PHP_EOL;
 //
 echo '<h4>'.get_vocab('explain_area_list_format').'</h4>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="radio" id="alf1" name="area_list_format" value="list" ';
+echo '<input type="radio" class="form-check-input" id="alf1" name="area_list_format" value="list" ';
 if (Settings::get('area_list_format') == 'list') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="alf1">'.get_vocab('liste_area_list_format').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="alf2" name="area_list_format" value="select" ';
+echo '<input type="radio" class="form-check-input" id="alf2" name="area_list_format" value="select" ';
 if (Settings::get('area_list_format') == 'select') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="alf2">'.get_vocab('select_area_list_format').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="alf3" name="area_list_format" value="item" ';
+echo '<input type="radio" class="form-check-input" id="alf3" name="area_list_format" value="item" ';
 if (Settings::get('area_list_format') == 'item') {
   echo 'checked';
 }
@@ -360,7 +360,7 @@ if ($use_site) {
   echo '</div>'.PHP_EOL;
 } 
 else {
-  echo '<input class="form-control" type="hidden" id="id_site" name="id_site" value="-1" />';
+  echo '<input type="hidden" id="id_site" name="id_site" value="-1" />';
 }
 /*
  * Liste des domaines
@@ -418,28 +418,28 @@ echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('display_mail_etat_destinataire').'</h3>'.PHP_EOL;
 echo '<p>'.get_vocab('display_mail_etat_destinataire_1').'</p>'.PHP_EOL;
 echo '<div class="form-inline">'.PHP_EOL;
-echo '<input type="radio" id="dmed0" name="mail_etat_destinataire" value="0" ';
+echo '<input type="radio" class="form-check-input" id="dmed0" name="mail_etat_destinataire" value="0" ';
 if (Settings::get('mail_etat_destinataire') == '0') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dmed0">'.get_vocab('display_mail_etat_destinataire_2').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dmed1" name="mail_etat_destinataire" value="1" ';
+echo '<input type="radio" class="form-check-input" id="dmed1" name="mail_etat_destinataire" value="1" ';
 if (Settings::get('mail_etat_destinataire') == '1') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dmed1">'.get_vocab('display_mail_etat_destinataire_3').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dmed3" name="mail_etat_destinataire" value="3" ';
+echo '<input type="radio" class="form-check-input" id="dmed3" name="mail_etat_destinataire" value="3" ';
 if (Settings::get('mail_etat_destinataire') == '3') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dmed3">'.get_vocab('display_mail_etat_destinataire_5').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dmed2" name="mail_etat_destinataire" value="2" ';
+echo '<input type="radio" class="form-check-input" id="dmed2" name="mail_etat_destinataire" value="2" ';
 if (Settings::get('mail_etat_destinataire') == '2') {
   echo 'checked';
 }
@@ -460,21 +460,21 @@ echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('display_menu').'</h3>'.PHP_EOL;
 echo '<p>'.get_vocab('display_menu_1').'</p>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="radio" id="mg0" name="menu_gauche" value="0" ';
+echo '<input type="radio" class="form-check-input" id="mg0" name="menu_gauche" value="0" ';
 if (Settings::get('menu_gauche') == '0') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="mg0">'.get_vocab('display_menu_2').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="mg1" name="menu_gauche" value="1" ';
+echo '<input type="radio" class="form-check-input" id="mg1" name="menu_gauche" value="1" ';
 if (Settings::get('menu_gauche') == '1') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="mg1">'.get_vocab('display_menu_3').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="mg2" name="menu_gauche" value="2" ';
+echo '<input type="radio" class="form-check-input" id="mg2" name="menu_gauche" value="2" ';
 if (Settings::get('menu_gauche') == '2') {
   echo 'checked';
 }
@@ -489,7 +489,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('display_info_bulle_msg').'</h3>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="checkbox" id="display_info_bulle" name="display_info_bulle" value="0" ';
+echo '<input type="checkbox" class="form-check-input" id="display_info_bulle" name="display_info_bulle" value="0" ';
 if (Settings::get('display_info_bulle') == '0') {
   echo 'checked';
 }
@@ -515,7 +515,7 @@ foreach($opt as $op){
   foreach($plan as $t){
     $name = 'popup_'.$t;
     $check = (isset($choix[$name][$op]) && $choix[$name][$op])? 'checked': '';
-    echo '<td><input type="checkbox" name="popup_'.$t.'['.$op.']" value="'.$op.'" '.$check.'/></td>';
+    echo '<td><input type="checkbox" class="form-check-input" name="popup_'.$t.'['.$op.']" value="'.$op.'" '.$check.'/></td>';
   }
   echo '</tr>';
 }
@@ -542,7 +542,7 @@ foreach($opt as $op){
   foreach($plan as $t){
     $name = 'cell_'.$t;
     $check = (isset($choix[$name][$op]) && $choix[$name][$op])? 'checked': '';
-    echo '<td><input type="checkbox" name=" cell_'.$t.'['.$op.']" value="'.$op.'" '.$check.'/></td>';
+    echo '<td><input type="checkbox" class="form-check-input" name=" cell_'.$t.'['.$op.']" value="'.$op.'" '.$check.'/></td>';
   }
   echo '</tr>';
 }
@@ -565,35 +565,35 @@ echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('display_level_email_msg1').'</h3>'.PHP_EOL;
 echo '<p>'.get_vocab('display_level_email_msg2').'</p>'.PHP_EOL;
 echo '<div class="form-inline">'.PHP_EOL;
-echo '<input type="radio" id="dle0" name="display_level_email" value="0" ';
+echo '<input type="radio" class="form-check-input" id="dle0" name="display_level_email" value="0" ';
 if (Settings::get('display_level_email') == '0') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dle0">'.get_vocab('visu_fiche_description0').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dle1" name="display_level_email" value="1" ';
+echo '<input type="radio" class="form-check-input" id="dle1" name="display_level_email" value="1" ';
 if (Settings::get('display_level_email') == '1') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dle1">'.get_vocab('visu_fiche_description1').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dle2" name="display_level_email" value="2" ';
+echo '<input type="radio" class="form-check-input" id="dle2" name="display_level_email" value="2" ';
 if (Settings::get('display_level_email') == '2') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dle2">'.get_vocab('visu_fiche_description2').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dle3" name="display_level_email" value="3" ';
+echo '<input type="radio" class="form-check-input" id="dle3" name="display_level_email" value="3" ';
 if (Settings::get('display_level_email') == '3') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dle3">'.get_vocab('visu_fiche_description3').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dle4" name="display_level_email" value="4" ';
+echo '<input type="radio" class="form-check-input" id="dle4" name="display_level_email" value="4" ';
 if (Settings::get('display_level_email') == '4') {
   echo 'checked';
 }
@@ -602,7 +602,7 @@ echo '<label for="dle4">'.get_vocab('visu_fiche_description4').'</label>'.PHP_EO
 echo '<br />'.PHP_EOL;
 
 if (Settings::get('module_multisite') == 'Oui') {
-  echo '<input type="radio" id="dle5" name="display_level_email" value="5" ';
+  echo '<input type="radio" class="form-check-input" id="dle5" name="display_level_email" value="5" ';
   if (Settings::get('display_level_email') == '5') {
     echo 'checked';
   }
@@ -610,7 +610,7 @@ if (Settings::get('module_multisite') == 'Oui') {
   echo '<label for="dle5">'.get_vocab('visu_fiche_description5').'</label>'.PHP_EOL;
   echo '<br />'.PHP_EOL;
 }
-echo '<input type="radio" id="dle6" name="display_level_email" value="6" ';
+echo '<input type="radio" class="form-check-input" id="dle6" name="display_level_email" value="6" ';
 if (Settings::get('display_level_email') == '6') {
   echo 'checked';
 }
@@ -623,14 +623,14 @@ $dlve = intval(Settings::get('display_level_view_entry'));
 echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('display_level_view_entry').'</h3>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="radio" id="dlve0" name="display_level_view_entry" value="0" ';
+echo '<input type="radio" class="form-check-input" id="dlve0" name="display_level_view_entry" value="0" ';
 if ($dlve == 0) {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="dlve0">'.get_vocab('display_level_view_entry_0').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="dlve1" name="display_level_view_entry" value="1" ';
+echo '<input type="radio" class="form-check-input" id="dlve1" name="display_level_view_entry" value="1" ';
 if ($dlve == 1) {
   echo 'checked';
 }
@@ -642,21 +642,21 @@ echo ' </div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('remplissage_description_breve_msg').'</h3>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="radio" id="rdb0" name="remplissage_description_breve" value="0" ';
+echo '<input type="radio" class="form-check-input" id="rdb0" name="remplissage_description_breve" value="0" ';
 if (Settings::get('remplissage_description_breve') == '0') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="rdb0">'.get_vocab('remplissage_description_breve0').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="rdb1" name="remplissage_description_breve" value="1" ';
+echo '<input type="radio" class="form-check-input" id="rdb1" name="remplissage_description_breve" value="1" ';
 if (Settings::get('remplissage_description_breve') == '1') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="rdb1">'.get_vocab('remplissage_description_breve1').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="rdb2" name="remplissage_description_breve" value="2" ';
+echo '<input type="radio" class="form-check-input" id="rdb2" name="remplissage_description_breve" value="2" ';
 if (Settings::get('remplissage_description_breve') == '2') {
   echo 'checked';
 }
@@ -668,14 +668,14 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('remplissage_description_complete_msg').'</h3>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="radio" id="rdc0" name="remplissage_description_complete" value="0" ';
+echo '<input type="radio" class="form-check-input" id="rdc0" name="remplissage_description_complete" value="0" ';
 if (Settings::get('remplissage_description_complete') == '0') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="rdc0">'.get_vocab('remplissage_description_complete0').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="rdc1" name="remplissage_description_complete" value="1" ';
+echo '<input type="radio" class="form-check-input" id="rdc1" name="remplissage_description_complete" value="1" ';
 if (Settings::get('remplissage_description_complete') == '1') {
   echo 'checked';
 }
@@ -687,14 +687,14 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('pview_new_windows_msg').'</h3>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo '<input type="radio" id="pnw0" name="pview_new_windows" value="0" ';
+echo '<input type="radio" class="form-check-input" id="pnw0" name="pview_new_windows" value="0" ';
 if (Settings::get('pview_new_windows') == '0') {
   echo 'checked';
 }
 echo ' />'.PHP_EOL;
 echo '<label for="pnw0">'.get_vocab('pview_new_windows0').'</label>'.PHP_EOL;
 echo '<br />'.PHP_EOL;
-echo '<input type="radio" id="pnw1" name="pview_new_windows" value="1" ';
+echo '<input type="radio" class="form-check-input" id="pnw1" name="pview_new_windows" value="1" ';
 if (Settings::get('pview_new_windows') == '1') {
   echo 'checked';
 }
@@ -706,7 +706,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 echo '<h3>'.get_vocab('periodicite_msg').'</h3>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
-echo "<input type='checkbox' name='periodicite' id='periodicite' value='y' ";
+echo "<input type='checkbox' class='form-check-input' name='periodicite' id='periodicite' value='y' ";
 if (Settings::get('periodicite') == 'y') {
   echo 'checked';
 }
@@ -719,7 +719,7 @@ echo '<h3>'.get_vocab('affichages_divers').'</h3>'.PHP_EOL;
 echo '<p>'.get_vocab('affichages_divers_explain').'</p>'.PHP_EOL;
 # Afficher un sélecteur de date direct avec calendrier JQuery-datepicker
 echo '<div>'.PHP_EOL;
-echo "<input type='checkbox' name='select_date_directe' id='select_date_directe' value='y' ";
+echo "<input type='checkbox' class='form-check-input' name='select_date_directe' id='select_date_directe' value='y' ";
 if (Settings::get('select_date_directe') == 'y') {
   echo 'checked';
 }
@@ -730,7 +730,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 # Afficher la legende en couleur dans le menu gauche
 echo '<div>'.PHP_EOL;
-echo "<input type='checkbox' id='legend' name='legend' value='0' ";
+echo "<input type='checkbox' class='form-check-input' id='legend' name='legend' value='0' ";
 if (Settings::get('legend') == '0') {
   echo 'checked';
 }
@@ -741,7 +741,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 # Afficher l'imprimante
 echo '<div>'.PHP_EOL;
-echo '<input type="checkbox" name="imprimante" id="imprimante" value="0" ';
+echo '<input type="checkbox" class="form-check-input" name="imprimante" id="imprimante" value="0" ';
 if (Settings::get('imprimante') == '0') {
   echo 'checked';
 }
@@ -752,7 +752,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 # Affichage pdf 
 echo '<div>'.PHP_EOL;
-echo '<input type="checkbox" name="pdf" id="pdf" value="1" ';
+echo '<input type="checkbox" class="form-check-input" name="pdf" id="pdf" value="1" ';
 if (Settings::get('pdf') == '1') {
   echo 'checked';
 }
@@ -763,7 +763,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 # Afficher courrier de validation
 echo '<div>'.PHP_EOL;
-echo '<input type="checkbox" name="show_courrier" id="show_courrier" value="y" ';
+echo '<input type="checkbox" class="form-check-input" name="show_courrier" id="show_courrier" value="y" ';
 if (Settings::get('show_courrier') == 'y') {
   echo 'checked';
 }
@@ -774,7 +774,7 @@ echo '</div>'.PHP_EOL;
 echo '<hr />'.PHP_EOL;
 # Afficher vacances et jours fériés
 echo '<div>'.PHP_EOL;
-echo '<input type="checkbox" id="show_holidays" name="show_holidays" value="Oui" ';
+echo '<input type="checkbox" class="form-check-input" id="show_holidays" name="show_holidays" value="Oui" ';
 if (Settings::get('show_holidays') == 'Oui') {
   echo 'checked';
 }

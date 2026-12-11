@@ -3,7 +3,7 @@
  * admin_overload.php
  * Interface de création/modification des champs additionnels.
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:13$
+ * Dernière modification : $Date: 2026-12-10 17:05$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @author    Eric Lemeur pour les champs additionnels de type checkbox
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
@@ -210,7 +210,8 @@ foreach ($userdomain as $key=>$value)
         }
 }
 // code HTML
-start_page_w_header("", "", "", $type = "with_session");
+start_page_w_header("", "", "", $type = "with_session",1);
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 echo '<div class="col col-sm-9 col-xs-12">';
 echo "<h2>".get_vocab("admin_overload")."</h2>\n";
@@ -242,16 +243,16 @@ echo "<span class='td CC'><select name=\"fieldtype\" size=\"1\">\n
 <option value=\"list\">".get_vocab("type_list")."</option>\n
 </select></span>\n";
 echo "<span class='td CC'> ";
-echo "<input type=\"checkbox\" id=\"obligatoire\" name=\"obligatoire\" value=\"y\" />\n";
+echo "<input type=\"checkbox\" class='form-check-input' id=\"obligatoire\" name=\"obligatoire\" value=\"y\" />\n";
 echo "<input type=\"hidden\" name=\"action\" value=\"add\" /></span>\n";
 echo "<span class='td CC'> ";
-echo "<input type=\"checkbox\" id=\"affichage\" name=\"affichage\" value=\"n\" />\n";
+echo "<input type=\"checkbox\" class='form-check-input' id=\"affichage\" name=\"affichage\" value=\"n\" />\n";
 echo "</span>\n";
 echo "<span class='td CC'> ";
-echo "<input type=\"checkbox\" id=\"overload_mail\" name=\"overload_mail\" value=\"n\" />\n";
+echo "<input type=\"checkbox\" class='form-check-input' id=\"overload_mail\" name=\"overload_mail\" value=\"n\" />\n";
 echo "<input type=\"hidden\" name=\"action\" value=\"add\" /></span>\n";
 echo "<span class='td CC'> ";
-echo "<input type=\"checkbox\" id=\"confidentiel\" name=\"confidentiel\" value=\"y\" /></span>\n";
+echo "<input type=\"checkbox\" class='form-check-input' id=\"confidentiel\" name=\"confidentiel\" value=\"y\" /></span>\n";
 echo "<span class='td CC'><input type=\"text\" name=\"mail_spec\" size=\"20\" /></span>\n";
 echo "<span class='td CC'><button type=\"submit\" data-toggle=\"tooltip\" title=\"".get_vocab('add')."\" name=\"add\" ><span class='fas fa-plus'></span></button></span>\n";
 echo "</div></div></form>\n"; // fin de la table "ajouter"
@@ -307,19 +308,19 @@ if(!empty($ovlfdata)){ // il existe des champs additionnels déjà définis
         }
         echo  "</span>\n";
         $ind_div++;
-        echo  "<span class='td CC'><input type=\"checkbox\" id=\"obligatoire_".$ind_div."\" name=\"obligatoire\" data-toggle=\"tooltip\" title=\"".get_vocab("champ_obligatoire")."\" value=\"y\" ";
+        echo  "<span class='td CC'><input type=\"checkbox\" class='form-check-input' id=\"obligatoire_".$ind_div."\" name=\"obligatoire\" data-toggle=\"tooltip\" title=\"".get_vocab("champ_obligatoire")."\" value=\"y\" ";
         if ($row['obligatoire'] =="y")
             echo  " checked ";
         echo  "/></span>\n";
-        echo  "<span class='td CC'><input type=\"checkbox\" id=\"affichage_".$ind_div."\" name=\"affichage\" data-toggle=\"tooltip\" title=\"".get_vocab("affiche_dans_les_vues")."\" value=\"y\" ";
+        echo  "<span class='td CC'><input type=\"checkbox\" class='form-check-input' id=\"affichage_".$ind_div."\" name=\"affichage\" data-toggle=\"tooltip\" title=\"".get_vocab("affiche_dans_les_vues")."\" value=\"y\" ";
         if ($row['affichage'] =="y")
             echo  " checked ";
         echo  "/></span>\n";
-        echo  "<span class='td CC'><input type=\"checkbox\" id=\"overload_mail_".$ind_div."\" name=\"overload_mail\" data-toggle=\"tooltip\" title=\"".get_vocab("affiche_dans_les_mails")."\" value=\"y\" ";
+        echo  "<span class='td CC'><input type=\"checkbox\" class='form-check-input' id=\"overload_mail_".$ind_div."\" name=\"overload_mail\" data-toggle=\"tooltip\" title=\"".get_vocab("affiche_dans_les_mails")."\" value=\"y\" ";
         if ($row['overload_mail'] =="y")
             echo  " checked ";
         echo  "/></span>\n";
-        echo  "<span class='td CC'><input type=\"checkbox\" id=\"confidentiel_".$ind_div."\" name=\"confidentiel\" data-toggle=\"tooltip\" title=\"".get_vocab("champ_confidentiel")."\" value=\"y\" ";
+        echo  "<span class='td CC'><input type=\"checkbox\" class='form-check-input' id=\"confidentiel_".$ind_div."\" name=\"confidentiel\" data-toggle=\"tooltip\" title=\"".get_vocab("champ_confidentiel")."\" value=\"y\" ";
         if ($row['confidentiel'] =="y")
             echo  " checked ";
         echo  "/></span>\n";
@@ -335,7 +336,7 @@ if(!empty($ovlfdata)){ // il existe des champs additionnels déjà définis
     }
     echo "</div>";
 }
-
+echo "</div>";
 echo "<script>
 $(document).ready(function(){
   $('[data-toggle=\"tooltip\"]').tooltip();

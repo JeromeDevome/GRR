@@ -3,7 +3,7 @@
  * admin_config11.php
  * Interface permettant à l'administrateur la configuration de paramètres généraux présentant le site GRR
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2026-11-05 10:42$
+ * Dernière modification : $Date: 2026-12-10 17:11$
  * @author    Laurent Delineau & JeromeB &  Bouteillier Nicolas & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -314,7 +314,7 @@ echo '<input class="form-control" type="text" name="grr_url" id="grr_url" size="
 echo '</div>'.PHP_EOL;
 echo '</div>'.PHP_EOL;
 echo '<div class="col col-xs-12">'.PHP_EOL;
-echo '<p><input type="checkbox" name="use_grr_url" value="y" ';
+echo '<p><input type="checkbox" class="form-check-input" name="use_grr_url" value="y" ';
 if (Settings::get('use_grr_url') == 'y') 
   echo ' checked ';
 echo ' />'.PHP_EOL;
@@ -352,8 +352,9 @@ echo '</div>'.PHP_EOL;
 echo '<div>'.PHP_EOL;
 $nom_picture = '../images/'.Settings::get('logo');
 if ((Settings::get('logo') != '') && (@file_exists($nom_picture))) {
-  echo '<label for="sup_img">'.get_vocab('supprimer_logo').get_vocab('deux_points').'</label>'.PHP_EOL;
-  echo '<input type="checkbox" name="sup_img" id="sup_img" />'.PHP_EOL;
+  echo '<label for="sup_img" class="form-check-label">'.PHP_EOL;
+  echo '<input type="checkbox" class="form-check-input" name="sup_img" id="sup_img" />'.PHP_EOL;
+  echo get_vocab('supprimer_logo').get_vocab('deux_points').'</label>'.PHP_EOL;
   echo '<img src="'.$nom_picture.'" class="image" alt="logo" title="'.$nom_picture.'"/>'.PHP_EOL;
 }
 echo '</div>'.PHP_EOL;

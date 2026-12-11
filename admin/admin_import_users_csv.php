@@ -351,7 +351,8 @@ else
   }
 }
 // début de page avec menu haut
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // affichage de la colonne de droite
@@ -371,8 +372,8 @@ if ($reg_data != 'yes')
 		echo '<div>';
 		echo '<input type="hidden" name="is_posted" value="1" />';
 		echo '<p>';
-		echo get_vocab("admin_import_users_csv1");
-		echo '<input type="checkbox" name="en_tete" value="yes" checked />';
+		echo get_vocab("admin_import_users_csv1")."&nbsp;";
+		echo '<input type="checkbox" class="form-check-input" name="en_tete" value="yes" checked />';
 		echo '</p>';
 		echo '<input type="submit" value="'.get_vocab("submit").'" />';
 		echo '<br />';
@@ -401,6 +402,7 @@ else
   echo $out_html;
 }
 // fin de la colonne droite
+echo "</div>";
 echo "</div>";
 // et de la page
 end_page();

@@ -3,7 +3,7 @@
  * admin_calend_ignore.php
  * Interface gérant la définition des jours hors réservation
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26  16:36$
+ * Dernière modification : $Date: 2026-12-10 17:57$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -111,7 +111,8 @@ if (Settings::get("show_holidays") == 'Oui'){
 }
 // code HTML
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 echo "<div class='col-md-9 col-sm-8 col-xs-12'>";
@@ -119,7 +120,7 @@ echo "<h2>".get_vocab('calendrier_des_jours_hors_reservation')."</h2>\n";
 echo "\n<p>".get_vocab("les_journees_cochees_sont_ignorees")."</p>";
 echo "<form action=\"admin_calend_ignore.php\" method=\"post\" id=\"formulaire\" name=\"formulaire\">\n";
 echo "<p>".get_vocab("admin_calend_ignore_option_delai");
-echo "<input type='checkbox' name='delai_ouvert' value='1' ";
+echo "<input type='checkbox' class='form-check-input' name='delai_ouvert' value='1' ";
 if (Settings::get('delai_ouvert') == 1) echo 'checked';
 echo " /><br />";
 echo "<em>".get_vocab("admin_calend_ignore_option_delai_exp")."</em>";
@@ -209,6 +210,7 @@ echo "<input type=\"hidden\" name=\"record\" value=\"yes\" />\n";
 echo "</div>";
 echo "</form>";
 // fin de l'affichage de la colonne de droite 
+echo "</div>";
 echo "</div>";
 // et de la page
 end_page();

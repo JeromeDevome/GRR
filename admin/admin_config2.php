@@ -3,7 +3,7 @@
  * admin_config2.php
  * Interface permettant à l'administrateur la configuration de certains paramètres généraux (accès et droits)
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-11-06 11:45$
+ * Dernière modification : $Date: 2026-12-10 17:48$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -102,13 +102,13 @@ echo "<form action=\"./admin_config2.php\" method=\"get\" >\n";
 # obligatoire si l'utilisateur veut réserver ou modifier une réservation
 echo "<h3>".get_vocab("authentification_obli_msg")."</h3>\n";
 echo "<div>";
-echo "<input type='radio' name='authentification_obli' value='0' ";
+echo "<input type='radio' class='form-check-input' name='authentification_obli' value='0' ";
 if (Settings::get("authentification_obli") == '0')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("authentification_obli0")."\n";
 echo "<br/>";
-echo "<input type='radio' name='authentification_obli' value='1' ";
+echo "<input type='radio' class='form-check-input' name='authentification_obli' value='1' ";
 if (Settings::get("authentification_obli") == '1')
     echo "checked";
 echo " />&nbsp";
@@ -126,39 +126,39 @@ echo "</div>";
 # visu_fiche_description  = 6 : Il faut obligatoirement se connecter et être administrateur général pour voir la fiche de description d'une ressource.
 echo "<hr /><h3>".get_vocab("visu_fiche_description_msg")."</h3>\n";
 echo "<div>\n";
-echo "<input type='radio' name='visu_fiche_description' value='0' ";
+echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='0' ";
 if (Settings::get("visu_fiche_description") == '0')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description0")."<br/>";
-echo "<input type='radio' name='visu_fiche_description' value='1' ";
+echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='1' ";
 if (Settings::get("visu_fiche_description") == '1')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description1")."<br/>";
-echo "<input type='radio' name='visu_fiche_description' value='2' ";
+echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='2' ";
 if (Settings::get("visu_fiche_description") == '2')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description2")."<br/>";
-echo "<input type='radio' name='visu_fiche_description' value='3' ";
+echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='3' ";
 if (Settings::get("visu_fiche_description") == '3')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description3")."<br/>";
-echo "<input type='radio' name='visu_fiche_description' value='4' ";
+echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='4' ";
 if (Settings::get("visu_fiche_description") == '4')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description4")."<br/>";
 if (Settings::get("module_multisite") == "Oui") {
-  echo "<input type='radio' name='visu_fiche_description' value='5' ";
+  echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='5' ";
   if (Settings::get("visu_fiche_description") == '5')
     echo "checked";
   echo " />&nbsp";
   echo get_vocab("visu_fiche_description5")."<br/>";
 }
-echo "<input type='radio' name='visu_fiche_description' value='6' ";
+echo "<input type='radio' class='form-check-input' name='visu_fiche_description' value='6' ";
 if (Settings::get("visu_fiche_description") == '6')
     echo "checked";
 echo " />&nbsp";
@@ -176,39 +176,39 @@ echo "</div>\n";
 # acces_fiche_reservation  = 6 : Il faut obligatoirement se connecter et être administrateur général
 echo "<hr /><h3>".get_vocab("acces_fiche_reservation_msg")."</h3>\n";
 echo "<div>\n";
-echo "<input type='radio' name='acces_fiche_reservation' value='0' ";
+echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='0' ";
 if (Settings::get("acces_fiche_reservation") == '0')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description0")."<br/>";
-echo "<input type='radio' name='acces_fiche_reservation' value='1' ";
+echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='1' ";
 if (Settings::get("acces_fiche_reservation") == '1')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description1")."<br/>";
-echo "<input type='radio' name='acces_fiche_reservation' value='2' ";
+echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='2' ";
 if (Settings::get("acces_fiche_reservation") == '2')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description2")."<br/>";
-echo "<input type='radio' name='acces_fiche_reservation' value='3' ";
+echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='3' ";
 if (Settings::get("acces_fiche_reservation") == '3')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description3")."<br/>";
-echo "<input type='radio' name='acces_fiche_reservation' value='4' ";
+echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='4' ";
 if (Settings::get("acces_fiche_reservation") == '4')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description4")."<br/>";
 if (Settings::get("module_multisite") == "Oui") {
-  echo "<input type='radio' name='acces_fiche_reservation' value='5' ";
+  echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='5' ";
   if (Settings::get("acces_fiche_reservation") == '5')
     echo "checked";
   echo " />&nbsp";
   echo get_vocab("visu_fiche_description5")."<br/>";
 }
-echo "<input type='radio' name='acces_fiche_reservation' value='6' ";
+echo "<input type='radio' class='form-check-input' name='acces_fiche_reservation' value='6' ";
 if (Settings::get("acces_fiche_reservation") == '6')
     echo "checked";
 echo " />&nbsp";
@@ -223,24 +223,24 @@ echo "</div>\n";
 # acces_config = 6 : Il faut obligatoirement se connecter et être administrateur général
 echo "<hr /><h3>".get_vocab("acces_config_msg")."</h3>\n";
 echo "<div>\n";
-echo "<input type='radio' name='acces_config' value='3' ";
+echo "<input type='radio' class='form-check-input' name='acces_config' value='3' ";
 if (Settings::get("acces_config") == '3')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description3")."<br/>";
-echo "<input type='radio' name='acces_config' value='4' ";
+echo "<input type='radio' class='form-check-input' name='acces_config' value='4' ";
 if (Settings::get("acces_config") == '4')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("visu_fiche_description4")."<br/>";
 if (Settings::get("module_multisite") == "Oui") {
-  echo "<input type='radio' name='acces_config' value='5' ";
+  echo "<input type='radio' class='form-check-input' name='acces_config' value='5' ";
   if (Settings::get("acces_config") == '5')
     echo "checked";
   echo " />&nbsp";
   echo get_vocab("visu_fiche_description5")."<br/>";
 }
-echo "<input type='radio' name='acces_config' value='6' ";
+echo "<input type='radio' class='form-check-input' name='acces_config' value='6' ";
 if (Settings::get("acces_config") == '6')
     echo "checked";
 echo " />&nbsp";
@@ -253,22 +253,22 @@ echo "</div>\n";
 # allow_search_level  = 5 : Il faut obligatoirement se connecter et être administrateur général pour accéder à l'outil de recherche.
 echo "<hr /><h3>".get_vocab("allow_search_level_msg")."</h3>\n";
 echo "<div>\n";
-echo "<input type='radio' name='allow_search_level' value='0' ";
+echo "<input type='radio' class='form-check-input' name='allow_search_level' value='0' ";
 if (Settings::get("allow_search_level") == '0')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("allow_search_level0")."<br/>";
-echo "<input type='radio' name='allow_search_level' value='1' ";
+echo "<input type='radio' class='form-check-input' name='allow_search_level' value='1' ";
 if (Settings::get("allow_search_level") == '1')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("allow_search_level1")."<br/>";
-echo "<input type='radio' name='allow_search_level' value='2' ";
+echo "<input type='radio' class='form-check-input' name='allow_search_level' value='2' ";
 if (Settings::get("allow_search_level") == '2')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("allow_search_level2")."<br/>";
-echo "<input type='radio' name='allow_search_level' value='6' ";
+echo "<input type='radio' class='form-check-input' name='allow_search_level' value='6' ";
 if (Settings::get("allow_search_level") == '6')
     echo "checked";
 echo " />&nbsp";
@@ -281,17 +281,17 @@ echo "</div>\n";
 # allow_user_delete_after_begin = 2 : un utilisateur peut modifier dans certaines conditions une réservation en cours (et dont il est bénéficiaire) et créer une réservation sur un créneau "entamé" (mais pas supprimer ni créer) .
 echo "<hr /><h3>".get_vocab("allow_user_delete_after_beginning_msg")."</h3>\n";
 echo "<div>\n";
-echo "<input type='radio' name='allow_user_delete_after_begin' value='0' ";
+echo "<input type='radio' class='form-check-input' name='allow_user_delete_after_begin' value='0' ";
 if (Settings::get("allow_user_delete_after_begin") == '0')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("allow_user_delete_after_beginning0")."<br/>";
-echo "<input type='radio' name='allow_user_delete_after_begin' value='1' ";
+echo "<input type='radio' class='form-check-input' name='allow_user_delete_after_begin' value='1' ";
 if (Settings::get("allow_user_delete_after_begin") == '1')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("allow_user_delete_after_beginning1")."<br/>";
-echo "<input type='radio' name='allow_user_delete_after_begin' value='2' ";
+echo "<input type='radio' class='form-check-input' name='allow_user_delete_after_begin' value='2' ";
 if (Settings::get("allow_user_delete_after_begin") == '2')
     echo "checked";
 echo " />&nbsp";
@@ -302,12 +302,12 @@ echo "</div>\n";
 # allow_gestionnaire_modify_delete=1 : un gestionnaire d'une ressource peut supprimer ou modifier n'importe quelle réservation effectuées sur la ressource
 echo "<hr />\n";
 echo "<div>\n";
-echo "<input type='radio' name='allow_gestionnaire_modify_del' value='0' ";
+echo "<input type='radio' class='form-check-input' name='allow_gestionnaire_modify_del' value='0' ";
 if (Settings::get("allow_gestionnaire_modify_del") == '0')
     echo "checked";
 echo " />&nbsp";
 echo get_vocab("allow_gestionnaire_modify_del0")."<br/>";
-echo "<input type='radio' name='allow_gestionnaire_modify_del' value='1' ";
+echo "<input type='radio' class='form-check-input' name='allow_gestionnaire_modify_del' value='1' ";
 if (Settings::get("allow_gestionnaire_modify_del") == '1')
     echo "checked";
 echo " />&nbsp";

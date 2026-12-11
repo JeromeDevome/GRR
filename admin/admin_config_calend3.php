@@ -3,7 +3,7 @@
  * admin_config_calend3.php
  * interface permettant la configuration des jours-cycles (étape 3)
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:07$
+ * Dernière modification : $Date: 2026-12-11 11:09$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -131,7 +131,8 @@ else{
 $back = (isset($_SERVER['HTTP_REFERER']))? htmlspecialchars_decode($_SERVER['HTTP_REFERER'], ENT_QUOTES) : "./admin_accueil.php" ;
 check_access(6, $back);
 // code HTML
-start_page_w_header("", "", "", $type = "with_session");
+start_page_w_header("", "", "", $type = "with_session",1);
+echo "<div class='row'>";
 affiche_pop_up($msg,"admin");
 // Affichage de la colonne de gauche
 if (!isset($_GET['pview']))
@@ -237,7 +238,8 @@ if (!isset($_GET['pview']))
 	{
 		echo "\n<div class=\"center\"><a href=\"admin_calend_jour_cycle.php?page_calend=3&amp;pview=1\" title=\"Format Imprimable\"><span class='fa  fa-print'></span></a></div>\n";
 	}
-echo "</div>";	// fin de l'affichage de la colonne de droite    
+echo "</div>";	// fin de l'affichage de la colonne de droite
+echo "</div>";
 ?>
 	<script type="text/javascript" >
 		function check (select)

@@ -68,7 +68,8 @@ if (isset($_POST['record']) && ($_POST['record'] == 'yes'))
 }
 // code HTML
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 echo "<div class='col-md-9 col-sm-8 col-xs-12'>";
@@ -141,6 +142,7 @@ echo "<div id=\"fixe\"><input type=\"submit\" onclick=\"return confirmlink(this,
 echo "<input type=\"hidden\" name=\"record\" value=\"yes\" /></div>\n";
 echo "</form>";
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 // et de la page
 end_page();
