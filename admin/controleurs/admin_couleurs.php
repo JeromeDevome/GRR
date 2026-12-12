@@ -3,7 +3,7 @@
  * admin_couleurs.php
  * Interface permettant à l'administrateur la personnalisation de certaines couleurs
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2021-02-28 20:05$
+ * Dernière modification : $Date: 2026-12-2128 14:55$
  * @author    JeromeB & Yan Naessens
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -16,45 +16,21 @@
  * (at your option) any later version.
  */
 // Page réservée aux administrateurs généraux (contrôle propre à la page : la porte d'admin.php laisse passer les gestionnaires d'utilisateurs)
-SecuAccess::CheckAccess(6, $back);
+
 $grr_script_name = "admin_couleurs.php";
+SecuAccess::CheckAccess(6, $back);
 
-$back = 'admin_accueil.php';
-$ok = (isset($_GET['ok']))? $_GET['ok']: NULL;
+// les variables attendues et leur type
+$form_vars = array(
+	'p_theme' => array('alphanumeric', ''), // defaut : réinitialisation des couleurs, csspersodefaut : réinitialisation du CSS perso
+	'p_record' => array('int', 0), // 1 : enregistrement des couleurs
+	'p_cssperso' => array('int', 0), // 1 : enregistrement du CSS perso
+	'p_css_perso' => array('', ''), // contenu CSS brut (pas de htmlspecialchars qui casserait le CSS), contrôlé plus bas
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-
-get_vocab_admin('admin_couleurs');
-get_vocab_admin('admin_couleurs_explications');
-
-get_vocab_admin('page_header');
-get_vocab_admin('menuG');
-get_vocab_admin('link');
-get_vocab_admin('cal_titre');
-get_vocab_admin('cal_jours');
-get_vocab_admin('cal_sem');
-get_vocab_admin('cal_semhovercolor');
-get_vocab_admin('cal_week');
-get_vocab_admin('cal_cell');
-get_vocab_admin('cal_cellhover');
-get_vocab_admin('cal_current_day_');
-get_vocab_admin('pl2_titre');
-get_vocab_admin('pl2_entete');
-get_vocab_admin('pl2_cell');
-get_vocab_admin('icons_color');
-get_vocab_admin('btn_primary_');
-get_vocab_admin('active_btn_primary_');
-get_vocab_admin('focus_btn_primary_');
-
-get_vocab_admin('text');
-get_vocab_admin('bgcolor');
-get_vocab_admin('hover_text');
-get_vocab_admin('bordcolor');
-
-get_vocab_admin('cancel');
-get_vocab_admin('default');
-get_vocab_admin('save');
-
-get_vocab_admin('message_records');
 
 /* initialisations */
 // Liste des couleurs paramétrées
@@ -140,7 +116,7 @@ $default_color_tab=array('header_bgcolor' => '#FFF'
 );
 
 $msg = '';
-if(isset($_GET['theme']) && $_GET['theme'] == 'defaut') // Reset CSS Prédéfini
+if($p_theme == 'defaut') // Reset CSS Prédéfini
 {
 	foreach($champs_couleur as $code_js => $code_css)
 	{
@@ -150,7 +126,7 @@ if(isset($_GET['theme']) && $_GET['theme'] == 'defaut') // Reset CSS Prédéfini
 		unlink("../personnalisation/".$gcDossierCss."/perso.css");
     Settings::set("sp_time", time());
 }
-elseif ((isset($_POST['record'])) && (!isset($ok))) // Enregistrement des données si enregistrement
+elseif ($p_record == 1) // Enregistrement des données si enregistrement
 {
     try {
         $fich=fopen("../personnalisation/".$gcDossierCss."/perso.css","w+"); // première écriture
@@ -160,7 +136,7 @@ elseif ((isset($_POST['record'])) && (!isset($ok))) // Enregistrement des donné
         fwrite($fich,":root{");
         foreach($champs_couleur as $code_js => $code_css)
 		{
-            $couleur = SecuChaine::ValideCouleur($_POST[$code_js]);
+            $couleur = SecuChaine::GetFormVarSecure('p_'.$code_js, 'color', '');
 			Settings::set("sp_".$code_js, $couleur);
             fwrite($fich," 
     ".$code_css.": ".$couleur.";");
@@ -173,7 +149,6 @@ elseif ((isset($_POST['record'])) && (!isset($ok))) // Enregistrement des donné
     }
     catch (Exception $e) {
         echo 'Exception reçue : ',  $e->getMessage(), "\n";
-        $ok = 'no';
         die();
     }
 
@@ -184,17 +159,17 @@ elseif ((isset($_POST['record'])) && (!isset($ok))) // Enregistrement des donné
        // $msg = get_vocab('message_records');
     }
 }
-elseif(isset($_GET['theme']) && $_GET['theme'] == 'csspersodefaut') // Reset CSS Perso
+elseif($p_theme == 'csspersodefaut') // Reset CSS Perso
 {
 	if(file_exists("../personnalisation/".$gcDossierCss."/perso-css.css"))
 		unlink("../personnalisation/".$gcDossierCss."/perso-css.css");
     Settings::set("sp_time", time());
 }
-elseif ((isset($_POST['cssperso'])) && (!isset($ok))) // Enregistrement des données si enregistrement
+elseif ($p_cssperso == 1) // Enregistrement des données si enregistrement
 {
     try {
         // Sécurisation : valider que c'est du CSS uniquement
-        $css_content = $_POST['css_perso'];
+        $css_content = (string)$p_css_perso;
         
         // Vérifier la présence de codes dangereux
         $dangerous_patterns = array(
@@ -235,7 +210,6 @@ elseif ((isset($_POST['cssperso'])) && (!isset($ok))) // Enregistrement des donn
     }
     catch (Exception $e) {
         echo 'Exception reçue : ',  $e->getMessage(), "\n";
-        $ok = 'no';
         die();
     }
 
