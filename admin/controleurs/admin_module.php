@@ -3,7 +3,7 @@
  * admin_module.php
  * Interface permettant à l'administrateur la configuration des des modules (Jours Cycles, multisite, modules externes)
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-01-27 10:55$
+ * Dernière modification : $Date: 2026-12-12 14:30$
  * @author    Laurent Delineau & JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -18,20 +18,23 @@
 // Page réservée aux administrateurs généraux (contrôle propre à la page : la porte d'admin.php laisse passer les gestionnaires d'utilisateurs)
 SecuAccess::CheckAccess(6, $back);
 
-get_vocab_admin("admin_config1");
-get_vocab_admin("admin_config2");
-get_vocab_admin("admin_config3");
-get_vocab_admin("admin_config4");
-get_vocab_admin("admin_config5");
-get_vocab_admin("admin_config6");
-get_vocab_admin("admin_config7");
+// les variables attendues et leur type
+$form_vars = array(
+	'p_activation' => array('alphanumeric', ''), // dossier du module externe à installer / activer / désactiver
+	'p_ok' => array('int', 0), // 1 : soumission du formulaire d'import de module
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+
+
 $d['msgToast'] = "";
 
 if (!Settings::load())
 	die("Erreur chargement settings");
 
 // Met à jour dans la BD le Jours/Cycles
-if (isset($_GET['jours_cycles']))
+if (isset($jours_cycles))
 {
 	if (Settings::get("jours_cycles_actif") == 1)
 		$activeModuleInt = 0;
@@ -48,11 +51,11 @@ if (isset($_GET['jours_cycles']))
 // Modules Externes
 
 // Installation, Activation, Désactivation
-if (isset($_GET['activation'])) {
+if ($p_activation != '') {
 
-	// Liste blanche : nom de dossier simple, existant dans personnalisation/modules (ni SQL, ni ../ possibles)
-	$iter = is_string($_GET['activation']) ? $_GET['activation'] : '';
-	if (!preg_match('/^[A-Za-z0-9_-]+$/', $iter) || !is_dir('../personnalisation/modules/'.$iter))
+	// Liste blanche : nom de dossier simple (filtré par GetFormVarSecure), existant dans personnalisation/modules (ni SQL, ni ../ possibles)
+	$iter = $p_activation;
+	if (!is_dir('../personnalisation/modules/'.$iter))
 	{
 		$iter = '';
 		$d['enregistrement'] = 3;
@@ -92,7 +95,7 @@ if (isset($_GET['activation'])) {
 }
 
 // Import de module
-if (isset($_POST['ok']) && $upload_Module == 1) {
+if ($p_ok == 1 && $upload_Module == 1) {
     // Enregistrement du logo
     //$_FILES['doc_file'] = isset($_FILES['doc_file']) ? $_FILES['doc_file'] : null;
     /* Test premier, juste pour bloquer les double extensions */
@@ -158,24 +161,6 @@ if (isset($_POST['ok']) && $upload_Module == 1) {
 }
 
 
-
-get_vocab_admin("Module_Int_Gestion");
-get_vocab_admin("Module_Ext_Gestion");
-get_vocab_admin("Module_Ext_Import");
-
-get_vocab_admin("name");
-get_vocab_admin("sum_by_descrip");
-get_vocab_admin("action");
-
-get_vocab_admin("Activer_module_jours_cycles");
-get_vocab_admin("explication_debut_Jours_Cycles");
-get_vocab_admin("explain_multisite");
-get_vocab_admin("Activer_module_multisite");
-
-get_vocab_admin("Module_Ext_Import_Description");
-get_vocab_admin("version");
-
-
 // Jour de Cycle
 if (Settings::get("jours_cycles_actif") == 1)
 	$d['dActiveJourCycle'] = 1;
@@ -220,7 +205,7 @@ foreach ($iter as $fileinfo) {
 						$res = grr_sql_query($sql);
 						if ($res)
 						{
-							$lienActivation = "admin_config.php?page_config=6&activation=".$dossier;
+							$lienActivation = $dossier;
 							$nb = grr_sql_count($res);
 							if($nb > 0){
 								$row = grr_sql_row($res, 0);
@@ -250,7 +235,7 @@ foreach ($iter as $fileinfo) {
 unset($iter);
 
 // Formulaire import module
-$trad['dUpload_Module'] = $upload_Module;
+$d['upload_Module'] = $upload_Module;
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'modulesext' => $modulesext));
 

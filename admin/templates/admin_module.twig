@@ -37,11 +37,11 @@
 										<td>{{ module.copyright|raw }}</td>
 										<td>
 											{% if module.activation == 1 %}<!-- Lien d'installation -->
-												<a href="?p=admin_module&amp;activation={{ module.lienActivation }}">Installer</a>
+												<a href="?p=admin_module&amp;p_activation={{ module.lienActivation }}">Installer</a>
 											{% elseif module.activation == 2 or module.activation == 3 %} <!-- Activation / désactivation -->
 											<div class="form-group">
 												<div class="custom-control custom-switch">
-												  <input type="checkbox" class="custom-control-input" id="{{ module.dossier }}" onclick='window.location.assign("?p=admin_module&amp;activation={{ module.lienActivation }}")' {% if module.activation == 3 %} checked {% endif %} > 
+												  <input type="checkbox" class="custom-control-input" id="{{ module.dossier }}" onclick='window.location.assign("?p=admin_module&amp;p_activation={{ module.lienActivation }}")' {% if module.activation == 3 %} checked {% endif %} > 
 												  <label class="custom-control-label" for="{{ module.dossier }}"></label>
 												</div>
 											  </div>
@@ -57,7 +57,7 @@
 						</div>
 
 						<!-- Modules Externe Import -->
-						{% if trad.dUpload_Module == 1 %}
+						{% if d.upload_Module == 1 %}
 							<div class="card card-success">
 								<div class="card-header">
 									<h3 class="card-title">{{trad.Module_Ext_Import}}</h3>
@@ -67,7 +67,7 @@
 										{{ trad.Module_Ext_Import_Description }}
 										<input type="hidden" name="p" value="admin_module" />
 										<input type="file" name="doc_file" />
-										<input class="btn btn-primary" type="submit" name="ok" value="Import" />
+										<button class="btn btn-primary" type="submit" name="p_ok" value="1">Import</button>
 									</form>
 								</div>
 							</div>
