@@ -46,7 +46,7 @@ foreach($form_vars as $var => $params)
 
 			foreach ($selectedUsers as $selectedUser)
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login = '".$selectedUser."' AND id_area = '$p_id_area)";
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login = '".$selectedUser."' AND id_area = '$p_id_area')";
 				$res = grr_sql_query($sql);
 				$test = grr_sql_count($res);
 				if ($test == 0)

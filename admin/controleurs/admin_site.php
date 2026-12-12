@@ -17,11 +17,8 @@
 $grr_script_name = 'admin_site.php';
 
 // Accès à la page
-if (SecuAccess::UserLevel(getUserName(), -1, 'site') < 4)
-{
-	showAccessDenied($back);
-	exit();
-}
+// Gestion des sites réservée aux administrateurs généraux (comme le menu) : un administrateur de site ne doit pas créer/modifier/supprimer les autres sites
+SecuAccess::CheckAccess(6, $back);
 
 include_once('modeles/site.class.php');
 

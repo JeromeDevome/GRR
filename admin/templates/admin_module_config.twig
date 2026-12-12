@@ -1,0 +1,30 @@
+{% extends 'layout.twig' %}
+
+{% block css %}
+	<link rel="stylesheet" href="../jslib/toastr/toastr.min.css">
+{% endblock %}
+
+{% block content %}
+	<div class="row">
+		<div class="col col-xs-12">
+			<div class="card">
+				<div class="card-body">
+					{{ d.moduleContenu|raw }}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block javascript %}
+	<script src="../jslib/toastr/toastr.min.js"></script>
+	<script>
+		$(function () {
+			{% if d.enregistrement == 1 %}
+				toastr.success({{ d.moduleMessage|json_encode|raw }})
+			{% elseif d.enregistrement == 3 %}
+				toastr.error({{ d.moduleMessage|json_encode|raw }})
+			{% endif %}
+		});
+	</script>
+{% endblock %}

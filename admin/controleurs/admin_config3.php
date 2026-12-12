@@ -15,6 +15,8 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
+// Page réservée aux administrateurs généraux (contrôle propre à la page : la porte d'admin.php laisse passer les gestionnaires d'utilisateurs)
+SecuAccess::CheckAccess(6, $back);
 
 
 $msg = "";

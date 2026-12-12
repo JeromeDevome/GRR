@@ -160,6 +160,8 @@ final class ReservationExchangeController
                                         $_SESSION['session_message_error'] = send_mail($data1[0],2,$dformat,array(),$data1[5], array());
                                         $_SESSION['session_message_error'] = send_mail($data2[0],2,$dformat,array(),$data2[5], array());
                                     }
+                                    hook_reservation($data1[0], 2);
+                                    hook_reservation($data2[0], 2);
                                 }
                             }
                         }

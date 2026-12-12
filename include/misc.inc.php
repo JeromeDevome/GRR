@@ -152,6 +152,7 @@ $config_variables = array(
 	"gWarningVersionTest",
 	"upload_Module",
 	"nbMaxJoursLogConnexion",
+	"nbMaxJoursLogEmail",
 	"sso_super_admin",
 	"sso_restrictions",
 	"ldap_restrictions",

@@ -51,6 +51,8 @@ $form_vars = array(
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+// Identifiants de groupes : entiers strictement positifs uniquement (le type array ne filtre pas les éléments)
+$p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), function($g) { return $g > 0; }));
 
 
 

@@ -48,9 +48,22 @@ if (isset($_SERVER['HTTP_REFERER']))
 	$back = htmlspecialchars($_SERVER['HTTP_REFERER']);
 
 $acces_config_ress_level = (Settings::get('acces_config'))? Settings::get('acces_config') : 3;
-if (	(SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) && 
-		(SecuAccess::UserLevel(getUserName(), -1, 'user') !=  1) && 
-		( $page <> 'admin_edit_room' ) || (SecuAccess::UserLevel(getUserName(), $room) < $acces_config_ress_level) && ($room != -1)
+if (	( (SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) &&
+		  (SecuAccess::UserLevel(getUserName(), -1, 'user') !=  1) &&
+		  ( $page <> 'admin_edit_room' ) )
+		|| ( (SecuAccess::UserLevel(getUserName(), $room) < $acces_config_ress_level) && ($room != -1) )
+	)
+{
+	showAccessDenied($back);
+	exit();
+}
+// Un gestionnaire d'utilisateurs sans autre droit d'administration n'accède qu'aux pages de gestion des utilisateurs et des groupes
+// (défense en profondeur : chaque contrôleur vérifie aussi son propre niveau)
+$pagesGestionnaireUtilisateurs = array('admin_accueil', 'admin_user', 'admin_user_modify', 'admin_user_demandes', 'admin_groupe', 'admin_groupe_edit', 'admin_import_users_csv', 'admin_import_users_elycee', 'admin_purge_accounts');
+if (	(SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) &&
+		(SecuAccess::UserLevel(getUserName(), -1, 'user') == 1) &&
+		( $page <> 'admin_edit_room' ) &&
+		!in_array($page, $pagesGestionnaireUtilisateurs, true)
 	)
 {
 	showAccessDenied($back);

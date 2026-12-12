@@ -635,6 +635,21 @@ final class ReservationEditSubmitController
                         $d['err_type'] = 'booking_room_out';
                         throw new Exception('erreur');
                     }
+                    // Ressource restreinte (« qui peut réserver ») : mêmes règles que le planning
+                    // (sans ce contrôle, choisir la ressource dans le formulaire contournait la restriction)
+                    $who_can_book_room = intval(grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id = '".intval($room_id)."'"));
+                    if (($who_can_book_room != 1) && (SecuAccess::UserLevel($user, $room_id) < 3) && !SecuAccess::UserBookingResourceRestrict($user, $room_id))
+                    {
+                        $d['err_type'] = 'booking_room_out';
+                        throw new Exception('erreur');
+                    }
+                    // Domaine à accès restreint : contrôle pour chaque ressource, pas seulement pour la première
+                    if (SecuAccess::UserArea($user, mrbsGetRoomArea($room_id)) == 0)
+                    {
+                        $d['err_type'] = "accessdenied";
+                        $d['err_msg'] = $this->translator->trans("norights");
+                        throw new Exception('erreur');
+                    }
                 }
                 if (isset($id) && ($id != 0)){
                     if (!SecuAccess::IsAllowedToModifyResa($user, $id)){
@@ -801,6 +816,9 @@ final class ReservationEditSubmitController
             						$message_error = send_mail($id_first_resa, 1, $dformat);
             				}*/
             			}
+            			// Modules (ex. notifications Teams), indépendamment des mails automatiques
+            			if (isset($id_first_resa) && ($id_first_resa != 0))
+            				hook_reservation($id_first_resa, (isset($id) && ($id != 0)) ? 2 : ($send_mail_moderate ? 5 : 1));
                         mrbsDelEntry(getUserName(), $id, 1, 1);
             		}
             		else // Réservation unique
@@ -816,6 +834,7 @@ final class ReservationEditSubmitController
             			{
             				$id = grr_sql_insert_id();
             				insertLogResa($id, 1, 'Création via calendrier');
+            				hook_reservation($id, $send_mail_moderate ? 5 : 1);
             				if (Settings::get("automatic_mail") == 1 && $envoy_notif == 1)
             				{
             					if ($send_mail_moderate)
@@ -827,6 +846,7 @@ final class ReservationEditSubmitController
             			else // Modification réservation unique
             			{
             				insertLogResa($id, 2, $differenceAvAp);
+            				hook_reservation($id, $send_mail_moderate ? 5 : 2);
             				if (Settings::get("automatic_mail") == 1 && $envoy_notif == 1)
             				{
             					if ($send_mail_moderate)

@@ -73,6 +73,14 @@ verify_retard_reservation();
 // Mail hebdomadaire
 mail_hebdo();
 
+// Tâches automatiques des modules (appelées à chaque passage : chaque module gère sa propre fréquence)
+try {
+	include_once "include/hook.class.php";
+	Hook::Appel("hookTachesAuto");
+} catch (Throwable $e) {
+	error_log("GRR hookTachesAuto : ".$e->getMessage());
+}
+
 if($debug_flag == 1 || $appelDirect == true)
 	echo "Le script a ete execute.";
 ?>

@@ -59,7 +59,7 @@ $retry = false;
 		{
 			if ($p_idgroupe == 0) // Création
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".$p_nom."'";
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".SecuChaine::ProtectDataSql($p_nom)."'";
 				$res = grr_sql_query($sql);
 				$nombreligne = grr_sql_count ($res);
 				if ($nombreligne != 0)
@@ -85,7 +85,7 @@ $retry = false;
 			}
 			else // Modification
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".$p_nom."' AND idgroupes <> '".$p_idgroupe."'";
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".SecuChaine::ProtectDataSql($p_nom)."' AND idgroupes <> '".$p_idgroupe."'";
 				$res = grr_sql_query($sql);
 				$nombreligne = grr_sql_count ($res);
 				if ($nombreligne != 0)

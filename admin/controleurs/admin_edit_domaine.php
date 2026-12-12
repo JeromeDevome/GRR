@@ -61,10 +61,11 @@ while ($i < $p_number_periodes)
 	$i++;	
 }
 
-// modification d'une resource : administrateur de domaine ou plus
+// modification d'un domaine : administrateur de domaine ou plus ; création : administrateur de site ou plus
 if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 {
-  if ($p_id_area > 0)
+	// un domaine existant n'est concerné que si $p_id_area > 0
+	if ($p_id_area > 0)
 	{
 		// On verifie que le domaine $area existe
 		$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_area WHERE id='".$p_id_area."'");
@@ -80,9 +81,10 @@ if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 			exit();
 		}
 	}
-  	elseif ($p_id_site > 0){
-        $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_site WHERE id='".$p_id_site."'");
-        if ($test == -1){
+	else
+	{
+		// Création d'un domaine : $p_id_site = -1 si aucun site n'est encore choisi (administrateur d'un site quelconque)
+        if ($p_id_site != -1 && grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_site WHERE id='".$p_id_site."'") == -1){
             showAccessDenied($back);
             exit();
         }

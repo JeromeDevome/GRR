@@ -258,7 +258,7 @@ final class ReservationViewController
                 $new_users = array_diff($reg_participant, $reg_users); // à inscrire, ne sont pas inscrits
                 foreach ($new_users as $user)
                 {
-                    $sql = "INSERT INTO ".TABLE_PREFIX."_participants (idresa, cree_par, beneficiaire) values ('$id','$userName','$user')";
+                    $sql = "INSERT INTO ".TABLE_PREFIX."_participants (idresa, cree_par, beneficiaire, beneficiaire_ext) values ('$id','$userName','$user','')";
                     if (grr_sql_command($sql) < 0)
                         fatal_error(1, "<p>" . grr_sql_error());
                     else
@@ -346,6 +346,8 @@ final class ReservationViewController
         			if (grr_sql_command($upd) < 0)
         				fatal_error(0, grr_sql_error());
         		}
+        		if (isset($_GET["envoyer_mail"]))
+        			hook_reservation($id, 7); // relance de retard : modules (ex. Teams), même sans mails automatiques
         		if ((isset($_GET["envoyer_mail"])) && (Settings::get("automatic_mail") == 1))
         		{
         			$_SESSION['session_message_error'] = send_mail($id, 7, $dformat);

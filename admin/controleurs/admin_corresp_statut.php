@@ -44,15 +44,20 @@ get_vocab_admin('confirm_del');
 get_vocab_admin('cancel');
 
 $identifiantsLDAP = array();
+// Statuts GRR autorisés (liste blanche)
+$statutsAutorises = array('visiteur', 'utilisateur', 'gestionnaire_utilisateur', 'administrateur');
 //
 // Ajout d'une correspondance fonction/statut
 //
 $msg = "";
 if ( isset($_GET['action_add']) && ($_GET['action_add'] == 'yes'))
 {
-	if (($_POST['codefonc'] != "") && ($_POST['libfonc'] != "") && ($_POST['statutgrr'] != ""))
+	$codefonc = isset($_POST['codefonc']) ? trim($_POST['codefonc']) : '';
+	$libfonc = isset($_POST['libfonc']) ? trim($_POST['libfonc']) : '';
+	$statutgrr = isset($_POST['statutgrr']) ? $_POST['statutgrr'] : '';
+	if (($codefonc != "") && ($libfonc != "") && in_array($statutgrr, $statutsAutorises, true))
 	{
-		$sql = "INSERT INTO ".TABLE_PREFIX."_correspondance_statut (code_fonction, libelle_fonction, statut_grr) VALUES ('".strtoupper(SecuChaine::ProtectDataSql($_POST['codefonc']))."', '".ucfirst(SecuChaine::ProtectDataSql($_POST['libfonc']))."','".$_POST['statutgrr']."')";
+		$sql = "INSERT INTO ".TABLE_PREFIX."_correspondance_statut (code_fonction, libelle_fonction, statut_grr) VALUES ('".SecuChaine::ProtectDataSql(strtoupper($codefonc))."', '".SecuChaine::ProtectDataSql(ucfirst($libfonc))."','".$statutgrr."')";
 		if (grr_sql_command($sql) < 0)
 			fatal_error(0, "<p>" . grr_sql_error());
 		else
@@ -64,14 +69,16 @@ if ( isset($_GET['action_add']) && ($_GET['action_add'] == 'yes'))
 //
 // Modification d'une correspondance fonction/statut
 //
-if (isset($_GET['action_mod']) && ($_GET['action_mod'] = 'yes'))
+if (isset($_GET['action_mod']) && ($_GET['action_mod'] == 'yes'))
 {
 	if (isset($_POST['idselect']))
 	{
-		$select = "statut".$_POST['idselect'];
-		if (($_POST['idfonc'] != "") && ($_POST[$select] != ""))
+		$select = "statut".intval($_POST['idselect']);
+		$idfonc = isset($_POST['idfonc']) ? intval($_POST['idfonc']) : 0;
+		$statutgrr = isset($_POST[$select]) ? $_POST[$select] : '';
+		if (($idfonc > 0) && in_array($statutgrr, $statutsAutorises, true))
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_correspondance_statut SET statut_grr = '".$_POST[$select]."' WHERE id='".$_POST['idfonc']."'";
+			$sql = "UPDATE ".TABLE_PREFIX."_correspondance_statut SET statut_grr = '".$statutgrr."' WHERE id='".$idfonc."'";
 			if (grr_sql_command($sql) < 0)
 				fatal_error(0, "<p>" . grr_sql_error());
 			else
@@ -84,13 +91,17 @@ if (isset($_GET['action_mod']) && ($_GET['action_mod'] = 'yes'))
 //
 // Suppression d'une correspondance fonction/statut
 //
-if ((isset($_GET['action_del']) && isset($_GET['js_confirmed'])) && ($_GET['js_confirmed'] == 1) && ($_GET['action_del'] = 'yes'))
+if ((isset($_GET['action_del']) && isset($_GET['js_confirmed'])) && ($_GET['js_confirmed'] == 1) && ($_GET['action_del'] == 'yes'))
 {
-	$sql = "DELETE FROM ".TABLE_PREFIX."_correspondance_statut WHERE id='".$_GET['id']."'";
-	if (grr_sql_command($sql) < 0)
-		fatal_error(0, "<p>" . grr_sql_error());
-	else
-		$msg = get_vocab("message_records");
+	$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+	if ($id > 0)
+	{
+		$sql = "DELETE FROM ".TABLE_PREFIX."_correspondance_statut WHERE id='".$id."'";
+		if (grr_sql_command($sql) < 0)
+			fatal_error(0, "<p>" . grr_sql_error());
+		else
+			$msg = get_vocab("message_records");
+	}
 }
 
 

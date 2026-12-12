@@ -118,13 +118,28 @@ class Import {
                     }
                     else
                     {
-                        $tab = explode(".", $doc_file['name']);
-                        $ext = strtolower($tab[1]);
-                        if (@file_exists($dest."img_".$nom.".".$extSafe))
-                            @unlink($dest."img_".$nom.".".$extSafe);
-                        rename($dest.$doc_file['name'],$dest."img_".$nom.".".$extSafe);
-                        @chmod($dest."img_".$nom.".".$extSafe, 0666);
-                        $picture_room = "img_".$nom.".".$extSafe;
+                        $sourcePath = $dest.$doc_file['name'];
+                        $targetPath = $dest."img_".$nom.".".$extSafe;
+                        $fileReady = true;
+
+                        // The uploaded file may already have the final filename.
+                        if (realpath($sourcePath) !== realpath($targetPath))
+                        {
+                            if (file_exists($targetPath) && !@unlink($targetPath))
+                                $fileReady = false;
+                            if ($fileReady && !@rename($sourcePath, $targetPath))
+                                $fileReady = false;
+                        }
+
+                        if ($fileReady)
+                        {
+                            @chmod($targetPath, 0666);
+                            $picture_room = "img_".$nom.".".$extSafe;
+                        }
+                        else
+                        {
+                            $msg .= "L'image n'a pas pu être enregistrée : impossible de finaliser le transfert.\\n";
+                        }
                     }
                 }
             }

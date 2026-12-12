@@ -59,6 +59,7 @@ final class BookingDeletionController
         if (Settings::get('automatic_mail') == 1) {
             $_SESSION['session_message_error'] = send_mail($entryId, 3, $bootstrap['context']['dformat'] ?? '');
         }
+        hook_reservation($entryId, 3); // avant la suppression : le module lit encore la réservation
         $roomId = (int) grr_sql_query1(
             'SELECT room_id FROM '.TABLE_PREFIX.'_entry WHERE id='.$entryId
         );

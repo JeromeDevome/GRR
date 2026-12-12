@@ -630,8 +630,15 @@ function nb_connecte() {
 function resaToModerate($user)
 {
     $resas = array();
+    $userLevel = max(
+        SecuAccess::UserLevel($user, -1),
+        SecuAccess::UserLevel($user, -1, 'area')
+    );
 
-    if (SecuAccess::UserLevel($user,-1) > 5) // admin général
+    if ($userLevel < 3)
+        return $resas;
+
+    if ($userLevel > 5) // admin général
     {
         if (Settings::get("module_multisite") == 1)
         {
@@ -679,7 +686,7 @@ function resaToModerate($user)
             AND (
                 e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
-                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_user_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
                 r.area_id IN (
                     SELECT jsa2.id_area
@@ -700,7 +707,7 @@ function resaToModerate($user)
             AND (
                 e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
-                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_user_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
                 OR
                 r.area_id IN (
                     SELECT jsa.id_area
@@ -1932,6 +1939,11 @@ function show_colour_keyTwig($area_id)
 
 function synchro_groupe($idGroupe, $action)
 {
+	// idgroupes = 0 désigne les droits attribués individuellement : ne jamais les synchroniser (ils seraient supprimés)
+	$idGroupe = intval($idGroupe);
+	if ($idGroupe <= 0)
+		return;
+
 	if($action == 0 || $action == 1)
 	{
 		// Sites restreints
@@ -1949,7 +1961,7 @@ function synchro_groupe($idGroupe, $action)
 				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_site jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_site = $row2[0] AND jg.idgroupes = $idGroupe";
 				$res3 = grr_sql_query($sql3);
 
-				for ($i = 0; ($row3 = grr_sql_row($res3, $i)); $i++)
+				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_site (login, id_site, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
 					if (grr_sql_command($sql) < 0)
@@ -1973,7 +1985,7 @@ function synchro_groupe($idGroupe, $action)
 				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_area jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_area = $row2[0] AND jg.idgroupes = $idGroupe";
 				$res3 = grr_sql_query($sql3);
 
-				for ($i = 0; ($row3 = grr_sql_row($res3, $i)); $i++)
+				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_area (login, id_area, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
 					if (grr_sql_command($sql) < 0)
@@ -1997,7 +2009,7 @@ function synchro_groupe($idGroupe, $action)
 				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_room jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_room = $row2[0] AND jg.idgroupes = $idGroupe";
 				$res3 = grr_sql_query($sql3);
 
-				for ($i = 0; ($row3 = grr_sql_row($res3, $i)); $i++)
+				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_userbook_room (login, id_room, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
 					if (grr_sql_command($sql) < 0)
@@ -2713,6 +2725,45 @@ function make_room_item_html($link, $current_area, $current_room, $year, $month,
     }
 }
 // end make_room_item_html
+
+/**
+ * Point d'accroche "hookReservation" pour les modules : appelé à chaque événement de réservation,
+ * que les mails automatiques soient activés ou non.
+ * Le module lit le contexte dans la variable globale $hookReservation = array('id', 'action', 'repeat_id').
+ * @param integer $id_entry : identifiant de la réservation (doit encore exister en base : appeler AVANT une suppression)
+ * @param integer $action : mêmes codes que send_mail() (1 création ... 7 retard)
+ */
+function hook_reservation($id_entry, $action)
+{
+	global $hookReservation;
+	static $dejaNotifie = array();
+
+	$id_entry = intval($id_entry);
+	$action = intval($action);
+	if ($id_entry <= 0 || $action < 1 || $action > 7)
+		return;
+	if (!class_exists('Hook'))
+	{
+		if (!is_file(__DIR__.'/hook.class.php'))
+			return;
+		include_once __DIR__.'/hook.class.php';
+	}
+	// Une seule notification par série et par action au cours d'une même requête
+	$repeat_id = intval(grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = '".$id_entry."'"));
+	$cle = ($repeat_id > 0) ? 'r'.$repeat_id.'-'.$action : 'e'.$id_entry.'-'.$action;
+	if (isset($dejaNotifie[$cle]))
+		return;
+	$dejaNotifie[$cle] = true;
+
+	$hookReservation = array('id' => $id_entry, 'action' => $action, 'repeat_id' => max(0, $repeat_id));
+	try {
+		Hook::Appel('hookReservation');
+	} catch (Throwable $e) {
+		error_log("GRR hookReservation : ".$e->getMessage()); // un module ne doit jamais bloquer la réservation
+	}
+	$hookReservation = NULL;
+}
+
 /**
  * @param integer $action
  * $action = 1 -> Création
@@ -2890,7 +2941,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		'%resaduree%' => $duration." ".$dur_units,
 		'%resatype%' => "?".$row[5]."?",
 		'%resachampsadditionnels%' =>  affichage_champ_add_mails($id_entry),
-		'%urldetail%' => "\n".traite_grr_url("","y")."vuereservation?id=".$id_entry,
+		'%urldetail%' => traite_grr_url("","y")."vuereservation?id=".$id_entry,
 		'%resaperiodique%' => "",
 		'%resaconfirmation%' => "",
 		'%resadescription%' => "",
@@ -2983,7 +3034,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		if (count($tab_id_moderes) != 0 )
 		{
 			foreach ($tab_id_moderes as $id_moderes)
-				$codes['%urldetail%'] =  "\n".traite_grr_url("","y")."vuereservation?id=".$id_moderes;
+				$codes['%urldetail%'] = traite_grr_url("","y")."vuereservation?id=".$id_moderes;
 		}
 	}
 	elseif ($action == 7){ // Notification d'un retard dans la restitution d'une ressource
@@ -3958,7 +4009,9 @@ function verify_confirm_reservation()
 		$res = grr_sql_query("select id from ".TABLE_PREFIX."_room where delais_option_reservation > 0");
 		if (!$res)
 		{
-			throw new \RuntimeException("GRR : vérification des réservations impossible (".grr_sql_error().").");
+			// Ne pas bloquer l'affichage de la page : la vérification sera retentée au prochain chargement
+			error_log("GRR verify_confirm_reservation : ".grr_sql_error());
+			return;
 		}
 		else
 		{
@@ -3967,7 +4020,8 @@ function verify_confirm_reservation()
 				$res2 = grr_sql_query("select id from ".TABLE_PREFIX."_entry where option_reservation < '".$date_now."' and option_reservation != '-1' and room_id='".$row[0]."' and supprimer != 1");
 				if (!$res2)
 				{
-					throw new \RuntimeException("GRR : vérification des réservations impossible (".grr_sql_error().").");
+					error_log("GRR verify_confirm_reservation : ".grr_sql_error());
+					return;
 				}
 				else
 				{
@@ -3975,6 +4029,7 @@ function verify_confirm_reservation()
 					{
 						if (Settings::get("automatic_mail") == 1)
 							$_SESSION['session_message_error'] = send_mail($row2[0],4,$dformat);
+						hook_reservation($row2[0], 4);
 						// On efface la réservation
 						grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id=" . $row2[0]);
 						insertLogResa($row2[0], 5, "Délai de confirmation est dépassé");
@@ -3987,7 +4042,7 @@ function verify_confirm_reservation()
 		}
 		if (!Settings::set("date_verify_reservation", $date_now))
 		{
-			throw new \RuntimeException("GRR : enregistrement du réglage date_verify_reservation impossible.");
+			error_log("GRR verify_confirm_reservation : ".get_vocab('save_err')." date_verify_reservation");
 		}
 	}
 }
@@ -4001,12 +4056,15 @@ function verify_retard_reservation()
 	$month = date("m");
 	$year  = date("Y");
 	$date_now = mktime(0, 0, 0, $month, $day, $year);
-	if (((Settings::get("date_verify_reservation2") == "") || (Settings::get("date_verify_reservation2") < $date_now )) && (Settings::get("automatic_mail") == 1))
+	// Exécutée même sans mails automatiques : les modules sont notifiés via hook_reservation()
+	if ((Settings::get("date_verify_reservation2") == "") || (Settings::get("date_verify_reservation2") < $date_now ))
 	{
 		$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_room");
 		if (!$res)
 		{
-			throw new \RuntimeException("GRR : vérification des réservations impossible (".grr_sql_error().").");
+			// Ne pas bloquer l'affichage de la page : la vérification sera retentée au prochain chargement
+			error_log("GRR verify_retard_reservation : ".grr_sql_error());
+			return;
 		}
 		else
 		{
@@ -4015,18 +4073,23 @@ function verify_retard_reservation()
 				$res2 = grr_sql_query("SELECT id from ".TABLE_PREFIX."_entry WHERE statut_entry='e' AND end_time < '".$date_now."' AND room_id='".$row[0]."'");
 				if (!$res2)
 				{
-					throw new \RuntimeException("GRR : vérification des réservations impossible (".grr_sql_error().").");
+					error_log("GRR verify_retard_reservation : ".grr_sql_error());
+					return;
 				}
 				else
 				{
 					for ($j = 0; ($row2 = grr_sql_row($res2, $j)); $j++)
-						$_SESSION['session_message_error'] = send_mail($row2[0], 7, $dformat);
+						{
+							if (Settings::get("automatic_mail") == 1)
+								$_SESSION['session_message_error'] = send_mail($row2[0], 7, $dformat);
+							hook_reservation($row2[0], 7);
+						}
 				}
 			}
 		}
 		if (!Settings::set("date_verify_reservation2", $date_now))
 		{
-			throw new \RuntimeException("GRR : enregistrement du réglage date_verify_reservation2 impossible.");
+			error_log("GRR verify_retard_reservation : ".get_vocab('save_err')." date_verify_reservation2");
 		}
 	}
 }

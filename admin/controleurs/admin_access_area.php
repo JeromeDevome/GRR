@@ -32,6 +32,8 @@ $form_vars = array(
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+// Identifiants de groupes : entiers strictement positifs uniquement (le type array ne filtre pas les éléments)
+$p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), function($g) { return $g > 0; }));
 
 
 /** Actions **/
@@ -69,7 +71,6 @@ foreach($form_vars as $var => $params)
 	}
 	elseif($p_action == 2 && $p_id_area != -1) // Mise à jour des groupes
 	{
-		echo "11111";
 		// On efface tout les utilisateurs ayant les droits sur le site VIA UN GROUPE avant de les remettres
 		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area = '$p_id_area'";
 		if (grr_sql_command($sql) < 0)
@@ -81,12 +82,10 @@ foreach($form_vars as $var => $params)
 		else
 		{
 			$selectedGroups = array_unique(array_map(array('SecuChaine', 'CleanInput'), $p_groupes));
-echo"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz";print_r($p_groupes);
 			foreach ($selectedGroups as $selectGroup)
 			{
 				if($selectGroup != '')
 				{
-					echo "11111";
 					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_area SET idgroupes= '$selectGroup', id_area = '$p_id_area'";
 					if (grr_sql_command($sql) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());

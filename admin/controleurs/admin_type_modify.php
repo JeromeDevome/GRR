@@ -39,6 +39,12 @@ $form_vars = array(
 foreach($form_vars as $var => $var_type)
     $$var = SecuChaine::GetFormVarSecure($var, $var_type);
 
+// Lettre : 1 ou 2 lettres majuscules (A..ZZ)
+$p_type_letter = substr(preg_replace('/[^A-Z]/', '', strtoupper((string)$p_type_letter)), 0, 2);
+// Disponibilité : valeurs proposées par le formulaire uniquement
+if (!in_array((string)$p_disponible, array('2', '3', '5'), true))
+	$p_disponible = '';
+
 
 // Initialisation
 $trad['TitrePage']		= $trad['admin_type'];
