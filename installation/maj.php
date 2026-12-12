@@ -166,7 +166,17 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 	$resultats_settings .= "</ul>";
 	
 	echo encode_message_utf8($resultats_settings);
-	
+
+	// Contrôle des modèles de mails : ajout des modèles par défaut absents (include/mails_defaut.inc.php)
+	echo "<h3>".encode_message_utf8("Vérification des modèles de mails")."</h3>";
+	require_once("../include/pages.class.php");
+	$mails_ajoutes = Pages::ajouteMailsManquants();
+	$resultats_mails = "<ul><li>Modèles de mails ajoutés: <b>".count($mails_ajoutes)."</b></li>";
+	foreach ($mails_ajoutes as $mail_nom)
+		$resultats_mails .= "<li>✓ Modèle <b>".$mail_nom."</b> ajouté</li>";
+	$resultats_mails .= "</ul>";
+	echo encode_message_utf8($resultats_mails);
+
 
     // echo "<p style=\"text-align:center;\"><a href=\"../\">".get_vocab("welcome")."</a></p>";
 

@@ -67,7 +67,7 @@
 			<label class="{{ options.classLabel }}" for="{{ name }}">{{ label }}</label>
 		{% endif %}
 		<div class="{{ options.classDivInput }}">
-			<textarea class="form-control summernote" id="{{ name }}" name="{{ options.name ?: name }}" rows="{{ options.rows ?: 10 }}">{{ value }}</textarea>
+			<textarea class="form-control {{ options.classEditeur ?: 'summernote' }}" id="{{ name }}" name="{{ options.name ?: name }}" rows="{{ options.rows ?: 10 }}">{{ value }}</textarea>
 		</div>
 	</div>
 	{% if options.init is defined and options.init %}

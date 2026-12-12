@@ -255,7 +255,8 @@ Font Awesome -->
 			{%endif%}
 
 		// Initialiser tous les éditeurs Summernote avec configuration complète
-		$('.summernote').summernote({
+		// Configuration commune, réutilisable par les pages qui initialisent leurs éditeurs plus tard (ex : admin_mails)
+		window.grrSummernoteConfig = {
 			height: 350,
 			minHeight: 200,
 			maxHeight: 600,
@@ -298,7 +299,8 @@ Font Awesome -->
 					['remove', ['removeMedia']]
 				]
 			}
-		});
+		};
+		$('.summernote').summernote(window.grrSummernoteConfig);
 
 		// Ajouter id/name à toutes les textarea codable créées par Summernote
 		$('.note-codable').each(function(index) {

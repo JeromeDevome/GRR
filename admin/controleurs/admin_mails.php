@@ -25,133 +25,84 @@ if (!Pages::load()) {
     die('Erreur chargement pages');
 }
 $msg = "";
+
+// les variables attendues et leur type
+$form_vars = array(
+	'p_ok' => array('int', 0), // 1 : enregistrement des modèles de mails
+	'p_reinit' => array('alphanumeric', ''), // nom d'un modèle (ex : mails_resa_1_1_fr-fr) ou "tous" : remise aux valeurs par défaut
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+
+// Modèles de mails modifiables, regroupés par onglet : identifiant de l'onglet => (libellé de l'onglet, modèles => description du destinataire)
+// Chaque modèle a, par langue, un titre p_<code>_titre_<langue> et un contenu p_<code>_<langue>
+$mails_onglets = array(
+	'mailtest' => array('titre' => 'mail_type_adm_test', 'mails' => array(
+		'mails_test' => 'mail_desc_admin_test')),
+	'resacreation' => array('titre' => 'mail_type_resa_creation', 'mails' => array(
+		'mails_resa_1_1' => 'mail_desc_dest_adm',
+		'mails_resa_1_2' => 'mail_desc_dest_beneficiaire')),
+	'resamodification' => array('titre' => 'mail_type_resa_modif', 'mails' => array(
+		'mails_resa_2_1' => 'mail_desc_dest_adm',
+		'mails_resa_2_2' => 'mail_desc_dest_beneficiaire',
+		'mails_resa_2_3' => 'mail_desc_dest_gestionnaire')),
+	'resasuppression' => array('titre' => 'mail_type_resa_sup', 'mails' => array(
+		'mails_resa_3_1' => 'mail_desc_dest_adm',
+		'mails_resa_3_2' => 'mail_desc_dest_beneficiaire',
+		'mails_resa_3_3' => 'mail_desc_dest_gestionnaire')),
+	'resasuppressionauto' => array('titre' => 'mail_type_resa_sup_auto', 'mails' => array(
+		'mails_resa_4_1' => 'mail_desc_dest_adm',
+		'mails_resa_4_2' => 'mail_desc_dest_beneficiaire')),
+	'resamoderation' => array('titre' => 'mail_type_resa_moderation', 'mails' => array(
+		'mails_resa_5_1' => 'mail_desc_dest_adm',
+		'mails_resa_5_2' => 'mail_desc_dest_beneficiaire',
+		'mails_resa_5_3' => 'mail_desc_dest_gestionnaire')),
+	'resamoderationdecision' => array('titre' => 'mail_type_resa_moderation_decision', 'mails' => array(
+		'mails_resa_6_1' => 'mail_desc_dest_adm',
+		'mails_resa_6_2' => 'mail_desc_dest_beneficiaire')),
+	'retardrestitution' => array('titre' => 'mail_type_resa_retard', 'mails' => array(
+		'mails_resa_7_1' => 'mail_desc_dest_adm',
+		'mails_resa_7_2' => 'mail_desc_dest_beneficiaire',
+		'mails_resa_7_3' => 'mail_desc_dest_adm')),
+	'demandecompte' => array('titre' => 'mail_type_compte_demande', 'mails' => array(
+		'mails_demandecompte' => 'mail_desc_compte_creation',
+		'mails_demandecompte2' => 'mail_desc_compte_decision1',
+		'mails_demandecompte3' => 'mail_desc_compte_decision2')),
+	'reinitmdp' => array('titre' => 'mail_type_reinit_mdp', 'mails' => array(
+		'mails_reinitmdp' => 'mail_desc_reinit_mdp')),
+);
+$mails_codes = array();
+foreach ($mails_onglets as $onglet)
+	$mails_codes = array_merge($mails_codes, array_keys($onglet['mails']));
+
+// Langues affichées : celles activées dans la configuration générale (réglage langues_dispo), dans l'ordre de $liste_language
+$langues_mails = array_values(array_intersect($liste_language, array_filter(explode(';', (string)Settings::get('langues_dispo')))));
+if (empty($langues_mails))
+    $langues_mails = $liste_language;
+
 /* Enregistrement de la page */
+// Seuls les modèles reçus sont enregistrés : ceux des langues désactivées (absents du formulaire) sont conservés tels quels
 
-// ! A faire, selon langues activé ou non. Ne pas oublier de mettre un hidden par langue pour ne pas reset les templates non chargés
-
-if(isset($_POST['ok']))
+if ($p_ok == 1)
 {
-    foreach($liste_language as $langue)
+    VerifyModeDemo();
+
+    foreach($langues_mails as $langue)
     {
-        VerifyModeDemo();
-
-        if (isset($_POST['mails_test_'.$langue])) {
-            if (!Pages::set("mails_test_".$langue, $_POST['mails_test_titre_'.$langue], $_POST['mails_test_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_test_".$langue." !<br />";
+        foreach($mails_codes as $code)
+        {
+            // Contenu HTML (summernote) et titre lus bruts : htmlspecialchars casserait le HTML, Pages::set protège le SQL
+            $contenu = SecuChaine::GetFormVarSecure('p_'.$code.'_'.$langue, '', NULL);
+            if (isset($contenu)) {
+                $titre = SecuChaine::GetFormVarSecure('p_'.$code.'_titre_'.$langue, '', '');
+                if (!Pages::set($code."_".$langue, (string)$titre, (string)$contenu))
+                    $msg .= "Erreur lors de l'enregistrement de ".$code."_".$langue." !<br />";
+            }
         }
-
-        if (isset($_POST['mails_resa_1_1_'.$langue])) {
-            if (!Pages::set("mails_resa_1_1_".$langue, $_POST['mails_resa_1_1_titre_'.$langue], $_POST['mails_resa_1_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_1_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_1_2_'.$langue])) {
-            if (!Pages::set("mails_resa_1_2_".$langue, $_POST['mails_resa_1_2_titre_'.$langue], $_POST['mails_resa_1_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_1_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_2_1_'.$langue])) {
-            if (!Pages::set("mails_resa_2_1_".$langue, $_POST['mails_resa_2_1_titre_'.$langue], $_POST['mails_resa_2_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_2_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_2_2_'.$langue])) {
-            if (!Pages::set("mails_resa_2_2_".$langue, $_POST['mails_resa_2_2_titre_'.$langue], $_POST['mails_resa_2_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_2_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_2_3_'.$langue])) {
-            if (!Pages::set("mails_resa_2_3_".$langue, $_POST['mails_resa_2_3_titre_'.$langue], $_POST['mails_resa_2_3_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_2_3_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_3_1_'.$langue])) {
-            if (!Pages::set("mails_resa_3_1_".$langue, $_POST['mails_resa_3_1_titre_'.$langue], $_POST['mails_resa_3_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_3_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_3_2_'.$langue])) {
-            if (!Pages::set("mails_resa_3_2_".$langue, $_POST['mails_resa_3_2_titre_'.$langue], $_POST['mails_resa_3_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_3_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_3_3_'.$langue])) {
-            if (!Pages::set("mails_resa_3_3_".$langue, $_POST['mails_resa_3_3_titre_'.$langue], $_POST['mails_resa_3_3_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_3_3_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_4_1_'.$langue])) {
-            if (!Pages::set("mails_resa_4_1_".$langue, $_POST['mails_resa_4_1_titre_'.$langue], $_POST['mails_resa_4_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_4_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_4_2_'.$langue])) {
-            if (!Pages::set("mails_resa_4_2_".$langue, $_POST['mails_resa_4_2_titre_'.$langue], $_POST['mails_resa_4_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_4_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_5_1_'.$langue])) {
-            if (!Pages::set("mails_resa_5_1_".$langue, $_POST['mails_resa_5_1_titre_'.$langue], $_POST['mails_resa_5_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_5_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_5_2_'.$langue])) {
-            if (!Pages::set("mails_resa_5_2_".$langue, $_POST['mails_resa_5_2_titre_'.$langue], $_POST['mails_resa_5_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_5_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_5_3_'.$langue])) {
-            if (!Pages::set("mails_resa_5_3_".$langue, $_POST['mails_resa_5_3_titre_'.$langue], $_POST['mails_resa_5_3_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_5_3_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_6_1_'.$langue])) {
-            if (!Pages::set("mails_resa_6_1_".$langue, $_POST['mails_resa_6_1_titre_'.$langue], $_POST['mails_resa_6_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_6_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_6_2_'.$langue])) {
-            if (!Pages::set("mails_resa_6_2_".$langue, $_POST['mails_resa_6_2_titre_'.$langue], $_POST['mails_resa_6_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_6_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_7_1_'.$langue])) {
-            if (!Pages::set("mails_resa_7_1_".$langue, $_POST['mails_resa_7_1_titre_'.$langue], $_POST['mails_resa_7_1_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_7_1_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_resa_7_2_'.$langue])) {
-            if (!Pages::set("mails_resa_7_2_".$langue, $_POST['mails_resa_7_2_titre_'.$langue], $_POST['mails_resa_7_2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_resa_7_2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_demandecompte_'.$langue])) {
-            if (!Pages::set("mails_demandecompte_".$langue, $_POST['mails_demandecompte_titre_'.$langue], $_POST['mails_demandecompte_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_demandecompte_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_demandecompte2_'.$langue])) {
-            if (!Pages::set("mails_demandecompte2_".$langue, $_POST['mails_demandecompte2_titre_'.$langue], $_POST['mails_demandecompte2_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_demandecompte2_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_demandecompte3_'.$langue])) {
-            if (!Pages::set("mails_demandecompte3_".$langue, $_POST['mails_demandecompte3_titre_'.$langue], $_POST['mails_demandecompte3_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_demandecompte3_".$langue." !<br />";
-        }
-
-        if (isset($_POST['mails_reinitmdp_'.$langue])) {
-            if (!Pages::set("mails_reinitmdp_".$langue, $_POST['mails_reinitmdp_titre_'.$langue], $_POST['mails_reinitmdp_'.$langue]))
-                $msg .= "Erreur lors de l'enregistrement de mails_reinitmdp_".$langue." !<br />";
-        }
-
     }
-}
-/**/
 
-
-// Si pas de problème, message de confirmation
-if (isset($_POST['ok'])) {
+    // Si pas de problème, message de confirmation
     $_SESSION['displ_msg'] = 'yes';
     if ($msg == '') {
         $d['enregistrement'] = 1;
@@ -159,16 +110,38 @@ if (isset($_POST['ok'])) {
         $d['enregistrement'] = $msg;
     }
 }
-if ((isset($_GET['msg'])) && isset($_SESSION['displ_msg']) && ($_SESSION['displ_msg'] == 'yes')) {
-    $msg = $_GET['msg'];
-} else {
-    $msg = '';
-}
+/* Réinitialisation aux valeurs par défaut (include/mails_defaut.inc.php) */
+elseif ($p_reinit != '')
+{
+    VerifyModeDemo();
 
-$trad = $vocab;
+    $mails_defaut = Pages::mailsDefaut();
+    if ($p_reinit == 'tous')
+        $a_reinitialiser = array_keys($mails_defaut);
+    elseif (isset($mails_defaut[$p_reinit]))
+        $a_reinitialiser = array($p_reinit);
+    else
+    {
+        $a_reinitialiser = array();
+        $msg .= "Aucune valeur par défaut pour le modèle ".$p_reinit." !<br />";
+    }
+
+    foreach ($a_reinitialiser as $mail_nom)
+    {
+        if (!Pages::reinitMail($mail_nom))
+            $msg .= "Erreur lors de la réinitialisation de ".$mail_nom." !<br />";
+    }
+
+    $_SESSION['displ_msg'] = 'yes';
+    if ($msg == '') {
+        $d['enregistrement'] = 1;
+    } else{
+        $d['enregistrement'] = $msg;
+    }
+}
 
 $pages = Pages::getAll();
 
-echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'pages' => $pages, 'liste_language' => $liste_language));
+echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'pages' => $pages, 'liste_language' => $langues_mails, 'mails_onglets' => $mails_onglets));
 
 ?>

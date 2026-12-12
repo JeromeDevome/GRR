@@ -249,6 +249,26 @@ if ($etape === 4)
 		}
 	}
 
+	// Modèles de mails par défaut (include/mails_defaut.inc.php, aussi utilisé pour la réinitialisation depuis l'administration)
+	if (!$erreursSql)
+	{
+		try {
+			$liste_mails_defaut = array();
+			include __DIR__."/../include/mails_defaut.inc.php";
+			$ajoutMail = mysqli_prepare($db, "INSERT INTO ".$table_prefix."_page (nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement) VALUES (?, ?, ?, 1, '', '', 0, 0, 0)");
+			foreach ($liste_mails_defaut as $mail_nom => $mail)
+			{
+				$mail_nom = (string) $mail_nom;
+				$mail_titre = (string) $mail['titre'];
+				$mail_valeur = (string) $mail['valeur'];
+				mysqli_stmt_bind_param($ajoutMail, 'sss', $mail_nom, $mail_titre, $mail_valeur);
+				mysqli_stmt_execute($ajoutMail);
+			}
+		} catch (mysqli_sql_exception $e) {
+			$erreursSql[] = "Modèles de mails par défaut : ".$e->getMessage();
+		}
+	}
+
 	// Fichier de connexion
 	$ok = !$erreursSql;
 	if ($ok)

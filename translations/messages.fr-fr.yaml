@@ -873,6 +873,9 @@ mail_admin_on: "Activer l'envoi automatique de mails"
 mail_de: De
 mail_demandeur: 'Email du demandeur'
 mail_desc_admin_test: "Mail de test envoyé depuis l'administration de GRR."
+mail_reinit: 'Réinitialiser ce modèle'
+mail_reinit_confirm: 'Remettre ce modèle de mail à sa valeur par défaut ? Le texte actuel sera perdu.'
+mail_reinit_tous_confirm: 'Remettre tous les modèles de mails, dans toutes les langues, à leur valeur par défaut ? Les textes actuels seront perdus.'
 mail_desc_compte_creation: 'Mail au demandeur et aux gestionnaire(s) des utilisateurs lors de la demande de création de compte.'
 mail_desc_compte_decision1: 'Mail au bénéficiaire pour une réponse favorable à la demande.'
 mail_desc_compte_decision2: 'Mail au bénéficiaire pour une négative à la demande.'

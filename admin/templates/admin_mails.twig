@@ -16,7 +16,7 @@
             <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
               {% for langue in liste_language %}
                 <li class="nav-item">
-                  <a class="nav-link {% if loop.first %}active{% endif %}" id="custom-tabs-three-{{langue}}-tab" data-bs-toggle="pill" href="#custom-tabs-three-{{langue}}" role="tab" aria-controls="custom-tabs-three-{{langue}}" aria-selected="{% if loop.first %}true{% else %}false{% endif %}">{{trad['langue_'~ langue]}} ({{langue}})</a>
+                  <a class="nav-link {% if loop.first %}active{% endif %}" id="custom-tabs-three-{{langue}}-tab" data-bs-toggle="pill" href="#custom-tabs-three-{{langue}}" role="tab" aria-controls="custom-tabs-three-{{langue}}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{trad['langue_'~ langue]}} ({{langue}})</a>
                 </li>
               {% endfor %}
             </ul>
@@ -30,210 +30,31 @@
                   <!-- Navigation verticale des types de mails -->
                   <div class="col-2 col-sm-2">
                     <div class="nav flex-column nav-tabs h-100" id="vert-tabs-{{langue}}-tab" role="tablist" aria-orientation="vertical">
-                      <a class="nav-link active" id="vert-tabs-{{langue}}-mailtest-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-mailtest" role="tab" aria-controls="vert-tabs-{{langue}}-mailtest" aria-selected="true">{{trad.mail_type_adm_test}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-resacreation-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-resacreation" role="tab" aria-controls="vert-tabs-{{langue}}-resacreation" aria-selected="false">{{trad.mail_type_resa_creation}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-resamodification-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-resamodification" role="tab" aria-controls="vert-tabs-{{langue}}-resamodification" aria-selected="false">{{trad.mail_type_resa_modif}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-resasuppression-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-resasuppression" role="tab" aria-controls="vert-tabs-{{langue}}-resasuppression" aria-selected="false">{{trad.mail_type_resa_sup}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-resasuppressionauto-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-resasuppressionauto" role="tab" aria-controls="vert-tabs-{{langue}}-resasuppressionauto" aria-selected="false">{{trad.mail_type_resa_sup_auto}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-resamoderation-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-resamoderation" role="tab" aria-controls="vert-tabs-{{langue}}-resamoderation" aria-selected="false">{{trad.mail_type_resa_moderation}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-resamoderationdecision-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-resamoderationdecision" role="tab" aria-controls="vert-tabs-{{langue}}-resamoderationdecision" aria-selected="false">{{trad.mail_type_resa_moderation_decision}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-retardrestitution-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-retardrestitution" role="tab" aria-controls="vert-tabs-{{langue}}-retardrestitution" aria-selected="false">{{trad.mail_type_resa_retard}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-demandecompte-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-demandecompte" role="tab" aria-controls="vert-tabs-{{langue}}-demandecompte" aria-selected="false">{{trad.mail_type_compte_demande}}</a>
-                      <a class="nav-link" id="vert-tabs-{{langue}}-reinitmdp-tab" data-bs-toggle="pill" href="#vert-tabs-{{langue}}-reinitmdp" role="tab" aria-controls="vert-tabs-{{langue}}-reinitmdp" aria-selected="false">{{trad.mail_type_reinit_mdp}}</a>
+                      {% for id_onglet, onglet in mails_onglets %}
+                        {% set id_pane = 'vert-tabs-'~ langue ~'-'~ id_onglet %}
+                        <a class="nav-link {% if loop.first %}active{% endif %}" id="{{ id_pane }}-tab" data-bs-toggle="pill" href="#{{ id_pane }}" role="tab" aria-controls="{{ id_pane }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ trad[onglet.titre] }}</a>
+                      {% endfor %}
                     </div>
                   </div>
                   <!-- Contenu des types de mails -->
                   <div class="col-10 col-sm-10">
                     <div class="tab-content" id="vert-tabs-{{langue}}-tabContent">
-                      
-                      <!-- Mail Test -->
-                      <div class="tab-pane fade show active" id="vert-tabs-{{langue}}-mailtest" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-mailtest-tab">
-                        <h3>{{trad.mail_type_adm_test}}</h3>
-                        {% set titreform = 'mails_test_titre_'~ langue %}
-                        {% set namform = 'mails_test_'~ langue %}
+                      {% for id_onglet, onglet in mails_onglets %}
+                        {% set id_pane = 'vert-tabs-'~ langue ~'-'~ id_onglet %}
+                        <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ id_pane }}" role="tabpanel" aria-labelledby="{{ id_pane }}-tab">
+                          <h3>{{ trad[onglet.titre] }}</h3>
+                          {% for code, description in onglet.mails %}
+                            {% set namform = code ~'_'~ langue %}
+                            {% set titreform = code ~'_titre_'~ langue %}
 
-                        <p>{{trad.mail_desc_admin_test}}</p>
-                        {{ form.input(titreform, "", pages[namform][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform, '', pages[namform][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform}) }}
-                      </div>
-
-                      <!-- Mail Création réservation -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-resacreation" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-resacreation-tab">
-                        <h3>{{trad.mail_type_resa_creation}}</h3>
-                        {% set titreform1 = 'mails_resa_1_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_1_2_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_1_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_1_2_'~ langue %}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-                        
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-                      </div>
-
-                      <!-- Mail Modification réservation -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-resamodification" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-resamodification-tab">
-                        <h3>{{trad.mail_type_resa_modif}}</h3>
-                        {% set titreform1 = 'mails_resa_2_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_2_2_titre_'~ langue %}
-                        {% set titreform3 = 'mails_resa_2_3_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_2_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_2_2_'~ langue %}
-                        {% set namform3 = 'mails_resa_2_3_'~ langue %}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-                        
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-
-                        <p>{{trad.mail_desc_dest_gestionnaire}}</p>
-                        {{ form.input(titreform3, "", pages[namform3][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform3, '', pages[namform3][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform3}) }}
-                      </div>
-
-                      <!-- Mail Suppression réservation -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-resasuppression" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-resasuppression-tab">
-                        <h3>{{trad.mail_type_resa_sup}}</h3>
-                        {% set titreform1 = 'mails_resa_3_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_3_2_titre_'~ langue %}
-                        {% set titreform3 = 'mails_resa_3_3_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_3_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_3_2_'~ langue %}
-                        {% set namform3 = 'mails_resa_3_3_'~ langue %}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-                        
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-                        
-                        <p>{{trad.mail_desc_dest_gestionnaire}}</p>
-                        {{ form.input(titreform3, "", pages[namform3][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform3, '', pages[namform3][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform3}) }}
-                      </div>
-
-                      <!-- Mail Suppression automatique -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-resasuppressionauto" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-resasuppressionauto-tab">
-                        <h3>{{trad.mail_type_resa_sup_auto}}</h3>
-                        {% set titreform1 = 'mails_resa_4_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_4_2_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_4_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_4_2_'~ langue %}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-                        
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-                      </div>
-
-                      <!-- Mail Réservation & modération -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-resamoderation" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-resamoderation-tab">
-                        <h3>{{trad.mail_type_resa_moderation}}</h3> 
-                        {% set titreform1 = 'mails_resa_5_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_5_2_titre_'~ langue %}
-                        {% set titreform3 = 'mails_resa_5_3_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_5_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_5_2_'~ langue %}
-                        {% set namform3 = 'mails_resa_5_3_'~ langue %}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-
-                        <p>{{trad.mail_desc_dest_gestionnaire}}</p>
-                        {{ form.input(titreform3, "", pages[namform3][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform3, '', pages[namform3][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform3}) }}
-                      </div>
-
-                      <!-- Mail Décision modération -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-resamoderationdecision" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-resamoderationdecision-tab">
-                        <h3>{{trad.mail_type_resa_moderation_decision}}</h3>
-                        {% set titreform1 = 'mails_resa_6_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_6_2_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_6_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_6_2_'~ langue %}
-                        
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-                      </div>
-
-                      <!-- Mail Retard restitution -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-retardrestitution" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-retardrestitution-tab">
-                        <h3>{{trad.mail_type_resa_retard}}</h3>
-                        {% set titreform1 = 'mails_resa_7_1_titre_'~ langue %}
-                        {% set titreform2 = 'mails_resa_7_2_titre_'~ langue %}
-                        {% set titreform3 = 'mails_resa_7_3_titre_'~ langue %}
-                        {% set namform1 = 'mails_resa_7_1_'~ langue %}
-                        {% set namform2 = 'mails_resa_7_2_'~ langue %}
-                        {% set namform3 = 'mails_resa_7_3_'~ langue %}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform1, "", pages[namform1][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform1, '', pages[namform1][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform1}) }}
-
-                        <p>{{trad.mail_desc_dest_beneficiaire}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classInput: 'col-sm-12', name: namform2}) }}
-
-                        <p>{{trad.mail_desc_dest_adm}}</p>
-                        {{ form.input(titreform3, "", pages[namform3][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform3, '', pages[namform3][1], {classGroup: 'col-sm-12', classInput: 'col-sm-12', name: namform3}) }}
-                      </div>
-
-                      <!-- Demande de compte -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-demandecompte" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-demandecompte-tab">
-                        <h3>{{trad.mail_type_compte_demande}}</h3>
-                        {% set titreform = 'mails_demandecompte_titre_'~ langue %}
-                        {% set titreform2 = 'mails_demandecompte2_titre_'~ langue %}
-                        {% set titreform3 = 'mails_demandecompte3_titre_'~ langue %}
-                        {% set namform = 'mails_demandecompte_'~ langue %}
-                        {% set namform2 = 'mails_demandecompte2_'~ langue %}
-                        {% set namform3 = 'mails_demandecompte3_'~ langue %}
-
-                        <p>{{trad.mail_desc_compte_creation}}</p>
-                        {{ form.input(titreform, "", pages[namform][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform, '', pages[namform][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform}) }}
-
-                        <p>{{trad.mail_desc_compte_decision1}}</p>
-                        {{ form.input(titreform2, "", pages[namform2][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform2, '', pages[namform2][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform2}) }}
-
-                        <p>{{trad.mail_desc_compte_decision2}}</p>
-                        {{ form.input(titreform3, "", pages[namform3][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform3, '', pages[namform3][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform3}) }}
-                      </div>
-
-                      <!-- Réinitialisation du mot de passe -->
-                      <div class="tab-pane fade" id="vert-tabs-{{langue}}-reinitmdp" role="tabpanel" aria-labelledby="vert-tabs-{{langue}}-reinitmdp-tab">
-                        <h3>{{trad.mail_type_reinit_mdp}}</h3>
-                        {% set titreform = 'mails_reinitmdp_titre_'~ langue %}
-                        {% set namform = 'mails_reinitmdp_'~ langue %}
-
-                        <p>{{trad.mail_desc_reinit_mdp}}</p>
-                        {{ form.input(titreform, "", pages[namform][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-                        {{ form.summernote(namform, '', pages[namform][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: namform}) }}
-                      </div>
-
+                            <p>{{ trad[description] }}</p>
+                            {{ form.input('p_'~titreform, "", pages[namform][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
+                            {{ form.summernote('p_'~namform, '', pages[namform][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: 'p_'~namform, classEditeur: 'summernote-differe'}) }}
+                            <p class="text-end"><a class="btn btn-sm btn-outline-danger" href="?p=admin_mails&amp;p_reinit={{ namform|url_encode }}" onclick="return confirm({{ trad.mail_reinit_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.mail_reinit }}</a></p>
+                            <hr>
+                          {% endfor %}
+                        </div>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -242,9 +63,10 @@
             </div>
           </div>
 
- 					<div style="text-align:center;">
-						<input class="btn btn-primary" type="submit" name="ok" value="{{ trad.save }}" />
-					</div>
+          <div style="text-align:center;">
+            <a class="btn btn-danger" href="?p=admin_mails&amp;p_reinit=tous" onclick="return confirm({{ trad.mail_reinit_tous_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.default }}</a>
+            <button class="btn btn-primary" type="submit" name="p_ok" value="1"><i class="fas fa-save"></i> {{ trad.save }}</button>
+          </div>
         </div>
       </form>
     </div> <!-- /.col -->
@@ -257,11 +79,21 @@
 		$(function () {
 			{%if d.enregistrement%}
 				{%if d.enregistrement == 1 %}
-					toastr.success("{{trad.message_records}}")
+					toastr.success({{ trad.message_records|json_encode|raw }})
 				{% else %}
-					toastr.warning("{{d.enregistrement|raw}}")
+					toastr.warning({{ d.enregistrement|json_encode|raw }})
 				{%endif%}
 			{%endif%}
-		}); 
+
+			// Éditeurs créés à la demande : seulement ceux de l'onglet affiché (sinon un éditeur par modèle et par langue au chargement)
+			function initEditeursVisibles() {
+				$('textarea.summernote-differe:visible').each(function () {
+					$(this).removeClass('summernote-differe').addClass('summernote').summernote(window.grrSummernoteConfig || {});
+				});
+			}
+			initEditeursVisibles();
+			// Onglets de langue et onglets de type de mail
+			$('#nom_formulaire').on('shown.bs.tab', '[data-bs-toggle="pill"]', initEditeursVisibles);
+		});
 	</script>
 {% endblock %}

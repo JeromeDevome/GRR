@@ -872,6 +872,9 @@ mail_admin_on: 'Prevenire per mail gli utenti'
 mail_de: Da
 mail_demandeur: 'Indirizzo email del candidato'
 mail_desc_admin_test: "Email di test inviata dall'amministrazione di GRR."
+mail_reinit: 'Ripristina questo modello'
+mail_reinit_confirm: 'Ripristinare questo modello di e-mail al valore predefinito? Il testo attuale andrà perso.'
+mail_reinit_tous_confirm: 'Ripristinare tutti i modelli di e-mail, in tutte le lingue, ai valori predefiniti? I testi attuali andranno persi.'
 mail_desc_compte_creation: "Email al richiedente e ai gestori degli utenti durante la richiesta di creazione dell'account."
 mail_desc_compte_decision1: 'Email al beneficiario per una risposta favorevole alla richiesta.'
 mail_desc_compte_decision2: 'Email al beneficiario per una risposta negativa alla richiesta.'

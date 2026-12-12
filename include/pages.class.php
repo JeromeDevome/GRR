@@ -88,5 +88,66 @@ class Pages {
 		self::$grrPages[$_name] = $_value;
 		return true;
 	}
+
+
+	/* Modèles de mails par défaut (include/mails_defaut.inc.php)
+	 * @return array : nom de la page => array('titre' => ..., 'valeur' => ...)
+	 */
+	static function mailsDefaut()
+	{
+		static $liste = null;
+		if ($liste === null)
+		{
+			$liste_mails_defaut = array();
+			include __DIR__.'/mails_defaut.inc.php';
+			$liste = $liste_mails_defaut;
+		}
+		return $liste;
+	}
+
+
+	/* Remet un modèle de mail à sa valeur par défaut (titre et contenu)
+	 * @param string $_name : nom de la page, ex : mails_resa_1_1_fr-fr
+	 * @return bool : false si le modèle n'a pas de valeur par défaut ou en cas d'erreur SQL
+	 */
+	static function reinitMail($_name)
+	{
+		$defauts = self::mailsDefaut();
+		if (!isset($defauts[$_name]))
+			return false;
+
+		$nom = SecuChaine::ProtectDataSql($_name);
+		$titre = SecuChaine::ProtectDataSql($defauts[$_name]['titre']);
+		$valeur = SecuChaine::ProtectDataSql($defauts[$_name]['valeur']);
+
+		if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_page WHERE nom = '".$nom."'") > 0)
+			$sql = "UPDATE ".TABLE_PREFIX."_page SET titre = '".$titre."', valeur = '".$valeur."' WHERE nom = '".$nom."'";
+		else
+			$sql = "INSERT INTO ".TABLE_PREFIX."_page (nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement) VALUES ('".$nom."', '".$titre."', '".$valeur."', 1, '', '', 0, 0, 0)";
+
+		if (grr_sql_command($sql) < 0)
+			return false;
+
+		self::$grrPages[$_name] = array($defauts[$_name]['titre'], $defauts[$_name]['valeur'], 1);
+		return true;
+	}
+
+
+	/* Ajoute les modèles de mails par défaut absents de la base (mise à jour de GRR)
+	 * @return array : noms des modèles ajoutés
+	 */
+	static function ajouteMailsManquants()
+	{
+		$ajoutes = array();
+		foreach (self::mailsDefaut() as $nom => $mail)
+		{
+			if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_page WHERE nom = '".SecuChaine::ProtectDataSql($nom)."'") == 0)
+			{
+				if (self::reinitMail($nom))
+					$ajoutes[] = $nom;
+			}
+		}
+		return $ajoutes;
+	}
 }
 ?>
