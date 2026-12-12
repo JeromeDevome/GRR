@@ -45,6 +45,7 @@ use Symfony\Component\Cache\Adapter\ChainAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\Cache\DependencyInjection\CachePoolPass;
 use Symfony\Component\Cache\Marshaller\MarshallerInterface;
+use Symfony\Component\Cache\Messenger\EarlyExpirationDispatcher;
 use Symfony\Component\Cache\ResettableInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Config\Builder\ConfigBuilderGenerator;
@@ -540,7 +541,7 @@ class FrameworkExtension extends Extension
 
         if ($this->readConfigEnabled('web_link', $container, $config['web_link'])) {
             if (!class_exists(HttpHeaderSerializer::class)) {
-                throw new LogicException('WebLink support cannot be enabled as the WebLink component is not installed. Try running "composer require symfony/weblink".');
+                throw new LogicException('WebLink support cannot be enabled as the WebLink component is not installed. Try running "composer require symfony/web-link".');
             }
 
             $loader->load('web_link.php');
@@ -1458,7 +1459,7 @@ class FrameworkExtension extends Extension
             $config['handler_id'] ??= 'session.handler.native_file';
 
             if (!\array_key_exists('save_path', $config)) {
-                $config['save_path'] = '%kernel.cache_dir%/sessions';
+                $config['save_path'] = '%kernel.share_dir%/sessions';
             }
             $container->resolveEnvPlaceholders($config['handler_id'], null, $usedEnvs);
 
@@ -2336,6 +2337,13 @@ class FrameworkExtension extends Extension
             $definition = $container->register('property_info.phpstan_extractor', PhpStanExtractor::class);
             $definition->addTag('property_info.type_extractor', ['priority' => -1000]);
             $definition->addTag('property_info.constructor_extractor', ['priority' => -1000]);
+
+            if ($container->hasDefinition('type_info.resolver.string') && 6 <= (new \ReflectionMethod(PhpStanExtractor::class, '__construct'))->getNumberOfParameters()) {
+                $definition->setArguments([
+                    '$stringTypeResolver' => new Reference('type_info.resolver.string'),
+                    '$typeContextFactory' => new Reference('type_info.type_context_factory'),
+                ]);
+            }
         }
 
         if (ContainerBuilder::willBeAvailable('phpdocumentor/reflection-docblock', DocBlockFactoryInterface::class, ['symfony/framework-bundle', 'symfony/property-info'])) {
@@ -2633,6 +2641,10 @@ class FrameworkExtension extends Extension
         $failureTransportsByName = [];
         foreach ($config['transports'] as $name => $transport) {
             if ($transport['failure_transport']) {
+                if (str_starts_with($transport['failure_transport'], 'messenger.transport.') && isset($config['transports'][$failureTransport = substr($transport['failure_transport'], 20)])) {
+                    $transport['failure_transport'] = $config['transports'][$name]['failure_transport'] = $failureTransport;
+                }
+
                 $failureTransports[] = $transport['failure_transport'];
                 $failureTransportsByName[$name] = $transport['failure_transport'];
             } elseif ($config['failure_transport']) {
@@ -2837,11 +2849,11 @@ class FrameworkExtension extends Extension
                 $pool['reset'] = 'reset';
             }
 
+            $tagAwareId = $name;
             if ($isRedisTagAware && 'cache.app' === $name) {
                 $container->setAlias('cache.app.taggable', $name);
                 $definition->addTag('cache.taggable', ['pool' => $name]);
             } elseif ($isRedisTagAware) {
-                $tagAwareId = $name;
                 $container->setAlias('.'.$name.'.inner', $name);
                 $definition->addTag('cache.taggable', ['pool' => $name]);
             } elseif ($pool['tags']) {
@@ -2868,6 +2880,19 @@ class FrameworkExtension extends Extension
             }
 
             if (!\in_array($name, ['cache.app', 'cache.system'], true)) {
+                if ($tagAwareId !== $name && isset($pool['early_expiration_message_bus'])) {
+                    $container->getDefinition($tagAwareId)
+                        ->addTag('container.reversible')
+                        ->addMethodCall('setCallbackWrapper', [(new Definition(EarlyExpirationDispatcher::class))
+                            ->addArgument(new Reference($pool['early_expiration_message_bus']))
+                            ->addArgument(new Reference('reverse_container'))
+                            ->addArgument((new Definition('callable'))
+                                ->setFactory([new Reference($tagAwareId), 'setCallbackWrapper'])
+                                ->addArgument(null)
+                            ),
+                        ]);
+                }
+
                 $container->registerAliasForArgument($tagAwareId, TagAwareCacheInterface::class, $pool['name'] ?? $name);
                 $container->registerAliasForArgument($name, CacheInterface::class, $pool['name'] ?? $name);
                 $container->registerAliasForArgument($name, CacheItemPoolInterface::class, $pool['name'] ?? $name);
@@ -2929,8 +2954,11 @@ class FrameworkExtension extends Extension
             $container->removeAlias(HttpClient::class);
         }
 
+        $cachePools = [];
+
         if ($this->readConfigEnabled('http_client.caching', $container, $cachingOptions)) {
             $this->registerCachingHttpClient($cachingOptions, $options, 'http_client', $container);
+            $cachePools['http_client'] = $cachingOptions['cache_pool'];
         }
 
         if (null !== $rateLimiter) {
@@ -2995,7 +3023,9 @@ class FrameworkExtension extends Extension
             }
 
             if ($this->readConfigEnabled('http_client.scoped_clients.'.$name.'.caching', $container, $cachingOptions)) {
-                $this->registerCachingHttpClient($cachingOptions, $scopeConfig, $name, $container);
+                // ScopingHttpClient applies the options of the scope, and only to the URLs in the scope
+                $this->registerCachingHttpClient($cachingOptions, [], $name, $container);
+                $cachePools[$name] = $cachingOptions['cache_pool'];
             }
 
             if (null !== $rateLimiter) {
@@ -3029,6 +3059,19 @@ class FrameworkExtension extends Extension
                     ->replaceArgument(0, new Reference($name));
 
                 $container->registerAliasForArgument('httplug.'.$name, HttpAsyncClient::class, $name);
+            }
+        }
+
+        if (method_exists(TagAwareAdapter::class, 'withSubNamespace')) {
+            $clientsPerPool = array_count_values($cachePools);
+
+            foreach ($cachePools as $name => $cachePool) {
+                if (1 < $clientsPerPool[$cachePool]) {
+                    // Clients don't share cached responses, since the cache key doesn't contain all their options, like custom headers
+                    $container->getDefinition($name.'.caching')->replaceArgument(1, (new Definition(TagAwareCacheInterface::class))
+                        ->setFactory([new Reference($cachePool), 'withSubNamespace'])
+                        ->setArguments([rawurlencode($name)]));
+                }
             }
         }
 
@@ -3299,13 +3342,15 @@ class FrameworkExtension extends Extension
             }
 
             // as we have a bus, the channels don't need the transports
-            $container->getDefinition('notifier.channel.chat')->setArgument(0, null);
-            if ($container->hasDefinition('notifier.channel.email')) {
-                $container->getDefinition('notifier.channel.email')->setArgument(0, null);
+            if (false !== $config['message_bus']) {
+                $container->getDefinition('notifier.channel.chat')->setArgument(0, null);
+                if ($container->hasDefinition('notifier.channel.email')) {
+                    $container->getDefinition('notifier.channel.email')->setArgument(0, null);
+                }
+                $container->getDefinition('notifier.channel.sms')->setArgument(0, null);
+                $container->getDefinition('notifier.channel.push')->setArgument(0, null);
+                $container->getDefinition('notifier.channel.desktop')->setArgument(0, null);
             }
-            $container->getDefinition('notifier.channel.sms')->setArgument(0, null);
-            $container->getDefinition('notifier.channel.push')->setArgument(0, null);
-            $container->getDefinition('notifier.channel.desktop')->setArgument(0, null);
         }
 
         $container->getDefinition('notifier.channel_policy')->setArgument(0, $config['channel_policy']);
