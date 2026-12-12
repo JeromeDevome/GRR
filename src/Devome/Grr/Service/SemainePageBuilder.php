@@ -376,8 +376,8 @@ if ($d['pview'] != 1 && !empty($this_room) && SecuAccess::UserSheetResource($use
 {
     $d['ficheRessource'] = true;
     $d['photoRessource'] = ResourcePicture::url($this_room, $gcDossierImg ?? null);
-    $d['descriptionVisible'] = $d['levelUser'] >= Settings::get('visu_fiche_description');
-    if ($d['levelUser'] >= Settings::get('acces_fiche_reservation')) {
+    $d['descriptionVisible'] = $UserLevel >= Settings::get('visu_fiche_description');
+    if ($UserLevel >= Settings::get('acces_fiche_reservation')) {
         // La fiche complète conserve la mise en forme HTML du commentaire.
         $text = preg_replace('~<br\s*/?>|</(?:p|div|li)>~i', "\n", $this_room['comment_room'] ?? '');
         $d['detailRessource'] = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
