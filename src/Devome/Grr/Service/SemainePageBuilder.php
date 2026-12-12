@@ -97,8 +97,6 @@ $d['nomRessourceDesc'] = (isset($this_room['description']))? $this_room['descrip
 $d['statutRessource'] = (isset($this_room['statut_room']))? $this_room['statut_room']:1;
 $d['moderationResa'] = (isset($this_room['moderate']))? $this_room['moderate']:0;
 $this_delais_option_reservation = (isset($this_room['delais_option_reservation']))? $this_room['delais_option_reservation']:0;
-$d['commentaireRessource'] = (isset($this_room['comment_room']))? $this_room['comment_room']:'';
-$d['afficherCommentaire'] = (isset($this_room['show_comment']))? $this_room['show_comment']:'n';
 $who_can_book = (isset($this_room['who_can_book']))? $this_room['who_can_book']:1;
 $resa_confidentiel = (isset($this_room['confidentiel_resa']))? $this_room['confidentiel_resa']:0;
 grr_sql_free($res);
@@ -374,9 +372,16 @@ if ((!isset($d['pview'])) || ($d['pview'] != 1))
     $positionMenu = Settings::get("menu_gauche");
     $d['positionMenu'] = ($positionMenu != 0)? $positionMenu : 1; // il faut bien que le menu puisse s'afficher, par défaut ce sera à gauche sauf choix autre par setting
 }
-if (SecuAccess::UserSheetResource($user_name, $room) && $d['pview'] != 1)
+if ($d['pview'] != 1 && !empty($this_room) && SecuAccess::UserSheetResource($user_name, $room) && SecuAccess::UserResource($user_name, $room))
 {
     $d['ficheRessource'] = true;
+    $d['photoRessource'] = ResourcePicture::url($this_room, $gcDossierImg ?? null);
+    $d['descriptionVisible'] = $UserLevel >= Settings::get('visu_fiche_description');
+    if ($UserLevel >= Settings::get('acces_fiche_reservation')) {
+        // La fiche complète conserve la mise en forme HTML du commentaire.
+        $text = preg_replace('~<br\s*/?>|</(?:p|div|li)>~i', "\n", $this_room['comment_room'] ?? '');
+        $d['detailRessource'] = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
 }
 
 $d['acces_config'] = ($UserLevel >= $acces_config_level) && ($d['pview'] != 1);
