@@ -67,3 +67,7 @@ node_modules/
 /year2.php
 phpCAS.log
 /.vscode
+
+# Fichiers générés dans le dossier export (sauf index.php)
+/export/*
+!/export/index.php
