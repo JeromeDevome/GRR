@@ -79,9 +79,8 @@ foreach($form_vars as $var => $var_type)
         // Durée de session
         if (isset($_POST['sessionMaxLength']))
         {
-            settype($_POST['sessionMaxLength'], "integer");
-            if ($_POST['sessionMaxLength'] < 1)
-                $_POST['sessionMaxLength'] = 30;
+            if ($sessionMaxLength < 1)
+                $sessionMaxLength = 30;
             $settings_results[] = Settings::set2("sessionMaxLength", $sessionMaxLength, true);
         }
 

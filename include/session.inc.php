@@ -624,13 +624,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 	session_write_close();		// dde: ajout pou clôturer la session cas ?
     session_name($gSessionName);
 	// Configurer les paramètres de sécurité du cookie avant session_start()
-	$isSecure = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
-	@session_set_cookie_params([
-		'lifetime' => Settings::get("sessionMaxLength")*60,  // Durée de vie du cookie
-		'secure' => $isSecure,    // Transmettre via HTTPS si disponible
-		'httponly' => true,  // Inaccessible à JavaScript (protection XSS)
-		'samesite' => $gSameSite // Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
-	]);
+	grr_configSessionCookie();
     @session_start();
 	// Is this user already connected ?
     $sql = "SELECT SESSION_ID from ".TABLE_PREFIX."_log where SESSION_ID = '" . session_id() . "' and LOGIN = '" . SecuChaine::ProtectDataSql($_login) . "' and now() between START and END";
@@ -840,13 +834,7 @@ function grr_resumeSession()
 	// Resuming session
 	@session_name($gSessionName); // palliatif aux changements introduits dans php 7.2
 	// Configurer les paramètres de sécurité du cookie : durée d'expiration, secure, httponly et SameSite pour CSRF
-	$isSecure = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
-	@session_set_cookie_params([
-		'lifetime' => 3600,  // Durée de vie du cookie : 1 heure
-		'secure' => $isSecure,    // Transmettre via HTTPS si disponible
-		'httponly' => true,  // Inaccessible à JavaScript (protection XSS)
-		'samesite' => $gSameSite // Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
-	]);
+	grr_configSessionCookie();
 	@session_start();
 
 		// La session est-elle expirée
@@ -894,12 +882,67 @@ function grr_resumeSession()
 	}
 	else
 	{
-		$sql = "UPDATE ".TABLE_PREFIX."_log set END = now() + interval " . $_SESSION['maxLength'] . " minute where SESSION_ID = '" . session_id() . "' and START = '" . $_SESSION['start'] . "'";
+		$sql = "UPDATE ".TABLE_PREFIX."_log set END = now() + interval " . intval($_SESSION['maxLength']) . " minute where SESSION_ID = '" . session_id() . "' and START = '" . $_SESSION['start'] . "'";
 		$res = grr_sql_query($sql);
 		if (!$res)
 			fatal_error(0, 'erreur mysql' . grr_sql_error());
+		// Prolonge le cookie : sans cela il expire à heure fixe après la connexion, quelle que soit l'activité
+		grr_refreshSessionCookie();
 		return (true);
 	}
+}
+
+/**
+ * Durée d'inactivité autorisée, en secondes (paramètre sessionMaxLength exprimé en minutes)
+ */
+function grr_sessionMaxLifetime()
+{
+	$minutes = intval(Settings::get("sessionMaxLength"));
+	if ($minutes < 1)
+		$minutes = 30;
+	return $minutes * 60;
+}
+
+function grr_sessionCookieSecure()
+{
+	return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+}
+
+/**
+ * À appeler avant session_start() : paramètres du cookie et durée de conservation des données de session côté serveur
+ */
+function grr_configSessionCookie()
+{
+	global $gSameSite;
+	$lifetime = grr_sessionMaxLifetime();
+	// Le ramasse-miettes PHP (24 min par défaut) ne doit pas supprimer une session encore valide
+	if (!headers_sent() && session_status() !== PHP_SESSION_ACTIVE && intval(ini_get('session.gc_maxlifetime')) < $lifetime)
+		@ini_set('session.gc_maxlifetime', (string)$lifetime);
+	@session_set_cookie_params([
+		'lifetime' => $lifetime,
+		'secure' => grr_sessionCookieSecure(),	// Transmettre via HTTPS si disponible
+		'httponly' => true,						// Inaccessible à JavaScript (protection XSS)
+		'samesite' => $gSameSite				// Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
+	]);
+}
+
+/**
+ * Renvoie le cookie de session avec une nouvelle échéance (délai d'inactivité glissant)
+ */
+function grr_refreshSessionCookie()
+{
+	global $gSameSite;
+	if (headers_sent() || session_status() !== PHP_SESSION_ACTIVE)
+		return;
+	$params = session_get_cookie_params();
+	@setcookie(session_name(), session_id(), [
+		'expires' => time() + grr_sessionMaxLifetime(),
+		'path' => $params['path'],
+		'domain' => $params['domain'],
+		'secure' => grr_sessionCookieSecure(),
+		'httponly' => true,
+		'samesite' => $gSameSite
+	]);
 }
 /**
  * Close a session
