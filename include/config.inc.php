@@ -62,6 +62,8 @@ $gc_nb_year_calendar = 10;
 date_default_timezone_set("votre_time_zone"); en remplaçant "votre_time_zone" par votre time zone, dont la liste est disponible ici :
 http://php.net/manual/fr/timezones.php
 */
+# Fuseau horaire par défaut : il peut aussi être choisi dans l'administration (Paramétrage général),
+# ce choix est alors prioritaire sur celui-ci
 date_default_timezone_set('Europe/Paris');
 
 

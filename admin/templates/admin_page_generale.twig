@@ -47,6 +47,22 @@
 						{{ form.input('p_webmaster_email', trad.webmaster_email, settings.webmaster_email, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
 						{{ form.input('p_technical_support_email', trad.technical_support_email, settings.technical_support_email, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
 						<div class="form-group row col-sm-12">
+							<label class="col-sm-4" for="p_fuseau_horaire">{{ trad.fuseau_horaire }}</label>
+							<div class="col-sm-8">
+								<select class="form-control" id="p_fuseau_horaire" name="p_fuseau_horaire">
+									<option value="">{{ trad.fuseau_horaire_config }} ({{ d.fuseauConfig }})</option>
+									{% for region, fuseaux in d.fuseauxHoraires %}
+										<optgroup label="{{ region }}">
+											{% for fuseau in fuseaux %}
+												<option value="{{ fuseau }}" {% if settings.fuseau_horaire|default('') == fuseau %}selected{% endif %}>{{ fuseau }}</option>
+											{% endfor %}
+										</optgroup>
+									{% endfor %}
+								</select>
+								<small class="form-text text-muted">{{ trad.fuseau_horaire_aide }} {{ d.heureFuseau }}</small>
+							</div>
+						</div>
+						<div class="form-group row col-sm-12">
 							<br><i>{{ trad.plusieurs_adresses_separees_points_virgules }}</i>
 						</div>
 					</div>

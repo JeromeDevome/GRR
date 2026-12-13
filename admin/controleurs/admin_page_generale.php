@@ -43,6 +43,7 @@ $form_vars = array(
 	'p_webmaster_name'                => array('string', ''),
 	'p_webmaster_email'               => array('string', ''),
 	'p_technical_support_email'       => array('string', ''),
+	'p_fuseau_horaire'                => array('string', ''),            // vide : celui de config.inc.php
 	'p_message_accueil'               => array('string', ''),              // HTML de l'éditeur, brut
 	'p_langues_dispo_array'           => array('array', array()),
 	'p_default_css'                   => array('alphanumeric', ''),
@@ -78,6 +79,12 @@ foreach($form_vars as $var => $params)
 
         // Email du support technique
         $settings_results[] = Settings::set2("technical_support_email", $p_technical_support_email);
+
+        // Fuseau horaire (vide : celui de config.inc.php)
+        if ($p_fuseau_horaire == '' || Settings::fuseauHoraireValide($p_fuseau_horaire))
+            $settings_results[] = Settings::set2("fuseau_horaire", $p_fuseau_horaire);
+        else
+            $settings_results[] = array(4, get_vocab('fuseau_horaire_invalide').' : '.htmlspecialchars($p_fuseau_horaire));
     }
 
 /** Apparence **/
@@ -181,6 +188,15 @@ if (!Settings::load()) {
     die(get_vocab('admin_msg_erreur_chargement_settings'));
 }
 $AllSettings = Settings::getAll();
+
+// Fuseaux horaires, regroupés par région (Europe/Paris → Europe)
+$d['fuseauxHoraires'] = [];
+foreach (timezone_identifiers_list() as $fuseau) {
+    $region = strstr($fuseau, '/', true) ?: $fuseau;
+    $d['fuseauxHoraires'][$region][] = $fuseau;
+}
+$d['fuseauConfig'] = Settings::$fuseauConfig ?? date_default_timezone_get();
+$d['heureFuseau'] = date('d/m/Y H:i');
 
 // Choix de la feuille de style
 $themesDispo = [];

@@ -1135,6 +1135,10 @@ fouthofmonth: 4th
 from: from
 From_: 'From '
 fulldescription: 'Full description'
+fuseau_horaire: 'Time zone'
+fuseau_horaire_aide: 'Current GRR time:'
+fuseau_horaire_config: 'The one from config.inc.php'
+fuseau_horaire_invalide: 'Invalid time zone'
 Generer_pdf: 'Generate PDF'
 'Gestion lien aide bandeau superieur': 'Management of the help link of the superior banner'
 gestionnaire_des_ressources_suivantes: 'Manager of the following resource(s):'

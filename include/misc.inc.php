@@ -247,6 +247,7 @@ $gm_liste_settings = array(
 	"file" => "1",
 	"firstversion" => "",
 	"form_layout_centered" => "0",
+	"fuseau_horaire" => "",
 	"gestion_lien_aide" => "ext",
 	"grr_mail_Bcc" => "0",
 	"grr_mail_method" => "bloque",

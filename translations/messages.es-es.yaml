@@ -1140,6 +1140,10 @@ fouthofmonth: 4º
 from: 'a partir de'
 From_: Desde
 fulldescription: 'Descripción completa'
+fuseau_horaire: 'Zona horaria'
+fuseau_horaire_aide: 'Hora actual de GRR:'
+fuseau_horaire_config: 'La de config.inc.php'
+fuseau_horaire_invalide: 'Zona horaria no válida'
 Generer_pdf: 'Generar un PDF'
 'Gestion lien aide bandeau superieur': 'Gestión del enlace de ayuda del banner superior'
 gestionnaire_des_ressources_suivantes: 'Gestor de lo(s) recurso(s) siguiente(s):'

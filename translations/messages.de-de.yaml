@@ -1134,6 +1134,10 @@ fouthofmonth: 4er
 from: ab
 From_: 'Von '
 fulldescription: 'Komplette Beschreibung'
+fuseau_horaire: 'Zeitzone'
+fuseau_horaire_aide: 'Aktuelle GRR-Zeit:'
+fuseau_horaire_config: 'Die aus config.inc.php'
+fuseau_horaire_invalide: 'Ungültige Zeitzone'
 Generer_pdf: 'ein PDF generieren'
 'Gestion lien aide bandeau superieur': 'Verwaltung des Hilfe-Links im oberen Banner'
 gestionnaire_des_ressources_suivantes: 'Verwalter der folgenden Ressource(n):'

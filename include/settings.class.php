@@ -17,6 +17,8 @@
 class Settings {
 
 	static $grrSettings;
+	// Fuseau horaire défini par config.inc.php / configperso.inc.php, mémorisé avant d'appliquer celui de l'administration
+	static $fuseauConfig = null;
 
 	public function __construct()
 	{
@@ -40,8 +42,25 @@ class Settings {
 		{
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 				self::$grrSettings[$row[0]] = $row[1];
+			self::appliquerFuseauHoraire();
 			return true;
 		}
+	}
+
+	/* Fuseau horaire de GRR : celui choisi dans l'administration (paramétrage général),
+	 * à défaut (vide ou invalide) celui de config.inc.php / configperso.inc.php
+	 */
+	static function appliquerFuseauHoraire()
+	{
+		if (self::$fuseauConfig === null)
+			self::$fuseauConfig = date_default_timezone_get();
+		$fuseau = (string) (self::$grrSettings['fuseau_horaire'] ?? '');
+		date_default_timezone_set(self::fuseauHoraireValide($fuseau) ? $fuseau : self::$fuseauConfig);
+	}
+
+	static function fuseauHoraireValide($fuseau)
+	{
+		return $fuseau != '' && in_array($fuseau, timezone_identifiers_list(), true);
 	}
 
 	static function get($_name)

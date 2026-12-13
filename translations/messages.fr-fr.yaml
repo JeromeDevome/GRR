@@ -1142,6 +1142,10 @@ fouthofmonth: 4ème
 from: 'à partir de'
 From_: 'De '
 fulldescription: 'Description complète'
+fuseau_horaire: 'Fuseau horaire'
+fuseau_horaire_aide: 'Heure actuelle de GRR :'
+fuseau_horaire_config: 'Celui de config.inc.php'
+fuseau_horaire_invalide: 'Fuseau horaire invalide'
 Generer_pdf: 'Générer un PDF'
 'Gestion lien aide bandeau superieur': "Gestion du lien d'aide du bandeau supérieur"
 gestionnaire_des_ressources_suivantes: 'Gestionnaire des ressource(s) suivante(s) :'
