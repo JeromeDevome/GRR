@@ -153,7 +153,7 @@ final class AccountController
                 } elseif ($newPassword !== $confirmPassword) {
                     $message = $this->translator->trans('wrong_pwd2');
                 } elseif (!check_password_difficult($newPassword)) {
-                    $message = $this->translator->trans('mdp_taille').($GLOBALS['pass_leng'] ?? '');
+                    $message = $this->translator->trans('mdp_taille').Settings::get('pass_leng');
                 } else {
                     VerifyModeDemo();
                     $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
@@ -305,7 +305,7 @@ final class AccountController
                 } elseif ($oldPassword === $newPassword) {
                     $message = $this->translator->trans('wrong_pwd3');
                 } elseif (!check_password_difficult($newPassword)) {
-                    $message = $this->translator->trans('mdp_taille').($context['pass_leng'] ?? '');
+                    $message = $this->translator->trans('mdp_taille').Settings::get('pass_leng');
                 } else {
                     VerifyModeDemo();
                     $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
@@ -488,7 +488,7 @@ final class AccountController
             $sql = '';
         }
 
-        $html = '<div class="form-group row col-sm-12"><label class="col-sm-6" for="p_id_area">'.htmlspecialchars($this->translator->trans('default_area'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</label><div class="col-sm-6"><select class="form-control" id="p_id_area" name="p_id_area" onchange="modifier_liste_ressources(1)"><option value="-1">'.htmlspecialchars($this->translator->trans('choose_an_area'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</option>';
+        $html = '<div class="row mb-2"><label class="col-sm-5 col-form-label" for="p_id_area">'.htmlspecialchars($this->translator->trans('default_area'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</label><div class="col-sm-7"><select class="form-select" id="p_id_area" name="p_id_area" onchange="modifier_liste_ressources(1)"><option value="-1">'.htmlspecialchars($this->translator->trans('choose_an_area'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</option>';
         if ($sql !== '') {
             $result = grr_sql_query($sql);
             if (!$result) {
@@ -520,7 +520,7 @@ final class AccountController
 
         $label = htmlspecialchars($this->translator->trans('default_room'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         if ($action === 2) {
-            return '<div class="form-group row col-sm-12"><label class="col-sm-6" for="p_id_room">'.$label.'</label><div class="col-sm-6"><select class="form-control" name="p_id_room" id="p_id_room"><option value="-1">'.htmlspecialchars($this->translator->trans('default_room_all'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</option></select></div></div>';
+            return '<div class="row mb-2"><label class="col-sm-5 col-form-label" for="p_id_room">'.$label.'</label><div class="col-sm-7"><select class="form-select" name="p_id_room" id="p_id_room"><option value="-1">'.htmlspecialchars($this->translator->trans('default_room_all'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</option></select></div></div>';
         }
 
         // Aucun domaine choisi : seules les options « toutes les ressources » sont proposées
@@ -541,7 +541,7 @@ final class AccountController
             throw new \RuntimeException('Unable to load account rooms: '.grr_sql_error());
         }
 
-        $html = '<div class="form-group row col-sm-12"><label class="col-sm-6" for="p_id_room">'.$label.'</label><div class="col-sm-6"><select class="form-control" name="p_id_room" id="p_id_room">';
+        $html = '<div class="row mb-2"><label class="col-sm-5 col-form-label" for="p_id_room">'.$label.'</label><div class="col-sm-7"><select class="form-select" name="p_id_room" id="p_id_room">';
         foreach ([-1 => 'default_room_all', -2 => 'default_room_week_all', -3 => 'default_room_month_all', -4 => 'default_room_month_all_bis'] as $value => $vocabKey) {
             $selected = $defaultRoom === $value ? ' selected="selected"' : '';
             $html .= '<option value="'.$value.'"'.$selected.'>'.htmlspecialchars($this->translator->trans($vocabKey), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</option>';

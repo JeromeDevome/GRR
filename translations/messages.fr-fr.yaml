@@ -835,6 +835,13 @@ cliquez_pour_effectuer_une_reservation: 'Cliquez pour effectuer une réservation
 cocher_jours_a_afficher: "Cochez les jours à afficher sur les différents plannings.\r\nRemarque : les réservations sont impossibles pour les jours non cochés."
 code_fonction: 'Identifiant du profil LDAP'
 company: "Nom de l'établissement"
+compte_ancien_mdp_requis: 'Saisissez votre mot de passe actuel pour le changer'
+compte_choix_admin: 'Choix de l''administrateur'
+compte_coordonnees: 'Coordonnées'
+compte_identite: 'Identité'
+compte_langue: 'Langue'
+compte_preferences: 'Préférences d''affichage'
+compte_theme: 'Thème'
 config_cas_attributs: 'Attributs CAS à récupérer et à faire correspondre avec les champs de la base GRR (pour que la prise en compte du service CAS soit opérationnelle, il est nécessaire de configurer également votre serveur CAS) :'
 config_cas_title: "Prise en compte d'un environnement CAS (SSO)"
 config_http_title: "Prise en compte d'une authentification HTTP"
@@ -1481,7 +1488,7 @@ nb_participant_zero: "(0 = Ne pas activer l'option)"
 ne_contient_pas: 'ne contient pas'
 Ne_pas_activer_Service_sso: "Ne pas activer la prise en compte d'un SSO."
 necessite_fonction_mail_automatique: 'nécessite que la fonction d''envoi automatique de mail soit activée et que le champ "email" de l''emprunteur soit renseignée.'
-new_pwd1: 'Nouveau mot de passe (%pass_leng% caractères minimum)'
+new_pwd1: 'Nouveau mot de passe'
 new_pwd2: 'Nouveau mot de passe (à confirmer)'
 newImapConfig: 'Vous pouvez procéder à une nouvelle configuration IMAP/POP.'
 newLdapConfig: 'Vous pouvez procéder à une nouvelle configuration LDAP.'

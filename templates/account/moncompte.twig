@@ -4,234 +4,233 @@
 {% import '@account/champs.twig' as form %}
 
 {% block css %}
+	<style>
+		#page-compte .compte-cartes { margin-top: 1rem; }
+		#page-compte .card { height: 100%; }
+		#page-compte .card-header { font-weight: 600; }
+		#page-compte .card-header i { width: 1.25em; }
+		#page-compte .card .row > label,
+		#page-compte .card .row > .col-form-label { font-weight: normal; }
+		#mdp_conditions li { margin: .15rem 0; }
+		#mdp_conditions i { width: 1.25em; }
+		#page-compte .form-select { font-size: inherit; height: auto; } /* 1rem = 10px avec les règles Bootstrap 3 du thème */
+		#page-compte .form-check-label { font-weight: normal; }
+		#page-compte .compte-actions { margin: 1rem 0 2rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+	</style>
 {% endblock %}
 
 {% block content %}
 
-<div>
+<div class="compte-cartes">
+	{% if d.AvertissementNomPrenom %}
+		<div class="alert alert-warning">{{ 'nom_prenom_valides'|trans }}</div>
+	{% endif %}
+
 	<form id="param_account" action="./account?pc=moncompte" method="post">
+		<div class="row g-3">
 
-    {% if d.AvertissementNomPrenom %}
-      <h2 class="avertissement">{{ 'nom_prenom_valides'|trans }}</h2>
-    {% endif %}
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="login">{{ 'login'|trans }}</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8"><input class="form-control" id="login" type="text" name="login" value="{{ d.identifiant }}" size="30" disabled/>
-      </div>
-    </div>
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="nom">{{ 'last_name'|trans }}*</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="nom" type="text" name="reg_nom" value="{{ d.user_nom|decode_saisie }}" size="30" 
-        {% if d.modificationNom %} required {% else %} disabled {% endif %}
-        />
-      </div>
-    </div>
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="prenom">{{ 'first_name'|trans }}*</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="prenom" type="text" name="reg_prenom" value="{{ d.user_prenom|decode_saisie }}" size="30" 
-        {% if d.modificationNom %} required {% else %} disabled {% endif %}
-        />
-      </div>
-    </div>
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="mail">{{ 'mail_user'|trans }}{% if settings.mail_user_obligatoire == 1 %}*{%endif%}</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="mail" type="text" name="reg_email" value="{{ d.user_email|decode_saisie }}" size="30" 
-        {% if settings.mail_user_obligatoire == 1 %} required {% endif %}
-        {% if not d.modificationMail %} disabled {% endif %}
-        />
-      </div>
-    </div>
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="telephone_mobile">{{ 'telephone_mobile'|trans }}</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="telephone_mobile" type="tel" name="reg_telephone_mobile" value="{{ d.user_telephone_mobile|decode_saisie }}" size="30" maxlength="20" autocomplete="tel"
-        {% if not d.modificationTelephone %} disabled {% endif %}
-        />
-      </div>
-    </div>
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="telephone_fixe">{{ 'telephone_fixe'|trans }}</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="telephone_fixe" type="tel" name="reg_telephone_fixe" value="{{ d.user_telephone_fixe|decode_saisie }}" size="30" maxlength="20" autocomplete="tel"
-        {% if not d.modificationTelephone %} disabled {% endif %}
-        />
-      </div>
-    </div>
-    <div class="form-group col-xs-12">
-      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="statut">{{ 'statut'|trans }}</label>
-      <div class="col col-md-4 col-sm-6 col-xs-8"><input class="form-control" id="statut" type="text" name="statut" value="{{ d.text_user_statut }}" size="30" disabled/>
-      </div>
-    </div>
-    
-		{% if d.modificationNom %}
-			<p><em>{{ 'required'|trans }}</em></p>
-		{% endif %}
-		<hr>
-
-		{% if d.modificationMDP %}
-			<div>
-				<p>{{ 'pwd_msg_warning'|trans }}</p>
-
-				<div class="form-group">
-					<label class="control-label col-md-4 col-sm-6 col-xs-8" for="opwd">{{ 'old_pwd'|trans }}</label>
-					<div class="col col-md-8 col-sm-6 col-xs-6">
-					<input class="form-control" id="opwd" type="password" name="reg_password_a" size="20"  /></div>
-				</div>
-				<div class="form-group">
-					<label class="control-label col-md-4 col-sm-6 col-xs-8" for="pwd1">{{ 'new_pwd1'|trans }}</label>
-					<div class="col col-md-8 col-sm-4 col-xs-6">
-					<input id="pwd1" class="form-control" for="pwd1" type="password" name="reg_password1" size="20" onkeyup="runPassword(this.value, 'pwd1');"  /></div>
-				</div>
-				<div class="form-group">
-					<div class="col col-md-4 col-sm-6 col-xs-8"></div>
-					<div class="col col-md-8 col-sm-6 col-xs-8">
-						{{'pwd_toot_short'|trans}} 
-						{% if settings.pass_nb_min == 1 %}, {{settings.pass_nb_min}} {{'pass_x_min'|trans}}{% endif %}
-						{% if settings.pass_nb_min > 1 %}, {{settings.pass_nb_min}}  {{'pass_x_mins'|trans}}{% endif %}
-						{% if settings.pass_nb_maj == 1 %}, {{settings.pass_nb_maj}} {{'pass_x_maj'|trans}}{% endif %}
-						{% if settings.pass_nb_maj > 1 %}, {{settings.pass_nb_maj}} {{'pass_x_majs'|trans}}{% endif %}
-						{% if settings.pass_nb_ch == 1 %}, {{settings.pass_nb_ch}}  {{'pass_x_ch'|trans}}{% endif %}
-						{% if settings.pass_nb_ch > 1 %}, {{settings.pass_nb_ch}}  {{'pass_x_chs'|trans}}{% endif %}
-						{% if settings.pass_nb_sp == 1 %}, {{settings.pass_nb_sp}} {{'pass_x_sp'|trans}}{% endif %}
-						{% if settings.pass_nb_sp > 1 %}, {{settings.pass_nb_sp}} {{'pass_x_sps'|trans}}{% endif %}
+			{# ---- Identité ---- #}
+			<div class="col-lg-6">
+				<div class="card">
+					<div class="card-header"><i class="fa-solid fa-user"></i> {{ 'compte_identite'|trans }}</div>
+					<div class="card-body">
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="login">{{ 'login'|trans }}</label>
+							<div class="col-sm-8"><input class="form-control" id="login" type="text" value="{{ d.identifiant }}" disabled></div>
+						</div>
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="nom">{{ 'last_name'|trans }}{% if d.modificationNom %} *{% endif %}</label>
+							<div class="col-sm-8">
+								<input class="form-control" id="nom" type="text" name="reg_nom" value="{{ d.user_nom|decode_saisie }}" autocomplete="family-name"
+								{% if d.modificationNom %} required{% else %} disabled{% endif %}>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="prenom">{{ 'first_name'|trans }}{% if d.modificationNom %} *{% endif %}</label>
+							<div class="col-sm-8">
+								<input class="form-control" id="prenom" type="text" name="reg_prenom" value="{{ d.user_prenom|decode_saisie }}" autocomplete="given-name"
+								{% if d.modificationNom %} required{% else %} disabled{% endif %}>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="statut">{{ 'statut'|trans }}</label>
+							<div class="col-sm-8"><input class="form-control" id="statut" type="text" value="{{ d.text_user_statut }}" disabled></div>
+						</div>
+						{% if d.modificationNom or settings.mail_user_obligatoire == 1 %}
+							<p class="small text-muted mb-0"><em>{{ 'required'|trans }}</em></p>
+						{% endif %}
 					</div>
-
-					<div class="col col-md-4 col-sm-6 col-xs-0"></div>
-					<div class="col col-md-4 col-sm-3 col-xs-6"><p class="right">{{ 'pwd_strength'|trans }}</p></div>
-					<div class="col col-md-4 col-sm-3 col-xs-6">&nbsp;
-						<div id="pwd1_text" style="font-size: 11px;">&nbsp;</div>
-						<div id="pwd1_bar" style="font-size: 1px; height: 3px; width: 0px; border: 1px solid white;"></div>
-					</div>
-				</div>
-				<div class="form-group">
-					<label class="control-label col-md-4 col-sm-6 col-xs-8" for="pwd2">{{ 'new_pwd2'|trans }}</label>
-					<div class="col col-md-8 col-sm-4 col-xs-6">
-					<input class="form-control" id="pwd2" type="password" name="reg_password2" size="20"  /></div>
 				</div>
 			</div>
-		{% else %}
-			<p>{{ 'user_change_pwd_interdit'|trans }}</p>
-		{% endif %}
 
-		<hr>
+			{# ---- Coordonnées ---- #}
+			<div class="col-lg-6">
+				<div class="card">
+					<div class="card-header"><i class="fa-solid fa-address-card"></i> {{ 'compte_coordonnees'|trans }}</div>
+					<div class="card-body">
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="mail">{{ 'mail_user'|trans }}{% if settings.mail_user_obligatoire == 1 %} *{% endif %}</label>
+							<div class="col-sm-8">
+								<input class="form-control" id="mail" type="email" name="reg_email" value="{{ d.user_email|decode_saisie }}" autocomplete="email"
+								{% if settings.mail_user_obligatoire == 1 %} required{% endif %}
+								{% if not d.modificationMail %} disabled{% endif %}>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="telephone_mobile">{{ 'telephone_mobile'|trans }}</label>
+							<div class="col-sm-8">
+								<input class="form-control" id="telephone_mobile" type="tel" name="reg_telephone_mobile" value="{{ d.user_telephone_mobile|decode_saisie }}" maxlength="20" autocomplete="tel"
+								{% if not d.modificationTelephone %} disabled{% endif %}>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<label class="col-sm-4 col-form-label" for="telephone_fixe">{{ 'telephone_fixe'|trans }}</label>
+							<div class="col-sm-8">
+								<input class="form-control" id="telephone_fixe" type="tel" name="reg_telephone_fixe" value="{{ d.user_telephone_fixe|decode_saisie }}" maxlength="20" autocomplete="tel"
+								{% if not d.modificationTelephone %} disabled{% endif %}>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-		<h3>{{ 'default_parameter_values_title'|trans }}</h3>
+			{# ---- Mot de passe ---- #}
+			<div class="col-lg-6">
+				<div class="card">
+					<div class="card-header"><i class="fa-solid fa-key"></i> {{ 'pwd_change'|trans }}</div>
+					<div class="card-body">
+						{% if d.modificationMDP %}
+							<div class="row mb-2">
+								<label class="col-sm-5 col-form-label" for="opwd">{{ 'old_pwd'|trans }}</label>
+								<div class="col-sm-7">
+									{# Identifiant caché : le gestionnaire de mots de passe s'y rattache au lieu de remplir le champ Email #}
+									<input type="text" autocomplete="username" value="{{ d.identifiant }}" style="display:none" aria-hidden="true" tabindex="-1">
+									{# readonly jusqu'au focus : empêche le remplissage automatique au chargement de la page #}
+									<input class="form-control" id="opwd" type="password" name="reg_password_a" autocomplete="current-password" readonly onfocus="this.removeAttribute('readonly')">
+									<div class="invalid-feedback">{{ 'compte_ancien_mdp_requis'|trans }}</div>
+								</div>
+							</div>
+							<div class="row mb-2">
+								<label class="col-sm-5 col-form-label" for="pwd1">{{ 'new_pwd1'|trans({'%pass_leng%': settings.pass_leng}) }}</label>
+								<div class="col-sm-7"><input class="form-control" id="pwd1" type="password" name="reg_password1" autocomplete="new-password"></div>
+							</div>
+							<div class="row mb-2">
+								<label class="col-sm-5 col-form-label" for="pwd2">{{ 'new_pwd2'|trans }}</label>
+								<div class="col-sm-7"><input class="form-control" id="pwd2" type="password" name="reg_password2" autocomplete="new-password"></div>
+							</div>
+							{# Conditions du mot de passe, cochées au fil de la saisie (comme dans l'administration) #}
+							<div class="mt-3">
+								<strong>{{ 'admin_user_mdp_conditions'|trans }}</strong>
+								<ul class="list-unstyled mb-0" id="mdp_conditions">
+									<li data-regle="longueur" data-min="{{ settings.pass_leng }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_leng }} {{ 'admin_user_mdp_caracteres'|trans }}</li>
+									{% if settings.pass_nb_min > 0 %}<li data-regle="minuscules" data-min="{{ settings.pass_nb_min }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_min }} {{ (settings.pass_nb_min > 1 ? 'pass_x_mins' : 'pass_x_min')|trans }}</li>{% endif %}
+									{% if settings.pass_nb_maj > 0 %}<li data-regle="majuscules" data-min="{{ settings.pass_nb_maj }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_maj }} {{ (settings.pass_nb_maj > 1 ? 'pass_x_majs' : 'pass_x_maj')|trans }}</li>{% endif %}
+									{% if settings.pass_nb_ch > 0 %}<li data-regle="chiffres" data-min="{{ settings.pass_nb_ch }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_ch }} {{ (settings.pass_nb_ch > 1 ? 'pass_x_chs' : 'pass_x_ch')|trans }}</li>{% endif %}
+									{% if settings.pass_nb_sp > 0 %}<li data-regle="speciaux" data-min="{{ settings.pass_nb_sp }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_sp }} {{ (settings.pass_nb_sp > 1 ? 'pass_x_sps' : 'pass_x_sp')|trans }}</li>{% endif %}
+									<li data-regle="identiques" data-min="1"><i class="fa-regular fa-circle text-muted"></i> {{ 'admin_user_mdp_identiques'|trans }}</li>
+									{% if settings.pass_simple == 1 %}<li><i class="fa-solid fa-circle-info text-muted"></i> {{ 'admin_user_mdp_courant'|trans }}</li>{% endif %}
+								</ul>
+							</div>
+						{% else %}
+							<p class="mb-0">{{ 'user_change_pwd_interdit'|trans }}</p>
+						{% endif %}
+					</div>
+				</div>
+			</div>
 
-		<h4>{{ 'explain_area_list_format'|trans }}</h4>
-		
-		<table>
-			<tr>
-				<td>{{ 'liste_area_list_format'|trans }}</td>
-				<td><input type="radio" name="area_item_format" value="list" {%if d.default_list_type == 'list' %}checked{% endif %} {% if d.levelUser < settings.allow_users_modify_affichage %}disabled{% endif %} /></td>
-			</tr>
-			<tr>
-				<td>{{ 'select_area_list_format'|trans }}</td>
-				<td><input type="radio" name="area_item_format" value="select" {%if d.default_list_type == 'select' %}checked{% endif %} {% if d.levelUser < settings.allow_users_modify_affichage %}disabled{% endif %} /></td>
-			</tr>
-			<tr>
-				<td>{{ 'item_area_list_format'|trans }}</td>
-				<td><input type="radio" name="area_item_format" value="item" {%if d.default_list_type == 'item' %}checked{% endif %} {% if d.levelUser < settings.allow_users_modify_affichage %}disabled{% endif %} /></td>
-			</tr>
-		</table>
-
-    <div class="col-xs-12">
-		{% if d.levelUser < settings.allow_users_modify_domaine %}
-
-		{% else %}
-			{% if settings.module_multisite == 1 %}
-			<h4>{{ 'explain_default_area_and_room_and_site'|trans }}</h4>
-
-			<div class="col-xs-12" id="div_liste_sites">
-				<div class="form-group row col-sm-12">
-					<label class="col-md-6" for="p_id_site">{{ 'default_site'|trans }}</label>
-					<div class="col-md-6">
-						<select class="form-control" id="p_id_site" name="p_id_site" onchange="modifier_liste_domaines();modifier_liste_ressources(2)">
-							<option value="-1">{{ 'choose_a_site'|trans }}</option>
-							{% for site in sites %}
-								<option value="{{ site.idsite }}" {% if site.idsite == d.default_site %} selected {% endif %}>{{ site.nomsite }}</option>
+			{# ---- Préférences d'affichage ---- #}
+			<div class="col-lg-6">
+				<div class="card">
+					<div class="card-header"><i class="fa-solid fa-sliders"></i> {{ 'compte_preferences'|trans }}</div>
+					<div class="card-body">
+						<div class="mb-3">
+							<div class="mb-1">{{ 'explain_area_list_format'|trans }}</div>
+							{% set formatBloque = d.levelUser < settings.allow_users_modify_affichage %}
+							{% for format in [{v: 'list', l: 'liste_area_list_format'}, {v: 'select', l: 'select_area_list_format'}, {v: 'item', l: 'item_area_list_format'}] %}
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="area_item_format" id="format_{{ format.v }}" value="{{ format.v }}" {% if d.default_list_type == format.v %}checked{% endif %} {% if formatBloque %}disabled{% endif %}>
+									<label class="form-check-label" for="format_{{ format.v }}">{{ format.l|trans }}</label>
+								</div>
 							{% endfor %}
-						</select>
+						</div>
+
+						{% if d.levelUser >= settings.allow_users_modify_domaine %}
+							<div class="mb-1">{{ (settings.module_multisite == 1 ? 'explain_default_area_and_room_and_site' : 'explain_default_area_and_room')|trans }}</div>
+							{% if settings.module_multisite == 1 %}
+								<div class="row mb-2" id="div_liste_sites">
+									<label class="col-sm-5 col-form-label" for="p_id_site">{{ 'default_site'|trans }}</label>
+									<div class="col-sm-7">
+										<select class="form-select" id="p_id_site" name="p_id_site" onchange="modifier_liste_domaines();modifier_liste_ressources(2)">
+											<option value="-1">{{ 'choose_a_site'|trans }}</option>
+											{% for site in sites %}
+												<option value="{{ site.idsite }}" {% if site.idsite == d.default_site %}selected{% endif %}>{{ site.nomsite }}</option>
+											{% endfor %}
+										</select>
+									</div>
+								</div>
+							{% else %}
+								<input type="hidden" id="p_id_site" name="p_id_site" value="-1">
+							{% endif %}
+							<div id="div_liste_domaines">{{ domainOptions|raw }}</div>
+							<div id="div_liste_ressources">{{ resourceOptions|raw }}</div>
+						{% endif %}
+
+						<div class="row mb-2 mt-3">
+							<label class="col-sm-5 col-form-label" for="default_css">{{ 'compte_theme'|trans }}</label>
+							<div class="col-sm-7">
+								<select class="form-select" id="default_css" name="default_css" {% if d.levelUser < settings.allow_users_modify_theme %}disabled{% endif %}>
+									<option value="">{{ 'compte_choix_admin'|trans }}</option>
+									{% for theme in themes %}
+										<option value="{{ theme.idtheme }}" {% if theme.idtheme == d.default_css %}selected{% endif %}>{{ theme.nomtheme }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<label class="col-sm-5 col-form-label" for="default_language">{{ 'compte_langue'|trans }}</label>
+							<div class="col-sm-7">
+								<select class="form-select" id="default_language" name="default_language" {% if d.levelUser < settings.allow_users_modify_langue %}disabled{% endif %}>
+									<option value="">{{ 'compte_choix_admin'|trans }}</option>
+									{% for langue in langues %}
+										<option value="{{ langue.idlangue }}" {% if langue.idlangue == d.default_language %}selected{% endif %}>{{ langue.nomlangue }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
 					</div>
 				</div>
-      </div>
-			{% else %}
-				<h4>{{ 'explain_default_area_and_room'|trans }}</h4>
-				<input type="hidden" id="p_id_site" name="p_id_site" value="-1" />
-
-			{% endif %}
-
-        <div class="col-xs-12" id="div_liste_domaines">{{ domainOptions|raw }}</div>
-        
-				<div class="col-xs-12" id="div_liste_ressources">{{ resourceOptions|raw }}</div>
-
-		{% endif %}
-    </div>
-
-		<h4>{{ 'explain_css'|trans }}</h4>
-		<table>
-			<tr>
-				<td>{{ 'choose_css'|trans }}</td>
-				<td>
-					<select class="form-control" name="default_css" {% if d.levelUser < settings.allow_users_modify_theme %}disabled{% endif %}>
-						<option value="">Choix Admin</option>
-						{% for theme in themes %}
-							<option value="{{ theme.idtheme }}" {% if theme.idtheme == d.default_css %} selected {% endif %}>{{ theme.nomtheme }}</option>
-						{% endfor %}
-					</select>
-				</td>
-			</tr>
-		</table>
-
-		<h4>{{ 'choose_language'|trans }}</h4>
-		<table>
-			<tr>
-				<td>{{ 'choose_css'|trans }}</td>
-				<td>
-					<select class="form-control" name="default_language" {% if d.levelUser < settings.allow_users_modify_langue %}disabled{% endif %}>
-						<option value="">Choix Admin</option>
-						{% for langue in langues %}
-							<option value="{{ langue.idlangue }}" {% if langue.idlangue == d.default_language %} selected {% endif %}>{{ langue.nomlangue }}</option>
-						{% endfor %}
-					</select>
-				</td>
-			</tr>
-		</table>
-
-		<div id="fixe">
-			<div>
-				<input type="hidden" name="valid" value="yes" />
-				<input type="hidden" name="day" value="{{ d.dDay }}" />
-				<input type="hidden" name="month" value="{{ d.dMonth }}" />
-				<input type="hidden" name="year" value="{{ d.dYear }}" />
-				<input class="btn btn-primary" type="submit" value="{{ 'save'|trans }}" />
 			</div>
-		
-	</form>
-	<form id="reset" action="./account?pc=moncompte" method="post">
-
-		<div>
-			<input type="hidden" name="valid" value="reset" />
-			<input type="hidden" name="day" value="{{ d.dDay }}" />
-			<input type="hidden" name="month" value="{{ d.dMonth }}" />
-			<input type="hidden" name="year" value="{{ d.dYear }}" />
-			<input type="hidden" name="p_id_site" value="-1" />
-			<input type="hidden" name="p_id_area" value="-1" />
-			<input type="hidden" name="p_id_room" value="-1" />
-			<input type="hidden" name="default_css" value="" />
-			<input type="hidden" name="area_item_format" value="item" />
-			<input type="hidden" name="default_language" value="" />
-			<input class="btn btn-primary" type="submit" value="{{ 'reset'|trans }}" />
 		</div>
+
+		<input type="hidden" name="valid" value="yes">
+		<input type="hidden" name="day" value="{{ d.dDay }}">
+		<input type="hidden" name="month" value="{{ d.dMonth }}">
+		<input type="hidden" name="year" value="{{ d.dYear }}">
+
+		<div class="compte-actions">
+			<button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> {{ 'save'|trans }}</button>
+			<button class="btn btn-outline-secondary" type="submit" form="reset"><i class="fa-solid fa-rotate-left"></i> {{ 'reset'|trans }}</button>
+		</div>
+	</form>
+
+	{# Remise des préférences d'affichage aux valeurs par défaut (bouton dans la barre d'actions ci-dessus) #}
+	<form id="reset" action="./account?pc=moncompte" method="post">
+		<input type="hidden" name="valid" value="reset">
+		<input type="hidden" name="day" value="{{ d.dDay }}">
+		<input type="hidden" name="month" value="{{ d.dMonth }}">
+		<input type="hidden" name="year" value="{{ d.dYear }}">
+		<input type="hidden" name="p_id_site" value="-1">
+		<input type="hidden" name="p_id_area" value="-1">
+		<input type="hidden" name="p_id_room" value="-1">
+		<input type="hidden" name="default_css" value="">
+		<input type="hidden" name="area_item_format" value="item">
+		<input type="hidden" name="default_language" value="">
 	</form>
 </div>
 
 {% endblock %}
 
 {% block javascript %}
-	<script type="text/javascript" src="./jslib/_grr/pwd_strength.js"></script>
 	<script type="text/javascript">
 		function modifier_liste_domaines(){
 			$.ajax({
@@ -240,7 +239,6 @@
 				dataType: "html",
 				data: {
 					id_site: $('#p_id_site').val(),
-					// default_area : '<?php echo Settings::get("default_area"); ?>',
 					default_area : '{{d.default_area}}',
 					session_login:'{{d.identifiant}}',
 					use_site:{{ d.use_site }},
@@ -263,7 +261,6 @@
 				dataType: "html",
 				data: {
 					id_area:$('#p_id_area').val(),
-					// default_room : '<?php echo Settings::get("default_room"); ?>',
 					default_room : '{{d.default_room}}',
 					type:'ressource',
 					mode:+action,
@@ -285,5 +282,55 @@
 			}
 			alert('Impossible de charger la liste (HTTP ' + xhr.status + ').');
 		}
+
+		{% if d.modificationMDP %}
+		// Conditions du mot de passe cochées au fil de la saisie (comme admin_user_modify / creationcompte)
+		function etatMotDePasse() {
+			var mdp = $('#pwd1').val(), mdp2 = $('#pwd2').val();
+			var compte = {
+				longueur: mdp.length,
+				minuscules: (mdp.match(/[a-z]/g) || []).length,
+				majuscules: (mdp.match(/[A-Z]/g) || []).length,
+				chiffres: (mdp.match(/[0-9]/g) || []).length,
+				speciaux: (mdp.match(/[\W_]/g) || []).length,
+				identiques: (mdp !== '' && mdp === mdp2) ? 1 : 0
+			};
+			var valide = true;
+			$('#mdp_conditions li[data-regle]').each(function() {
+				var ok = compte[$(this).data('regle')] >= parseInt($(this).data('min'), 10);
+				if (!ok) valide = false;
+				var classe = 'fa-regular fa-circle text-muted'; // rien de saisi : neutre
+				if (mdp !== '')
+					classe = ok ? 'fa-solid fa-check text-success' : 'fa-solid fa-xmark text-danger';
+				$(this).find('i').attr('class', classe);
+			});
+			return valide;
+		}
+		$('#pwd1, #pwd2').on('input', function() {
+			etatMotDePasse();
+			$('#pwd1, #pwd2').removeClass('is-invalid');
+		});
+		$('#opwd').on('input', function() { $(this).removeClass('is-invalid'); });
+		etatMotDePasse();
+
+		// Le serveur ignore un nouveau mot de passe sans l'ancien : on bloque l'envoi plutôt que de perdre la saisie
+		$('#param_account').on('submit', function(e) {
+			if ($('#pwd1').val() === '' && $('#pwd2').val() === '')
+				return;
+			var erreur = null;
+			if ($('#opwd').val() === '') {
+				$('#opwd').addClass('is-invalid');
+				erreur = erreur || $('#opwd');
+			}
+			if (!etatMotDePasse()) {
+				$('#pwd1, #pwd2').addClass('is-invalid');
+				erreur = erreur || $('#pwd1');
+			}
+			if (erreur) {
+				e.preventDefault();
+				erreur.trigger('focus');
+			}
+		});
+		{% endif %}
 	</script>
 {% endblock %}

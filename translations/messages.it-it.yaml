@@ -834,6 +834,13 @@ cliquez_pour_effectuer_une_reservation: 'Cliccare per effettuare una prenotazion
 cocher_jours_a_afficher: "Selezionare i giorni da visualizzare sui vari planning.\r\nNota: le prenotazioni sono impossibili per i giorni non selezionati."
 code_fonction: 'Identificativo del profilo LDAP'
 company: "Nome dell'istituto"
+compte_ancien_mdp_requis: 'Inserisci la password attuale per cambiarla'
+compte_choix_admin: 'Scelta dell''amministratore'
+compte_coordonnees: 'Recapiti'
+compte_identite: 'Identità'
+compte_langue: 'Lingua'
+compte_preferences: 'Preferenze di visualizzazione'
+compte_theme: 'Tema'
 config_cas_attributs: 'Attributi CAS da recuperare e far corrispondere con i campi del database GRR (affinché il supporto del servizio CAS sia operativo, è necessario configurare anche il server CAS):'
 config_cas_title: 'Supporto di un ambiente CAS (SSO)'
 config_http_title: "Supporto di un'autenticazione HTTP"
@@ -1480,7 +1487,7 @@ nb_participant_zero: "(0 = Non attivare l'opzione)"
 ne_contient_pas: 'non contiene'
 Ne_pas_activer_Service_sso: 'Non attivare il supporto di un SSO.'
 necessite_fonction_mail_automatique: 'richiede che la funzione di invio automatico di email sia attivata e che il campo "email" del mutuatario sia compilato.'
-new_pwd1: 'Nuova password (minimo %pass_leng% caratteri)'
+new_pwd1: 'Nuova password'
 new_pwd2: 'Nuova password (per conferma)'
 newImapConfig: 'È possibile eseguire una nuova configurazione IMAP/POP.'
 newLdapConfig: 'È possibile eseguire una nuova configurazione LDAP.'
