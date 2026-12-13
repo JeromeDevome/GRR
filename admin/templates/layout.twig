@@ -92,7 +92,7 @@ Font Awesome -->
 				
 					<a href="#" class="nav-link {{lien.classA}}">
 						<i class="{{lien.image}}"></i>
-						<p>{{lien.nom}}</p>
+						<p>{{lien.nom}}{% if lien.compteur|default(0) > 0 %} <span class="badge badge-warning ml-1">{{ lien.compteur }}</span>{% endif %}</p>
 						<span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
 					</a>
 					<ul class="nav nav-treeview">
@@ -102,7 +102,7 @@ Font Awesome -->
 							{% elseif lien.niveau1 == lienN2.niveau1 %}
 								<li class="nav-item">
 									<a href="{{lienN2.lien}}" class="nav-link {{lienN2.classLi}}">
-										<i class="far fa-circle nav-icon"></i> <p>{{lienN2.nom}}</p>
+										<i class="far fa-circle nav-icon"></i> <p>{{lienN2.nom}}{% if lienN2.compteur|default(0) > 0 %} <span class="badge badge-warning right">{{ lienN2.compteur }}</span>{% endif %}</p>
 									</a>
 								</li>
 							{% endif %}

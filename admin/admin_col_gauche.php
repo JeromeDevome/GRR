@@ -31,10 +31,11 @@ function afficheLienNiveau1($lien, $image, $niveau = 1)
 
 function afficheLienNiveau2($nomSection,$image,$liste,$iN2)
 {
-	global $menuAdminT, $menuAdminTN2, $page, $pagesRattachees, $libellesMenu;
+	global $menuAdminT, $menuAdminTN2, $page, $pagesRattachees, $libellesMenu, $compteursMenu;
 
 	$classLi = "";
 	$classA = "";
+	$compteurSection = 0; // somme des compteurs des pages, affichée sur la section quand elle est repliée
 
 	if (count(array_diff($liste, array('-'))) > 0)
 	{
@@ -52,11 +53,13 @@ function afficheLienNiveau2($nomSection,$image,$liste,$iN2)
 				$classA = " active";
 				$classALien = " active";
 			}
-			$menuAdminTN2[] = array('niveau' => 2, 'niveau1' => $iN2, 'nom' => get_vocab(isset($libellesMenu[$key]) ? $libellesMenu[$key] : $key), 'lien' => '?p='.$key, 'classLi' => $classALien);
+			$compteur = (int) ($compteursMenu[$key] ?? 0);
+			$compteurSection += $compteur;
+			$menuAdminTN2[] = array('niveau' => 2, 'niveau1' => $iN2, 'nom' => get_vocab(isset($libellesMenu[$key]) ? $libellesMenu[$key] : $key), 'lien' => '?p='.$key, 'classLi' => $classALien, 'compteur' => $compteur);
 		}
 		unset($liste);
 
-		$menuAdminT[] = array('niveau' => 2, 'niveau1' => $iN2, 'nom' => get_vocab($nomSection), 'lien' => '', 'classLi' => $classLi, 'classA' => $classA, 'image' => $image);
+		$menuAdminT[] = array('niveau' => 2, 'niveau1' => $iN2, 'nom' => get_vocab($nomSection), 'lien' => '', 'classLi' => $classLi, 'classA' => $classA, 'image' => $image, 'compteur' => $compteurSection);
 	}
 }
 
@@ -151,7 +154,11 @@ $liste[] = '-';
 if ($gestionUser)
 	$liste[] = 'admin_user';
 if ($gestionUser && (Settings::get('fct_crea_cpt') == 1))
+{
 	$liste[] = 'admin_user_demandes';
+	// Demandes de création de compte en attente (etat 0) : compteur dans le menu
+	$GLOBALS['compteursMenu']['admin_user_demandes'] = (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs_demandes WHERE etat = 0");
+}
 if ($gestionUser)
 	$liste[] = 'admin_groupe';
 if ($gestionUser)

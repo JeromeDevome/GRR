@@ -4,6 +4,11 @@
 {% import 'champs.twig' as form %}
 
 {% block css %}
+	<style>
+		/* Messages de jquery-validation sous les champs */
+		#frmContact .invalid-feedback { display: block; color: #dc3545; font-size: 13px; margin-top: 4px; }
+		#frmContact .is-invalid { border-color: #dc3545; }
+	</style>
 {% endblock %}
 
 {% block content %}
@@ -35,7 +40,7 @@
 						<div class="form-group">
 							<div class="input-group">
 								<div class="input-group-addon"><i class="fa-solid fa-user"></i></div>
-								<input class="form-control" type="text" id="nom"  size="8" name="nom" placeholder="Votre nom" required />
+								<input class="form-control" type="text" id="nom"  size="8" maxlength="30" name="nom" placeholder="Votre nom" required />
 							</div>
 						</div>
 					</div>
@@ -43,7 +48,7 @@
 						<div class="form-group">
 							<div class="input-group">
 								<div class="input-group-addon"><i class="fa-solid fa-user"></i></div>
-								<input class="form-control" type="text" size="8" id="prenom"  name="prenom" placeholder="Votre prénom" required />
+								<input class="form-control" type="text" size="8" maxlength="30" id="prenom"  name="prenom" placeholder="Votre prénom" required />
 							</div>
 						</div>
 					</div>
@@ -56,7 +61,7 @@
 						<div class="form-group">
 							<div class="input-group">
 								<div class="input-group-addon"><i class="fa-solid fa-at"></i></div>
-								<input class="form-control" type="email" id="email" size="8" name="email" placeholder="Votre adresse de courriel" required />
+								<input class="form-control" type="email" id="email" size="8" maxlength="100" name="email" placeholder="Votre adresse de courriel" required />
 							</div>
 						</div>
 					</div>
@@ -77,7 +82,7 @@
 						<div class="form-group">
 							<div class="input-group">
 								<div class="input-group-addon"><i class="fa-solid fa-lock"></i></div>
-								<input class="form-control" type="password" size="8" maxlength="20" id="telephone" name="mdp1" placeholder="Choisisser un mot de passe {{d.caractMini}}" required/>
+								<input class="form-control" type="password" size="8" maxlength="20" id="mdp1" name="mdp1" autocomplete="new-password" placeholder="Choisisser un mot de passe {{d.caractMini}}" required/>
 							</div>
 						</div>
 					</div>
@@ -85,21 +90,23 @@
 						<div class="form-group">
 							<div class="input-group">
 								<div class="input-group-addon"><i class="fa-solid fa-lock"></i></div>
-								<input class="form-control" type="password" size="8" maxlength="20" id="telephone" name="mdp2" placeholder="Re-saisir mot de passe" required/>
+								<input class="form-control" type="password" size="8" maxlength="20" id="mdp2" name="mdp2" autocomplete="new-password" placeholder="Re-saisir mot de passe" required/>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div>
-					{{'pwd_toot_short'|trans}} 
-					{% if settings.pass_nb_min == 1 %}, {{settings.pass_nb_min}} {{'pass_x_min'|trans}}{% endif %}
-					{% if settings.pass_nb_min > 1 %}, {{settings.pass_nb_min}}  {{'pass_x_mins'|trans}}{% endif %}
-					{% if settings.pass_nb_maj == 1 %}, {{settings.pass_nb_maj}} {{'pass_x_maj'|trans}}{% endif %}
-					{% if settings.pass_nb_maj > 1 %}, {{settings.pass_nb_maj}} {{'pass_x_majs'|trans}}{% endif %}
-					{% if settings.pass_nb_ch == 1 %}, {{settings.pass_nb_ch}}  {{'pass_x_ch'|trans}}{% endif %}
-					{% if settings.pass_nb_ch > 1 %}, {{settings.pass_nb_ch}}  {{'pass_x_chs'|trans}}{% endif %}
-					{% if settings.pass_nb_sp == 1 %}, {{settings.pass_nb_sp}} {{'pass_x_sp'|trans}}{% endif %}
-					{% if settings.pass_nb_sp > 1 %}, {{settings.pass_nb_sp}} {{'pass_x_sps'|trans}}{% endif %}
+				{# Conditions du mot de passe, cochées au fil de la saisie (comme dans l'administration) #}
+				<div class="mb-3">
+					<strong>{{ 'admin_user_mdp_conditions'|trans }}</strong>
+					<ul class="list-unstyled mb-0" id="mdp_conditions">
+						<li data-regle="longueur" data-min="{{ settings.pass_leng }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_leng }} {{ 'admin_user_mdp_caracteres'|trans }}</li>
+						{% if settings.pass_nb_min > 0 %}<li data-regle="minuscules" data-min="{{ settings.pass_nb_min }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_min }} {{ (settings.pass_nb_min > 1 ? 'pass_x_mins' : 'pass_x_min')|trans }}</li>{% endif %}
+						{% if settings.pass_nb_maj > 0 %}<li data-regle="majuscules" data-min="{{ settings.pass_nb_maj }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_maj }} {{ (settings.pass_nb_maj > 1 ? 'pass_x_majs' : 'pass_x_maj')|trans }}</li>{% endif %}
+						{% if settings.pass_nb_ch > 0 %}<li data-regle="chiffres" data-min="{{ settings.pass_nb_ch }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_ch }} {{ (settings.pass_nb_ch > 1 ? 'pass_x_chs' : 'pass_x_ch')|trans }}</li>{% endif %}
+						{% if settings.pass_nb_sp > 0 %}<li data-regle="speciaux" data-min="{{ settings.pass_nb_sp }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_sp }} {{ (settings.pass_nb_sp > 1 ? 'pass_x_sps' : 'pass_x_sp')|trans }}</li>{% endif %}
+						<li data-regle="identiques" data-min="1"><i class="fa-regular fa-circle text-muted"></i> {{ 'admin_user_mdp_identiques'|trans }}</li>
+						{% if settings.pass_simple == 1 %}<li><i class="fa-solid fa-circle-info text-muted"></i> {{ 'admin_user_mdp_courant'|trans }}</li>{% endif %}
+					</ul>
 				</div>
 
 				<!-- Commentaire pour le gestionnaire -->
@@ -112,7 +119,7 @@
 				<div class="">
 					<img id="captcha-image" src="{{ path('symfony_reservation_ajax', {'action': 'captcha.inc.php'}) }}" alt="Captcha" />
 					<button class="btn btn-default" type="button" id="captcha-refresh"><i class="fa-solid fa-sync"></i></button>
-					<input type="text" name="captcha" required />
+					<input type="text" name="captcha" id="captcha" autocomplete="off" required />
 					<br><br>
 				</div>
 				{% endif %}
@@ -136,7 +143,80 @@
 {% endblock %}
 
 {% block javascript %}
+	<!-- Validation du formulaire -->
+	<script src="jslib/jquery-validation/jquery.validate.min.js?v={{d.versionCache}}"></script>
+	{% set langueValidation = d.locale|default('fr-fr')|slice(0, 2) %}
+	{% if langueValidation in ['fr', 'de', 'es', 'it'] %}
+	<script src="jslib/jquery-validation/localization/messages_{{ langueValidation }}.min.js?v={{d.versionCache}}"></script>
+	{% endif %}
 	<script>
+		// Validation du formulaire (jquery-validation) : mêmes contrôles que le serveur (AccountCreationController)
+		// Critères du mot de passe, comme check_password_difficult()
+		var criteresMdp = [
+			{ nb: {{ settings.pass_leng|default(0)|number_format }}, test: function(v) { return v.length; } },
+			{ nb: {{ settings.pass_nb_min|default(0)|number_format }}, test: function(v) { return (v.match(/[a-z]/g) || []).length; } },
+			{ nb: {{ settings.pass_nb_maj|default(0)|number_format }}, test: function(v) { return (v.match(/[A-Z]/g) || []).length; } },
+			{ nb: {{ settings.pass_nb_ch|default(0)|number_format }}, test: function(v) { return (v.match(/[0-9]/g) || []).length; } },
+			{ nb: {{ settings.pass_nb_sp|default(0)|number_format }}, test: function(v) { return (v.match(/[\W_]/g) || []).length; } }
+		];
+		function criteresMdpManquants(valeur) {
+			return criteresMdp.filter(function(c) { return c.nb > 0 && c.test(valeur) < c.nb; });
+		}
+		$.validator.addMethod('motDePasse', function(value, element) {
+			return this.optional(element) || criteresMdpManquants(value).length == 0;
+		}, 'Le mot de passe ne remplit pas toutes les conditions ci-dessous');
+		$.validator.addMethod('telephone', function(value, element) {
+			return this.optional(element) || /^[0-9 +().\-]{6,14}$/.test($.trim(value));
+		}, 'Numéro de téléphone invalide');
+		$('#frmContact').validate({
+			errorElement: 'div',
+			errorClass: 'invalid-feedback',
+			errorPlacement: function(error, element) {
+				// Sous le groupe icône + champ
+				var groupe = element.closest('.input-group');
+				error.insertAfter(groupe.length ? groupe : element);
+			},
+			highlight: function(element) { $(element).addClass('is-invalid'); },
+			unhighlight: function(element) { $(element).removeClass('is-invalid'); },
+			rules: {
+				nom: { required: true, normalizer: $.trim },
+				prenom: { required: true, normalizer: $.trim },
+				email: { required: true, email: true },
+				telephone: { telephone: true },
+				mdp1: { required: true, motDePasse: true },
+				mdp2: { required: true, equalTo: '#mdp1' },
+				captcha: { required: true, normalizer: $.trim }
+			},
+			messages: {
+				nom: 'Votre nom est obligatoire',
+				prenom: 'Votre prénom est obligatoire',
+				mdp2: { equalTo: 'Les mots de passe sont différents' }
+			}
+		});
+		// Le mot de passe change : on revalide la confirmation déjà saisie
+		$('#mdp1').on('input', function() { if ($('#mdp2').val() !== '') $('#mdp2').valid(); });
+
+		// Conditions du mot de passe cochées au fil de la saisie (comme admin_user_modify)
+		function verifierMotDePasse() {
+			var mdp = $('#mdp1').val(), mdp2 = $('#mdp2').val();
+			var compte = {
+				longueur: mdp.length,
+				minuscules: (mdp.match(/[a-z]/g) || []).length,
+				majuscules: (mdp.match(/[A-Z]/g) || []).length,
+				chiffres: (mdp.match(/[0-9]/g) || []).length,
+				speciaux: (mdp.match(/[\W_]/g) || []).length,
+				identiques: (mdp !== '' && mdp === mdp2) ? 1 : 0
+			};
+			$('#mdp_conditions li[data-regle]').each(function() {
+				var classe = 'fa-regular fa-circle text-muted'; // rien de saisi : neutre
+				if (mdp !== '')
+					classe = (compte[$(this).data('regle')] >= parseInt($(this).data('min'), 10)) ? 'fa-solid fa-check text-success' : 'fa-solid fa-xmark text-danger';
+				$(this).find('i').attr('class', classe);
+			});
+		}
+		$('#mdp1, #mdp2').on('input', verifierMotDePasse);
+		verifierMotDePasse();
+
 		const captchaRefresh = document.getElementById('captcha-refresh');
 		if (captchaRefresh) {
 			captchaRefresh.addEventListener('click', function() {
