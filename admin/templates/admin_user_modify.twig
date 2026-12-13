@@ -32,6 +32,8 @@
 						{{ form.input('p_nom', trad.last_name, utilisateur.nom, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', require:1}) }}
 						{{ form.input('p_prenom', trad.first_name, utilisateur.prenom, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', require:1}) }}
 						{{ form.input('p_email', trad.mail_user, utilisateur.email, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', type:'email', autocomplete:'off'}) }}
+						{{ form.input('p_telephone_mobile', trad.telephone_mobile, utilisateur.telephone_mobile|default(''), {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', type:'tel', maxlength:20, autocomplete:'off'}) }}
+						{{ form.input('p_telephone_fixe', trad.telephone_fixe, utilisateur.telephone_fixe|default(''), {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', type:'tel', maxlength:20, autocomplete:'off'}) }}
 
 						<!-- Statut: Visiteur, usager... -->
 						<div class="form-group row">

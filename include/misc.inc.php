@@ -180,6 +180,7 @@ $liste_settings = array(
 	"allow_users_modify_email" => "2",
 	"allow_users_modify_langue" => "2",
 	"allow_users_modify_mdp" => "2",
+	"allow_users_modify_telephone" => "2",
 	"allow_users_modify_profil" => "2",
 	"allow_users_modify_theme" => "2",
 	"api_actif" => "0",

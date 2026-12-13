@@ -45,6 +45,22 @@
       </div>
     </div>
     <div class="form-group col-xs-12">
+      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="telephone_mobile">{{ 'telephone_mobile'|trans }}</label>
+      <div class="col col-md-4 col-sm-6 col-xs-8">
+        <input class="form-control" id="telephone_mobile" type="tel" name="reg_telephone_mobile" value="{{ d.user_telephone_mobile|decode_saisie }}" size="30" maxlength="20" autocomplete="tel"
+        {% if not d.modificationTelephone %} disabled {% endif %}
+        />
+      </div>
+    </div>
+    <div class="form-group col-xs-12">
+      <label class="control-label col-md-2 col-sm-3 col-xs-4" for="telephone_fixe">{{ 'telephone_fixe'|trans }}</label>
+      <div class="col col-md-4 col-sm-6 col-xs-8">
+        <input class="form-control" id="telephone_fixe" type="tel" name="reg_telephone_fixe" value="{{ d.user_telephone_fixe|decode_saisie }}" size="30" maxlength="20" autocomplete="tel"
+        {% if not d.modificationTelephone %} disabled {% endif %}
+        />
+      </div>
+    </div>
+    <div class="form-group col-xs-12">
       <label class="control-label col-md-2 col-sm-3 col-xs-4" for="statut">{{ 'statut'|trans }}</label>
       <div class="col col-md-4 col-sm-6 col-xs-8"><input class="form-control" id="statut" type="text" name="statut" value="{{ d.text_user_statut }}" size="30" disabled/>
       </div>

@@ -84,10 +84,13 @@ final class AccountController
         $d['identifiant'] = $login;
         $d['modificationNom'] = SecuAccess::IsAllowedToModifyProfil();
         $d['modificationMail'] = SecuAccess::IsAllowedToModifyEmail();
+        $d['modificationTelephone'] = SecuAccess::IsAllowedToModifyTelephone();
         $d['modificationMDP'] = SecuAccess::IsAllowedToModifyMdp();
         $d['user_nom'] = $profile['nom'];
         $d['user_prenom'] = $profile['prenom'];
         $d['user_email'] = $profile['email'];
+        $d['user_telephone_mobile'] = $profile['telephone_mobile'];
+        $d['user_telephone_fixe'] = $profile['telephone_fixe'];
         $d['text_user_statut'] = $this->userStatusLabel($profile['statut']);
         $d['default_list_type'] = $profile['default_list_type'];
         $d['default_site'] = $profile['default_site'];
@@ -198,6 +201,14 @@ final class AccountController
                 $updates[] = "email='".SecuChaine::ProtectDataSql($email)."'";
             } else {
                 $message = $this->translator->trans('mail_user_obligatoire');
+            }
+        }
+
+        if (SecuAccess::IsAllowedToModifyTelephone()) {
+            // Un seul paramètre pour les deux numéros (mobile et fixe)
+            foreach (['telephone_mobile' => 'reg_telephone_mobile', 'telephone_fixe' => 'reg_telephone_fixe'] as $column => $field) {
+                $phone = mb_substr(trim($this->postString($request, $field, $profile[$column])), 0, 20);
+                $updates[] = $column."='".SecuChaine::ProtectDataSql($phone)."'";
             }
         }
 
@@ -547,7 +558,7 @@ final class AccountController
     private function loadProfile(string $login): array
     {
         $result = grr_sql_query(
-            'SELECT nom, prenom, statut, email, default_site, default_area, default_room, default_style, default_list_type, default_language, source FROM '.TABLE_PREFIX.'_utilisateurs WHERE login=\''.SecuChaine::ProtectDataSql($login).'\''
+            'SELECT nom, prenom, statut, email, default_site, default_area, default_room, default_style, default_list_type, default_language, source, telephone_mobile, telephone_fixe FROM '.TABLE_PREFIX.'_utilisateurs WHERE login=\''.SecuChaine::ProtectDataSql($login).'\''
         );
         if (!$result) {
             throw new \RuntimeException('Unable to load account profile: '.grr_sql_error());
@@ -563,6 +574,8 @@ final class AccountController
             'prenom' => (string) $row[1],
             'statut' => (string) $row[2],
             'email' => (string) $row[3],
+            'telephone_mobile' => (string) $row[11],
+            'telephone_fixe' => (string) $row[12],
             'default_site' => $row[4] !== '' && $row[4] !== '0' ? $row[4] : Settings::get('default_site'),
             'default_area' => $row[5] !== '' && $row[5] !== '0' ? $row[5] : Settings::get('default_area'),
             'default_room' => $row[6] !== '' && $row[6] !== '0' ? $row[6] : Settings::get('default_room'),

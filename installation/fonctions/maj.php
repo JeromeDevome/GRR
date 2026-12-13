@@ -1503,6 +1503,13 @@ function execute_maj4($version_old_bdd, $version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_area ADD duree_max_periodicite SMALLINT(6) NOT NULL DEFAULT '-1' AFTER description_complete;");
 
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_utilisateurs LIKE 'telephone_mobile'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_utilisateurs ADD telephone_mobile VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' AFTER email;");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_utilisateurs LIKE 'telephone_fixe'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_utilisateurs ADD telephone_fixe VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' AFTER telephone_mobile;");
+
 		if ($result_inter == '')
 			$result .= formatresult("Ok !","<span style='color:green;'>","</span>");
 		else

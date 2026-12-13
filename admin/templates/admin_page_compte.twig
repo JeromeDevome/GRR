@@ -48,6 +48,17 @@
 							</div>
 
 							<div class="form-group row">
+								<label class="col col-sm-6" for="p_allow_users_modify_telephone">{{ trad.modification_parametre_telephone }}</label>
+								<div class="col col-sm-6">
+									<select class="form-control" id="p_allow_users_modify_telephone" name="p_allow_users_modify_telephone">
+										<option value="1" {% if settings.allow_users_modify_telephone == 1 %} selected {% endif %}>{{ trad.all }}</option>
+										<option value="2" {% if settings.allow_users_modify_telephone == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
+										<option value="5" {% if settings.allow_users_modify_telephone == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
+									</select>
+								</div>
+							</div>
+
+							<div class="form-group row">
 								<label class="col col-sm-6" for="p_allow_users_modify_mdp">{{ trad.modification_mdp }}</label>
 								<div class="col col-sm-6">
 									<select class="form-control" id="p_allow_users_modify_mdp" name="p_allow_users_modify_mdp">

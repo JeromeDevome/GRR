@@ -386,6 +386,17 @@ class SecuAccess {
             return true;
     }
 
+    /* Vérifie que l'utilisateur est autorisé à changer ses numéros de téléphone (mobile et fixe)
+     * @return bool - True if allowed, false otherwise
+    */
+    public static function IsAllowedToModifyTelephone()
+    {
+        if (!(SecuAccess::IsAllowedModify_SSO()))
+            return false;
+            // l'utilisateur connecté n'a pas le niveau suffisant pour modifier son compte
+        return SecuAccess::UserLevel(getUserName(), -1) >= Settings::get("allow_users_modify_telephone");
+    }
+
     /* Vérifie que l'utilisateur est autorisé à changer son mot de passe
      * @return bool - True if allowed, false otherwise
     */

@@ -36,6 +36,8 @@ $form_vars = array(
 	'p_changepwd' => array('int', 0),
 	'p_statut' => array('alphanumeric', 'visiteur'),
 	'p_email' => array('string', ''),
+	'p_telephone_mobile' => array('string', ''),
+	'p_telephone_fixe' => array('string', ''),
 	'p_etat' => array('alphanumeric', 'actif'),
 	'p_source' => array('alphanumeric', 'local'),
 	'p_desactive_mail' => array('int', 0),
@@ -204,6 +206,8 @@ $user_etat = '';
 							changepwd='".SecuChaine::ProtectDataSql($p_changepwd)."',
 							statut='".SecuChaine::ProtectDataSql($p_statut)."',
 							email='".SecuChaine::ProtectDataSql($p_email)."',
+							telephone_mobile='".SecuChaine::ProtectDataSql($p_telephone_mobile)."',
+							telephone_fixe='".SecuChaine::ProtectDataSql($p_telephone_fixe)."',
 							etat='".SecuChaine::ProtectDataSql($p_etat)."',
 							source='".SecuChaine::ProtectDataSql($p_source)."',
 							commentaire='".SecuChaine::ProtectDataSql($p_commentaire)."',
@@ -311,7 +315,9 @@ $user_etat = '';
 					prenom='".SecuChaine::ProtectDataSql($p_prenom)."',
 					statut='".SecuChaine::ProtectDataSql($p_statut)."',
 					changepwd='".SecuChaine::ProtectDataSql($p_changepwd)."',
-					email='".SecuChaine::ProtectDataSql($p_email)."',";
+					email='".SecuChaine::ProtectDataSql($p_email)."',
+					telephone_mobile='".SecuChaine::ProtectDataSql($p_telephone_mobile)."',
+					telephone_fixe='".SecuChaine::ProtectDataSql($p_telephone_fixe)."',";
 					if ($p_source=="local")
 					{
 						$sql .= "source='local',";
@@ -461,7 +467,7 @@ $user_etat = '';
 	// On appelle les informations de l'utilisateur dans le cas d'une modification
 	if ($p_user_login != '')
 	{
-		$res = grr_sql_query("SELECT nom, prenom, statut, etat, email, source, changepwd, default_site, default_area, default_room, default_style, default_list_type, default_language, commentaire, desactive_mail FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$p_user_login'");
+		$res = grr_sql_query("SELECT nom, prenom, statut, etat, email, telephone_mobile, telephone_fixe, source, changepwd, default_site, default_area, default_room, default_style, default_list_type, default_language, commentaire, desactive_mail FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$p_user_login'");
 		if (!$res)
 			fatal_error(0, get_vocab('message_records_error'));
 		$utilisateur = grr_sql_row_keyed($res, 0);

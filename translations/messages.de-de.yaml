@@ -1411,6 +1411,7 @@ modification_mdp: 'Benutzer, die ihr Passwort ändern können'
 modification_parametre_affichage: 'Benutzer, die ihre Anzeige ändern dürfen'
 modification_parametre_domaine: 'Benutzer, die ihre Domäne und Standardressource ändern dürfen'
 modification_parametre_email: 'Benutzer, die ihre E-Mail-Adresse ändern dürfen'
+modification_parametre_telephone: 'Benutzer, die ihre Telefonnummern ändern dürfen (Mobil und Festnetz)'
 modification_parametre_langue: 'Benutzer, die ihre Sprache ändern dürfen'
 modification_parametre_theme: 'Benutzer, die ihr Theme ändern dürfen'
 modification_parametres_personnels: 'Benutzer, die ihre Name, Vorname und Email ändern können'
@@ -1831,6 +1832,8 @@ tables_liaison: Verbindungstabellen
 tables_reservations: Reservierungstabellen
 technical_contact: 'Sich an den technischen Träger wenden'
 technical_support_email: 'E-Mail-Adresse des technischen Trägers'
+telephone_fixe: 'Festnetztelefon'
+telephone_mobile: 'Mobiltelefon'
 temp_access: 'Fehler beim Schreiben in das Verzeichnis "temp".'
 tentative_reservation_ressource_indisponible: 'PROBLEM: Sie haben versucht, eine Ressource zu buchen, die zur Zeit nicht verfügbar ist.'
 Terminer: Beenden
