@@ -47,6 +47,7 @@ $form_vars = array(
 	'p_area_list_format' => array('string', 'item'),
 	'p_default_language' => array('string', 'fr-fr'),
 	'p_groupes' => array('array', array()),
+	'p_envoi_mail_creation' => array('int', 0), // 1 : envoyer le mail de création de compte (création uniquement)
 );
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
@@ -65,6 +66,53 @@ if (isset($p_user_login) && (SecuAccess::UserLevel(getUserName(),-1,'user') ==  
 		showAccessDenied($back);
 		exit();
 	}
+}
+
+/* Envoi du mail de création de compte (modèle mails_creationcompte_<langue>, paramétrable dans Notifications > Mails)
+ * Les valeurs reçues sont déjà encodées HTML (CleanInput), comme le contenu du modèle.
+ * @return array('etat' => 1 envoyé | 2 erreur | 3 pas d'adresse, 'message' => texte à afficher)
+ */
+function envoiMailCreationCompte($login, $nom, $prenom, $email, $motdepasse, $langue)
+{
+	if ($email == '')
+		return array('etat' => 3, 'message' => get_vocab('admin_user_mail_creation_sans_email'));
+
+	require_once '../include/mail.class.php';
+	require_once '../include/pages.class.php';
+	Pages::load();
+
+	// Modèle dans la langue de l'utilisateur, à défaut dans la langue par défaut, à défaut en français
+	$modele = null;
+	foreach (array($langue, Settings::get('default_language'), 'fr-fr') as $l)
+	{
+		$nomModele = 'mails_creationcompte_'.$l;
+		$modele = Pages::get($nomModele);
+		if ($modele === null && isset(Pages::mailsDefaut()[$nomModele])) // modèle pas encore en base (mise à jour non lancée)
+			$modele = array(Pages::mailsDefaut()[$nomModele]['titre'], Pages::mailsDefaut()[$nomModele]['valeur']);
+		if ($modele !== null)
+			break;
+	}
+	if ($modele === null)
+		return array('etat' => 2, 'message' => get_vocab('admin_user_mail_creation_erreur'));
+
+	$codes = array(
+		'%identifiant%'      => $login,
+		'%formnom%'          => $nom,
+		'%formprenom%'       => $prenom,
+		'%formemail%'        => $email,
+		'%motdepasse%'       => ($motdepasse != '') ? $motdepasse : get_vocab('mail_compte_mdp_externe'),
+		'%nomdusite%'        => Settings::get('title_home_page'),
+		'%nometablissement%' => Settings::get('company'),
+		'%urlgrr%'           => traite_grr_url('', 'y'),
+		'%webmasteremail%'   => Settings::get('webmaster_email')
+	);
+	$sujet = str_replace(array_keys($codes), $codes, $modele[0]);
+	$message = str_replace(array_keys($codes), $codes, $modele[1]);
+
+	$resultat = Email::Envois($email, $sujet, $message, Settings::get('webmaster_email'), '', '', '', $nomModele);
+	if (is_array($resultat) && !empty($resultat['success']))
+		return array('etat' => 1, 'message' => get_vocab('admin_user_mail_creation_envoye').' '.$email);
+	return array('etat' => 2, 'message' => get_vocab('admin_user_mail_creation_erreur').((is_array($resultat) && !empty($resultat['error'])) ? ' : '.$resultat['error'] : ''));
 }
 
 $msg = '';
@@ -174,6 +222,10 @@ $user_etat = '';
 							else
 							{
 								$msg = get_vocab("msg_login_created");
+
+								// Mail de création de compte, si demandé
+								if ($p_envoi_mail_creation == 1)
+									$d['mailCreation'] = envoiMailCreationCompte($p_user_login, $p_nom, $p_prenom, $p_email, ($p_source == 'local') ? $p_password : '', $p_default_language);
 							}
 
 							// Groupes

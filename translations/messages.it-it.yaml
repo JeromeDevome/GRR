@@ -621,6 +621,10 @@ admin_user_demandes_date: 'Data della richiesta'
 admin_user_demandes_accepter: 'Accettare e creare l''account'
 admin_user_demandes_refuser: 'Rifiutare la richiesta'
 admin_user_demandes_refuser_confirm: 'Rifiutare questa richiesta di account? Verrà inviata un''e-mail al richiedente.'
+admin_user_envoi_mail_creation: "Inviare all'utente un'email di creazione dell'account"
+admin_user_mail_creation_envoye: "Email di creazione dell'account inviata a"
+admin_user_mail_creation_erreur: "Non è stato possibile inviare l'email di creazione dell'account"
+admin_user_mail_creation_sans_email: "Nessun indirizzo email: l'email di creazione dell'account non è stata inviata."
 admin_user_mdp_facile: 'Utenti con una password facile'
 admin_user_mdp_facile_description: 'Consideriamo come password semplici: identificativo come password, azerty, vuoto, 123456, 12345678, 000000, 00000000... . Tuttavia altre password sono semplici: spetta a voi sensibilizzare gli utenti.'
 admin_user_modify_create: 'Aggiunta di un nuovo utente'
@@ -1296,9 +1300,11 @@ longueur_liste_ressources: 'Altezza massima della lista a discesa delle risorse'
 mail_a: A
 mail_admin_off: "Non attivare l'invio automatico di email"
 mail_admin_on: 'Prevenire per mail gli utenti'
+mail_compte_mdp_externe: 'quella del tuo account abituale (autenticazione esterna)'
 mail_de: Da
 mail_demandeur: 'Indirizzo email del candidato'
 mail_desc_admin_test: "Email di test inviata dall'amministrazione di GRR."
+mail_desc_compte_creation_admin: "Email inviata all'utente quando un amministratore crea il suo account e seleziona l'opzione di invio. Codici disponibili: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (password inserita, inviata in chiaro), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
 mail_reinit: 'Ripristina questo modello'
 mail_reinit_confirm: 'Ripristinare questo modello di e-mail al valore predefinito? Il testo attuale andrà perso.'
 mail_reinit_tous_confirm: 'Ripristinare tutti i modelli di e-mail, in tutte le lingue, ai valori predefiniti? I testi attuali andranno persi.'
@@ -1322,6 +1328,7 @@ mail_sent: 'Il tuo messaggio è stato inviato!'
 mail_sujet: Oggetto
 mail_test: 'Email di test'
 mail_type_adm_test: Test
+mail_type_compte_creation: 'Creazione account'
 mail_type_compte_demande: 'Richiesta account'
 mail_type_resa_creation: 'Creazione prenotazione'
 mail_type_resa_moderation: 'Prenotazione e Moderazione'

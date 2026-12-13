@@ -65,6 +65,8 @@ $mails_onglets = array(
 		'mails_resa_7_1' => 'mail_desc_dest_adm',
 		'mails_resa_7_2' => 'mail_desc_dest_beneficiaire',
 		'mails_resa_7_3' => 'mail_desc_dest_adm')),
+	'creationcompte' => array('titre' => 'mail_type_compte_creation', 'mails' => array(
+		'mails_creationcompte' => 'mail_desc_compte_creation_admin')),
 	'demandecompte' => array('titre' => 'mail_type_compte_demande', 'mails' => array(
 		'mails_demandecompte' => 'mail_desc_compte_creation',
 		'mails_demandecompte2' => 'mail_desc_compte_decision1',

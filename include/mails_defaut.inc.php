@@ -17,6 +17,26 @@
 
 // nom de la page => array('titre' => ..., 'valeur' => ...)
 $liste_mails_defaut = array(
+	'mails_creationcompte_de-de' => array(
+		'titre' => '[%nomdusite%] Erstellung Ihres Kontos',
+		'valeur' => '<p>Guten Tag %prenom% %nom%,</p><p>Für Sie wurde ein Konto auf %urlgrr% erstellt.</p><p>Benutzername: %identifiant%<br>Passwort: %motdepasse%</p><p>Aus Sicherheitsgründen empfehlen wir Ihnen, Ihr Passwort nach der ersten Anmeldung zu ändern.</p><p>---</p><p>Bitte antworten Sie nicht auf diese E-Mail.</p>',
+	),
+	'mails_creationcompte_en-gb' => array(
+		'titre' => '[%nomdusite%] Your account has been created',
+		'valeur' => '<p>Hello %prenom% %nom%,</p><p>An account has been created for you on %urlgrr%.</p><p>Username: %identifiant%<br>Password: %motdepasse%</p><p>For security reasons, we recommend that you change your password after your first login.</p><p>---</p><p>Please do not reply to this email.</p>',
+	),
+	'mails_creationcompte_es-es' => array(
+		'titre' => '[%nomdusite%] Creación de su cuenta',
+		'valeur' => '<p>Hola %prenom% %nom%,</p><p>Se ha creado una cuenta para usted en %urlgrr%.</p><p>Identificador: %identifiant%<br>Contraseña: %motdepasse%</p><p>Por razones de seguridad, le recomendamos que cambie su contraseña después de su primer inicio de sesión.</p><p>---</p><p>Por favor, no responda a este correo.</p>',
+	),
+	'mails_creationcompte_fr-fr' => array(
+		'titre' => '[%nomdusite%] Création de votre compte',
+		'valeur' => '<p>Bonjour %prenom% %nom%,</p><p>Un compte a été créé pour vous sur %urlgrr%.</p><p>Identifiant : %identifiant%<br>Mot de passe : %motdepasse%</p><p>Pour des raisons de sécurité, nous vous conseillons de modifier votre mot de passe après votre première connexion.</p><p>---</p><p>Veuillez ne pas répondre à ce mail.</p>',
+	),
+	'mails_creationcompte_it-it' => array(
+		'titre' => '[%nomdusite%] Creazione del tuo account',
+		'valeur' => '<p>Buongiorno %prenom% %nom%,</p><p>È stato creato un account per te su %urlgrr%.</p><p>Identificativo: %identifiant%<br>Password: %motdepasse%</p><p>Per motivi di sicurezza, ti consigliamo di modificare la password dopo il primo accesso.</p><p>---</p><p>Per favore non rispondere a questa email.</p>',
+	),
 	'mails_demandecompte2_de-de' => array(
 		'titre' => '[Ergebnis] Anfrage zur Kontoerstellung',
 		'valeur' => '<p>Guten Morgen<br>Ihre Anfrage zur Erstellung eines Kontos auf %urlgrr% wurde angenommen.</p><p><br>Sie können sich jetzt unten mit Ihrem Benutzernamen anmelden.<br>Bezeichner: %identifiant%<br>Passwort: Das Passwort, das Sie bei Ihrer Anfrage angegeben haben.</p><p><br></p><p>---</p><p><span class="HwtZe" lang="de"><span class="jCAhz ChMk0b"><span class="ryNqvb">Bitte antworten Sie nicht auf diese Email.</span></span></span></p><p></p>',

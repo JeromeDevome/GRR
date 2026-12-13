@@ -106,6 +106,11 @@
 
 						{{ form.switch('p_desactive_mail', "Désactiver l'envoi de mail à cet utilisateur", utilisateur.desactive_mail, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 
+						{# Création uniquement : envoi d'un mail à l'utilisateur (modèle paramétrable dans Notifications > Mails) #}
+						{% if utilisateur.reg_login == '' %}
+							{{ form.switch('p_envoi_mail_creation', trad.admin_user_envoi_mail_creation, 0, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{% endif %}
+
 						<!-- Gestion des groupes -->
 						<div class="form-group">
 							<label>{{ trad.groupes }}</label>
@@ -303,6 +308,13 @@
 				toastr.error("{{d.message_erreur}}")
 			{% else %}
 				toastr.warning("{{d.enregistrement|raw}}")
+			{% endif %}
+		{% endif %}
+		{% if d.mailCreation is defined %}
+			{% if d.mailCreation.etat == 1 %}
+				toastr.info({{ d.mailCreation.message|json_encode|raw }})
+			{% else %}
+				toastr.warning({{ d.mailCreation.message|json_encode|raw }})
 			{% endif %}
 		{% endif %}
 	</script>

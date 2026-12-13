@@ -622,6 +622,10 @@ admin_user_demandes_date: 'Date de la demande'
 admin_user_demandes_accepter: 'Accepter et créer le compte'
 admin_user_demandes_refuser: 'Refuser la demande'
 admin_user_demandes_refuser_confirm: 'Refuser cette demande de compte ? Un mail sera envoyé au demandeur.'
+admin_user_envoi_mail_creation: "Envoyer à l'utilisateur un mail de création de compte"
+admin_user_mail_creation_envoye: 'Mail de création de compte envoyé à'
+admin_user_mail_creation_erreur: "Le mail de création de compte n'a pas pu être envoyé"
+admin_user_mail_creation_sans_email: "Aucune adresse email : le mail de création de compte n'a pas été envoyé."
 admin_user_mdp_facile: 'Utilisateurs avec un mot de passe facile'
 admin_user_mdp_facile_description: "Nous considérons comme mot de passe simple: identifiant en mot de passe, azerty, vide, 123456, 12345678, 000000, 00000000... . Cependant d'autres mots de passe sont simples : à vous de sensibiliser les utilisateurs."
 admin_user_modify_create: "Ajout d'un nouvel utilisateur"
@@ -1297,9 +1301,11 @@ longueur_liste_ressources: 'Hauteur maximale de la liste déroulante des ressour
 mail_a: A
 mail_admin_off: "Ne pas activer l'envoi automatique de mails"
 mail_admin_on: "Activer l'envoi automatique de mails"
+mail_compte_mdp_externe: 'celui de votre compte habituel (authentification externe)'
 mail_de: De
 mail_demandeur: 'Email du demandeur'
 mail_desc_admin_test: "Mail de test envoyé depuis l'administration de GRR."
+mail_desc_compte_creation_admin: "Mail envoyé à l'utilisateur lorsqu'un administrateur crée son compte et coche l'option d'envoi. Codes disponibles : %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (mot de passe saisi, envoyé en clair), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
 mail_reinit: 'Réinitialiser ce modèle'
 mail_reinit_confirm: 'Remettre ce modèle de mail à sa valeur par défaut ? Le texte actuel sera perdu.'
 mail_reinit_tous_confirm: 'Remettre tous les modèles de mails, dans toutes les langues, à leur valeur par défaut ? Les textes actuels seront perdus.'
@@ -1323,6 +1329,7 @@ mail_sent: 'Votre message a été envoyé !'
 mail_sujet: Sujet
 mail_test: 'Email de test'
 mail_type_adm_test: Test
+mail_type_compte_creation: 'Création compte'
 mail_type_compte_demande: 'Demande compte'
 mail_type_resa_creation: 'Création réservation'
 mail_type_resa_moderation: 'Réservation & Modération'
