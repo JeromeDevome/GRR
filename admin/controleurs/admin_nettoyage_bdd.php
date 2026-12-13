@@ -161,7 +161,7 @@ if ($p_numaction == 1)
 
 // Nombre d'enregistrements par table
 $listeTables = array();
-foreach ($liste_tables as $table)
+foreach ($gm_liste_tables as $table)
 	$listeTables[] = array($table_prefix.$table, grr_sql_query1("SELECT count(*) AS Nb FROM ".$table_prefix.$table));
 
 // Liste des groupes
@@ -174,8 +174,8 @@ if ($res)
 	mysqli_free_result($res);
 }
 
-$d['dbSys'] = $dbsys;
-$d['restaureBBD'] = $restaureBBD;
+$d['dbSys'] = $gc_dbsys;
+$d['restaureBBD'] = $gc_restaureBBD;
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'listeTables' => $listeTables, 'listeGroupes' => $listeGroupes));
 

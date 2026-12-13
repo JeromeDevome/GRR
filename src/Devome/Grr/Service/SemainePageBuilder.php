@@ -30,7 +30,7 @@ final class SemainePageBuilder
 
     public function build(array $bootstrapContext): array
     {
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale;
@@ -43,7 +43,7 @@ $grr_script_name = "semaine.php";
 include "include/resume_session.php";
 include "include/planning.php";
 
-$debug_flag = FALSE;
+$gc_debug_flag = FALSE;
 // le paramètre $room est obligatoire
 if (!isset($room) || ($room == 0)){
   $msg = $this->translator->trans('choose_a_room');
@@ -187,7 +187,7 @@ else
     $first_slot = $morningstarts * 3600 / $resolution; 
     $last_slot = ($eveningends * 3600 + $eveningends_minutes * 60) / $resolution -1; 
 }
-if ($debug_flag)
+if ($gc_debug_flag)
   echo "<br />DEBUG: query=$sql <br />first_slot=$first_slot - last_slot=$last_slot\n";
 $res = grr_sql_query($sql);
 if (!$res)
@@ -199,7 +199,7 @@ else
   for ($i = 0; ($row = grr_sql_row_keyed($res, $i)); $i++)
     //foreach($res as $row) incompatible avec la fonction affichage_resa_planning_complet
   {
-    if ($debug_flag)
+    if ($gc_debug_flag)
       echo "<br />DEBUG: result ".$i.", id ".$row[4].", starts ".$row["start_time"]." (".affiche_date($row["start_time"])."), ends ".$row["end_time"]." (".affiche_date($row["end_time"]).")\n";
     $month_debut = date("m",$row["start_time"]);
     $day_debut = date("d",$row["start_time"]);
@@ -222,7 +222,7 @@ else
       $heigthSlotHoure = 60/($this_area_resolution/60);
       do
       {
-        if ($debug_flag)
+        if ($gc_debug_flag)
           echo "<br />DEBUG: t=$t (".affiche_date($t)."), end_t=$end_t (".affiche_date($end_t)."), weekday=$weekday, slot=$slot\n";
         if ($slot < $first_slot)
         {
@@ -259,7 +259,7 @@ else
             $d[$weekday][$slot]["duree"] = ($end_t- $t)/ $this_area_resolution;
           }
           // affichage pour debug
-          if ($debug_flag)
+          if ($gc_debug_flag)
           {
             echo date('j-m-Y H:i:s',$d[$weekday][$slot]["horaireDebut"])." --- ";
             echo date('j-m-Y H:i:s',$d[$weekday][$slot]["horaireFin"])." --- ";
@@ -297,7 +297,7 @@ else
       $slot = 0;
       do
       {
-        if ($debug_flag)
+        if ($gc_debug_flag)
           echo "<br />DEBUG: t=$t (".affiche_date($t)."), end_t=$end_t (".affiche_date($end_t)."), weekday=$weekday, slot=$slot\n";
         $start_slot = date('i',$t)+60*date('H',$t)-720;
         $end_slot = date('i',$end_t)+60*date('H',$end_t)-720;
@@ -335,7 +335,7 @@ else
             $d[$weekday][$slot]["duree"] = $end_slot-$start_slot; 
           } 
           // affichage pour debug
-          if ($debug_flag)
+          if ($gc_debug_flag)
           {
             echo date('j-m-Y H:i:s',$d[$weekday][$slot]["horaireDebut"])." --- ";
             echo date('j-m-Y H:i:s',$d[$weekday][$slot]["horaireFin"])." --- ";
@@ -375,7 +375,7 @@ if ((!isset($d['pview'])) || ($d['pview'] != 1))
 if ($d['pview'] != 1 && !empty($this_room) && SecuAccess::UserSheetResource($user_name, $room) && SecuAccess::UserResource($user_name, $room))
 {
     $d['ficheRessource'] = true;
-    $d['photoRessource'] = ResourcePicture::url($this_room, $gcDossierImg ?? null);
+    $d['photoRessource'] = ResourcePicture::url($this_room, $gc_DossierImg ?? null);
     $d['descriptionVisible'] = $UserLevel >= Settings::get('visu_fiche_description');
     if ($UserLevel >= Settings::get('acces_fiche_reservation')) {
         // La fiche complète conserve la mise en forme HTML du commentaire.
@@ -390,7 +390,7 @@ $d['ressourceEmpruntee'] = affiche_ressource_empruntee_twig($room);
 $d['semaineActuel'] = $this->translator->trans("week").$this->translator->trans("deux_points").utf8_strftime($dformat, $week_start).' - '.utf8_strftime($dformat, $week_end);
 
 
-if ($debug_flag)
+if ($gc_debug_flag)
 {
   print_r($d);
   /*
@@ -444,7 +444,7 @@ for ($t = $week_start; $t < $week_end; $t += 86400)
 
     $joursSemaine[] = array('numJour' => $num_day, 'nomJour' => $nomJour, 'nomCycle' => $nomCycle, 'class' => $class, 'annee' => $year_actuel, 'mois' => $month_actuel);
   }
-  if (!isset($correct_heure_ete_hiver) || ($correct_heure_ete_hiver == 1))
+  if (!isset($gc_correct_heure_ete_hiver) || ($gc_correct_heure_ete_hiver == 1))
   {
     $num_day = date('d', $t);
     if (heure_ete_hiver("hiver", $year, 0) == mktime(0, 0, 0, $month, $num_day, $year))
@@ -507,7 +507,7 @@ for ($slot = $first_slot; $slot <= $last_slot; $slot++)
         $c = "";
         $id = 0;
 
-        if (!isset($correct_heure_ete_hiver) || ($correct_heure_ete_hiver == 1))
+        if (!isset($gc_correct_heure_ete_hiver) || ($gc_correct_heure_ete_hiver == 1))
         {
             $temp =   mktime(0, 0, 0, $wmonth, $wday,$wyear);
             if ($heureete1 == $temp)

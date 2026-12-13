@@ -26,7 +26,7 @@ final class ReservationViewController
     {
         if ($request->query->get('p') !== 'vuereservation') { throw new NotFoundHttpException(); }
         $_GET = $request->query->all();
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale;
@@ -40,7 +40,7 @@ final class ReservationViewController
 
         $page = verif_page();
 
-        $d["gcDossierDoc"] = $gcDossierDoc;
+        $d["gcDossierDoc"] = $gc_DossierDoc;
 
         /* $fin_session */
         $fin_session = 'n';
@@ -370,7 +370,7 @@ final class ReservationViewController
         	$year  = date("Y");
         }
 
-        $areaLanguageFile = dirname(__DIR__, 4).'/personnalisation/'.$gcDossierLangue.'/lang_subst_'.$area.'_'.$locale.'.php';
+        $areaLanguageFile = dirname(__DIR__, 4).'/personnalisation/'.$gc_DossierLangue.'/lang_subst_'.$area.'_'.$locale.'.php';
         if (is_file($areaLanguageFile)) { include $areaLanguageFile; }
         if ((SecuAccess::UserLevel($userName, -1) < 1) && (Settings::get('authentification_obli') == 1)) {
             return $this->accessDeniedResponse($bootstrap, 'vuereservation.php');

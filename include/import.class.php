@@ -176,7 +176,7 @@ class Import {
 
     public static function DocumentResa($idResa)
 	{
-        global $gcDossierDoc, $gcTailleMaxDocResa, $_FILES;
+        global $gc_DossierDoc, $gc_TailleMaxDocResa, $_FILES;
         
         //récupération des informations pour rediriger vers la page de la réservation
         $res = grr_sql_query("SELECT start_time, room_id FROM ".TABLE_PREFIX."_entry WHERE id = $idResa");
@@ -192,7 +192,7 @@ class Import {
           $room_id = intval($row[1]);
         }
 
-        $uploadDir = realpath(".")."/personnalisation/".$gcDossierDoc."/";
+        $uploadDir = realpath(".")."/personnalisation/".$gc_DossierDoc."/";
         $msg = "";
         // vérifie qu'une réservation est associée
         if ($idResa == -1) {
@@ -242,9 +242,9 @@ class Import {
                 continue;
             }
 
-            // contrôle de la taille du fichier par rapport à $gcTailleMaxDocResa
-            if ($size > $gcTailleMaxDocResa) {
-                $msg .= "<br><span style='color:red'>Erreur, fichier trop volumineux (max : ".$gcTailleMaxDocResa." octets)</span>";
+            // contrôle de la taille du fichier par rapport à $gc_TailleMaxDocResa
+            if ($size > $gc_TailleMaxDocResa) {
+                $msg .= "<br><span style='color:red'>Erreur, fichier trop volumineux (max : ".$gc_TailleMaxDocResa." octets)</span>";
                 continue;
             }
 

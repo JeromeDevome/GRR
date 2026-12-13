@@ -19,9 +19,9 @@
 class Email{
 
 	public static function Envois ($A, $sujet, $message, $DE, $cc1='', $cc2='', $repondre='', $template='', $id_entry = null, $type_destinataire = null) {
-		global $gNbMail, $gMaxMail, $gMailExpediteur;
+		global $gc_NbMail, $gc_MaxMail, $gc_MailExpediteur;
 
-		if($gNbMail < $gMaxMail || $gMaxMail == -1){
+		if($gc_NbMail < $gc_MaxMail || $gc_MaxMail == -1){
 
 			mb_internal_encoding('utf-8');
 			$success = true;
@@ -108,8 +108,8 @@ class Email{
 			} elseif (Settings::get('grr_mail_method') == 'mail') {
 
 				// Définition $DE, prioritaire sur configuration, sinon settings, sinon via paramètre fonction
-				if($gMailExpediteur != ''){
-					$DE = $gMailExpediteur;
+				if($gc_MailExpediteur != ''){
+					$DE = $gc_MailExpediteur;
 				} else{
 					$mail_serveur_from = Settings::get('mail_serveur_from');
 					if(!empty($mail_serveur_from))
@@ -171,7 +171,7 @@ class Email{
 				grr_sql_query($sql);
 			}
 
-			$gNbMail++;
+			$gc_NbMail++;
 		}
 
 		return array('success' => $success, 'error' => $error);

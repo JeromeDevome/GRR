@@ -86,7 +86,7 @@ final class GrrTranslator implements TranslatorInterface, TranslatorBagInterface
     {
         return [
             '%dbDb%' => (string) ($GLOBALS['dbDb'] ?? ''),
-            '%dbsys%' => (string) ($GLOBALS['dbsys'] ?? ''),
+            '%dbsys%' => (string) ($GLOBALS['gc_dbsys'] ?? ''),
             '%pass_leng%' => (string) ($GLOBALS['pass_leng'] ?? ''),
         ];
     }

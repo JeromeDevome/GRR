@@ -54,7 +54,7 @@ final class ReservationFileController
             $this->populateLegacyUploads($request);
             $upload = $_FILES['myFiles']['name'] ?? null;
             if ($upload !== null) {
-                $documentDirectory = $context['gcDossierDoc'] ?? '';
+                $documentDirectory = $context['gc_DossierDoc'] ?? '';
                 if (!is_string($documentDirectory) || $documentDirectory === '' || basename($documentDirectory) !== $documentDirectory) {
                     throw new \RuntimeException('Le répertoire des documents de réservation est invalide.');
                 }
@@ -106,7 +106,7 @@ final class ReservationFileController
         }
 
         $projectDir = dirname(__DIR__, 4);
-        $documentDirectory = $context['gcDossierDoc'] ?? '';
+        $documentDirectory = $context['gc_DossierDoc'] ?? '';
         if (!is_string($documentDirectory) || $documentDirectory === '' || basename($documentDirectory) !== $documentDirectory) {
             throw new \RuntimeException('Le répertoire des documents de réservation est invalide.');
         }

@@ -18,7 +18,7 @@
 
 $grr_script_name = "admin_config_sso.php";
 
-if ((isset($sso_restrictions)) && ($sso_restrictions == true))
+if ((isset($gc_sso_restrictions)) && ($gc_sso_restrictions == true))
 {
 	showAccessDenied($back);
 	exit();

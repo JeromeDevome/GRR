@@ -32,11 +32,11 @@ et en indiquant à la place de "le_chemin_de_stockage_de_la_session", l'emplacem
 
 
 /*
-$nb_year_calendar permet de fixer la plage de choix de l'année dans le choix des dates de début et fin des réservations
-La plage s'étend de année_en_cours - $nb_year_calendar à année_en_cours + $nb_year_calendar
-Par exemple, si on fixe $nb_year_calendar = 5 et que l'on est en 2005, la plage de choix de l'année s'étendra de 2000 à 2010
+$gc_nb_year_calendar permet de fixer la plage de choix de l'année dans le choix des dates de début et fin des réservations
+La plage s'étend de année_en_cours - $gc_nb_year_calendar à année_en_cours + $gc_nb_year_calendar
+Par exemple, si on fixe $gc_nb_year_calendar = 5 et que l'on est en 2005, la plage de choix de l'année s'étendra de 2000 à 2010
 */
-$nb_year_calendar = 10;
+$gc_nb_year_calendar = 10;
 
 # Avance en nombre d'heure du serveur sur les postes clients
 # Le paramètre $correct_diff_time_local_serveur permet de corriger une différence d'heure entre le serveur et les postes clients
@@ -66,14 +66,14 @@ date_default_timezone_set('Europe/Paris');
 
 
 # Changement d'heure été<->hiver
-# $correct_heure_ete_hiver = 1 => GRR prend en compte les changements d'heure
-# $correct_heure_ete_hiver = 0 => GRR ne prend en compte les changements d'heure
-# Par défaut ($correct_heure_ete_hiver non définie) GRR prend en compte les changements d'heure.
- $correct_heure_ete_hiver = 1;
+# $gc_correct_heure_ete_hiver = 1 => GRR prend en compte les changements d'heure
+# $gc_correct_heure_ete_hiver = 0 => GRR ne prend en compte les changements d'heure
+# Par défaut ($gc_correct_heure_ete_hiver non définie) GRR prend en compte les changements d'heure.
+$gc_correct_heure_ete_hiver = 1;
 
 # Affichage d'un domaine par defaut en fonction de l'adresse IP de la machine cliente (voir documentation)
 # Mettre 0 ou 1 pour désactiver ou activer la fonction dans la page de gestion des domaines
- $gOptionIp = 1;
+$gc_OptionIp = 1;
 
 # Nom de la session PHP.
 # Le nom de session fait référence à l'identifiant de session dans les cookies.
@@ -82,163 +82,181 @@ date_default_timezone_set('Europe/Paris');
 # Mais si un navigateur est amené à se connecter au cours de la même session, à deux sites GRR différents,
 # ces deux sites GRR doivent avoir des noms de session différents.
 # Dans ce cas, il vous faudra changer la valeur GRR ci-dessous par une autre valeur.
- $gSessionName = "GRR";
+$gc_SessionName = "GRR";
 
 # Nombre maximum (+1) de réservations autorisés lors d'une réservation avec périodicité
- $max_rep_entrys = 365 + 1;
+$gc_max_rep_entrys = 365 + 1;
 
-# Positionner la valeur $unicode_encoding à 1 pour utiliser l'UTF-8 dans toutes les pages et dans la base
+# Positionner la valeur $gc_unicode_encoding à 1 pour utiliser l'UTF-8 dans toutes les pages et dans la base
 # Dans le cas contraire, les textes stockés dans la base dépendent des différents encodage selon la langue selectionnée par l'utilisateur
- $unicode_encoding = 1;
+$gc_unicode_encoding = 1;
 
 # Après installation de GRR, si vous avez le message "Fatal error: Call to undefined function: mysql_real_escape_string() ...",
 # votre version de PHP est inférieure à 4.3.0.
 # En effet, la fonction mysql_real_escape_string() est disponible à partir de la version 4.3.0 de php.
 # Vous devriez mettre à jour votre version de php.
 # Sinon, positionnez la variable suivante à "0"; (valeur par défaut = 1)
- $use_function_mysql_real_escape_string = 1;
+$gc_use_function_mysql_real_escape_string = 1;
 
 # Apres installation de GRR, si vous avez le message "Fatal error: Call to undefined function: html_entity_decode() ...",
 # votre version de PHP est inferieure a 4.3.0.
 # En effet, la fonction html_entity_decode() est disponible a partir de la version 4.3.0 de php.
 # Vous devriez mettre a jour votre version de php.
 # Sinon, positionnez la variable suivante a "0"; (valeur par defaut = 1)
- $use_function_html_entity_decode = 1;
+$gc_use_function_html_entity_decode = 1;
 
 #Requiert Connexion pour mettre à jour la BDD || 0: non ; 1: oui - Defaut 1
-$connexionAdminMAJ = 1;
+$gc_connexionAdminMAJ = 1;
 
 #L'admin peut restaurer une base depuis l'administration || 0: non ; 1: oui - Defaut 1
-$restaureBBD = 1;
+$gc_restaureBBD = 1;
 
 # Définition de l'adresse mail expéditeur, prioritaire sur configuration || Defaut vide
-$gMailExpediteur = "";
+$gc_MailExpediteur = "";
 
 #Mode debug || 0: non ; 1: oui - Defaut 0
-$debug_flag = 0;
+$gc_debug_flag = 0;
 
 # Gestion de l'affichage des erreurs PHP dans l'interface d'administration || 0: non ; 1: oui - Defaut 0
-$gDebugPHPadm = 0;
+$gc_DebugPHPadm = 0;
 
 # Gestion de l'affichage des erreurs PHP dans l'interface utilisateur || 0: non ; 1: oui - Defaut 0
-$gDebugPHPresa = 0;
+$gc_DebugPHPresa = 0;
 
 # Sécurité coockies "None", "Lax" ou "Strict" - Defaut "Strict"
 # Peut être nécessaire de mettre "None" si GRR est utilisé dans un contexte de cross-site (ex: GRR intégré dans une iframe sur un autre site), ou Connexion SSO
-$gSameSite = "Strict"; 
+$gc_SameSite = "Strict"; 
 
 #Envois donnée stat sur le GRR sur le serveur grr.devome.com || 0: non ; 1: oui - Defaut 1
 # Les données envoyés sont la version de GRR, la langue par défaut, aucune donnée personnel n'est envoyé (pas d'ip, pas de mail...), elles sont anomymes et ne peuvent faire le lien avec votre GRR
 # Vous avez le choix de le désactiver mais le laissez actif cela nous permet de savoir comment nous pouvont maintenir les versions
-$gEnvoisStatGRR = 1;
+$gc_EnvoisStatGRR = 1;
 #Envois donnée stat du serveur sur le serveur grr.devome.com || 0: non ; 1: oui - Defaut 1
 # Les données envoyés sont la version php, la version sql, l'os, aucune donnée personnel n'est envoyé (pas d'ip, pas de mail...), elles sont anomymes et ne peuvent faire le lien avec votre GRR
 # Vous avez le choix de le désactiver mais le laissez actif cela nous permet de savoir comment maintenir les versions de GRR
 # Si gEnvoisStatGRR = 0 alors dans les cas aucune donnée n'est envoyée
-$gEnvoisServeur = 1;
+$gc_EnvoisServeur = 1;
 
 #Rechercher des MAJ sur le serveur grr.devome.com || 0: non ; 1: oui - Defaut 1
-$gRecherche_MAJ = 1;
+$gc_Recherche_MAJ = 1;
 
 # Identifiant du flux de news || Defaut Hkq45qzeuy74cw54sdf7
-$gFluxNewsDevome = "Hkq45qzeuy74cw54sdf7";
+$gc_FluxNewsDevome = "Hkq45qzeuy74cw54sdf7";
 
 #Activer la possibilité d'utiliser l'option forcer MAJ || 0: non ; 1: oui - Defaut 1
-$forcer_MAJ = 1;
+$gc_forcer_MAJ = 1;
 
 #Possibilité d'upload de module || 0: non ; 1: oui - Defaut 1
-$upload_Module = 1;
+$gc_upload_Module = 1;
 
 #Module Actif
-$modulesActifs = array();
+$gc_modulesActifs = array();
 
 # Nb de jour maximum que l'on garde les logs de connexions, 0 = aucune limite
-$nbMaxJoursLogConnexion = 365;
+$gc_nbMaxJoursLogConnexion = 365;
 
 # Nb de jour maximum que l'on garde les logs des mails envoyés, 0 = aucune limite
-$nbMaxJoursLogEmail = 365;
+$gc_nbMaxJoursLogEmail = 365;
 
 # Algorithme de cryptage des comptes utilisateur, ne pas changer après installation sauf si reset des mots de passes. Défaut : ripemd320
-$algoPwd = 'ripemd320';
+$gc_algoPwd = 'ripemd320';
 
 # Alerte dans l'administration si backup > 30jours, nous déconseillons de le désactiver sauf si les sauvegardes sont effectués via un autre moyen
 # 0: alerte inactive ; 1: alerte active - Defaut 1
-$gWarningBackup = 1;
+$gc_WarningBackup = 1;
 
 # Alerte dans l'administration si le dossier d'installation est accessible, nous déconseillons de le désactiver sauf si vous avez mis en place une protection d'accès à ce dossier
 # 0: alerte inactive ; 1: alerte active - Defaut 1
-$gWarningDossierInstall = 1;
+$gc_WarningDossierInstall = 1;
 
 # Alerte dans l'administration si la version de test est utilisée, nous déconseillons de le désactiver sauf si vous êtes un utilisateur avancé et que vous comprenez les risques liés à l'utilisation d'une version de test en production
 # 0: alerte inactive ; 1: alerte active - Defaut 1
-$gWarningVersionTest = 1;
+$gc_WarningVersionTest = 1;
 
 # Alerte dans l'administration si la connexion n'est pas sécurisée, nous déconseillons de le désactiver sauf si vous êtes un utilisateur avancé et que vous comprenez les risques liés à l'utilisation d'une connexion non sécurisée
 # 0: alerte inactive ; 1: alerte active - Defaut 1
-$gWarningSSL = 1;
+$gc_WarningSSL = 1;
 
 ##############################
 # ANTI-FLOOD - ENVOIS DE MAIL #
 ##############################
 
 #init nb mail
-$gNbMail = 0;
+$gc_NbMail = 0;
 #nb de mail max par chargement de page || -1 aucune limite, 0 blocage d'envois de mail, > 0 Nb max de mails - Defaut 30
-$gMaxMail = 30;
+$gc_MaxMail = 30;
+
+################################
+# Fonctions non documentées    #
+################################
+
+# Ci-dessous des fonctions non officielles (non documentées) de GRR
+# En attendant qu'elles soient implémentées dans GRR avec une interface en ligne
+
+# Vous pouvez indiquer ci-dessous les identifiant de plusieurs ressources qui seront réservables, même par un simple visiteur
+# Par exemple la ligne suivante autorise les simples visiteurs à réserver les ressoures 8, 4 et 5 :
+# $gc_id_room_autorise = array("8", "4", "5");
+$gc_id_room_autorise = array();
+
+# Possibilité de désactiver le bandeau supérieur dans le cas de simples visiteurs
+# Pour se connecter il est alors nécessaire de se rendre directement à l'adresse du type http://mon-site.fr/grr/login
+# Mettre ci-dessous $gc_desactive_bandeau_sup = 1;  pour désactiver le bandeau supérieur pour les simples visiteurs.
+# Mettre ci-dessous $gc_desactive_bandeau_sup = 0;  pour ne pas désactiver le bandeau supérieur pour les simples visiteurs.
+$gc_desactive_bandeau_sup = 0;
 
 ##################################################
 # Cas d'une authentification via config.inc.php  #
 ##################################################
-$motDePasseConfig = ""; // vide = ignoré
+$gc_motDePasseConfig = ""; // vide = ignoré
 
 ###################################
 # Cas d'une authentification SSO  #
 ###################################
 
 /*
-$sso_super_admin : false|true
-Mettre la valeur du paramètre $sso_super_admin à "true" pour rendre possible l'accès à la page login.php même si l'administrateur a coché dans l'interface en ligne le choix "Empêcher l'accès à la page de login".
+$gc_sso_super_admin : false|true
+Mettre la valeur du paramètre $gc_sso_super_admin à "true" pour rendre possible l'accès à la page login.php même si l'administrateur a coché dans l'interface en ligne le choix "Empêcher l'accès à la page de login".
 */
-$sso_super_admin = false;
+$gc_sso_super_admin = false;
 
 /*
- $sso_restrictions : false|true
- Mettre la valeur du paramètre $sso_restrictions à "true" permet de cacher dans l'interface de GRR l'affichage de la rubrique "Configuration SSO"
+ $gc_sso_restrictions : false|true
+ Mettre la valeur du paramètre $gc_sso_restrictions à "true" permet de cacher dans l'interface de GRR l'affichage de la rubrique "Configuration SSO"
 */
- $sso_restrictions = false;
+ $gc_sso_restrictions = false;
 
 /*
- $ldap_restrictions : false|true
- Mettre la valeur du paramètre $ldap_restrictions à "true" permet de cacher dans l'interface de GRR l'affichage de la rubrique "Configuration LDAP"
+ $gc_ldap_restrictions : false|true
+ Mettre la valeur du paramètre $gc_ldap_restrictions à "true" permet de cacher dans l'interface de GRR l'affichage de la rubrique "Configuration LDAP"
 */
- $ldap_restrictions = false;
+ $gc_ldap_restrictions = false;
 
 /*
- $imap_restrictions : false|true
- Mettre la valeur du paramètre $imap_restrictions à "true" permet de cacher dans l'interface de GRR l'affichage de la rubrique "Configuration IMAP"
+ $gc_imap_restrictions : false|true
+ Mettre la valeur du paramètre $gc_imap_restrictions à "true" permet de cacher dans l'interface de GRR l'affichage de la rubrique "Configuration IMAP"
 */
- $imap_restrictions = false;
+ $gc_imap_restrictions = false;
 
 /*
- $fonction_mail_restrictions : false|true
- Mettre la valeur du paramètre $fonction_mail_restrictions à "true" rend impossible la selection de la fonction "mail" du serveur pour l'envois de mail
+ $gc_fonction_mail_restrictions : false|true
+ Mettre la valeur du paramètre $gc_fonction_mail_restrictions à "true" rend impossible la selection de la fonction "mail" du serveur pour l'envois de mail
 */
- $fonction_mail_restrictions = false;
+ $gc_fonction_mail_restrictions = false;
 
-// Le paramètre $Url_CAS_setFixedServiceURL est le paramètre utilisé dans la méthode phpCAS::setFixedServiceURL(), dans le fichier cas.inc.php
+// Le paramètre $gc_Url_CAS_setFixedServiceURL est le paramètre utilisé dans la méthode phpCAS::setFixedServiceURL(), dans le fichier cas.inc.php
 // Si ce paramètre est non vide, il sera utilisé par le service CAS
 // Set the fixed URL that will be set as the CAS service parameter. When this method is not called, a phpCAS script uses its own URL.
- $Url_CAS_setFixedServiceURL = '';
+ $gc_Url_CAS_setFixedServiceURL = '';
 
  // Liste des mots de passe faciles à éviter pour les comptes utilisateurs, en plus de ceux définis dans le fichier "most_used_passwords.txt"
- $gMdpFacile = array("", "devome", "grr", "mygrr", "grradmin", "grradmin123", "grr123", "admin", "admin123", "administrateur", "administrateur123", "administrator", "administrator123");
+ $gc_MdpFacile = array("", "devome", "grr", "mygrr", "grradmin", "grradmin123", "grr123", "admin", "admin123", "administrateur", "administrateur123", "administrator", "administrator123");
 
 #####################################################
 # Paramètres propres à une authentification SSO LASSO
 #####################################################
 // Indiquez ci-dessous le répertoire d'installation du package spkitlasso
 // (la valeur par défaut le cherche dans le 'include_path' de PHP)
- define('SPKITLASSO',"spkitlasso");
+define('SPKITLASSO',"spkitlasso");
 
 ###################
 # Database settings
@@ -246,43 +264,39 @@ $sso_super_admin = false;
 
 # Quel système de base de données : "pgsql"=PostgreSQL, "mysql"=MySQL
 # Actuellement, GRR ne supporte que mysql.
-$dbsys = "mysql";
+$gc_dbsys = "mysql";
 # Uncomment this to NOT use PHP persistent (pooled) database connections:
-$db_nopersist = 1;
+$gc_db_nopersist = 1;
 
 ################################
 # Backup information
 #################################
 #true=sauvegarde la structure des tables
-$structure = true;
+$gc_structure = true;
 #true=sauvegarde les donnees des tables
-$donnees = true;
+$gc_donnees = true;
 #clause INSERT avec nom des champs
-$insertComplet = false;
-
-# Global settings array
-$grrSettings = array();
-$grrPages = array();
+$gc_insertComplet = false;
 
 # Make sure notice errors are not reported
 #error_reporting (E_ALL ^ E_NOTICE);
 
 # Création d'un dossier personnalisation pour mettre tout fichiers importé modifié par les utilisateurs de GRR
-$gcDossierCss = "css";
-$gcDossierImg = "images";
-$gcDossierXml = "xml";
-$gcDossierDoc = "docresa";
-$gcDossierLangue = "langue";
+$gc_DossierCss = "css";
+$gc_DossierImg = "images";
+$gc_DossierXml = "xml";
+$gc_DossierDoc = "docresa";
+$gc_DossierLangue = "langue";
 
 # Infos dans la partie admin
-$gInfosServeur = true;
-$gInfosDossier = true;
+$gc_InfosServeur = true;
+$gc_InfosDossier = true;
 
 ################################
 # Taille maxi upload fichier import
 #################################
 
-$gcTailleMaxDocResa = 20971520; // 2 Mo
+$gc_TailleMaxDocResa = 20971520; // 2 Mo
 
 ################################
 # Liens personnalisé admin
@@ -292,23 +306,23 @@ $gcTailleMaxDocResa = 20971520; // 2 Mo
 # Niveau des droits, lien, icone
 /*
 Exemple :
-$menuAdminComplNiv1 = [
+$gc_menuAdminComplNiv1 = [
     [4, "admin_type", "fa fa-tags"],
 	[6, "admin_overload", "fa fa-cogs"],
 ];
 */
 
-$menuAdminComplNiv1 = [];
-$menuAdminComplNiv2Parametrage = []; // affiché dans le groupe Système (ancien groupe Paramétrage)
-$menuAdminComplNiv2Structure = [];
-$menuAdminComplNiv2Calendriers = [];
-$menuAdminComplNiv2User = [];
-$menuAdminComplNiv2Droits = [];
-$menuAdminComplNiv2Resa = [];
-$menuAdminComplNiv2Mail = [];
-$menuAdminComplNiv2Apparence = [];
-$menuAdminComplNiv2Connexions = []; // groupe Authentification
-$menuAdminComplNiv2Divers = []; // groupe Système
+$gc_menuAdminComplNiv1 = [];
+$gc_menuAdminComplNiv2Parametrage = []; // affiché dans le groupe Système (ancien groupe Paramétrage)
+$gc_menuAdminComplNiv2Structure = [];
+$gc_menuAdminComplNiv2Calendriers = [];
+$gc_menuAdminComplNiv2User = [];
+$gc_menuAdminComplNiv2Droits = [];
+$gc_menuAdminComplNiv2Resa = [];
+$gc_menuAdminComplNiv2Mail = [];
+$gc_menuAdminComplNiv2Apparence = [];
+$gc_menuAdminComplNiv2Connexions = []; // groupe Authentification
+$gc_menuAdminComplNiv2Divers = []; // groupe Système
 
 
 if(file_exists('../personnalisation/configperso.inc.php'))

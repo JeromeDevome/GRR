@@ -74,10 +74,10 @@ unset ($donnees, $donneesBase);
 // recherche les tables à convertir
 $donneesTable = array();
 
-// `$liste_tables` est présumé défini (inclus ailleurs). Le `table_prefix`
+// `$gm_liste_tables` est présumé défini (inclus ailleurs). Le `table_prefix`
 // doit être défini par l'appelant ; on l'utilise directement.
 $allowedTables = array();
-foreach ($liste_tables as $t) {
+foreach ($gm_liste_tables as $t) {
     $allowedTables[] = $table_prefix . $t;
 }
 $allowedLookup = array_map('strtolower', $allowedTables);

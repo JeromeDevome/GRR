@@ -41,11 +41,11 @@ class AdminFonctions
 
 	public static function Warning() // Alerte
 	{
-        global $versionReposite, $version_grr, $gWarningBackup, $gWarningDossierInstall, $gWarningVersionTest, $gWarningSSL;
+        global $gm_versionReposite, $gm_version_grr, $gc_WarningBackup, $gc_WarningDossierInstall, $gc_WarningVersionTest, $gc_WarningSSL;
 
         $alerteTDB = array();
 
-        if ($gWarningVersionTest == 1 && (stristr($version_grr, 'a') || stristr($version_grr, 'b') || stristr($version_grr, 'RC') || stristr($versionReposite, 'github') || stristr($versionReposite, 'alpha')|| stristr($versionReposite, 'beta') || stristr($versionReposite, 'RC') )){
+        if ($gc_WarningVersionTest == 1 && (stristr($gm_version_grr, 'a') || stristr($gm_version_grr, 'b') || stristr($gm_version_grr, 'RC') || stristr($gm_versionReposite, 'github') || stristr($gm_versionReposite, 'alpha')|| stristr($gm_versionReposite, 'beta') || stristr($gm_versionReposite, 'RC') )){
             $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => get_vocab('admin_alerte_version_dev'), 'NomLien' => get_vocab('admin_alerte_version_dev_lien'), 'lien' => "https://github.com/JeromeDevome/GRR/releases");
 		}
 
@@ -57,15 +57,15 @@ class AdminFonctions
             $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_dates_bientot'), 'NomLien' => get_vocab('admin_alerte_dates_lien'), 'lien' => "?p=admin_page_reservation");
 		}
 
-		if ($gWarningBackup == 1  && (time() - 2592000) > Settings::get("backup_date") ){
+		if ($gc_WarningBackup == 1  && (time() - 2592000) > Settings::get("backup_date") ){
             $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_sauvegarde'), 'NomLien' => get_vocab('admin_alerte_sauvegarde_lien'), 'lien' => "admin_save_mysql.php?p_flag_connect=yes");
 		}
 
-        if ($gWarningSSL == 1 && (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] == 'off')) {
+        if ($gc_WarningSSL == 1 && (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] == 'off')) {
             $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_https'), 'NomLien' => get_vocab('admin_alerte_https_lien'), 'lien' => "?p=admin_page_generale");
         }
 
-       if($gWarningDossierInstall == 1 && file_exists('../installation/')){
+       if($gc_WarningDossierInstall == 1 && file_exists('../installation/')){
             $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_installation'), 'NomLien' => "", 'lien' => "");
         }
 
@@ -135,14 +135,14 @@ class AdminFonctions
 
     // Recharche Maj GRR
     public static function RechercheMajGRR() {
-        global $version_grr, $grr_devel_url, $gRecherche_MAJ;
+        global $gm_version_grr, $gm_grr_devel_url, $gc_Recherche_MAJ;
 
         $resultText = "";
         $resultNum = 0; // 0 : pas de résultat, 1 : pas de recherche, 2 : maj à jour, 3 :  maj dispo
         $derniereVersion = "";
 
 
-        if($gRecherche_MAJ == 1)
+        if($gc_Recherche_MAJ == 1)
         {
 
             $url = "https://grr.devome.com/API/majgrr.php";
@@ -162,13 +162,13 @@ class AdminFonctions
             $myObj = json_decode($json);
 
             if($json === FALSE) {
-                $resultText = "<span class=\"label label-info\">".get_vocab("maj_impossible_rechercher")."</span>". get_vocab("maj_go_www")."<a href=\"".$grr_devel_url."\">".get_vocab("mrbs")."</a>";
+                $resultText = "<span class=\"label label-info\">".get_vocab("maj_impossible_rechercher")."</span>". get_vocab("maj_go_www")."<a href=\"".$gm_grr_devel_url."\">".get_vocab("mrbs")."</a>";
                 $resultNum = 0;
             } else{
 
                 $derniereVersion = substr($myObj->tag_name,1);
 
-                if (version_compare($version_grr, $derniereVersion, '<')) {
+                if (version_compare($gm_version_grr, $derniereVersion, '<')) {
                     $resultText = "<span class=\"label label-warning\">".get_vocab("maj_dispo")." : ".$myObj->tag_name." - ".$myObj->published_at."</span>";
                     $resultNum = 3;
                 } else{
@@ -177,7 +177,7 @@ class AdminFonctions
                 }
             }
         } else {
-            $resultText = "<span class=\"label label-info\">".get_vocab("maj_recherche_desactive")."</span> ". get_vocab("maj_go_www")."<a href=\"".$grr_devel_url."\">".get_vocab("mrbs")."</a>";
+            $resultText = "<span class=\"label label-info\">".get_vocab("maj_recherche_desactive")."</span> ". get_vocab("maj_go_www")."<a href=\"".$gm_grr_devel_url."\">".get_vocab("mrbs")."</a>";
             $resultNum = 1;
         }
 

@@ -26,7 +26,7 @@ SecuAccess::CheckAccess(6, $back);
 
 /* GRR */
 $trad['TitrePage'] = $trad["admin_infos"];
-$d['num_version'] = $version_grr." - ".$versionReposite;
+$d['num_version'] = $gm_version_grr." - ".$gm_versionReposite;
 $d['num_versionbdd'] = Settings::get("version");
 $d['prefixe'] = TABLE_PREFIX;
 
@@ -41,20 +41,20 @@ $d['system'] = php_uname();
 // PHP
 $d['versionPHP'] = phpversion();
 
-if (version_compare(phpversion(), $php_mini, '<')) {
+if (version_compare(phpversion(), $gm_php_mini, '<')) {
    $d['couleurVersionPHP'] = "bg-red";
-} elseif (version_compare(phpversion(), $php_max_valide, '<=')) {
+} elseif (version_compare(phpversion(), $gm_php_max_valide, '<=')) {
    $d['couleurVersionPHP'] = "bg-green";
-} elseif ($php_maxi == "" && version_compare(phpversion(), $php_max_valide, '>')) {
+} elseif ($gm_php_maxi == "" && version_compare(phpversion(), $gm_php_max_valide, '>')) {
    $d['couleurVersionPHP'] = "bg-orange";
-} elseif ($php_maxi != "" && version_compare(phpversion(), $php_maxi, '<=')) {
+} elseif ($gm_php_maxi != "" && version_compare(phpversion(), $gm_php_maxi, '<=')) {
    $d['couleurVersionPHP'] = "bg-orange";
-} elseif ($php_maxi != "" && version_compare(phpversion(), $php_maxi, '>')) {
+} elseif ($gm_php_maxi != "" && version_compare(phpversion(), $gm_php_maxi, '>')) {
    $d['couleurVersionPHP'] = "bg-red";
 }
 
-$d['gInfosServeur'] = $gInfosServeur;
-$d['gInfosDossier'] = $gInfosDossier;
+$d['gInfosServeur'] = $gc_InfosServeur;
+$d['gInfosDossier'] = $gc_InfosDossier;
 
 $d['phpfileinfo'] = extension_loaded("fileinfo");
 $d['phpmbstring'] = extension_loaded("mbstring");
@@ -71,25 +71,25 @@ ob_end_clean();
 $phpinfo = preg_replace( '%^.*<body>(.*)</body>.*$%ms','$1',$phpinfo);
 
 // BDD
-$d['database'] = $dbsys;
+$d['database'] = $gc_dbsys;
 $d['versionBDD'] = grr_sql_version();
 
-if (version_compare(grr_sql_version(), $mysql_mini, '<')) {
+if (version_compare(grr_sql_version(), $gm_mysql_mini, '<')) {
    $d['couleurVersionMySQL'] = "bg-red";
-} elseif (version_compare(grr_sql_version(), $mysql_max_valide, '<=')) {
+} elseif (version_compare(grr_sql_version(), $gm_mysql_max_valide, '<=')) {
    $d['couleurVersionMySQL'] = "bg-green";
-} elseif ($mysql_maxi == "" && version_compare(grr_sql_version(), $mysql_max_valide, '>')) {
+} elseif ($gm_mysql_maxi == "" && version_compare(grr_sql_version(), $gm_mysql_max_valide, '>')) {
    $d['couleurVersionMySQL'] = "bg-orange";
-} elseif ($mysql_maxi != "" && version_compare(grr_sql_version(), $mysql_maxi, '<=')) {
+} elseif ($gm_mysql_maxi != "" && version_compare(grr_sql_version(), $gm_mysql_maxi, '<=')) {
    $d['couleurVersionMySQL'] = "bg-orange";
-} elseif ($mysql_maxi != "" && version_compare(grr_sql_version(), $mysql_maxi, '>')) {
+} elseif ($gm_mysql_maxi != "" && version_compare(grr_sql_version(), $gm_mysql_maxi, '>')) {
    $d['couleurVersionMySQL'] = "bg-red";
 }
 
 
 // Dossier
-$d['dossierImgRessourcesEcriture'] = Fichier::TestDroitsDossier("../personnalisation/".$gcDossierImg."/ressources/");
-$d['dossierImgLogosEcriture'] =  Fichier::TestDroitsDossier("../personnalisation/".$gcDossierImg."/logos/");
+$d['dossierImgRessourcesEcriture'] = Fichier::TestDroitsDossier("../personnalisation/".$gc_DossierImg."/ressources/");
+$d['dossierImgLogosEcriture'] =  Fichier::TestDroitsDossier("../personnalisation/".$gc_DossierImg."/logos/");
 $d['dossierExportEcriture'] =  Fichier::TestDroitsDossier("../export/");
 $d['dossierTempEcriture'] =  Fichier::TestDroitsDossier("../temp/");
 $d['dossierModulesEcriture'] =  Fichier::TestDroitsDossier("../personnalisation/modules/");
@@ -116,7 +116,7 @@ list($d['maj_SiteGRR'], $d['maj_SiteGRR_Num'], $d['maj_SiteGRR_Version']) = Admi
 $d['infosConfigVar'] = '';
 $d['infosConfigDef'] = '';
 
-foreach ($config_variables as $config){
+foreach ($gm_config_variables as $config){
 	if(is_bool($config) && $config == true){
 		$config = "true";
 	} elseif(is_bool($config) && $config == false){

@@ -19,7 +19,7 @@
 #####################
 # gestion des langues
 #####################
-global $dbDb, $dbsys, $pass_leng;
+global $dbDb, $gc_dbsys, $pass_leng;
 
 # Les "locales" sont un système permettant de gérer le plus proprement possible les différences de langue et de style
 # des utilisateurs. Vous pouvez connaître les locales installées sur votre système linux avec la commande "locale -a"
@@ -113,7 +113,7 @@ if ($symfonyTranslator instanceof \Symfony\Contracts\Translation\TranslatorInter
 		$charset_html = $GLOBALS['charset_html'] = 'utf-8';
 		$translationParameters = [
 			'%dbDb%' => (string) ($dbDb ?? ''),
-			'%dbsys%' => (string) ($dbsys ?? ''),
+			'%dbsys%' => (string) ($gc_dbsys ?? ''),
 			'%pass_leng%' => (string) ($pass_leng ?? ''),
 		];
 
@@ -132,14 +132,14 @@ if (!$symfonyCatalogueLoaded) {
 	$charset_html = $GLOBALS['charset_html'] = 'utf-8';
 	$vocab = grr_load_translation_catalogue($locale, [
 		'%dbDb%' => (string) ($dbDb ?? ''),
-		'%dbsys%' => (string) ($dbsys ?? ''),
+		'%dbsys%' => (string) ($gc_dbsys ?? ''),
 		'%pass_leng%' => (string) ($pass_leng ?? ''),
 	]);
 }
 
 // Fichiers de personnalisation de langue
-if (@file_exists($prefixeChemin."personnalisation/".$gcDossierLangue."/lang_subst.".$locale.".php"))
-	include $prefixeChemin."personnalisation/".$gcDossierLangue."/lang_subst.".$locale.".php";
+if (@file_exists($prefixeChemin."personnalisation/".$gc_DossierLangue."/lang_subst.".$locale.".php"))
+	include $prefixeChemin."personnalisation/".$gc_DossierLangue."/lang_subst.".$locale.".php";
 // Fichiers de personnalisation de langue par domaine
 if (isset($_GET['area']))
 {
@@ -153,8 +153,8 @@ else if (isset($_GET['room']))
 }
 if (isset($subst_id_area))
 {
-	if (@file_exists($prefixeChemin."personnalisation/".$gcDossierLangue."/lang_subst_".$subst_id_area."_".$locale.".php"))
-		include $prefixeChemin."personnalisation/".$gcDossierLangue."/lang_subst_".$subst_id_area."_".$locale.".php";
+	if (@file_exists($prefixeChemin."personnalisation/".$gc_DossierLangue."/lang_subst_".$subst_id_area."_".$locale.".php"))
+		include $prefixeChemin."personnalisation/".$gc_DossierLangue."/lang_subst_".$subst_id_area."_".$locale.".php";
 }
 
 //Format de la date : 'en-gb' pour afficher des dates sous la forme "Jul 10", sinon sous la forme "10 Jul"
@@ -238,9 +238,9 @@ $winlocale_codepage_map = array
  */
 function utf8_convert($string)
 {
-	global $windows_locale, $unicode_encoding, $winlocale_codepage_map;
+	global $windows_locale, $gc_unicode_encoding, $winlocale_codepage_map;
 
-	if ($unicode_encoding && (get_server_os() == "windows") && $windows_locale)
+	if ($gc_unicode_encoding && (get_server_os() == "windows") && $windows_locale)
 	{
 		if ($winlocale_codepage_map[$windows_locale])
 		{
@@ -500,7 +500,7 @@ if ($locale == 'fr-fr')
 	{
 		if (!setlocale(LC_ALL,$locale))
 		{
-			if ($unicode_encoding)
+			if ($gc_unicode_encoding)
 			{
 				if (setlocale(LC_ALL,'fr_FR.UTF8') == TRUE)
 					$ok = 'yes';
@@ -557,7 +557,7 @@ if ($locale != 'fr-fr')
 			# Convertit locale=xx en xx_XX, ce qui est approprié à certains système
 			$locale = strtolower($locale)."_".strtoupper($locale);
 		}
-		if ($unicode_encoding)
+		if ($gc_unicode_encoding)
 		{
 			$locale_utf8 = $locale.".UTF8";
 			if (setlocale(LC_ALL, $locale_utf8) == TRUE)
@@ -588,8 +588,8 @@ function get_server_os()
 		return "unsupported";
 	}
 }
-// Si $unicode_encoding a pour valeur 1, on teste si iconv est activé
-if (($unicode_encoding) && (!function_exists('iconv')))
+// Si $gc_unicode_encoding a pour valeur 1, on teste si iconv est activé
+if (($gc_unicode_encoding) && (!function_exists('iconv')))
 {
 	$grrFinIconv = function_exists('grr_fin_page') ? 'grr_fin_page' : static function (string $message): never { exit($message); };
 	$grrFinIconv("
@@ -597,15 +597,15 @@ if (($unicode_encoding) && (!function_exists('iconv')))
 		<p>Pour éviter cette erreur, suivez une des deux possibilités ci-dessous :</p>
 		<UL>
 			<LI><p>Installez et activez le module iconv.<br /></p></LI>
-			<LI><p>Désactivez le support Unicode en donnant à la variable \$unicode_encoding la valeur 0 dans le fichier config.inc.php.
+			<LI><p>Désactivez le support Unicode en donnant à la variable \$gc_unicode_encoding la valeur 0 dans le fichier config.inc.php.
 			</p></LI>
 		</UL>
 		");
 }
-# Get a vocab item, in UTF-8 or a local encoding, depending on the setting of $unicode_encoding
+# Get a vocab item, in UTF-8 or a local encoding, depending on the setting of $gc_unicode_encoding
 function get_vocab($tag)
 {
-	global $vocab, $charset_html, $unicode_encoding;
+	global $vocab, $charset_html, $gc_unicode_encoding;
 
 	// Sous Symfony : le traducteur (Devome\Grr\Service\Translation\GrrTranslator) fait tout le travail —
 	// langue de l'utilisateur, variables, textes personnalisés. get_vocab() n'est plus qu'un raccourci
@@ -629,7 +629,7 @@ function get_vocab($tag)
 		return Settings::get("trad_".$tag);
 
 	if (isset($vocab[$tag])) {
-		return $unicode_encoding
+		return $gc_unicode_encoding
 			? iconv($charset_html, "utf-8", $vocab[$tag])
 			: $vocab[$tag];
 	}

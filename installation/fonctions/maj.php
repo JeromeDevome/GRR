@@ -74,7 +74,7 @@ function Setting0or1($settingName)
 		return traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='0' WHERE NAME='".$settingName."';");
 }
 
-function execute_maj3($version_old, $version_grr)
+function execute_maj3($version_old, $gm_version_grr)
 {
 	
 	$result = '';
@@ -873,18 +873,18 @@ function execute_maj3($version_old, $version_grr)
 	// Mise à jour du numéro de version
 	$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='version'");
 	if ($req == -1)
-		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', '".$version_grr."');");
+		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', '".$gm_version_grr."');");
 	else
-		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$version_grr."' WHERE NAME='version';");
+		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$gm_version_grr."' WHERE NAME='version';");
 
 	$result .= $result_inter;
 
 	return $result;
 }
 
-function execute_maj4($version_old_bdd, $version_grr_bdd)
+function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 {
-	global $liste_tables, $table_prefix; // Pour X_to_UTF8
+	global $gm_liste_tables, $table_prefix; // Pour X_to_UTF8
 
 	$result = '';
 	$result_inter = '';
@@ -1528,9 +1528,9 @@ function execute_maj4($version_old_bdd, $version_grr_bdd)
 	// Mise à jour du numéro de version
 	$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='version'");
 	if ($req == -1)
-		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', '".$version_grr_bdd."');");
+		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', '".$gm_version_grr_bdd."');");
 	else
-		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$version_grr_bdd."' WHERE NAME='version';");
+		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$gm_version_grr_bdd."' WHERE NAME='version';");
 
 
 

@@ -225,7 +225,7 @@ if ($p_submit == 1)
 		grr_sql_command("UPDATE ".TABLE_PREFIX."_room SET room_name = ? WHERE id = ?", "si", [get_vocab("room")." ".$p_room, $p_room]);
 
 	// Photos : toutes dans le dossier de la ressource, picture_room désigne la photo principale
-	$dossier = '../personnalisation/'.$gcDossierImg.'/'.ResourcePicture::folder($p_room);
+	$dossier = '../personnalisation/'.$gc_DossierImg.'/'.ResourcePicture::folder($p_room);
 	$principale = (string)grr_sql_query1("SELECT picture_room FROM ".TABLE_PREFIX."_room WHERE id = ".$p_room);
 	if ($principale == '-1')
 		$principale = '';
@@ -278,7 +278,7 @@ if ($p_room > 0)
 		fatal_error(0, get_vocab('error_room').$p_room.get_vocab('not_found'));
 	$areaRessource = (int)$row['area_id'];
 
-	$dossier = '../personnalisation/'.$gcDossierImg.'/'.ResourcePicture::folder($p_room);
+	$dossier = '../personnalisation/'.$gc_DossierImg.'/'.ResourcePicture::folder($p_room);
 	$d['photos'] = array(); // la photo principale en premier
 	foreach (ResourcePicture::filenames($dossier, (string)$row['picture_room']) as $fichier)
 		$d['photos'][] = array('fichier' => $fichier, 'url' => $dossier.rawurlencode($fichier));

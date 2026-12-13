@@ -53,10 +53,10 @@ list($d['nombreModeration'], $d['listeModeration'])  = AdminFonctions::Reservati
 
 // Widget recherche de mise à jour GRR
 list($d['maj_SiteGRR'], $d['maj_SiteGRR_Num'], $d['maj_SiteGRR_Version']) = AdminFonctions::RechercheMajGRR();
-$d['gRecherche_MAJ'] = $gRecherche_MAJ;
+$d['gRecherche_MAJ'] = $gc_Recherche_MAJ;
 
 // Widget news devome
-$url = "https://grr.devome.com/API/information.php?flux=".$gFluxNewsDevome;
+$url = "https://grr.devome.com/API/information.php?flux=".$gc_FluxNewsDevome;
 $opts = [
         'http' => [
                 'method' => 'GET',

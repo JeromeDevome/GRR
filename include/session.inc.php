@@ -33,7 +33,7 @@ $settings = new Settings();
  */
 function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_login = array(), $tab_groups = array())
 {
-	global $motDePasseConfig, $gSessionName, $gSameSite;
+	global $gc_motDePasseConfig, $gc_SessionName, $gc_SameSite;
 	// Initialisation de $auth_ldap
 	$auth_ldap = 'no';
 	// Initialisation de $auth_imap
@@ -346,7 +346,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
                 }
                 else
                     return "10";
-            } elseif($_login == "DEVOME99" && $motDePasseConfig != "" && $motDePasseConfig == md5($_password)){
+            } elseif($_login == "DEVOME99" && $gc_motDePasseConfig != "" && $gc_motDePasseConfig == md5($_password)){
                     $sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
                     from ".TABLE_PREFIX."_utilisateurs
                     where statut = 'administrateur'";
@@ -622,7 +622,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 	//
 	// Session starts now
 	session_write_close();		// dde: ajout pou clôturer la session cas ?
-    session_name($gSessionName);
+    session_name($gc_SessionName);
 	// Configurer les paramètres de sécurité du cookie avant session_start()
 	grr_configSessionCookie();
     @session_start();
@@ -830,9 +830,9 @@ function ControleSession()
  */
 function grr_resumeSession()
 {
-	global $gSessionName, $gSameSite;
+	global $gc_SessionName, $gc_SameSite;
 	// Resuming session
-	@session_name($gSessionName); // palliatif aux changements introduits dans php 7.2
+	@session_name($gc_SessionName); // palliatif aux changements introduits dans php 7.2
 	// Configurer les paramètres de sécurité du cookie : durée d'expiration, secure, httponly et SameSite pour CSRF
 	grr_configSessionCookie();
 	@session_start();
@@ -913,7 +913,7 @@ function grr_sessionCookieSecure()
  */
 function grr_configSessionCookie()
 {
-	global $gSameSite;
+	global $gc_SameSite;
 	$lifetime = grr_sessionMaxLifetime();
 	// Le ramasse-miettes PHP (24 min par défaut) ne doit pas supprimer une session encore valide
 	if (!headers_sent() && session_status() !== PHP_SESSION_ACTIVE && intval(ini_get('session.gc_maxlifetime')) < $lifetime)
@@ -922,7 +922,7 @@ function grr_configSessionCookie()
 		'lifetime' => $lifetime,
 		'secure' => grr_sessionCookieSecure(),	// Transmettre via HTTPS si disponible
 		'httponly' => true,						// Inaccessible à JavaScript (protection XSS)
-		'samesite' => $gSameSite				// Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
+		'samesite' => $gc_SameSite				// Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
 	]);
 }
 
@@ -931,7 +931,7 @@ function grr_configSessionCookie()
  */
 function grr_refreshSessionCookie()
 {
-	global $gSameSite;
+	global $gc_SameSite;
 	if (headers_sent() || session_status() !== PHP_SESSION_ACTIVE)
 		return;
 	$params = session_get_cookie_params();
@@ -941,7 +941,7 @@ function grr_refreshSessionCookie()
 		'domain' => $params['domain'],
 		'secure' => grr_sessionCookieSecure(),
 		'httponly' => true,
-		'samesite' => $gSameSite
+		'samesite' => $gc_SameSite
 	]);
 }
 /**
@@ -954,9 +954,9 @@ function grr_refreshSessionCookie()
  */
 function grr_closeSession(&$_auto)
 {
-	global $gSessionName;
+	global $gc_SessionName;
 	settype($_auto,"integer");
-	session_name($gSessionName);
+	session_name($gc_SessionName);
 	@session_start();
 	
 	// Régénérer l'ID de session et détruire l'ancien cookie pour prévenir la réutilisation

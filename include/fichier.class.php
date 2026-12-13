@@ -40,13 +40,13 @@ class Fichier {
 	// Type 1 = dossier ressources
 	public static function SupprimeDossier($dossierAsup, $type)
 	{
-		global $gcDossierImg;
+		global $gc_DossierImg;
 
 		$controleSecurite = false;
 
 		// Sécurité on ne peut supprimer qu'un dossier image dans personnalisation
 		if($type == 1){
-			$dossier = "../personnalisation/".$gcDossierImg."/ressources/".$dossierAsup; 
+			$dossier = "../personnalisation/".$gc_DossierImg."/ressources/".$dossierAsup; 
 			$controleSecurite = true;
 		}
 

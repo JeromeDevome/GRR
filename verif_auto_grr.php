@@ -34,7 +34,7 @@ if($appelDirect == true)
 	include "include/misc.inc.php";
 	include "include/securite.class.php";
 	include "include/functions.inc.php";
-	include "include/$dbsys.inc.php";
+	include "include/$gc_dbsys.inc.php";
 	include "include/mrbs_sql.inc.php";
 	include "include/settings.class.php";
 	include "include/language.inc.php";
@@ -81,6 +81,6 @@ try {
 	error_log("GRR hookTachesAuto : ".$e->getMessage());
 }
 
-if($debug_flag == 1 || $appelDirect == true)
+if($gc_debug_flag == 1 || $appelDirect == true)
 	echo "Le script a ete execute.";
 ?>

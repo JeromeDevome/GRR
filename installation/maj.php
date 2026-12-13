@@ -28,7 +28,7 @@ require_once("../include/config.inc.php");
 require_once("../include/misc.inc.php");
 require_once("../include/securite.class.php");
 require_once("../include/functions.inc.php");
-require_once("../include/$dbsys.inc.php");
+require_once("../include/$gc_dbsys.inc.php");
 require_once("../include/settings.class.php");
 include("../include/language.inc.php");
 include("./fonctions/maj.php");
@@ -48,7 +48,7 @@ if (isset($_POST["version_depart"])) // Etape 2
 {
 	$version_depart = $_POST["version_depart"];
 }
-elseif (isset($_GET["forcemaj"]) && $forcer_MAJ == 1) // On force la MaJ en passant le numéro de la version de départ en paramètre  
+elseif (isset($_GET["forcemaj"]) && $gc_forcer_MAJ == 1) // On force la MaJ en passant le numéro de la version de départ en paramètre  
 {
 	$version_depart = preg_replace('/[^0-9.]/', '', $_GET["forcemaj"]);
     if (empty($version_depart)) {
@@ -73,7 +73,7 @@ if(!$majscript)
 	echo '<meta http-equiv="content-type" content="text/html; charset=';
 	echo $charset_html;
     echo '>';
-	echo '<link rel="stylesheet" href="../themes/default/css/style.css?v='.$version_grr.'" type="text/css">';
+	echo '<link rel="stylesheet" href="../themes/default/css/style.css?v='.$gm_version_grr.'" type="text/css">';
 	echo '<link rel="shortcut icon" href="favicon.ico">';
 	echo '<title>GRR</title>';
 	echo '</head>';
@@ -89,7 +89,7 @@ if(!$majscript)
 		echo "<p><span style=\"color:red;\"><b>".get_vocab("maj_bdd_not_update");
 		echo " ".get_vocab("maj_version_bdd").htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8');
 		echo "</b></span><br />";
-		echo get_vocab("maj_do_update")."<b>".$version_bdd."</b></p>";
+		echo get_vocab("maj_do_update")."<b>".$gm_version_bdd."</b></p>";
 		echo "<input type=\"submit\" value=\"".get_vocab("maj_submit_update")."\" />";
 		echo "<input type=\"hidden\" name=\"maj\" value=\"yes\" />";
 //		echo "<input type=\"hidden\" name=\"version_depart\" value=\"$version_depart\" />";
@@ -115,7 +115,7 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 
 	if (strpos($version_depart,".")){
 
-		$result = execute_maj3($version_depart, $version_grr);
+		$result = execute_maj3($version_depart, $gm_version_grr);
 
 		echo "<h2>".encode_message_utf8("Résultat de la mise à jour < GRR 4")."</h2>";
 		echo "<h3>".$version_depart." => 3.5.1</h3>";
@@ -124,8 +124,8 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 	}
 
 	echo "<h2>".encode_message_utf8("Résultat de la mise à jour GRR 4 et +")."</h2>";
-	echo "<h3>".$version_depart." => ".$version_bdd."</h3>";
-	$result2 = execute_maj4($version_depart, $version_bdd);
+	echo "<h3>".$version_depart." => ".$gm_version_bdd."</h3>";
+	$result2 = execute_maj4($version_depart, $gm_version_bdd);
 	echo encode_message_utf8($result2);
 
 	// Contrôle des paramètres settings
@@ -135,7 +135,7 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 	$params_existants = 0;
 	$resultats_settings = "<ul>";
 	
-	foreach ($liste_settings as $param_name => $param_value) {
+	foreach ($gm_liste_settings as $param_name => $param_value) {
 		// Vérifier si le paramètre existe dans la table settings
 		$sql_check = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_setting WHERE name = '".SecuChaine::ProtectDataSql($param_name)."'";
 		$count = grr_sql_query1($sql_check);
@@ -184,7 +184,7 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 	$sqlQuery = "UPDATE ".TABLE_PREFIX."_utilisateurs SET popup = '1' WHERE statut= 'administrateur'";
 	grr_sql_query($sqlQuery);
 
-	$texte_popup = "Votre GRR a été mis à jour vers la version ".$version_grr.". N'oubliez pas de vérifier les nouvelles options disponibles dans la documentation.";
+	$texte_popup = "Votre GRR a été mis à jour vers la version ".$gm_version_grr.". N'oubliez pas de vérifier les nouvelles options disponibles dans la documentation.";
 
 
 	$sql = "UPDATE ".TABLE_PREFIX."_page set valeur = '" . SecuChaine::ProtectDataSql($texte_popup) . "' where nom = 'popup'";
@@ -195,7 +195,7 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 
 
 // Test de cohérence des types de réservation
-if (version_compare($version_grr, '1.9.1', '<'))
+if (version_compare($gm_version_grr, '1.9.1', '<'))
 {
 	$res = grr_sql_query("SELECT DISTINCT type FROM ".TABLE_PREFIX."_entry ORDER BY type");
 	if ($res)

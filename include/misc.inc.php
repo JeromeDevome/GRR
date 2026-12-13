@@ -17,49 +17,51 @@
 
 // On trouve le fichier .gitattributes à la racine du projet alors c'est un projet git, sinon c'est un projet sans git
 if (file_exists("../.gitattributes")) {
-	$gitHub = "-GitHub";
+	$gm_gitHub = "-GitHub";
 } else {
-	$gitHub = "";
+	$gm_gitHub = "";
 }
 
 ################################
 # Development information
 #################################
-$grr_devel_url = "https://grr.devome.com/";
+$gm_grr_devel_url = "https://grr.devome.com/";
 
 // Numéro de version actuel
 # Format X.X.XRCX | exemples : 4.4.0a (alpha) ou 4.4.0b (beta) 4.4.0RC1 (Release Candidate) ou 4.4.0 (version OK)
-$version_grr = "4.6.7";
+$gm_version_grr = "4.6.7";
 # Version BDD, deux premirs chiffres = version majeur, les deux suivant la version, évolution de GRR, les 3 derniers une incrémentation à chaque changement
 # Ex 0400003 : 3eme modification sur la branche 4.X.X
-$version_bdd = "0500000";
+$gm_version_bdd = "0500000";
 // Version repository (GitHub) GitHub-Master / Release-v4.0.0-beta.1 / Release-v4.0.0-RC.1 / Release-v4.0.0
-$versionReposite = "Release-v".$version_grr.$gitHub;
+$gm_versionReposite = "Release-v".$gm_version_grr.$gm_gitHub;
 
 ################################
 # Configuration Requise
 #################################
 // Version PHP minimum
-$php_mini = "8.3.0";
+$gm_php_mini = "8.3.0";
 // Version PHP maximum testé et validé par : JeromeB
-$php_max_valide = "8.5.8";
+$gm_php_max_valide = "8.5.8";
 // Version PHP maximum qui est sensé fonctionné, si compatible avec toutes les versions à ce jour laisser vide
-$php_maxi = "";
+$gm_php_maxi = "";
 
 // Version MySQL minimum
-$mysql_mini = "5.4.0";
+$gm_mysql_mini = "5.4.0";
 // Version MySQL maximum testé et validé par : JeromeB
-$mysql_max_valide = "9.6.0";
+$gm_mysql_max_valide = "9.6.0";
 // Version MySQL maximum qui est sensé fonctionné
-$mysql_maxi = "";
+$gm_mysql_maxi = "";
 
 
 # Liste des tables
-$liste_tables = array(
+$gm_liste_tables = array(
+	"_api_echec",
+	"_api_token",
 	"_area",
 	"_area_periodes",
 	"_calendar",
-    "_calendrier_feries",
+	"_calendrier_feries",
 	"_calendrier_jours_cycle",
 	"_calendrier_vacances",
 	"_correspondance_statut",
@@ -68,6 +70,7 @@ $liste_tables = array(
 	"_files",
 	"_groupes",
 	"_j_group_area",
+	"_j_group_room",
 	"_j_group_site",
 	"_j_mailuser_room",
 	"_j_site_area",
@@ -96,7 +99,7 @@ $liste_tables = array(
 	);
 
 # Liste des feuilles de style
-$liste_themes = array(
+$gm_liste_themes = array(
 	"default",
     "grand_bleu",
 	"vert",
@@ -111,7 +114,7 @@ $liste_themes = array(
 	);
 
 # Liste des noms des styles
-$liste_name_themes = array(
+$gm_liste_name_themes = array(
     "Defaut",
 	"Grand bleu",
 	"Verdoyant",
@@ -126,7 +129,7 @@ $liste_name_themes = array(
 	);
 
 # Liste des langues
-$liste_language = array(
+$gm_liste_language = array(
 	"fr-fr",
 	"de-de",
 	"en-gb",
@@ -135,38 +138,38 @@ $liste_language = array(
 	);
 
 # Liste des noms des variables de config
-$config_variables = array(
-	"nb_year_calendar",
-	"correct_heure_ete_hiver",
-	"max_rep_entrys",
-	"unicode_encoding",
-	"use_function_mysql_real_escape_string",
-	"use_function_html_entity_decode",
-	"connexionAdminMAJ",
-	"restaureBBD",
-	"debug_flag",
-	"gRecherche_MAJ",
-	"gWarningBackup",
-	"gWarningDossierInstall",
-	"gWarningSSL",
-	"gWarningVersionTest",
-	"upload_Module",
-	"nbMaxJoursLogConnexion",
-	"nbMaxJoursLogEmail",
-	"sso_super_admin",
-	"sso_restrictions",
-	"ldap_restrictions",
-	"imap_restrictions",
-	"fonction_mail_restrictions",
-	"Url_CAS_setFixedServiceURL",
-	"dbsys",
-	"structure",
-	"donnees",
-	"gcTailleMaxDocResa",
+$gm_config_variables = array(
+	"gc_nb_year_calendar",
+	"gc_correct_heure_ete_hiver",
+	"gc_max_rep_entrys",
+	"gc_unicode_encoding",
+	"gc_use_function_mysql_real_escape_string",
+	"gc_use_function_html_entity_decode",
+	"gc_connexionAdminMAJ",
+	"gc_restaureBBD",
+	"gc_debug_flag",
+	"gc_Recherche_MAJ",
+	"gc_WarningBackup",
+	"gc_WarningDossierInstall",
+	"gc_WarningSSL",
+	"gc_WarningVersionTest",
+	"gc_upload_Module",
+	"gc_nbMaxJoursLogConnexion",
+	"gc_nbMaxJoursLogEmail",
+	"gc_sso_super_admin",
+	"gc_sso_restrictions",
+	"gc_ldap_restrictions",
+	"gc_imap_restrictions",
+	"gc_fonction_mail_restrictions",
+	"gc_Url_CAS_setFixedServiceURL",
+	"gc_dbsys",
+	"gc_structure",
+	"gc_donnees",
+	"gc_TailleMaxDocResa",
 	);
 
 // Liste des paramètres de la table setting, avec leur valeur par défaut
-$liste_settings = array(
+$gm_liste_settings = array(
 	"acces_fiche_reservation" => "0",
 	"ActiveModeDemo" => "0",
 	"ActiveModeDiagnostic" => "0",
@@ -318,7 +321,7 @@ $liste_settings = array(
 	"use_grr_url" => "0",
 	"UserAllRoomsMaxBooking" => "-1",
 	"verif_reservation_auto" => "0",
-	"version" => $version_bdd,
+	"version" => $gm_version_bdd,
 	"visu_fiche_description" => "0",
 	"webmaster_email" => "",
 	"webmaster_name" => "Webmestre de GRR"
@@ -361,18 +364,4 @@ $weekstarts = 1;
 
 # Format d'affichage du temps : valeur 0 pour un affichage « 12 heures » et valeur 1 pour un affichage  « 24 heure ».
 $twentyfourhour_format = 1;
-
-# Ci-dessous des fonctions non officielles (non documentées) de GRR
-# En attendant qu'elles soient implémentées dans GRR avec une interface en ligne
-
-# Vous pouvez indiquer ci-dessous les identifiant de plusieurs ressources qui seront réservables, même par un simple visiteur
-# Par exemple la ligne suivante autorise les simples visiteurs à réserver les ressoures 8, 4 et 5 :
-# $id_room_autorise = array("8", "4", "5");
-$id_room_autorise = array();
-
-# Possibilité de désactiver le bandeau supérieur dans le cas de simples visiteurs
-# Pour se connecter il est alors nécessaire de se rendre directement à l'adresse du type http://mon-site.fr/grr/login.php
-# Mettre ci-dessous $desactive_bandeau_sup = 1;  pour désactiver le bandeau supérieur pour les simples visiteurs.
-# Mettre ci-dessous $desactive_bandeau_sup = 0;  pour ne pas désactiver le bandeau supérieur pour les simples visiteurs.
-$desactive_bandeau_sup = 0;
 ?>

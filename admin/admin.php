@@ -21,7 +21,7 @@ $niveauDossier = 2;
 
 include "../include/config.inc.php";
 
-ini_set('display_errors', $gDebugPHPadm);
+ini_set('display_errors', $gc_DebugPHPadm);
 error_reporting(E_ALL);
 
 require '../vendor/autoload.php';
@@ -113,8 +113,8 @@ $year  = date("Y",$date_);
 
 $d = array();
 $d['langueUser'] 	= $locale;
-$d['version']		= $version_grr;
-$d['versionCache']	= hash('sha256', $version_grr.Settings::get("tokenpublic"));
+$d['version']		= $gm_version_grr;
+$d['versionCache']	= hash('sha256', $gm_version_grr.Settings::get("tokenpublic"));
 $d['nomAffichage']	= htmlspecialchars($_SESSION['prenom']).' '.htmlspecialchars($_SESSION['nom']);;
 $d['lienRetour']	= "../".page_accueil('yes')."day=".$day."&year=".$year."&month=".$month;
 $d['lienCompte']	= "../app.php?p=account&pc=moncompte&day=".$day."&year=".$year."&month=".$month;

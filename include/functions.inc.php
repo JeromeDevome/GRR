@@ -218,7 +218,7 @@ function cal($month, $year, $type, $nomChamp = '')
 * renvoie TRUE si le mot de passe est valable, FALSE sinon ; déclenche une erreur si l'enregistrement du nouveau mot de passe échoue
 */
 function checkPassword($pwd, $pwd_hash, $login, $test_rehash = TRUE){
-	global $algoPwd;
+	global $gc_algoPwd;
 
     $result = false;
     $do_rehash = false;
@@ -241,7 +241,7 @@ function checkPassword($pwd, $pwd_hash, $login, $test_rehash = TRUE){
         if($ver >= 400000)
         	$do_rehash = $test_rehash;
     }
-	elseif(hash($algoPwd, Settings::get("hashpwd2").$pwd) == $pwd_hash) 	// Controle de l'algo V4.0.0
+	elseif(hash($gc_algoPwd, Settings::get("hashpwd2").$pwd) == $pwd_hash) 	// Controle de l'algo V4.0.0
 	{
 			$result = true;
             $do_rehash = $test_rehash;
@@ -264,7 +264,7 @@ function checkPassword($pwd, $pwd_hash, $login, $test_rehash = TRUE){
  */
 function check_password_difficult($pwd)
 {
-	global $niveauDossier, $gMdpFacile;
+	global $niveauDossier, $gc_MdpFacile;
 
 	$nb_min_caractere = Settings::get("pass_leng");
 	$nb_min_minuscules = Settings::get("pass_nb_min");
@@ -294,9 +294,9 @@ function check_password_difficult($pwd)
 			if (file_exists($fichier))
 				$listeMdp = file($fichier, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 
-			// Fusion avec la globale $gMdpFacile
-			if (is_array($gMdpFacile))
-				$listeMdp = array_merge($listeMdp, $gMdpFacile);
+			// Fusion avec la globale $gc_MdpFacile
+			if (is_array($gc_MdpFacile))
+				$listeMdp = array_merge($listeMdp, $gc_MdpFacile);
 
 			// Vérification
 			foreach ($listeMdp as $ligne)
@@ -913,10 +913,10 @@ function  grr_add_ligne_moderation($id_entry, $login_moderateur, $motivation_mod
 
 function verif_version()
 {
-	global $version_bdd;
-	$version_bdd_fichier = $version_bdd;
-	$version_bdd_base = Settings::get("version");
-	if (strpos($version_bdd_base,".") || $version_bdd_base == '' || $version_bdd_fichier > $version_bdd_base) // strpos . pour ancienne numérotation
+	global $gm_version_bdd;
+	$gm_version_bdd_fichier = $gm_version_bdd;
+	$gm_version_bdd_base = Settings::get("version");
+	if (strpos($gm_version_bdd_base,".") || $gm_version_bdd_base == '' || $gm_version_bdd_fichier > $gm_version_bdd_base) // strpos . pour ancienne numérotation
 		return true;
 	else
 		return false;
@@ -1059,7 +1059,7 @@ function begin_page($title, $page = "with_session")
 		grr_redirection((isset($_SESSION['chemin_retour']) && ($_SESSION['chemin_retour'] != '')) ? $_SESSION['chemin_retour'] : traite_grr_url());
 	}
 
-	global $vocab, $charset_html, $gcDossierCss, $version_grr;
+	global $vocab, $charset_html, $gc_DossierCss, $gm_version_grr;
 	header('Content-Type: text/html; charset=utf-8');
 
     if (!isset($_COOKIE['open']))
@@ -1076,24 +1076,24 @@ function begin_page($title, $page = "with_session")
 	$a .= '<title>'.$title.'</title>'.PHP_EOL;
 	$a .= '<link rel="shortcut icon" href="./favicon.ico" />'.PHP_EOL;
 
-	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css?v='.$version_grr.'" />'.PHP_EOL;
-	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/jquery-ui.css?v='.$version_grr.'" />'.PHP_EOL;
-	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/jquery-ui-timepicker-addon.css?v='.$version_grr.'" >'.PHP_EOL;
-	$a .= '<link rel="stylesheet" type="text/css" href="themes/default/css/style.css?v='.$version_grr.'" />'.PHP_EOL; // le style par défaut
+	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css?v='.$gm_version_grr.'" />'.PHP_EOL;
+	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/jquery-ui.css?v='.$gm_version_grr.'" />'.PHP_EOL;
+	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/jquery-ui-timepicker-addon.css?v='.$gm_version_grr.'" >'.PHP_EOL;
+	$a .= '<link rel="stylesheet" type="text/css" href="themes/default/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL; // le style par défaut
 	$a .= '<link rel="stylesheet" type="text/css" href="./jslib/fontawesome-free/css/all.min.css">';
 	if ((isset($_GET['pview'])) && ($_GET['pview'] == 1))
-		$a .= '<link rel="stylesheet" type="text/css" href="themes/print/css/style.css?v='.$version_grr.'" />'.PHP_EOL;
-		$a .= '<link rel="stylesheet" type="text/css" href="themes/'.$sheetcss.'/css/style.css?v='.$version_grr.'" />'.PHP_EOL; // le style couleurs prédéfinis
-	if($sheetcss == "perso" && file_exists("personnalisation/".$gcDossierCss."/perso.css"))
-		$a .= "<link rel=\"stylesheet\" type=\"text/css\" href=\"personnalisation/".$gcDossierCss."/perso.css?".Settings::get("sp_time")."\" />".PHP_EOL; // style perso via admin
-	if(file_exists("personnalisation/".$gcDossierCss."/perso-css.css"))
-		$a .= "<link rel=\"stylesheet\" type=\"text/css\" href=\"personnalisation/".$gcDossierCss."/perso-css.css?".Settings::get("sp_time")."\" />".PHP_EOL; // style perso via admin
+		$a .= '<link rel="stylesheet" type="text/css" href="themes/print/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL;
+		$a .= '<link rel="stylesheet" type="text/css" href="themes/'.$sheetcss.'/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL; // le style couleurs prédéfinis
+	if($sheetcss == "perso" && file_exists("personnalisation/".$gc_DossierCss."/perso.css"))
+		$a .= "<link rel=\"stylesheet\" type=\"text/css\" href=\"personnalisation/".$gc_DossierCss."/perso.css?".Settings::get("sp_time")."\" />".PHP_EOL; // style perso via admin
+	if(file_exists("personnalisation/".$gc_DossierCss."/perso-css.css"))
+		$a .= "<link rel=\"stylesheet\" type=\"text/css\" href=\"personnalisation/".$gc_DossierCss."/perso-css.css?".Settings::get("sp_time")."\" />".PHP_EOL; // style perso via admin
 	
-	$a .= '<script type="text/javascript" src="jslib/jquery/jquery.min.js?v='.$version_grr.'"></script>'.PHP_EOL;
-	$a .= '<script type="text/javascript" src="jslib/jquery-ui/jquery-ui.min.js?v='.$version_grr.'"></script>'.PHP_EOL;
-	$a .= '<script type="text/javascript" src="bootstrap/js/bootstrap.min.js?v='.$version_grr.'"></script>'.PHP_EOL;
-	$a .= '<script type="text/javascript" src="jslib/_grr/popup.js?v='.$version_grr.'" charset="utf-8"></script>'.PHP_EOL;
-	$a .= '<script type="text/javascript" src="jslib/_grr/functions.min.js?v='.$version_grr.'" ></script>'.PHP_EOL;
+	$a .= '<script type="text/javascript" src="jslib/jquery/jquery.min.js?v='.$gm_version_grr.'"></script>'.PHP_EOL;
+	$a .= '<script type="text/javascript" src="jslib/jquery-ui/jquery-ui.min.js?v='.$gm_version_grr.'"></script>'.PHP_EOL;
+	$a .= '<script type="text/javascript" src="bootstrap/js/bootstrap.min.js?v='.$gm_version_grr.'"></script>'.PHP_EOL;
+	$a .= '<script type="text/javascript" src="jslib/_grr/popup.js?v='.$gm_version_grr.'" charset="utf-8"></script>'.PHP_EOL;
+	$a .= '<script type="text/javascript" src="jslib/_grr/functions.min.js?v='.$gm_version_grr.'" ></script>'.PHP_EOL;
 	if (substr(phpversion(), 0, 1) < 7)
 		$a .= get_vocab('not_php');
 
@@ -1104,8 +1104,8 @@ function begin_page($title, $page = "with_session")
 
 function print_header_twig($day = '', $month = '', $year = '', $type_session = 'with_session')
 {
-	global $niveauDossier, $vocab, $search_str, $grrSettings, $locale, $desactive_VerifNomPrenomUser,$grr_script_name, $page;
-	global $use_prototype, $use_admin, $desactive_bandeau_sup, $id_site, $d, $gcDossierImg, $gcDossierCss, $version_grr;
+	global $niveauDossier, $vocab, $search_str, $locale, $desactive_VerifNomPrenomUser,$grr_script_name, $page;
+	global $use_prototype, $use_admin, $gc_desactive_bandeau_sup, $id_site, $d, $gc_DossierImg, $gc_DossierCss, $gm_version_grr;
 
 	// Langue de la page (<html lang>, utilisée aussi par l'horloge jslib/_grr/clock.js)
 	$d['locale'] = $locale ?: 'fr-fr';
@@ -1130,16 +1130,16 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 	if (nom_prenom_utilisateur_a_completer($type_session))
 		return "./account?pc=moncompte";
 
-	if(file_exists($racine."personnalisation/".$gcDossierCss."/perso-css.css"))
-		$d['sheetcsspersocss'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gcDossierCss."/perso-css.css?".Settings::get("sp_time")."\" />";
+	if(file_exists($racine."personnalisation/".$gc_DossierCss."/perso-css.css"))
+		$d['sheetcsspersocss'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gc_DossierCss."/perso-css.css?".Settings::get("sp_time")."\" />";
 
 
 	if ($type_session == "with_session")
 	{
 		if (isset($_SESSION['default_style']))
 		{
-			if($_SESSION['default_style'] == "perso" && file_exists($racine."personnalisation/".$gcDossierCss."/perso.css"))
-				$d['sheetcssperso'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gcDossierCss."/perso.css?".Settings::get("sp_time")."\" />";
+			if($_SESSION['default_style'] == "perso" && file_exists($racine."personnalisation/".$gc_DossierCss."/perso.css"))
+				$d['sheetcssperso'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gc_DossierCss."/perso.css?".Settings::get("sp_time")."\" />";
 
 			$d['sheetcss'] = 'themes/'.$_SESSION['default_style'].'/css/style.css';
 		}
@@ -1150,8 +1150,8 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 	{
 		if (Settings::get("default_css"))
 		{
-			if (Settings::get("default_css") == "perso" && file_exists($racine."personnalisation/".$gcDossierCss."/perso.css"))
-				$d['sheetcssperso'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gcDossierCss."/perso.css?".Settings::get("sp_time")."\" />";
+			if (Settings::get("default_css") == "perso" && file_exists($racine."personnalisation/".$gc_DossierCss."/perso.css"))
+				$d['sheetcssperso'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gc_DossierCss."/perso.css?".Settings::get("sp_time")."\" />";
 
 			$d['sheetcss'] = 'themes/'.Settings::get("default_css").'/css/style.css?'.Settings::get("sp_time");
 		}
@@ -1210,7 +1210,7 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 			$search_str = get_vocab("search_for");
 		if (empty($search_str))
 			$search_str = "";
-		if (!(isset($desactive_bandeau_sup) && ($desactive_bandeau_sup == 1) && ($type_session != 'with_session')))
+		if (!(isset($gc_desactive_bandeau_sup) && ($gc_desactive_bandeau_sup == 1) && ($type_session != 'with_session')))
 		{
 
 			// HOOK
@@ -1221,7 +1221,7 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 			$d['pageAccueil'] = $racine.page_accueil('yes').$paramUrlAccueil;
 
 			//Logo
-			$nom_picture = $racine."personnalisation/".$gcDossierImg."/logos/".Settings::get("logo");
+			$nom_picture = $racine."personnalisation/".$gc_DossierImg."/logos/".Settings::get("logo");
 			if ((Settings::get("logo") != '') && (@file_exists($nom_picture)))
 				$d['logo'] = $nom_picture;
 			
@@ -1521,10 +1521,10 @@ function toPeriodString($start_period, &$dur, &$units)
 */
 function genDateSelectorForm($prefix, $day, $month, $year, $option)
 {
-	global $nb_year_calendar;
+	global $gc_nb_year_calendar;
 	$selector_data = "";
-	if (!isset($nb_year_calendar))
-		$nb_year_calendar = 5;
+	if (!isset($gc_nb_year_calendar))
+		$gc_nb_year_calendar = 5;
 	if (($day == 0) && ( $day != ""))
 		$day = date("d");
 	if ($month == 0)
@@ -1563,10 +1563,10 @@ function genDateSelectorForm($prefix, $day, $month, $year, $option)
 	$selector_data .=  "<select class='btn btn-default btn-sm' name=\"{$prefix}year\" id=\"{$prefix}year\">\n";
 	$min = date('Y', Settings::get("begin_bookings"));
 	if ($option == "more_years")
-		$min = date("Y") - $nb_year_calendar;
+		$min = date("Y") - $gc_nb_year_calendar;
 	$max = date('Y', Settings::get("end_bookings"));
 	if ($option == "more_years")
-		$max = date("Y") + $nb_year_calendar;
+		$max = date("Y") + $gc_nb_year_calendar;
 	for($i = $min; $i <= $max; $i++)
 		$selector_data .= "<option value=\"$i\" " . ($i == $year ? " selected=\"selected\"" : "") . ">$i</option>\n";
 	$selector_data .= "</select> \n\n";
@@ -1588,13 +1588,13 @@ function genDateSelector($prefix, $day, $month, $year, $option)
  * le traitement côté serveur et ses contrôles restent inchangés.
  * Les bornes min / max reprennent les dates de début et de fin des réservations
  * @param string $prefix
- * @param string $option "more_years" pour élargir les bornes de $nb_year_calendar années autour de l'année courante
+ * @param string $option "more_years" pour élargir les bornes de $gc_nb_year_calendar années autour de l'année courante
  */
 function genDateInputForm($prefix, $day, $month, $year, $option = "")
 {
-	global $nb_year_calendar;
-	if (!isset($nb_year_calendar))
-		$nb_year_calendar = 5;
+	global $gc_nb_year_calendar;
+	if (!isset($gc_nb_year_calendar))
+		$gc_nb_year_calendar = 5;
 	if ($day == 0)
 		$day = date("d");
 	if ($month == 0)
@@ -1606,8 +1606,8 @@ function genDateInputForm($prefix, $day, $month, $year, $option = "")
 	$year = sprintf("%04d", $year);
 	if ($option == "more_years")
 	{
-		$min = (date("Y") - $nb_year_calendar)."-01-01";
-		$max = (date("Y") + $nb_year_calendar)."-12-31";
+		$min = (date("Y") - $gc_nb_year_calendar)."-01-01";
+		$max = (date("Y") + $gc_nb_year_calendar)."-12-31";
 	}
 	else
 	{
@@ -1701,12 +1701,12 @@ function compare_ip_adr($ip1, $ips2)
 //Retourne le domaine par défaut; Utilisé si aucun domaine n'a été défini.
 function get_default_area($id_site = -1)
 {
-	global $gOptionIp;
+	global $gc_OptionIp;
 	if (Settings::get("module_multisite") == 1)
 		$use_multisite = true;
 	else
 		$use_multisite = false;
-	if ($gOptionIp==1) {
+	if ($gc_OptionIp==1) {
 		$sql = "SELECT id FROM ".TABLE_PREFIX."_area WHERE ip_adr='".$_SERVER['REMOTE_ADDR']."' ORDER BY access, order_display, area_name LIMIT 1";
           	$res = grr_sql_query($sql);
           	if ($row = mysqli_fetch_assoc($res)) {
@@ -3247,7 +3247,7 @@ function liensPerso($emplacement, $statutUser)
     }
   }
   else{
-    if($debug_flag)
+    if($gc_debug_flag)
       fatal_error(0, grr_sql_error());
   }
 	if($lienPerso != "")
@@ -3261,13 +3261,13 @@ function liensPerso($emplacement, $statutUser)
 //
 function UserRoomMaxBooking($user, $id_room, $number)
 {
-	global $enable_periods,$id_room_autorise;
+	global $enable_periods,$gc_id_room_autorise;
 	$level = SecuAccess::UserLevel($user,$id_room);
 	if ($id_room == '')
 		return 0;
 	if ($level >= 3)
 		return 1;
-	else if (($level == 1 ) &&  !((in_array($id_room,$id_room_autorise)) && ($id_room_autorise != "")))
+	else if (($level == 1 ) &&  !((in_array($id_room,$gc_id_room_autorise)) && ($gc_id_room_autorise != "")))
 		return 0;
 	else if ($level  < 1 )
 		return 0;
@@ -3333,13 +3333,13 @@ function UserRoomMaxBooking($user, $id_room, $number)
 /*
 function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
 {
-	global $enable_periods,$id_room_autorise;
+	global $enable_periods,$gc_id_room_autorise;
 	$level = SecuAccess::UserLevel($user,$id_room);
 	if ($id_room == '')
 		return 0;
 	if ($level >= 3)
 		return 1;
-	else if (($level == 1 ) &&  !((in_array($id_room,$id_room_autorise)) && ($id_room_autorise != "")))
+	else if (($level == 1 ) &&  !((in_array($id_room,$gc_id_room_autorise)) && ($gc_id_room_autorise != "")))
 		return 0;
 	else if ($level  < 1 )
 		return 0;
@@ -3829,10 +3829,10 @@ function showAccessDenied($back, $infodebug = '')
 }
 function showAccessDenied_twig($back, $infodebug = '')
 {
-	global $vocab, $debug_flag;
+	global $vocab, $gc_debug_flag;
 	$html = '<h1>'.get_vocab("accessdenied").'</h1>';
 	$html .= '<p>'.get_vocab("norights").'</p>';
-	if($debug_flag)
+	if($gc_debug_flag)
 		$html .= '<p>'.$infodebug.'</p>';
 	$html .= '<p><a href="'.SecuChaine::UrlInt($back).'">'.get_vocab("returnprev").'</a></p>';
 
@@ -4051,12 +4051,12 @@ function get_planning_area_values($id_area)
 		}
 	}
 }
-// Dans le cas ou $unicode_encoding = 1 (UTF-8) cette fonction encode les chaînes présentes dans
+// Dans le cas ou $gc_unicode_encoding = 1 (UTF-8) cette fonction encode les chaînes présentes dans
 // le code "en dur", en UTF-8 avant affichage
 function encode_message_utf8($tag)
 {
-	global $charset_html, $unicode_encoding;
-	if ($unicode_encoding)
+	global $charset_html, $gc_unicode_encoding;
+	if ($gc_unicode_encoding)
 		return iconv($charset_html,"utf-8",$tag);
 	else
 		return $tag;
@@ -4067,8 +4067,8 @@ function encode_message_utf8($tag)
  */
 function removeMailUnicode($string)
 {
-	global $unicode_encoding, $charset_html;
-	if ($unicode_encoding)
+	global $gc_unicode_encoding, $charset_html;
+	if ($gc_unicode_encoding)
 		return @iconv("utf-8", $charset_html, $string);
 	else
 		return $string;

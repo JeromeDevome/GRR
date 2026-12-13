@@ -24,7 +24,7 @@ final class SemaineController
             throw new NotFoundHttpException();
         }
 
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale;

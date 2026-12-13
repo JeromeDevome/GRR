@@ -95,7 +95,7 @@ if ($p_activation != '') {
 }
 
 // Import de module
-if ($p_ok == 1 && $upload_Module == 1) {
+if ($p_ok == 1 && $gc_upload_Module == 1) {
     // Enregistrement du logo
     //$_FILES['doc_file'] = isset($_FILES['doc_file']) ? $_FILES['doc_file'] : null;
     /* Test premier, juste pour bloquer les double extensions */
@@ -235,7 +235,7 @@ foreach ($iter as $fileinfo) {
 unset($iter);
 
 // Formulaire import module
-$d['upload_Module'] = $upload_Module;
+$d['upload_Module'] = $gc_upload_Module;
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'modulesext' => $modulesext));
 

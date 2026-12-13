@@ -27,7 +27,7 @@ $trad       = $vocab;
 $trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
 $trad['SousTitrePage'] = get_vocab('admin_titre_page_connexion');
 $msg        = '';
-$dossier    = '../personnalisation/'.$gcDossierImg.'/logos/';
+$dossier    = '../personnalisation/'.$gc_DossierImg.'/logos/';
 
 $d['dossierLogo'] = $dossier;
 

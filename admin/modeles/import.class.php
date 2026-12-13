@@ -423,7 +423,7 @@ Class Adm_Import
 	 */
 	public static function ImportUnDeuxTemps($lignes, $colonnesCorrespondantes, $debutPeriode, $finPeriode)
 	{
-		global $max_rep_entrys;
+		global $gc_max_rep_entrys;
 		$resultat = array('series' => 0, 'reservations' => 0, 'supprimees' => 0, 'echecs' => 0, 'erreurs' => array());
 
 		// Lecture des créneaux
@@ -499,8 +499,8 @@ Class Adm_Import
 
 			$options = str_repeat('0', 7);
 			$options[$c['jour']] = '1';
-			$dates = mrbsGetRepeatEntryList($debut, $finSerie, 2, $options, $max_rep_entrys, 1, 0, $zone, 0, 0);
-			if (count($dates) == 0 || count($dates) > $max_rep_entrys) {
+			$dates = mrbsGetRepeatEntryList($debut, $finSerie, 2, $options, $gc_max_rep_entrys, 1, 0, $zone, 0, 0);
+			if (count($dates) == 0 || count($dates) > $gc_max_rep_entrys) {
 				$resultat['echecs']++;
 				$resultat['erreurs'][$libelle] = get_vocab('too_may_entrys');
 				continue;
@@ -602,7 +602,7 @@ Class Adm_Import
 
 	private static function ReservationAjout($idRessource, $date, $heure_deb, $minute_deb, $heure_fin, $minute_fin, $description, $type)
 	{
-		global $max_rep_entrys, $erreur;
+		global $gc_max_rep_entrys, $erreur;
 
 		$journee	= 86400;
 		$semaine	= 86400*7;

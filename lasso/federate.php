@@ -21,7 +21,7 @@
 chdir("..");
 require_once("./include/config.inc.php");
 include "./include/connect.inc.php";
-require_once("./include/$dbsys.inc.php");
+require_once("./include/$gc_dbsys.inc.php");
 require_once("./include/session.inc.php");
 require_once("./include/settings.class.php");
 grr_resumeSession();

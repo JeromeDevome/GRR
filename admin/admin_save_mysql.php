@@ -45,7 +45,7 @@ if ($p_mdp !== '')
 	include "../include/config.inc.php";
 	include "../include/misc.inc.php";
 	include "../include/functions.inc.php";
-	include "../include/$dbsys.inc.php";
+	include "../include/$gc_dbsys.inc.php";
 	include("../include/settings.class.php");
 	if (!Settings::load())
 		die("Erreur chargement settings");
@@ -150,10 +150,10 @@ if (isset($_SERVER['REMOTE_ADDR']))
 $fd .= "# Fichier SQL compatible PHPMyadmin\n#\n";
 $fd .= "# ******* debut du fichier ********\n";
 $j = '0';
-while ($j < count($liste_tables))
+while ($j < count($gm_liste_tables))
 {
-	$temp = $table_prefix.$liste_tables[$j];
-	if ($structure)
+	$temp = $table_prefix.$gm_liste_tables[$j];
+	if ($gc_structure)
 	{
 		$fd .= "#\n# Structure de la table $temp\n#\n";
 		$fd .= "DROP TABLE IF EXISTS `$temp`;\n";
@@ -165,7 +165,7 @@ while ($j < count($liste_tables))
 		$fd.="$schema\n";
 	}
 	//On ne sauvegarde pas les données des tables de logs
-	if ($donnees && $temp!="".TABLE_PREFIX."_log" && $temp!="".TABLE_PREFIX."_log_mail")
+	if ($gc_donnees && $temp!="".TABLE_PREFIX."_log" && $temp!="".TABLE_PREFIX."_log_mail")
 	{
 		// les données de la table
 		$fd.="#\n# Données de $temp\n#\n";
@@ -180,7 +180,7 @@ while ($j < count($liste_tables))
 			{
 				$sFieldnames = "";
 				$num_fields = mysqli_field_count($GLOBALS['db_c']);
-				if ($insertComplet)
+				if ($gc_insertComplet)
 				{
 					for ($k = 0; $k < $num_fields; $k++)
 					{

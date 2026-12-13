@@ -15,7 +15,7 @@
  * (at your option) any later version.
  */
 
-if (empty($db_nopersist))
+if (empty($gc_db_nopersist))
 	$GLOBALS['db_c'] = @mysqli_connect('p:'.$dbHost, $dbUser, $dbPass, $dbDb, $dbPort);
 else
 	$GLOBALS['db_c'] = mysqli_connect($dbHost, $dbUser, $dbPass, $dbDb, $dbPort);

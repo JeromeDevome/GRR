@@ -78,10 +78,10 @@ $mails_codes = array();
 foreach ($mails_onglets as $onglet)
 	$mails_codes = array_merge($mails_codes, array_keys($onglet['mails']));
 
-// Langues affichées : celles activées dans la configuration générale (réglage langues_dispo), dans l'ordre de $liste_language
-$langues_mails = array_values(array_intersect($liste_language, array_filter(explode(';', (string)Settings::get('langues_dispo')))));
+// Langues affichées : celles activées dans la configuration générale (réglage langues_dispo), dans l'ordre de $gm_liste_language
+$langues_mails = array_values(array_intersect($gm_liste_language, array_filter(explode(';', (string)Settings::get('langues_dispo')))));
 if (empty($langues_mails))
-    $langues_mails = $liste_language;
+    $langues_mails = $gm_liste_language;
 
 /* Enregistrement de la page */
 // Seuls les modèles reçus sont enregistrés : ceux des langues désactivées (absents du formulaire) sont conservés tels quels

@@ -730,13 +730,13 @@ function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr,
  */
 function mrbsCreateRepeatingEntrys($starttime, $endtime, $rep_type, $rep_enddate, $rep_opt, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $rep_num_weeks, $option_reservation,$overload_data, $moderate, $rep_jour_c, $courrier, $nbparticipantmax, $rep_month_abs1, $rep_month_abs2, $ignore=array(), $filtres=array(0, 0))
 {
-	global $max_rep_entrys, $id_first_resa;
+	global $gc_max_rep_entrys, $id_first_resa;
 	$area = mrbsGetRoomArea($room_id);
-	$reps1 = mrbsGetRepeatEntryList($starttime, $rep_enddate, $rep_type, $rep_opt, $max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtres);
+	$reps1 = mrbsGetRepeatEntryList($starttime, $rep_enddate, $rep_type, $rep_opt, $gc_max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtres);
 	$reps = array_diff($reps1, $ignore); // supprime les entrées à ignorer (par chevauchement avec des réservations à conserver)
   	$reps = array_values($reps); // réindexe le tableau
 
-	if (count($reps) > $max_rep_entrys)
+	if (count($reps) > $gc_max_rep_entrys)
 		return 0;
 	if (empty($reps))
 	{

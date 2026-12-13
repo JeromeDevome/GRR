@@ -99,8 +99,8 @@ $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 
 /** Affichage de la page **/
 	$AllSettings = Settings::getAll();
-	$d['gMailExpediteur'] = $gMailExpediteur;
-	$d['fctMailRestriction'] = $fonction_mail_restrictions;
+	$d['gMailExpediteur'] = $gc_MailExpediteur;
+	$d['fctMailRestriction'] = $gc_fonction_mail_restrictions;
 
 	echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 

@@ -181,7 +181,7 @@ class SecuChaine {
     */
     public static function ProtectDataSql($_value)
     {
-        global $use_function_mysql_real_escape_string;
+        global $gc_use_function_mysql_real_escape_string;
         //if (get_magic_quotes_gpc())
         if (function_exists('get_magic_quotes_gpc') && @get_magic_quotes_gpc())
             $_value = stripslashes($_value);
@@ -847,7 +847,7 @@ class SecuAccess {
     */
     public static function VisitorBookingResource($user,$id_room)
     {
-        global $id_room_autorise;
+        global $gc_id_room_autorise;
 
         if ((!isset($user)) || (!isset($id_room))) //
             return 0;
@@ -857,7 +857,7 @@ class SecuAccess {
         $status = mysqli_fetch_row($res);
         if (strtolower($status[0]) == 'visiteur') // L'utilisateur est un visiteur, on regarde s'il a accès à la ressource
         {
-            if ((in_array($id_room,$id_room_autorise)) && ($id_room_autorise != ""))
+            if ((in_array($id_room,$gc_id_room_autorise)) && ($gc_id_room_autorise != ""))
                 return 1;
             else
                 return 0;

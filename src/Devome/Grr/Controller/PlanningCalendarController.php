@@ -30,7 +30,7 @@ final class PlanningCalendarController
 
         $bootstrap = $this->applicationContext->boot();
         $context = $bootstrap['context'];
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale, $user_name;
@@ -458,7 +458,7 @@ echo $twig->render('jour.twig', array('d' => $d, 'settings' => $AllSettings, 'co
 
         $bootstrap = $this->applicationContext->boot();
         $context = $bootstrap['context'];
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale, $user_name;
@@ -873,7 +873,7 @@ echo $twig->render('mois.twig', array('d' => $d, 'settings' => $AllSettings, 'jo
 
         $bootstrap = $this->applicationContext->boot();
         $context = $bootstrap['context'];
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale, $user_name;
@@ -1037,7 +1037,7 @@ else
 				$da[$day_num]["nbparticipants"][] = (int)$row['19'];
 
 				$midnight_tonight = $midnight + 86400;
-				if (!isset($correct_heure_ete_hiver) || ($correct_heure_ete_hiver == 1))
+				if (!isset($gc_correct_heure_ete_hiver) || ($gc_correct_heure_ete_hiver == 1))
 				{
 					if (heure_ete_hiver("hiver",$year_num, 0) == mktime(0, 0, 0, $month_num, $day_num, $year_num))
 						$midnight_tonight += 3600;
@@ -1323,7 +1323,7 @@ echo $twig->render('semaine_all.twig', array('d' => $d, 'settings' => $AllSettin
 
         $bootstrap = $this->applicationContext->boot();
         $context = $bootstrap['context'];
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale, $user_name;
@@ -1708,7 +1708,7 @@ echo $twig->render('mois_all.twig', array('d' => $d, 'settings' => $AllSettings,
 
         $bootstrap = $this->applicationContext->boot();
         $context = $bootstrap['context'];
-        global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs, $vocab, $d;
+        global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;
         global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name;
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale, $user_name;
@@ -1828,7 +1828,7 @@ else
 	{
 		if ($row["type_name"] <> (Settings::get('exclude_type_in_views_all')))   // Nom du type
 		{
-			if ($debug_flag)
+			if ($gc_debug_flag)
 				echo "<br />DEBUG: result $i, id $row[2], starts $row[0], ends $row[1]\n";
 			$t = max((int)$row[0], $month_start);
 			$end_t = min((int)$row[1], $month_end);
@@ -1839,7 +1839,7 @@ else
 				$midnight = mktime(0, 0, 0, $month, $day_num, $year);
 			while ($t < $end_t)
 			{
-				if ($debug_flag)
+				if ($gc_debug_flag)
 					echo "<br />DEBUG: Entry $row[2] day $day_num\n";
 				$dr[$day_num]["id"][] = $row["id"];
 				$dr[$day_num]["lien"][] = lien_compact($row);
@@ -1929,7 +1929,7 @@ else
 grr_sql_free($res);
 
 // Debut de la page
-if ($debug_flag)
+if ($gc_debug_flag)
 {
 	echo '<p>DEBUG: Array of month day infobulle:<p><pre>'.PHP_EOL;
 	for ($i = 1; $i <= $days_in_month; $i++)

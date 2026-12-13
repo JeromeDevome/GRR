@@ -16,7 +16,7 @@ $GLOBALS['niveauDossier'] = $niveauDossier;
 $grrVariablesBeforeConfig = array_keys(get_defined_vars());
 include $projectDir.'/include/config.inc.php';
 // Ce fichier peut être inclus depuis une méthode (GrrApplicationContext::boot()) : on publie en global
-// les variables de configuration (dont personnalisation/configperso.inc.php : $gcDossierImg, $gcDossierCss…),
+// les variables de configuration (dont personnalisation/configperso.inc.php : $gc_DossierImg, $gc_DossierCss…),
 // lues par les fonctions legacy via « global ».
 foreach (array_diff_key(get_defined_vars(), array_flip($grrVariablesBeforeConfig)) as $grrConfigName => $grrConfigValue) {
     if ($grrConfigName !== 'grrVariablesBeforeConfig') {
@@ -25,7 +25,7 @@ foreach (array_diff_key(get_defined_vars(), array_flip($grrVariablesBeforeConfig
 }
 unset($grrVariablesBeforeConfig, $grrConfigName, $grrConfigValue);
 
-ini_set('display_errors', $gDebugPHPresa);
+ini_set('display_errors', $gc_DebugPHPresa);
 error_reporting(E_ALL);
 
 require_once $projectDir.'/vendor/autoload.php';
@@ -40,7 +40,7 @@ if (isset($_GET['p'])) {
 
 include $projectDir.'/personnalisation/connect.inc.php';
 include $projectDir.'/include/misc.inc.php';
-include $projectDir.'/include/'.$dbsys.'.inc.php';
+include $projectDir.'/include/'.$gc_dbsys.'.inc.php';
 include $projectDir.'/include/mincals.inc.php';
 include $projectDir.'/include/mrbs_sql.inc.php';
 
@@ -112,8 +112,8 @@ $d['accesStats'] = SecuAccess::UserSearch(getUserName());
 $AllSettings = Settings::getAll();
 
 $d['gNomUser'] = getUserName();
-$d['versionGRR'] = $version_grr;
-$d['versionCache'] = hash('sha256', $version_grr.Settings::get('tokenpublic'));
+$d['versionGRR'] = $gm_version_grr;
+$d['versionCache'] = hash('sha256', $gm_version_grr.Settings::get('tokenpublic'));
 $d['liensPerso1'] = liensPerso(1, $d['levelUser']);
 
 

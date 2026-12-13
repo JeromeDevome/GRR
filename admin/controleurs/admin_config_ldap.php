@@ -18,7 +18,7 @@
 
 $grr_script_name = "admin_config_ldap.php";
 
-if ((isset($ldap_restrictions)) && ($ldap_restrictions == true))
+if ((isset($gc_ldap_restrictions)) && ($gc_ldap_restrictions == true))
 {
 	showAccessDenied($back);
 	exit();

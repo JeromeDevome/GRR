@@ -25,7 +25,7 @@ $prefixeChemin = cheminDetermination($niveauDossier);
 include $prefixeChemin."personnalisation/connect.inc.php";
 
 include_once "config.inc.php";
-include "$dbsys.inc.php";
+include "$gc_dbsys.inc.php";
 include "mrbs_sql.inc.php";
 include "misc.inc.php";
 

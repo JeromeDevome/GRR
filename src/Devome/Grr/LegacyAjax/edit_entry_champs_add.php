@@ -141,7 +141,7 @@ foreach ($overload_fields as $fieldname=>$fieldtype)
 
 /** Import de documents **/
 
-$d["gcDossierDoc"] = $gcDossierDoc;
+$d["gcDossierDoc"] = $gc_DossierDoc;
 
 $droit_acces = SecuAccess::UserLevel(getUserName(), $room);
 $res = grr_sql_query("SELECT access_file, user_right, upload_file FROM ".TABLE_PREFIX."_area WHERE id =$areas");

@@ -27,7 +27,7 @@ require_once("include/settings.class.php");
 // Paramètres langage
 include "include/language.inc.php";
 // Dans le cas d'une base mysql, on teste la bonne installation de la base et on propose une installation automatisée.
-if ($dbsys == "mysql")
+if ($gc_dbsys == "mysql")
 {
 	$flag = '';
 	$correct_install = '';
@@ -46,9 +46,9 @@ if ($dbsys == "mysql")
 				mysqli_report(MYSQLI_REPORT_OFF);
 
 				$j = '0';
-				while ($j < count($liste_tables))
+				while ($j < count($gm_liste_tables))
 				{
-					$test = mysqli_query($db, "SELECT count(*) FROM ".$table_prefix.$liste_tables[$j]);
+					$test = mysqli_query($db, "SELECT count(*) FROM ".$table_prefix.$gm_liste_tables[$j]);
 					if (!$test)
 						$flag = 'yes';
 					$j++;
@@ -57,23 +57,23 @@ if ($dbsys == "mysql")
 
 				if ($flag == 'yes')
 				{
-					$msg = "<p>La connexion au serveur $dbsys est établie mais certaines tables sont absentes de la base $dbDb.</p>";
+					$msg = "<p>La connexion au serveur $gc_dbsys est établie mais certaines tables sont absentes de la base $dbDb.</p>";
 					$correct_install = 'no';
-				} elseif($version < $version_bdd)
+				} elseif($version < $gm_version_bdd)
 				{
-					$msg = "<p>Une mise à jour de la base de donnée est disponible ".$version ." => ". $version_bdd."</p>";
+					$msg = "<p>Une mise à jour de la base de donnée est disponible ".$version ." => ". $gm_version_bdd."</p>";
 					$correct_install = 'no';
 				}
 			}
 			else
 			{
-				$msg = "La connexion au serveur $dbsys est établie mais impossible de sélectionner la base contenant les tables GRR.";
+				$msg = "La connexion au serveur $gc_dbsys est établie mais impossible de sélectionner la base contenant les tables GRR.";
 				$correct_install = 'no';
 			}
 		}
 		else
 		{
-			$msg = "Erreur de connexion au serveur $dbsys. Le fichier \"connect.inc.php\" ne contient peut-être pas les bonnes informations de connexion.";
+			$msg = "Erreur de connexion au serveur $gc_dbsys. Le fichier \"connect.inc.php\" ne contient peut-être pas les bonnes informations de connexion.";
 			$correct_install = 'no';
 		}
 	}
@@ -98,7 +98,7 @@ if ($dbsys == "mysql")
 	die();
 }
 }
-require_once("include/$dbsys.inc.php");
+require_once("include/$gc_dbsys.inc.php");
 require_once("./include/session.inc.php");
 //Settings
 require_once("./include/settings.class.php");
@@ -186,7 +186,7 @@ else if ((Settings::get('sso_statut') == 'lemon_visiteur') || (Settings::get('ss
 		$cookie_user = "";
 	if (empty($cookie_user) || $cookie_user != $login)
 	{
-		if ((Settings::get("Url_cacher_page_login") != "") && ((!isset($sso_super_admin)) || ($sso_super_admin == false)))
+		if ((Settings::get("Url_cacher_page_login") != "") && ((!isset($gc_sso_super_admin)) || ($gc_sso_super_admin == false)))
 			header("Location: ".Settings::get("Url_cacher_page_login"));
 		else
 			header("Location: ".htmlspecialchars_decode(page_accueil())."");
@@ -456,7 +456,7 @@ else
 				header("Location: ".htmlspecialchars_decode(page_accueil())."");
 			else
 			{
-				if ((Settings::get("Url_cacher_page_login") != "") && ((!isset($sso_super_admin)) || ($sso_super_admin == false)))
+				if ((Settings::get("Url_cacher_page_login") != "") && ((!isset($gc_sso_super_admin)) || ($gc_sso_super_admin == false)))
 					header("Location: ".Settings::get("Url_cacher_page_login"));
 				else
 					header("Location: ./login");
@@ -464,7 +464,7 @@ else
 		}
 		else
 		{
-			if ((Settings::get("Url_cacher_page_login") != "") && ((!isset($sso_super_admin)) || ($sso_super_admin == false)))
+			if ((Settings::get("Url_cacher_page_login") != "") && ((!isset($gc_sso_super_admin)) || ($gc_sso_super_admin == false)))
 				header("Location: ".Settings::get("Url_cacher_page_login"));
 			else
 				header("Location: ./login");

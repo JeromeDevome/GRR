@@ -21,7 +21,7 @@
 /*
 include "../include/misc.inc.php";
 // teste la version de GRR
-$_famille = substr($version_grr,0,1);
+$_famille = substr($gm_version_grr,0,1);
 if($_famille == "4")
   include "../personnalisation/connect.inc.php";
 else 

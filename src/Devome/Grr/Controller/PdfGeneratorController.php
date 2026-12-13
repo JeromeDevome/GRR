@@ -58,7 +58,7 @@ final class PdfGeneratorController
                 $pdfData[$key] = (string) $value;
             }
 
-            $imageDirectory = $context['gcDossierImg'] ?? '';
+            $imageDirectory = $context['gc_DossierImg'] ?? '';
             $logoFile = './personnalisation/'.$imageDirectory.'/logos/'.Settings::get('logo');
             $pdfData['logo'] = is_file(dirname(__DIR__, 4).'/'.$logoFile) ? $logoFile : '';
             $pdfData['id'] = $id;
@@ -121,7 +121,7 @@ final class PdfGeneratorController
         $data = [
             'id' => $id,
             'cle' => $row[18],
-            'dossierImg' => $context['gcDossierImg'] ?? '',
+            'dossierImg' => $context['gc_DossierImg'] ?? '',
             'organisme' => $row[10],
             'salle' => $room[0],
             'datedemande' => utf8_strftime($context['dformat'], strtotime($row[6])),

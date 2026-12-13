@@ -18,7 +18,7 @@
 
 $grr_script_name = "admin_config_imap.php";
 
-if ((isset($imap_restrictions)) && ($imap_restrictions == true))
+if ((isset($gc_imap_restrictions)) && ($gc_imap_restrictions == true))
 {
 	showAccessDenied($back);
 	exit();

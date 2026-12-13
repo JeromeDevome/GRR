@@ -90,10 +90,10 @@ class EndpointExemple extends LassoSPKitSaml2Endpoint {
 	      //error_log("Trying to destroy session $id");
 
 	      chdir("..");
-	      global $dbsys;
+	      global $gc_dbsys;
 	      require_once("./include/config.inc.php");
 	      include "./include/connect.inc.php";
-	      require_once("./include/$dbsys.inc.php");
+	      require_once("./include/$gc_dbsys.inc.php");
 	      require_once("./include/securite.class.php");
 	      require_once("./include/functions.inc.php");
 	      require_once("./include/session.inc.php");

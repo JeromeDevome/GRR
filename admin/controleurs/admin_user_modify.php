@@ -500,24 +500,24 @@ $user_etat = '';
 	// Choix de la feuille de style
 	$i = 0;
 	$d['optionTheme'] = "";
-	while ($i < count($liste_themes)) {
-		$d['optionTheme'] .= "<option value='".$liste_themes[$i]."'";
-		if ($p_user_login != '' && $utilisateur['default_style'] == $liste_themes[$i]) {
+	while ($i < count($gm_liste_themes)) {
+		$d['optionTheme'] .= "<option value='".$gm_liste_themes[$i]."'";
+		if ($p_user_login != '' && $utilisateur['default_style'] == $gm_liste_themes[$i]) {
 			$d['optionTheme'] .= ' selected="selected"';
 		}
-		$d['optionTheme'] .= ' >'.encode_message_utf8($liste_name_themes[$i]).'</option>';
+		$d['optionTheme'] .= ' >'.encode_message_utf8($gm_liste_name_themes[$i]).'</option>';
 		++$i;
 	}
 
 	// Choix de la langue
 	$i = 0;
 	$d['optionLangue'] = "";
-	while ($i < count($liste_language)) {
-		$d['optionLangue'] .= "<option value='".$liste_language[$i]."'";
-		if ($p_user_login != '' && $utilisateur['default_language'] == $liste_language[$i]) {
+	while ($i < count($gm_liste_language)) {
+		$d['optionLangue'] .= "<option value='".$gm_liste_language[$i]."'";
+		if ($p_user_login != '' && $utilisateur['default_language'] == $gm_liste_language[$i]) {
 			$d['optionLangue'] .= ' selected="selected"';
 		}
-		$d['optionLangue'] .= ' >'.encode_message_utf8($trad['langue_' . $liste_language[$i]]).'</option>'.PHP_EOL;
+		$d['optionLangue'] .= ' >'.encode_message_utf8($trad['langue_' . $gm_liste_language[$i]]).'</option>'.PHP_EOL;
 		++$i;
 	}
 

@@ -43,7 +43,7 @@ $page = 'api';
 
 include $projectDir.'/personnalisation/connect.inc.php';
 include $projectDir.'/include/misc.inc.php';
-include $projectDir.'/include/'.$dbsys.'.inc.php';
+include $projectDir.'/include/'.$gc_dbsys.'.inc.php';
 include $projectDir.'/include/mincals.inc.php';
 include $projectDir.'/include/mrbs_sql.inc.php';
 
@@ -56,7 +56,7 @@ require_once $projectDir.'/include/session.inc.php';
 include $projectDir.'/include/language.inc.php';
 include $projectDir.'/include/hook.class.php';
 
-// Publication des variables (version, $id_room_autorise, $dformat, $vocab, $locale…) pour les fonctions legacy.
+// Publication des variables (version, $gc_id_room_autorise, $dformat, $vocab, $locale…) pour les fonctions legacy.
 // Les identifiants de connexion à la base ne sont pas publiés.
 foreach (get_defined_vars() as $grrApiName => $grrApiValue) {
     if (!in_array($grrApiName, ['dbHost', 'dbUser', 'dbPass', 'dbDb', 'dbPort', 'appSecret', 'projectDir', 'this'], true)) {

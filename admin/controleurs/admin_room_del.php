@@ -55,7 +55,7 @@ if ($p_type == "room")
 
 		// Supprimer les images de la ressources
 		$cledDossier = hash('ripemd128', $p_room.Settings::get("tokenprivee"));
-		$dossier = '../personnalisation/'.$gcDossierImg.'/ressources/'.$p_room.'-'.$cledDossier.'/';
+		$dossier = '../personnalisation/'.$gc_DossierImg.'/ressources/'.$p_room.'-'.$cledDossier.'/';
 		Fichier::SupprimeDossier($p_room.'-'.$cledDossier,1);
 
 		//Go back to the admin page

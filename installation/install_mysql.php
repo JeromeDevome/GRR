@@ -41,7 +41,7 @@ $table_new	= isset($_POST["table_new"]) ? (string) $_POST["table_new"] : NULL;
 $table_prefix = isset($_POST["table_prefix"]) ? (string) $_POST["table_prefix"] : NULL;
 
 $d = array(
-	'dbsys'			=> $dbsys,
+	'dbsys'			=> $gc_dbsys,
 	'nom_fic'		=> $nom_fic,
 	'adresse_db'	=> $adresse_db,
 	'port_db'		=> $port_db,
@@ -50,10 +50,10 @@ $d = array(
 	'choix_db'		=> $choix_db,
 	'table_new'		=> $table_new,
 	'table_prefix'	=> $table_prefix,
-	'version_grr'	=> $version_grr,
+	'version_grr'	=> $gm_version_grr,
 );
 
-if ( stristr($version_grr, 'a') || stristr($version_grr, 'b') || stristr($version_grr, 'RC') || stristr($versionReposite, 'github') || stristr($versionReposite, 'alpha')|| stristr($versionReposite, 'beta') || stristr($versionReposite, 'RC') ){
+if ( stristr($gm_version_grr, 'a') || stristr($gm_version_grr, 'b') || stristr($gm_version_grr, 'RC') || stristr($gm_versionReposite, 'github') || stristr($gm_versionReposite, 'alpha')|| stristr($gm_versionReposite, 'beta') || stristr($gm_versionReposite, 'RC') ){
 	$d['alerteVersion'] = 1;
 }
 
@@ -121,7 +121,7 @@ if (@file_exists($nom_fic))
 	if ($db && selection_base($db, (string) $dbDb))
 	{
 		$tableManquantes = "";
-		foreach ($liste_tables as $table)
+		foreach ($gm_liste_tables as $table)
 		{
 			try {
 				$test = mysqli_query($db, "SELECT count(*) FROM ".$table_prefix.$table);
@@ -198,7 +198,7 @@ if ($etape === 4)
 		"VariableInstal04"			=> mysqli_real_escape_string($db, $support_email),
 		"VariableInstal05"			=> mysqli_real_escape_string($db, password_hash($mdp1, PASSWORD_DEFAULT)),
 		"VariableInstal06"			=> mysqli_real_escape_string($db, $email),
-		"VariableInstal07"			=> mysqli_real_escape_string($db, $version_grr),
+		"VariableInstal07"			=> mysqli_real_escape_string($db, $gm_version_grr),
 	);
 
 	// Structure et données initiales : tables.my.sql, une requête pouvant tenir sur plusieurs lignes
@@ -237,7 +237,7 @@ if ($etape === 4)
 		try {
 			$existe = mysqli_prepare($db, "SELECT COUNT(*) FROM ".$table_prefix."_setting WHERE NAME = ?");
 			$ajout = mysqli_prepare($db, "INSERT INTO ".$table_prefix."_setting (NAME, VALUE) VALUES (?, ?)");
-			foreach ($liste_settings as $param_name => $param_value)
+			foreach ($gm_liste_settings as $param_name => $param_value)
 			{
 				$param_name = (string) $param_name;
 				$param_value = (string) $param_value;
@@ -414,29 +414,29 @@ if ($etape === NULL)
 $d['etape'] = 0;
 
 $d['phpserveur'] = phpversion();
-$d['phpmini'] = $php_mini;
-$d['phpmaxi'] = $php_maxi;
-$d['phpmaxitest'] = $php_max_valide;
+$d['phpmini'] = $gm_php_mini;
+$d['phpmaxi'] = $gm_php_maxi;
+$d['phpmaxitest'] = $gm_php_max_valide;
 
-if (version_compare(phpversion(), $php_mini, '<')) { // Version inférieur
+if (version_compare(phpversion(), $gm_php_mini, '<')) { // Version inférieur
 	$d['checkPHP'] = "bg-red";
 	$d['commentairePHP'] = "Votre version PHP est inférieur au prérequis";
-} elseif (version_compare(phpversion(), $php_max_valide, '<=')) { // Testé et validé c'est vert !
+} elseif (version_compare(phpversion(), $gm_php_max_valide, '<=')) { // Testé et validé c'est vert !
 	$d['checkPHP'] = "bg-green";
-} elseif ($php_maxi == "" && version_compare(phpversion(), $php_max_valide, '>')) { // On dépasse la limite mais c'est pas testé
+} elseif ($gm_php_maxi == "" && version_compare(phpversion(), $gm_php_max_valide, '>')) { // On dépasse la limite mais c'est pas testé
 	$d['checkPHP'] = "bg-orange";
 	$d['commentairePHP'] = "Votre version PHP semble être correcte mais n'a pas était validé.";
-} elseif ($php_maxi != "" && version_compare(phpversion(), $php_maxi, '<=')) {
+} elseif ($gm_php_maxi != "" && version_compare(phpversion(), $gm_php_maxi, '<=')) {
 	$d['checkPHP'] = "bg-orange";
 	$d['commentairePHP'] = "Votre version PHP semble être correcte mais n'a pas était validé.";
-} elseif ($php_maxi != "" && version_compare(phpversion(), $php_maxi, '>')) {
+} elseif ($gm_php_maxi != "" && version_compare(phpversion(), $gm_php_maxi, '>')) {
 	$d['checkPHP'] = "bg-red";
 	$d['commentairePHP'] = "GRR n'est pas encore compatible avec cette version de PHP.";
 }
 
-$d['mysqlmini'] = $mysql_mini;
-$d['mysqlmaxi'] = $mysql_maxi;
-$d['mysqltest'] = $mysql_max_valide;
+$d['mysqlmini'] = $gm_mysql_mini;
+$d['mysqlmaxi'] = $gm_mysql_maxi;
+$d['mysqltest'] = $gm_mysql_max_valide;
 
 $d['extensions'] = array();
 foreach (array('fileinfo', 'mbstring', 'mysqli', 'mysqlnd', 'xml', 'gd', 'intl') as $extension)

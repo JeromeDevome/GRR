@@ -73,8 +73,8 @@ final class LoginController
             } elseif ((string) $result === '12') {
                 return $this->redirect('./account?pc=changemdp', $bootstrap);
             } elseif ((string) $result !== '14') {
-                nettoieLogConnexion($context['nbMaxJoursLogConnexion'] ?? 365);
-                nettoieLogEmail($context['nbMaxJoursLogEmail'] ?? 365);
+                nettoieLogConnexion($context['gc_nbMaxJoursLogConnexion'] ?? 365);
+                nettoieLogEmail($context['gc_nbMaxJoursLogEmail'] ?? 365);
 
                 if ($request->request->has('url')) {
                     $url = rawurldecode($this->stringParameter($request, 'url', true));
@@ -90,11 +90,11 @@ final class LoginController
         MajMysqlModeDemo();
 
         $hiddenLoginUrl = Settings::get('Url_cacher_page_login');
-        if ($hiddenLoginUrl !== null && $hiddenLoginUrl !== '' && empty($context['sso_super_admin']) && !$request->query->has('local')) {
+        if ($hiddenLoginUrl !== null && $hiddenLoginUrl !== '' && empty($context['gc_sso_super_admin']) && !$request->query->has('local')) {
             return $this->redirect('./index.php', $bootstrap);
         }
 
-        $imageDirectory = $context['gcDossierImg'] ?? '';
+        $imageDirectory = $context['gc_DossierImg'] ?? '';
         $logo = './personnalisation/'.$imageDirectory.'/logos/'.Settings::get('logo');
         if (Settings::get('logo') !== '' && is_file(dirname(__DIR__, 4).'/'.$logo)) {
             $d['logo'] = $logo;
@@ -133,7 +133,7 @@ final class LoginController
 
     private function sendAnonymousStatistics(array $context): void
     {
-        if (($context['gEnvoisStatGRR'] ?? 0) != 1 || Settings::get('cronstat') >= time()) {
+        if (($context['gc_EnvoisStatGRR'] ?? 0) != 1 || Settings::get('cronstat') >= time()) {
             return;
         }
 
@@ -141,17 +141,17 @@ final class LoginController
         $query = [
             'id' => Settings::get('idinstallation'),
             'versiongrr' => $context['version_grr'] ?? '',
-            'versionrepo' => $context['versionReposite'] ?? '',
+            'versionrepo' => $context['gm_versionReposite'] ?? '',
             'versionbdd' => Settings::get('version'),
             'versionbddprevious' => Settings::get('previousversion'),
             'firstversion' => Settings::get('firstversion'),
             'langue' => Settings::get('default_language'),
         ];
 
-        if (($context['gEnvoisServeur'] ?? 0) == 1) {
+        if (($context['gc_EnvoisServeur'] ?? 0) == 1) {
             $query += [
                 'php' => phpversion(),
-                'moteursql' => $context['dbsys'] ?? '',
+                'moteursql' => $context['gc_dbsys'] ?? '',
                 'versionsql' => grr_sql_version(),
                 'os' => preg_replace('/\s+/', '', php_uname('s')),
             ];

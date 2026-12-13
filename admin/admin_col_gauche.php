@@ -127,7 +127,7 @@ if ($niveauArea >= 6)
 	$liste[] = 'admin_type';
 if ($niveauArea >= 4)
 	$liste[] = 'admin_overload';
-ajoutePagesModules($liste, $menuAdminComplNiv2Structure);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Structure);
 afficheLienNiveau2("admin_menu_structure", "fa fa-sitemap", $liste, $iN2++);
 
 // Calendriers
@@ -140,7 +140,7 @@ if ($niveauArea >= 6)
 	$liste[] = 'admin_calend_vacances';
 if (($niveauArea >= 6) && (Settings::get("jours_cycles_actif") == 1))
 	$liste[] = 'admin_calend_jour_cycle1';
-ajoutePagesModules($liste, $menuAdminComplNiv2Calendriers);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Calendriers);
 afficheLienNiveau2("admin_menu_calendriers", "fa fa-calendar-alt", $liste, $iN2++);
 
 // Utilisateurs
@@ -160,7 +160,7 @@ if ($gestionUser)
 	$liste[] = 'admin_view_connexions';
 }
 
-ajoutePagesModules($liste, $menuAdminComplNiv2User);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2User);
 afficheLienNiveau2("admin_menu_user", "fa fa-users", $liste, $iN2++);
 
 // Droits d'accès
@@ -177,7 +177,7 @@ if ($niveauArea >= 4)
 	$liste[] = 'admin_right';
 if ($niveauArea >= 4)
 	$liste[] = 'admin_book_room';
-ajoutePagesModules($liste, $menuAdminComplNiv2Droits);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Droits);
 afficheLienNiveau2("admin_menu_droits", "fa fa-user-lock", $liste, $iN2++);
 
 // Réservations
@@ -198,7 +198,7 @@ if ($niveauArea >= 6)
 	$liste[] = '-';
 	$liste[] = 'admin_log_resa_liste';
 }
-ajoutePagesModules($liste, $menuAdminComplNiv2Resa);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Resa);
 afficheLienNiveau2("admin_menu_resa", "fa fa-calendar-check", $liste, $iN2++);
 
 // Notifications / Emails
@@ -214,7 +214,7 @@ if ($niveauArea >= 6)
 	$liste[] = '-';
 	$liste[] = 'admin_view_emails';
 }
-ajoutePagesModules($liste, $menuAdminComplNiv2Mail);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Mail);
 afficheLienNiveau2("admin_menu_mail", "fa fa-envelope", $liste, $iN2++);
 
 // Apparence
@@ -225,7 +225,7 @@ if ($niveauArea >= 6)
 	$liste[] = 'admin_page';
 if ($niveauArea >= 6)
 	$liste[] = 'admin_cgu';
-ajoutePagesModules($liste, $menuAdminComplNiv2Apparence);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Apparence);
 afficheLienNiveau2("admin_menu_apparence", "fa fa-palette", $liste, $iN2++);
 
 // Authentification
@@ -233,13 +233,13 @@ $liste = array();
 if ($niveauArea >= 6)
 	$liste[] = 'admin_page_connexion';
 $liste[] = '-';
-if ( ($niveauArea >= 6) && ((!isset($sso_restrictions)) || ($ldap_restrictions == false)) )
+if ( ($niveauArea >= 6) && ((!isset($gc_sso_restrictions)) || ($gc_ldap_restrictions == false)) )
 	$liste[] = 'admin_config_ldap';
-if ( ($niveauArea >= 6) && ((!isset($sso_restrictions)) || ($sso_restrictions == false)) )
+if ( ($niveauArea >= 6) && ((!isset($gc_sso_restrictions)) || ($gc_sso_restrictions == false)) )
 	$liste[] = 'admin_config_sso';
-if ( ($niveauArea >= 6) && ((!isset($sso_restrictions)) || ($imap_restrictions == false)) )
+if ( ($niveauArea >= 6) && ((!isset($gc_sso_restrictions)) || ($gc_imap_restrictions == false)) )
 	$liste[] = 'admin_config_imap';
-ajoutePagesModules($liste, $menuAdminComplNiv2Connexions);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Connexions);
 if ( (Settings::get("sso_ac_corr_profil_statut") == 1) && ($niveauArea >= 5) )
 	$liste[] = 'admin_corresp_statut';
 afficheLienNiveau2("admin_menu_connexion_externe", "fa fa-key", $liste, $iN2++);
@@ -254,12 +254,12 @@ if ($niveauArea >= 6)
 	$liste[] = 'admin_infos';
 if ($niveauArea >= 6)
 	$liste[] = 'admin_nettoyage_bdd';
-ajoutePagesModules($liste, $menuAdminComplNiv2Divers);
-ajoutePagesModules($liste, $menuAdminComplNiv2Parametrage); // ancien groupe Paramétrage
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Divers);
+ajoutePagesModules($liste, $gc_menuAdminComplNiv2Parametrage); // ancien groupe Paramétrage
 afficheLienNiveau2("admin_menu_systeme", "fa fa-server", $liste, $iN2++);
 
 // Autre lien niveau 1
-foreach ($menuAdminComplNiv1 as list($droit, $lien, $icone)) {
+foreach ($gc_menuAdminComplNiv1 as list($droit, $lien, $icone)) {
 	if ($niveauArea >= $droit)
 		afficheLienNiveau1($lien, $icone, 1);
 }

@@ -123,17 +123,17 @@ if($p_theme == 'defaut') // Reset CSS Prédéfini
 	{
 		Settings::delette("sp_".$code_js);
     }
-	if(file_exists("../personnalisation/".$gcDossierCss."/perso.css"))
-		unlink("../personnalisation/".$gcDossierCss."/perso.css");
+	if(file_exists("../personnalisation/".$gc_DossierCss."/perso.css"))
+		unlink("../personnalisation/".$gc_DossierCss."/perso.css");
     Settings::set("sp_time", time());
 }
 elseif ($p_record == 1) // Enregistrement des données si enregistrement
 {
     try {
-        $fich=fopen("../personnalisation/".$gcDossierCss."/perso.css","w+"); // première écriture
+        $fich=fopen("../personnalisation/".$gc_DossierCss."/perso.css","w+"); // première écriture
         fwrite($fich,"/* personnalisations */");
         fclose($fich);
-        $fich=fopen("../personnalisation/".$gcDossierCss."/perso.css","a+");
+        $fich=fopen("../personnalisation/".$gc_DossierCss."/perso.css","a+");
         fwrite($fich,":root{");
         foreach($champs_couleur as $code_js => $code_css)
 		{
@@ -162,8 +162,8 @@ elseif ($p_record == 1) // Enregistrement des données si enregistrement
 }
 elseif($p_theme == 'csspersodefaut') // Reset CSS Perso
 {
-	if(file_exists("../personnalisation/".$gcDossierCss."/perso-css.css"))
-		unlink("../personnalisation/".$gcDossierCss."/perso-css.css");
+	if(file_exists("../personnalisation/".$gc_DossierCss."/perso-css.css"))
+		unlink("../personnalisation/".$gc_DossierCss."/perso-css.css");
     Settings::set("sp_time", time());
 }
 elseif ($p_cssperso == 1) // Enregistrement des données si enregistrement
@@ -204,7 +204,7 @@ elseif ($p_cssperso == 1) // Enregistrement des données si enregistrement
         }
         
         // Sauvegarder uniquement du CSS valide
-        $fich=fopen("../personnalisation/".$gcDossierCss."/perso-css.css","w+");
+        $fich=fopen("../personnalisation/".$gc_DossierCss."/perso-css.css","w+");
         fwrite($fich,$css_content);
         fclose($fich);
         Settings::set("sp_time", time());
@@ -263,7 +263,7 @@ $hexa['focus_btn_primary_color'] = (isset($AllSettings['sp_focus_btn_primary_col
 $hexa['focus_btn_primary_bgcolor'] = (isset($AllSettings['sp_focus_btn_primary_bgcolor']))? SecuChaine::ValideCouleur($AllSettings['sp_focus_btn_primary_bgcolor']) : $default_color_tab["focus_btn_primary_bgcolor"];
 $hexa['focus_btn_primary_bordcolor'] = (isset($AllSettings['sp_focus_btn_primary_bordcolor']))? SecuChaine::ValideCouleur($AllSettings['sp_focus_btn_primary_bordcolor']) : $default_color_tab["focus_btn_primary_bordcolor"];
 
-$fichier_css_perso = "../personnalisation/".$gcDossierCss."/perso-css.css";
+$fichier_css_perso = "../personnalisation/".$gc_DossierCss."/perso-css.css";
 if(file_exists($fichier_css_perso)){
     $css_perso_contenu = file_get_contents($fichier_css_perso);
 }

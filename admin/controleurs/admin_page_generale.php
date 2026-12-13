@@ -24,7 +24,7 @@ SecuAccess::CheckAccess(6, $back);
 include('../include/import.class.php');
 
 $msg        = '';
-$dossier    = '../personnalisation/'.$gcDossierImg.'/logos/';
+$dossier    = '../personnalisation/'.$gc_DossierImg.'/logos/';
 
 
 $d['dossierLogo'] = $dossier;
@@ -112,15 +112,15 @@ foreach($form_vars as $var => $params)
             $settings_results[] = array(4, get_vocab('message_records_error')." : default_language");
         else {
             // S'assurer que la langue par défaut est toujours dans les langues disponibles
-            // et que seules les langues valides (définies dans $liste_language) sont conservées
+            // et que seules les langues valides (définies dans $gm_liste_language) sont conservées
             $langues_dispo_value = Settings::get('langues_dispo');
             $langues_dispo_list = array_filter(explode(';', $langues_dispo_value));
 
             // Filtrer pour ne garder que les langues valides
-            $langues_valides = array_intersect($langues_dispo_list, $liste_language);
+            $langues_valides = array_intersect($langues_dispo_list, $gm_liste_language);
 
             // Ajouter la langue par défaut si elle est valide et pas déjà présente
-            if (in_array($p_default_language, $liste_language) && !in_array($p_default_language, $langues_valides)) {
+            if (in_array($p_default_language, $gm_liste_language) && !in_array($p_default_language, $langues_valides)) {
                 $langues_valides[] = $p_default_language;
             }
 
@@ -184,14 +184,14 @@ $AllSettings = Settings::getAll();
 
 // Choix de la feuille de style
 $themesDispo = [];
-foreach ($liste_themes as $i => $theme) {
-    $themesDispo[] = ["id"  => $theme, "nom" => $liste_name_themes[$i]];
+foreach ($gm_liste_themes as $i => $theme) {
+    $themesDispo[] = ["id"  => $theme, "nom" => $gm_liste_name_themes[$i]];
 }
 
 // Langues disponibles (pour la sélection multiple)
 $langues_dispo_value = Settings::get('langues_dispo');
 $d['langues_dispo_saved'] = array_filter(explode(';', $langues_dispo_value));
 
-echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'liste_language' => $liste_language, 'themesDispo' => $themesDispo));
+echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'liste_language' => $gm_liste_language, 'themesDispo' => $themesDispo));
 
 ?>

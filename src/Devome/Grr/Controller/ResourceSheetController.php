@@ -83,7 +83,7 @@ final class ResourceSheetController
             'SELECT max_booking FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId
         );
 
-        $d['liensImages'] = ResourcePicture::urls($resource, $context['gcDossierImg'] ?? null);
+        $d['liensImages'] = ResourcePicture::urls($resource, $context['gc_DossierImg'] ?? null);
         $d['lienImage'] = $d['liensImages'][0] ?? null;
 
         return new Response(

@@ -305,7 +305,7 @@ if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 
 	$d['idSite']	= $p_id_site;
 	$d['action']	= $p_action;
-	$d['gOptionIp'] = $gOptionIp;
+	$d['gOptionIp'] = $gc_OptionIp;
 
 	if ($p_action == 1)
 		$trad['SousTitrePage'] = get_vocab("addarea");

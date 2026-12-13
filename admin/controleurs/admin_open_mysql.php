@@ -53,7 +53,7 @@ $d['erreurs'] = array(); // requêtes en erreur
 $d['confirmer'] = false;
 $d['termine'] = false;
 
-if ($restaureBBD != 1)
+if ($gc_restaureBBD != 1)
 	$d['message'] = get_vocab('admin_open_mysql_desactive');
 elseif ($p_confirmer == 1)
 {

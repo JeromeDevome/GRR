@@ -109,9 +109,9 @@ if( phpCAS::getVersion() < '1.6.0' ){
 
 //            phpCAS::setCasServerCACert();
 //Set the fixed URL that will be set as the CAS service parameter. When this method is not called, a phpCAS script uses its own URL.
-//Le paramètre $Url_CAS_setFixedServiceURL est défini dans le fichier config.inc.php
- if (isset($Url_CAS_setFixedServiceURL) && ($Url_CAS_setFixedServiceURL != ''))
- 	phpCAS::setFixedServiceURL($Url_CAS_setFixedServiceURL);
+//Le paramètre $gc_Url_CAS_setFixedServiceURL est défini dans le fichier config.inc.php
+ if (isset($gc_Url_CAS_setFixedServiceURL) && ($gc_Url_CAS_setFixedServiceURL != ''))
+ 	phpCAS::setFixedServiceURL($gc_Url_CAS_setFixedServiceURL);
 // ajout de la définition du proxy
 if((isset($cas_proxy_server))&&($cas_proxy_server!="")&&(isset($cas_proxy_port))&&($cas_proxy_port!="")) {
  phpCAS::setExtraCurlOption(CURLOPT_PROXY     , $cas_proxy_server);

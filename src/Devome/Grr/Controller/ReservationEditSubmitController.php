@@ -44,7 +44,7 @@ final class ReservationEditSubmitController
         $this->validateLegacyUploads($context);
 
         return $this->response->capture($bootstrap, function () use ($context): void {
-            global $gSessionName, $gSameSite, $room, $area, $id_site, $modulesActifs;
+            global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs;
             global $d, $vocab, $resolution, $morningstarts, $eveningends, $eveningends_minutes;
             global $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name, $display_day, $nb_display_day;
             global $description_breve, $description_complete, $dformat, $can_delete_or_create, $AllSettings, $twig;
@@ -489,7 +489,7 @@ final class ReservationEditSubmitController
                 $feries = (Settings::get("show_feries") == 1 && Settings::get("periodicite_hors_feries") == 1 && in_array(intval($feries), array(1, 2))) ? intval($feries) : 0;
                 $filtresRep = array($vacances, $feries);
                 if ($rep_type != 0)
-                    $reps = mrbsGetRepeatEntryList($start_time, isset($rep_enddate)? $rep_enddate : 0, $rep_type, $rep_opt, $max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtresRep);
+                    $reps = mrbsGetRepeatEntryList($start_time, isset($rep_enddate)? $rep_enddate : 0, $rep_type, $rep_opt, $gc_max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtresRep);
                 $create_by = isset($create_by)? SecuChaine::CleanInput($create_by) : $user;
                 if (isset($room_back) && ($room_back != '0'))
                     $room_back = ''; // room_back c'est NULL, '' ou '0'
@@ -687,7 +687,7 @@ final class ReservationEditSubmitController
                     {
                         $diff = $end_time - $start_time;
                         $ignore = array();
-                        if (count($reps) < $max_rep_entrys)
+                        if (count($reps) < $gc_max_rep_entrys)
                         {
                             if (isset($skip_entry_in_conflict) && ($skip_entry_in_conflict == 'yes')){
                                 // stocke dans $ignore la liste des nouvelles réservations en conflit
@@ -1078,7 +1078,7 @@ final class ReservationEditSubmitController
             $names = [$names];
         }
 
-        $documentDirectory = $context['gcDossierDoc'] ?? '';
+        $documentDirectory = $context['gc_DossierDoc'] ?? '';
         if ($names !== [] && (!is_string($documentDirectory) || $documentDirectory === '' || basename($documentDirectory) !== $documentDirectory)) {
             throw new \RuntimeException('The reservation-document directory is invalid.');
         }
