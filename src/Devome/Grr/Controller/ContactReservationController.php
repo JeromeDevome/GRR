@@ -154,7 +154,7 @@ final class ContactReservationController
             }
         }
         grr_sql_free($result);
-        $d['jQuery_DatePicker'] = jQuery_DatePickerTwig('start_');
+        $d['jQuery_DatePicker'] = jQuery_DatePickerTwig('start_', true); // champ date HTML
 
         return new Response(
             $this->twig->render('contactresa.twig', [

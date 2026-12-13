@@ -1614,7 +1614,9 @@ function genDateInputForm($prefix, $day, $month, $year, $option = "")
 		$min = date("Y-m-d", Settings::get("begin_bookings"));
 		$max = date("Y-m-d", Settings::get("end_bookings"));
 	}
-	$selector_data = "<input type=\"date\" class=\"form-control form-control-sm w-auto d-inline-block\" id=\"{$prefix}date\" data-prefixe=\"{$prefix}\" value=\"{$year}-{$month}-{$day}\" min=\"{$min}\" max=\"{$max}\" required>\n";
+	// onchange : recopie la date dans les champs cachés du même formulaire (fonctionne sans script de page)
+	$recopie = "var m=this.value.split('-'),f=this.form,p=this.dataset.prefixe;if(m.length==3&&f){f.elements[p+'year'].value=m[0];f.elements[p+'month'].value=m[1];f.elements[p+'day'].value=m[2];}";
+	$selector_data = "<input type=\"date\" class=\"form-control form-control-sm w-auto d-inline-block\" id=\"{$prefix}date\" data-prefixe=\"{$prefix}\" value=\"{$year}-{$month}-{$day}\" min=\"{$min}\" max=\"{$max}\" required onchange=\"".$recopie."\">\n";
 	$selector_data .= "<input type=\"hidden\" name=\"{$prefix}day\" id=\"{$prefix}day\" value=\"{$day}\">\n";
 	$selector_data .= "<input type=\"hidden\" name=\"{$prefix}month\" id=\"{$prefix}month\" value=\"{$month}\">\n";
 	$selector_data .= "<input type=\"hidden\" name=\"{$prefix}year\" id=\"{$prefix}year\" value=\"{$year}\">\n";
@@ -5312,7 +5314,7 @@ function affiche_nom_prenom_email($_beneficiaire, $_beneficiaire_ext, $type = "n
  * définit trois input : $typeDate.'day', $typeDate.'month', $typeDate.'year'
  * /!\ changement de spécification : le préfixe $typeDate doit comporter un éventuel '_'
 */
-function jQuery_DatePickerTwig($typeDate){
+function jQuery_DatePickerTwig($typeDate, $champDate = false){
 
 	$getID		= isset($_GET['id']) ? SecuChaine::Alphanumeric($_GET['id']) : '';
 	$getDay		= isset($_GET['day']) ? SecuChaine::Alphanumeric($_GET['day']) : '';
@@ -5392,7 +5394,10 @@ function jQuery_DatePickerTwig($typeDate){
 	if($typeDate != '')
 		$typeDate = $typeDate;
 
- 	$retour = genDateSelectorForm($typeDate, "$day", "$month", "$year","");
+ 	if ($champDate) // champ date HTML (champs cachés day / month / year conservés)
+ 		$retour = genDateInputForm($typeDate, (int) $day, (int) $month, (int) $year);
+ 	else
+ 		$retour = genDateSelectorForm($typeDate, "$day", "$month", "$year","");
 
 	return $retour;
 }

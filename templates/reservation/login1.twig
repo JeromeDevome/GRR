@@ -126,7 +126,7 @@
             {% endif %}
 
             {{ d.liensPerso2|raw }}
-            <p>{{d.contactAdmin|raw}} [<a href="page?pageaffiche=cgu" target="_blank">{{'cgu'|trans}}</a>]</p>
+            <p>{{d.contactAdmin|raw}}{% if settings.mail_etat_destinataire|default(0) == 1 %}[<a href="contactresa">{{ 'formulaire_reservation'|trans }}</a>] {% endif %}[<a href="page?pageaffiche=cgu" target="_blank">{{'cgu'|trans}}</a>]</p>
 
             <a href="javascript:history.back()">{{'previous'|trans}} - <b>{{settings.company|raw}}</b></a>
             <br><br>

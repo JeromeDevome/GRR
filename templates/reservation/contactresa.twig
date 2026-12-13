@@ -4,6 +4,11 @@
 {% import 'champs.twig' as form %}
 
 {% block css %}
+	<style>
+		/* Messages de jquery-validation sous les champs */
+		#frmContact .invalid-feedback { display: block; color: #dc3545; font-size: 13px; margin-top: 4px; }
+		#frmContact .is-invalid { border-color: #dc3545; }
+	</style>
 {% endblock %}
 
 {% block content %}
@@ -59,10 +64,10 @@
 					<fieldset>
 						<legend><b>Réservation</b></legend>
 						<label for="subject">Sujet :</label>
-						<textarea class="form-control" id="sujet" name="sujet" cols="30" rows="4"></textarea><br/>
+						<textarea class="form-control" id="sujet" name="sujet" cols="30" rows="4" required></textarea><br/>
 						<label>Domaines : </label>
 						<select id="area" name="area" class="form-control" required>
-							<option>SELECTIONNER UN DOMAINE </option>
+							<option value="">SELECTIONNER UN DOMAINE </option>
 							{% for domaine in domaineDispo %}
 								<option onclick="" value="{{domaine.id}}/{{domaine.resolution}}">{{domaine.nom}}</option>
 							{% endfor %}
@@ -70,7 +75,7 @@
 
 						<label for="room">Ressources : </label>
 						<select id="room" name="room" class="form-control" required>
-								<option>SELECTIONNER UNE RESSOURCE </option>
+								<option value="">SELECTIONNER UNE RESSOURCE </option>
 						</select>
 					</fieldset>			
 				</div>
@@ -79,8 +84,8 @@
 						<div class="form-group">
 							<div class="input-group">				
 								<legend><b> Date :</b></legend>
+								<style>#start_date { height: 34px; margin-right: 16px; }</style>
 								{{d.jQuery_DatePicker |raw}}
-								<input type="hidden" disabled="disabled" id="mydate_start">
 								<br /><br />
 								<label for="heure">Heure début :</label>
 								<select name="heure" id="heure" class="btn btn-default btn-sm">
@@ -126,7 +131,7 @@
 								<br/>
 								<img id="captcha-image" src="{{ path('symfony_reservation_ajax', {'action': 'captcha.inc.php'}) }}" alt="Captcha" />
 								<button class="btn btn-default" type="button" id="captcha-refresh"><i class="fa-solid fa-sync"></i></button>
-								<input type="text" name="captcha" required />
+								<input type="text" name="captcha" id="captcha" autocomplete="off" required />
 							{% endif %}
 
 							<br/>
@@ -146,6 +151,12 @@
 {% endblock %}
 
 {% block javascript %}
+	<!-- Validation du formulaire -->
+	<script src="jslib/jquery-validation/jquery.validate.min.js?v={{d.versionCache}}"></script>
+	{% set langueValidation = d.locale|default('fr-fr')|slice(0, 2) %}
+	{% if langueValidation in ['fr', 'de', 'es', 'it'] %}
+	<script src="jslib/jquery-validation/localization/messages_{{ langueValidation }}.min.js?v={{d.versionCache}}"></script>
+	{% endif %}
 	<script>
 		$(document).ready(function()
 		{
@@ -209,24 +220,61 @@
 			frmContact.dureemin.options.selectedIndex = 0;
 		}
 
-		$(function() {
-			$.datepicker.setDefaults( $.datepicker.regional['fr'] );
-			$('#mydate_start').datepicker({
-				beforeShow: readSelected, onSelect: updateSelected,
-				showOn: 'both', buttonImageOnly: true, buttonImage: 'img_grr/calendar.png',buttonText: "Choisir la date"});
-				function readSelected()
-				{
-					$('#mydate_start').val($('#start_day').val() + '/' +
-					$('#start_month').val() + '/' + $('#start_year').val());
-					return {};
-				}
-				function updateSelected(date)
-				{
-					$('#start_day').val(date.substring(0, 2));
-					$('#start_month').val(date.substring(3, 5));
-					$('#start_year').val(date.substring(6, 10));
-				}
+		// Validation du formulaire (jquery-validation) : mêmes champs obligatoires que le contrôle serveur
+		$.validator.addMethod('telephone', function(value, element) {
+			return this.optional(element) || /^[0-9 +().\-]{6,14}$/.test($.trim(value));
+		}, 'Numéro de téléphone invalide');
+		$.validator.addMethod('dureeNonNulle', function(value) {
+			// Durée totale (heures + minutes) supérieure à zéro
+			return (parseInt(value, 10) || 0) > 0 || (parseInt($('#dureemin').val(), 10) || 0) > 0;
+		}, 'La durée doit être supérieure à 0');
+		function dateAffichee(iso) {
+			var morceaux = (iso || '').split('-');
+			return morceaux.length == 3 ? morceaux[2] + '/' + morceaux[1] + '/' + morceaux[0] : iso;
+		}
+		var dateDebut = document.getElementById('start_date');
+		$('#frmContact').validate({
+			errorElement: 'div',
+			errorClass: 'invalid-feedback',
+			errorPlacement: function(error, element) {
+				// Sous le groupe du champ (icône + champ, ou date + heure)
+				var groupe = element.closest('.input-group');
+				if (groupe.length)
+					error.insertAfter(groupe);
+				else
+					error.insertAfter(element);
+			},
+			highlight: function(element) { $(element).addClass('is-invalid'); },
+			unhighlight: function(element) { $(element).removeClass('is-invalid'); },
+			rules: {
+				nom: { required: true, normalizer: $.trim },
+				prenom: { required: true, normalizer: $.trim },
+				email: { required: true, email: true },
+				telephone: { telephone: true },
+				sujet: { required: true, normalizer: $.trim },
+				area: { required: true },
+				room: { required: true },
+				duree: { required: true, digits: true, dureeNonNulle: true },
+				captcha: { required: true, normalizer: $.trim }
+			},
+			messages: {
+				nom: 'Votre nom est obligatoire',
+				prenom: 'Votre prénom est obligatoire',
+				sujet: 'Le sujet de votre demande est obligatoire',
+				area: 'Choisissez un domaine',
+				room: 'Choisissez une ressource'
+			}
 		});
+		if (dateDebut) {
+			// Date : bornes des réservations (attributs min / max du champ date)
+			$(dateDebut).rules('add', { messages: {
+				required: '{{ 'date_invalide'|trans|e('js') }}',
+				min: '{{ 'begin_bookings'|trans|e('js') }}' + dateAffichee(dateDebut.min),
+				max: '{{ 'end_bookings'|trans|e('js') }}' + dateAffichee(dateDebut.max)
+			}});
+		}
+		// Minutes de durée modifiées : on revalide la durée
+		$('#dureemin').on('change', function() { $('#duree').valid(); });
 
 		const captchaRefresh = document.getElementById('captcha-refresh');
 		if (captchaRefresh) {

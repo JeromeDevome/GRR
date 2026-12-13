@@ -8,6 +8,7 @@
 
         <!-- Sélection date directe -->
         {% if settings.select_date_directe == 1 %}
+            <style>#menuGauche2 input[type="date"], #menuHaut input[type="date"] { height: 30px; padding: 4px 8px; font-size: 13px; vertical-align: middle; }</style>
             <form method="GET" action="app.php" style="text-align: left;">
                 <input type="hidden" name="p" value="jour">
                 <input type='hidden' name='area' value='{{area}}'>
@@ -41,6 +42,7 @@
 
         <!-- Sélection date directe -->
         {% if settings.select_date_directe == 1 %}
+            <style>#menuGauche2 input[type="date"], #menuHaut input[type="date"] { height: 30px; padding: 4px 8px; font-size: 13px; vertical-align: middle; }</style>
             <form method="GET" action="app.php">
                 <input type="hidden" name="p" value="jour">
                 <input type='hidden' name='area' value='{{area}}'>
