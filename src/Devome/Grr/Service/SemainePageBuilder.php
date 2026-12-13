@@ -378,7 +378,7 @@ if ($d['pview'] != 1 && !empty($this_room) && SecuAccess::UserSheetResource($use
     $d['photoRessource'] = ResourcePicture::url($this_room, $gc_DossierImg ?? null);
     $d['descriptionVisible'] = $UserLevel >= Settings::get('visu_fiche_description');
     if ($UserLevel >= Settings::get('acces_fiche_reservation')) {
-        // La fiche complète conserve la mise en forme HTML du commentaire.
+        // Résumé en texte brut du commentaire (HTML Summernote) : les fins de paragraphe/br deviennent des retours à la ligne (nl2br dans le gabarit).
         $text = preg_replace('~<br\s*/?>|</(?:p|div|li)>~i', "\n", $this_room['comment_room'] ?? '');
         $d['detailRessource'] = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }

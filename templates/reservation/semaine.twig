@@ -135,7 +135,7 @@
                         <p>{{ d.nomRessourceDesc }}</p>
                     {% endif %}
                     {% if d.detailRessource is not empty %}
-                        <p>{{ d.detailRessource }}</p>
+                        <p>{{ d.detailRessource|nl2br }}</p>
                     {% endif %}
                     <a href="ressourcefiche?id_room={{ d.room }}">{{ 'fiche_ressource'|trans }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
