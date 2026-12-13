@@ -478,9 +478,9 @@ final class ReservationEditSubmitController
                     for ($i = 0; $i < 7; $i++)
                         $rep_opt .= empty($rep_day[$i])? "0" : "1";
                 }
-                // filtres de périodicité : uniquement si l'affichage correspondant est activé dans l'administration
-                $vacances = (Settings::get("show_holidays") == 1 && in_array(intval($vacances), array(1, 2))) ? intval($vacances) : 0;
-                $feries = (Settings::get("show_feries") == 1 && in_array(intval($feries), array(1, 2))) ? intval($feries) : 0;
+                // filtres de périodicité : uniquement si l'affichage et l'option de périodicité correspondants sont activés dans l'administration
+                $vacances = (Settings::get("show_holidays") == 1 && Settings::get("periodicite_hors_vacances") == 1 && in_array(intval($vacances), array(1, 2))) ? intval($vacances) : 0;
+                $feries = (Settings::get("show_feries") == 1 && Settings::get("periodicite_hors_feries") == 1 && in_array(intval($feries), array(1, 2))) ? intval($feries) : 0;
                 $filtresRep = array($vacances, $feries);
                 if ($rep_type != 0)
                     $reps = mrbsGetRepeatEntryList($start_time, isset($rep_enddate)? $rep_enddate : 0, $rep_type, $rep_opt, $max_rep_entrys, $rep_num_weeks, $rep_jour_c, $area, $rep_month_abs1, $rep_month_abs2, $filtresRep);

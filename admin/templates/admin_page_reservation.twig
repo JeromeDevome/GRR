@@ -109,6 +109,10 @@
 					<div class="card-body">
 						{{ form.switch('p_select_date_directe', trad.select_date_directe, settings.select_date_directe) }}
 						{{ form.switch('p_periodicite', trad.periodicite_msg, settings.periodicite) }}
+						<div id="aff_dyn_periodicite" class="ml-4" {% if settings.periodicite != 1 %}style="display:none;"{% endif %}>
+							{{ form.switch('p_periodicite_hors_feries', trad.periodicite_option_feries, settings.periodicite_hors_feries) }}
+							{{ form.switch('p_periodicite_hors_vacances', trad.periodicite_option_vacances, settings.periodicite_hors_vacances) }}
+						</div>
 						{{ form.switch('p_show_courrier', trad.courrier_msg, settings.show_courrier) }}
 						{{ form.switch('p_fct_echange_resa', trad.swapentry, settings.fct_echange_resa) }}
 						{{ form.switch('p_fct_drag_drop', trad.drag_drop, settings.fct_drag_drop) }}
@@ -294,7 +298,7 @@
 							</tbody>
 						</table>
 					</div>
-					<div class="card-footer">
+					<div class="card-body border-top">
 						{{ form.switch('p_pview_new_windows', trad.pview_new_windows_msg, settings.pview_new_windows) }}
 						{{ form.switch('p_display_level_view_entry', trad.display_level_view_entry, settings.display_level_view_entry) }}
 						{{ form.switch('p_javascript_info_disabled', trad.javascript_info_disabled_msg, settings.javascript_info_disabled) }}
@@ -385,6 +389,11 @@
 		modifier_liste_domaines();
 
 		$(function(){
+			// Options de la périodicité : visibles seulement si la périodicité est autorisée
+			$('#p_periodicite').on('change', function() {
+				$('#aff_dyn_periodicite')[$(this).is(':checked') ? 'slideDown' : 'slideUp']();
+			});
+
 			// Zone de vacances : visible seulement si l'affichage des vacances est activé
 			$('input[name="p_show_holidays"]').on('change', function() {
 				$('#div_holidays_zone').toggle($('input[name="p_show_holidays"]:checked').val() == 1);

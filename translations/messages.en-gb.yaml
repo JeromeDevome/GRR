@@ -1551,6 +1551,8 @@ period: 'Time slot'
 periodicite_associe: 'This reservation is linked to a periodicity'
 periodicite_msg: 'Authorize the periodicity in reservations'
 periodicite_msg1: 'Check to allow periodicity'
+periodicite_option_feries: 'Option "Excluding public holidays"'
+periodicite_option_vacances: 'Option "Excluding school holidays"'
 periods: 'time slot(s)'
 personne: nobody
 personne_exterieure: '(external person)'

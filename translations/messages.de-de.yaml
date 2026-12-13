@@ -1550,6 +1550,8 @@ period: Zeitraum
 periodicite_associe: 'Diese Reservierung ist an eine bestimmte Periodizität gebunden.'
 periodicite_msg: 'Periodizität bei Reservierungen zulassen'
 periodicite_msg1: 'Ankreuzen, um die Frequenz zu aktivieren'
+periodicite_option_feries: 'Option „Ohne Feiertage“'
+periodicite_option_vacances: 'Option „Ohne Schulferien“'
 periods: Zeitraum
 personne: Person
 personne_exterieure: '(externe Person)'

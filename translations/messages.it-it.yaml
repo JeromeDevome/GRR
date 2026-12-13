@@ -1561,6 +1561,8 @@ period: 'Fascia oraria'
 periodicite_associe: 'Questa prenotazione è collegata a una periodicità'
 periodicite_msg: 'Autorizzare la periodicità nelle prenotazioni'
 periodicite_msg1: 'Verifica per attivare la periodicità'
+periodicite_option_feries: 'Opzione «Esclusi i giorni festivi»'
+periodicite_option_vacances: 'Opzione «Escluse le vacanze scolastiche»'
 periods: 'fascia(e) oraria(e)'
 personne: persona
 personne_exterieure: '(persona esterna)'

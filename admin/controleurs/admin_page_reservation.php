@@ -55,6 +55,8 @@ $reglages = array(
 	// Fonctionnalités
 	'p_select_date_directe'           => array('select_date_directe', 'int', $oui_non),
 	'p_periodicite'                   => array('periodicite', 'int', $oui_non),
+	'p_periodicite_hors_feries'       => array('periodicite_hors_feries', 'int', $oui_non),
+	'p_periodicite_hors_vacances'     => array('periodicite_hors_vacances', 'int', $oui_non),
 	'p_show_courrier'                 => array('show_courrier', 'int', $oui_non),
 	'p_fct_echange_resa'              => array('fct_echange_resa', 'int', $oui_non),
 	'p_fct_drag_drop'                 => array('fct_drag_drop', 'int', $oui_non),

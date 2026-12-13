@@ -1556,6 +1556,8 @@ period: 'Hueco horario'
 periodicite_associe: 'Esta reserva está liada a una periodicidad'
 periodicite_msg: 'Permitir la periodicidad en las reservas'
 periodicite_msg1: 'Comprueba si se activa la periodicidad.'
+periodicite_option_feries: 'Opción «Sin días festivos»'
+periodicite_option_vacances: 'Opción «Sin vacaciones escolares»'
 periods: 'Hueco(s) horario(s)'
 personne: persona
 personne_exterieure: '(persona exterior)'

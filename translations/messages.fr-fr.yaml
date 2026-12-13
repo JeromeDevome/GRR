@@ -1561,6 +1561,8 @@ period: Créneau
 periodicite_associe: 'Cette réservation est attachée à une périodicité'
 periodicite_msg: 'Autoriser la périodicité dans les réservations'
 periodicite_msg1: 'Cocher pour activer la périodicité'
+periodicite_option_feries: 'Option « Hors jours fériés »'
+periodicite_option_vacances: 'Option « Hors vacances scolaires »'
 periods: créneau(x)
 personne: personne
 personne_exterieure: '(personne extérieure)'
