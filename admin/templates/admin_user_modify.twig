@@ -84,21 +84,23 @@
 								{% endif %}
 
 								{{ form.input('p_password', trad.pwd, '', {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', type:'password', autocomplete:'new-password'}) }}
-								<div class="form-group row row">
-									<div class="col-sm-4"></div>
+								{{ form.input('p_password2', trad.confirm_pwd, '', {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', type:'password'}) }}
+
+								{# Conditions du mot de passe, cochées au fil de la saisie (contrôle définitif à l'enregistrement) #}
+								<div class="form-group row">
+									<div class="col-sm-4">{{ trad.admin_user_mdp_conditions }}</div>
 									<div class="col-sm-8">
-										{{trad.pwd_toot_short}} 
-										{% if settings.pass_nb_min == 1 %}, {{settings.pass_nb_min}} {{trad.pass_x_min}}{% endif %}
-										{% if settings.pass_nb_min > 1 %}, {{settings.pass_nb_min}}  {{trad.pass_x_mins}}{% endif %}
-										{% if settings.pass_nb_maj == 1 %}, {{settings.pass_nb_maj}} {{trad.pass_x_maj}}{% endif %}
-										{% if settings.pass_nb_maj > 1 %}, {{settings.pass_nb_maj}} {{trad.pass_x_majs}}{% endif %}
-										{% if settings.pass_nb_ch == 1 %}, {{settings.pass_nb_ch}}  {{trad.pass_x_ch}}{% endif %}
-										{% if settings.pass_nb_ch > 1 %}, {{settings.pass_nb_ch}}  {{trad.pass_x_chs}}{% endif %}
-										{% if settings.pass_nb_sp == 1 %}, {{settings.pass_nb_sp}} {{trad.pass_x_sp}}{% endif %}
-										{% if settings.pass_nb_sp > 1 %}, {{settings.pass_nb_sp}} {{trad.pass_x_sps}}{% endif %}
+										<ul class="list-unstyled mb-0" id="mdp_conditions">
+											<li data-regle="longueur" data-min="{{ settings.pass_leng }}"><i class="far fa-circle text-muted"></i> {{ settings.pass_leng }} {{ trad.admin_user_mdp_caracteres }}</li>
+											{% if settings.pass_nb_min > 0 %}<li data-regle="minuscules" data-min="{{ settings.pass_nb_min }}"><i class="far fa-circle text-muted"></i> {{ settings.pass_nb_min }} {{ settings.pass_nb_min > 1 ? trad.pass_x_mins : trad.pass_x_min }}</li>{% endif %}
+											{% if settings.pass_nb_maj > 0 %}<li data-regle="majuscules" data-min="{{ settings.pass_nb_maj }}"><i class="far fa-circle text-muted"></i> {{ settings.pass_nb_maj }} {{ settings.pass_nb_maj > 1 ? trad.pass_x_majs : trad.pass_x_maj }}</li>{% endif %}
+											{% if settings.pass_nb_ch > 0 %}<li data-regle="chiffres" data-min="{{ settings.pass_nb_ch }}"><i class="far fa-circle text-muted"></i> {{ settings.pass_nb_ch }} {{ settings.pass_nb_ch > 1 ? trad.pass_x_chs : trad.pass_x_ch }}</li>{% endif %}
+											{% if settings.pass_nb_sp > 0 %}<li data-regle="speciaux" data-min="{{ settings.pass_nb_sp }}"><i class="far fa-circle text-muted"></i> {{ settings.pass_nb_sp }} {{ settings.pass_nb_sp > 1 ? trad.pass_x_sps : trad.pass_x_sp }}</li>{% endif %}
+											<li data-regle="identiques" data-min="1"><i class="far fa-circle text-muted"></i> {{ trad.admin_user_mdp_identiques }}</li>
+											{% if settings.pass_simple == 1 %}<li><i class="fas fa-info-circle text-muted"></i> {{ trad.admin_user_mdp_courant }}</li>{% endif %}
+										</ul>
 									</div>
 								</div>
-								{{ form.input('p_password2', trad.confirm_pwd, '', {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', type:'password'}) }}
 
 								{{ form.switch('p_changepwd', trad.user_change_pwd_connexion, utilisateur.changepwd, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 							</div>
@@ -295,6 +297,29 @@
 
 			// État initial
 			togglePassword();
+
+			// Mot de passe : conditions remplies au fil de la saisie, et changement imposé à la prochaine connexion si un mot de passe est saisi
+			var changepwdInitial = $('#p_changepwd').prop('checked');
+			function verifierMotDePasse() {
+				var mdp = $('#p_password').val(), mdp2 = $('#p_password2').val();
+				var compte = {
+					longueur: mdp.length,
+					minuscules: (mdp.match(/[a-z]/g) || []).length,
+					majuscules: (mdp.match(/[A-Z]/g) || []).length,
+					chiffres: (mdp.match(/[0-9]/g) || []).length,
+					speciaux: (mdp.match(/[\W_]/g) || []).length,
+					identiques: (mdp !== '' && mdp === mdp2) ? 1 : 0
+				};
+				$('#mdp_conditions li[data-regle]').each(function() {
+					var classe = 'far fa-circle text-muted'; // rien de saisi : neutre
+					if (mdp !== '')
+						classe = (compte[$(this).data('regle')] >= parseInt($(this).data('min'), 10)) ? 'fas fa-check text-success' : 'fas fa-times text-danger';
+					$(this).find('i').attr('class', classe);
+				});
+				$('#p_changepwd').prop('checked', (mdp !== '') ? true : changepwdInitial);
+			}
+			$('#p_password, #p_password2').on('input', verifierMotDePasse);
+			verifierMotDePasse();
 		});
 
 

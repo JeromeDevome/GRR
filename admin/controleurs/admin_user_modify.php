@@ -467,6 +467,11 @@ $user_etat = '';
 		$utilisateur = grr_sql_row_keyed($res, 0);
 		grr_sql_free($res);
 	}
+	else
+	{
+		// Création : l'utilisateur devra changer son mot de passe à la première connexion (décochable)
+		$utilisateur['changepwd'] = 1;
+	}
 
 	// Liste des sites
 	if (Settings::get('module_multisite') == 1) {

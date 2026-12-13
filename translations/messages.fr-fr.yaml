@@ -626,8 +626,12 @@ admin_user_envoi_mail_creation: "Envoyer à l'utilisateur un mail de création d
 admin_user_mail_creation_envoye: 'Mail de création de compte envoyé à'
 admin_user_mail_creation_erreur: "Le mail de création de compte n'a pas pu être envoyé"
 admin_user_mail_creation_sans_email: "Aucune adresse email : le mail de création de compte n'a pas été envoyé."
+admin_user_mdp_caracteres: 'caractères minimum'
+admin_user_mdp_conditions: 'Conditions du mot de passe'
+admin_user_mdp_courant: "Ne pas faire partie des mots de passe les plus courants (vérifié à l'enregistrement)"
 admin_user_mdp_facile: 'Utilisateurs avec un mot de passe facile'
 admin_user_mdp_facile_description: "Nous considérons comme mot de passe simple: identifiant en mot de passe, azerty, vide, 123456, 12345678, 000000, 00000000... . Cependant d'autres mots de passe sont simples : à vous de sensibiliser les utilisateurs."
+admin_user_mdp_identiques: 'Les deux mots de passe sont identiques'
 admin_user_modify_create: "Ajout d'un nouvel utilisateur"
 admin_user_modify_modify: "Modification d'un utilisateur existant"
 admin_user_parametres_affichage: 'Paramètres d''affichage'
