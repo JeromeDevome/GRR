@@ -1244,10 +1244,16 @@ jour_cycle: Tageszyklus
 Journee_du: 'Tag der'
 justifier_decision_moderation: 'Geben Sie nebenstehend den Grund der Entscheidung (fakultativ)'
 langue_de-de: Deutsch
+langue_el-gr: Griechisch
 langue_en-gb: Englisch
 langue_es-es: Spanisch
+langue_fr-be: 'Französisch (Belgien)'
+langue_fr-ca: 'Französisch (Kanada)'
+langue_fr-ch: 'Französisch (Schweiz)'
 langue_fr-fr: Französisch
+langue_fr-lu: 'Französisch (Luxemburg)'
 langue_it-it: Italienisch
+langue_pt-pt: Portugiesisch
 lasso_already_federated: 'Sie sind bereits föderiert.'
 lasso_defederate_this_account: 'Dieses Konto von Lasso trennen'
 lasso_defederated: 'Sie sind deföderiert.'
@@ -1324,6 +1330,7 @@ mail_de: Von
 mail_demandeur: 'E-Mail-Adresse des Anfragenden'
 mail_desc_admin_test: 'Test-E-Mail, gesendet von der GRR-Verwaltung.'
 mail_desc_compte_creation_admin: 'E-Mail an den Benutzer, wenn ein Administrator sein Konto erstellt und die Versandoption aktiviert. Verfügbare Codes: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (eingegebenes Passwort, im Klartext gesendet), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Leere Vorlage: Die E-Mail wird mit der Vorlage der Hauptsprache gesendet (z. B. fr-fr für fr-ca), andernfalls mit der Standardsprache der Website.'
 mail_reinit: 'Diese Vorlage zurücksetzen'
 mail_reinit_confirm: 'Diese E-Mail-Vorlage auf den Standardwert zurücksetzen? Der aktuelle Text geht verloren.'
 mail_reinit_tous_confirm: 'Alle E-Mail-Vorlagen in allen Sprachen auf die Standardwerte zurücksetzen? Die aktuellen Texte gehen verloren.'

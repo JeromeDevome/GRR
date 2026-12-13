@@ -1245,10 +1245,16 @@ jour_cycle: 'cycle day'
 Journee_du: 'Day of the'
 justifier_decision_moderation: 'Indicate opposite the motive for the decision (optional) '
 langue_de-de: German
+langue_el-gr: Greek
 langue_en-gb: English
 langue_es-es: Spanish
+langue_fr-be: 'French (Belgium)'
+langue_fr-ca: 'French (Canada)'
+langue_fr-ch: 'French (Switzerland)'
 langue_fr-fr: French
+langue_fr-lu: 'French (Luxembourg)'
 langue_it-it: Italian
+langue_pt-pt: Portuguese
 lasso_already_federated: "You're already federated"
 lasso_defederate_this_account: 'Disconnect this account of Lasso'
 lasso_defederated: "You're not federated"
@@ -1325,6 +1331,7 @@ mail_de: From
 mail_demandeur: 'Applicant email'
 mail_desc_admin_test: 'Test email sent from the GRR administration.'
 mail_desc_compte_creation_admin: 'Email sent to the user when an administrator creates their account and ticks the sending option. Available codes: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (password entered, sent in plain text), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Empty template: the email will be sent using the main language template (e.g. fr-fr for fr-ca), otherwise the site''s default language.'
 mail_reinit: 'Reset this template'
 mail_reinit_confirm: 'Reset this mail template to its default value? The current text will be lost.'
 mail_reinit_tous_confirm: 'Reset all mail templates, in all languages, to their default values? The current texts will be lost.'

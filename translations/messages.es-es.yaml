@@ -1250,10 +1250,16 @@ jour_cycle: 'día ciclo'
 Journee_du: 'Jornada del'
 justifier_decision_moderation: 'Indique al lado el motivo de la decisión (facultativo)'
 langue_de-de: Alemán
+langue_el-gr: Griego
 langue_en-gb: Inglés
 langue_es-es: Español
+langue_fr-be: 'Francés (Bélgica)'
+langue_fr-ca: 'Francés (Canadá)'
+langue_fr-ch: 'Francés (Suiza)'
 langue_fr-fr: Francés
+langue_fr-lu: 'Francés (Luxemburgo)'
 langue_it-it: Italiano
+langue_pt-pt: Portugués
 lasso_already_federated: 'Ya está federado'
 lasso_defederate_this_account: 'Desunir esta cuenta de Lasso'
 lasso_defederated: 'Ya no está federado'
@@ -1330,6 +1336,7 @@ mail_de: De
 mail_demandeur: 'Correo electrónico del solicitante'
 mail_desc_admin_test: 'Correo de prueba enviado desde la administración de GRR.'
 mail_desc_compte_creation_admin: 'Correo enviado al usuario cuando un administrador crea su cuenta y marca la opción de envío. Códigos disponibles: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (contraseña introducida, enviada en claro), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Plantilla vacía: el correo se enviará con la plantilla del idioma principal (p. ej. fr-fr para fr-ca) o, en su defecto, con el idioma predeterminado del sitio.'
 mail_reinit: 'Restablecer esta plantilla'
 mail_reinit_confirm: '¿Restablecer esta plantilla de correo a su valor predeterminado? Se perderá el texto actual.'
 mail_reinit_tous_confirm: '¿Restablecer todas las plantillas de correo, en todos los idiomas, a sus valores predeterminados? Se perderán los textos actuales.'

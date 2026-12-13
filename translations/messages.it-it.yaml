@@ -1252,10 +1252,16 @@ jour_cycle: 'giorno ciclo'
 Journee_du: 'Giornata del '
 justifier_decision_moderation: 'Indicare a fianco il motivo della decisione (facoltativo)'
 langue_de-de: Tedesco
+langue_el-gr: Greco
 langue_en-gb: Inglese
 langue_es-es: Spagnolo
+langue_fr-be: 'Francese (Belgio)'
+langue_fr-ca: 'Francese (Canada)'
+langue_fr-ch: 'Francese (Svizzera)'
 langue_fr-fr: Francese
+langue_fr-lu: 'Francese (Lussemburgo)'
 langue_it-it: Italiano
+langue_pt-pt: Portoghese
 lasso_already_federated: 'Sei già federato.'
 lasso_defederate_this_account: 'Defederare questo account da Lasso'
 lasso_defederated: 'Sei defederato.'
@@ -1332,6 +1338,7 @@ mail_de: Da
 mail_demandeur: 'Indirizzo email del candidato'
 mail_desc_admin_test: "Email di test inviata dall'amministrazione di GRR."
 mail_desc_compte_creation_admin: "Email inviata all'utente quando un amministratore crea il suo account e seleziona l'opzione di invio. Codici disponibili: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (password inserita, inviata in chiaro), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
+mail_modele_vide_repli: 'Modello vuoto: l''e-mail verrà inviata con il modello della lingua principale (es. fr-fr per fr-ca), altrimenti con la lingua predefinita del sito.'
 mail_reinit: 'Ripristina questo modello'
 mail_reinit_confirm: 'Ripristinare questo modello di e-mail al valore predefinito? Il testo attuale andrà perso.'
 mail_reinit_tous_confirm: 'Ripristinare tutti i modelli di e-mail, in tutte le lingue, ai valori predefiniti? I testi attuali andranno persi.'

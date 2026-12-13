@@ -90,6 +90,43 @@ class Pages {
 	}
 
 
+	/* Modèle de mail dans une langue, avec repli
+	 * Ordre : langue demandée, variante principale de la même langue (fr-ca -> fr-fr), langue par défaut, fr-fr ;
+	 * pour chacune, le modèle par défaut (mails_defaut.inc.php) s'il n'est pas encore en base.
+	 * Un modèle vide (contenu non renseigné, ex : nouvelle langue fr-ca) est ignoré.
+	 * @param string $_base : nom sans la langue, ex : mails_resa_1_1
+	 * @param string $_locale : langue souhaitée, ex : fr-ca
+	 * @return array|null : array(titre, contenu)
+	 */
+	static function getMail($_base, $_locale)
+	{
+		// Variante principale de la même langue (fr-ca -> fr-fr) : celle de la forme xx-xx si elle existe,
+		// sinon la première de $gm_liste_language ayant le même préfixe
+		$prefixe = substr((string)$_locale, 0, 2);
+		$principale = '';
+		foreach ((array)($GLOBALS['gm_liste_language'] ?? array()) as $l)
+		{
+			if (substr($l, 0, 2) !== $prefixe)
+				continue;
+			if ($l === $prefixe.'-'.$prefixe) { $principale = $l; break; }
+			if ($principale === '')
+				$principale = $l;
+		}
+		$langues = array_unique(array_filter(array((string)$_locale, $principale, (string)Settings::get('default_language'), 'fr-fr')));
+		$defauts = self::mailsDefaut();
+		foreach ($langues as $langue)
+		{
+			$nom = $_base.'_'.$langue;
+			$modele = self::get($nom);
+			if (is_array($modele) && isset($modele[1]) && trim(strip_tags((string)$modele[1])) !== '')
+				return array($modele[0], $modele[1]);
+			if (isset($defauts[$nom]))
+				return array($defauts[$nom]['titre'], $defauts[$nom]['valeur']);
+		}
+		return null;
+	}
+
+
 	/* Modèles de mails par défaut (include/mails_defaut.inc.php)
 	 * @return array : nom de la page => array('titre' => ..., 'valeur' => ...)
 	 */

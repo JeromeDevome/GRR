@@ -3118,7 +3118,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 			$repondre1 = $expediteur1;
 
 		$codes['%raisonmail%'] = $vocab['mail_raison_5'];
-		$templateMail1 = Pages::get('mails_resa_'.$action.'_1_'.$locale);
+		$templateMail1 = Pages::getMail('mails_resa_'.$action.'_1', $locale);
 		$sujetEncode1 = str_replace(array_keys($codes), $codes, $templateMail1[0]);
 		$msgEncode1 = str_replace(array_keys($codes), $codes, $templateMail1[1]);
 		$envoi = Email::Envois($destinataire1, $sujetEncode1, $msgEncode1, $expediteur1, '', '', $repondre1,'mails_resa_'.$action.'_1_'.$locale, $id_entry, 1);
@@ -3151,7 +3151,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		if ($repondre2 == '')
 			$repondre2 = $expediteur2;
 
-		$templateMail2 = Pages::get('mails_resa_'.$action.'_2_'.$locale);
+		$templateMail2 = Pages::getMail('mails_resa_'.$action.'_2', $locale);
 		$sujetEncode2 = str_replace(array_keys($codes), $codes, $templateMail2[0]);
 		$msgEncode2 = str_replace(array_keys($codes), $codes, $templateMail2[1]);
 		$envoi = Email::Envois($destinataire2, $sujetEncode2, $msgEncode2, $expediteur2, '', '', $repondre2,'mails_resa_'.$action.'_2_'.$locale, $id_entry, 2);
@@ -3192,7 +3192,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 			if ($repondre3 == '')
 				$repondre3 = $expediteur3;
 
-			$templateMail3 = Pages::get('mails_resa_'.$action.'_3_'.$locale);
+			$templateMail3 = Pages::getMail('mails_resa_'.$action.'_3', $locale);
 			$sujetEncode3 = str_replace(array_keys($codes), $codes, $templateMail3[0]);
 			$msgEncode3 = str_replace(array_keys($codes), $codes, $templateMail3[1]);
 			$envoi = Email::Envois($destinataire3, $sujetEncode3, $msgEncode3, $expediteur3, '', '', $repondre3,'mails_resa_'.$action.'_3_'.$locale, $id_entry, 3);

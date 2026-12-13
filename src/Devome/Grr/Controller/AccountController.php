@@ -619,9 +619,10 @@ final class AccountController
         $languages = [];
         foreach (explode(';', (string) Settings::get('langues_dispo')) as $language) {
             if ($language !== '') {
-                $languages[] = ['idlangue' => $language, 'nomlangue' => encode_message_utf8($language)];
+                $languages[] = ['idlangue' => $language, 'nomlangue' => $this->translator->trans('langue_'.$language)];
             }
         }
+        usort($languages, fn(array $a, array $b): int => strcmp($a['idlangue'], $b['idlangue'])); // ordre alphabétique
 
         return $languages;
     }

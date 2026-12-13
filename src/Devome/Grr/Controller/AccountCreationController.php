@@ -110,7 +110,7 @@ final class AccountCreationController
                 }
 
                 require_once dirname(__DIR__, 4).'/include/mail.class.php';
-                $mailTemplate = Pages::get('mails_demandecompte_'.($context['locale'] ?? 'fr-fr'));
+                $mailTemplate = Pages::getMail('mails_demandecompte', $context['locale'] ?? 'fr-fr');
                 if (!is_array($mailTemplate) || !isset($mailTemplate[0], $mailTemplate[1])) {
                     throw new \RuntimeException('The account-request email template is missing.');
                 }

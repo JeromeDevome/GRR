@@ -84,16 +84,7 @@ function envoiMailCreationCompte($login, $nom, $prenom, $email, $motdepasse, $la
 	Pages::load();
 
 	// Modèle dans la langue de l'utilisateur, à défaut dans la langue par défaut, à défaut en français
-	$modele = null;
-	foreach (array($langue, Settings::get('default_language'), 'fr-fr') as $l)
-	{
-		$nomModele = 'mails_creationcompte_'.$l;
-		$modele = Pages::get($nomModele);
-		if ($modele === null && isset(Pages::mailsDefaut()[$nomModele])) // modèle pas encore en base (mise à jour non lancée)
-			$modele = array(Pages::mailsDefaut()[$nomModele]['titre'], Pages::mailsDefaut()[$nomModele]['valeur']);
-		if ($modele !== null)
-			break;
-	}
+	$modele = Pages::getMail('mails_creationcompte', $langue);
 	if ($modele === null)
 		return array('etat' => 2, 'message' => get_vocab('admin_user_mail_creation_erreur'));
 

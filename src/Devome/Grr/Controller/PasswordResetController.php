@@ -148,7 +148,7 @@ final class PasswordResetController
         }
 
         $templateName = 'mails_reinitmdp_'.($context['locale'] ?? 'fr-fr');
-        $template = Pages::get($templateName);
+        $template = Pages::getMail('mails_reinitmdp', $context['locale'] ?? 'fr-fr');
         if (!is_array($template) || !isset($template[0], $template[1])) {
             throw new \RuntimeException('The password-reset email template is missing.');
         }

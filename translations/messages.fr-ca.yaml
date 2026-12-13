@@ -1,0 +1,117 @@
+# Français (Canada) : uniquement les différences avec fr-fr.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+Activer_log_email: 'Activer les logs sur les courriels'
+admin_admin_site_explain: "En plus de ses droits normaux, l'administrateur d'un site a la possibilité de gérer entièrement un site : création, suppression, modification d'un domaine ou d'une ressource, ajout et suppression de gestionnaires des réservations, d'administrateurs de domaines, gestion des courriels automatiques."
+admin_connexion_demande_compte_explain: "Permettre aux personnes non connectées de demander la création d'un compte. L'utilisateur devra renseigner une fois son nom, son prénom, son courriel et son mot de passe. Le gestionnaire d'utilisateurs ou l'administrateur pourra valider ou non la demande en lui attribuant un identifiant et un statut."
+admin_connexion_demande_compte_mail: "Il est conseillé d'activer l'envoi de courriels : sinon, l'utilisateur ne pourra pas recevoir son identifiant."
+admin_connexion_format_email: Courriel
+admin_email_manager: 'Courriels automatiques'
+admin_email_manager_mail_hebdo: 'Courriel hebdomadaire'
+admin_email_manager_mail_resa: 'Courriel à chaque réservation'
+admin_email_manager_utilisateur_invalide: 'Cet utilisateur ne peut pas être ajouté à la liste (compte inactif, sans courriel ou sans accès au domaine)'
+admin_import_err_email: 'Adresse courriel invalide ou trop longue'
+admin_mail_serveur: 'Serveurs de courriels'
+admin_mails: 'Personnalisation courriels'
+admin_msg_mail_test_erreur: "Erreur lors de l'envoi du courriel de test :"
+admin_msg_mail_test_ok: 'Courriel de test envoyé avec succès'
+admin_reservation_bloc_avertissement: "Les réservations existantes en conflit seront définitivement supprimées. Les bénéficiaires ne sont prévenus que si l'envoi automatique des courriels est activé."
+admin_right_admin_explain: "En plus de ses droits normaux, l'administrateur d'un domaine a la possibilité de gérer entièrement un domaine : création, suppression, modification d'une ressource, ajout et suppression de gestionnaires des réservations, gestion des courriels automatiques."
+admin_user_demandes_refuser_confirm: 'Refuser cette demande de compte ? Un courriel sera envoyé au demandeur.'
+admin_user_envoi_mail_creation: "Envoyer à l'utilisateur un courriel de création de compte"
+admin_user_mail_creation_envoye: 'Courriel de création de compte envoyé à'
+admin_user_mail_creation_erreur: "Le courriel de création de compte n'a pas pu être envoyé"
+admin_user_mail_creation_sans_email: "Aucune adresse courriel : le courriel de création de compte n'a pas été envoyé."
+admin_view_emails: 'Suivi des courriels'
+affiche_dans_les_mails: 'Afficher le contenu dans les courriels automatiques'
+attention_mail_automatique_desactive: "ATTENTION : l'envoi de courriels automatiques est actuellement désactivé. Pour l'activer, rendez-vous dans le panneau de configuration générale."
+attention_mail_desactive: "ATTENTION: le serveur d'envoi de courriels est actuellement désactivé. Configurer"
+cacher_page_login: "Vous pouvez spécifier ci-dessous un lien (http://...) afin d'empêcher l'accès à la page de connexion en dirigeant l'utilisateur non authentifié vers l'adresse spécifiée ci-dessous.\r\nRemarque : il sera toujours possible d'accéder à la page de connexion par une adresse du type http://.../grr/login.php?local :"
+cgu_grr: 'Vous pouvez modifier la page CGU. Vous êtes responsable du contenu. Pour informations légales de GRR : Ni GRR, ni les developpeurs ne sont responsables du contenu. GRR est un logiciel Open Source sous la licence GPL. Aucune donnée n''est récupéré de votre GRR par l''éditeur. Les mots de passe des utilisateurs sont cryptés. Les informations personnelles des utilisateurs sont limitées au nom, prénom et adresse courriel, consultables dans la page "Gérer mon compte"'
+configuration_liens_adresses: 'Configuration des liens courriel'
+display_level_email_msg1: 'Affichage des liens courriel dans les fiches détaillées de réservation'
+display_level_email_msg2: "Dans les fiches détaillées de réservation, des \"liens courriel\" permettent de contacter par courriel les auteurs de la réservation.\r\nIndiquez ci-dessous qui bénéficie de cette fonctionnalité."
+display_mail_destinataire: 'Adresse courriel du destinataire :'
+'E-mail pour la reponse': 'Courriel pour la réponse'
+email: "Courriel de l'utilisateur"
+email_beneficiaire: 'Courriel du bénéficiaire'
+Email_expediteur_messages_automatiques: 'Courriel expéditeur des courriels automatiques'
+Email_pour_la_reponse: 'Votre adresse courriel'
+envoie_mail_spec_exp: 'Dans le cas ou le champ est rempli ou différent de zéro, envoie un courriel au destinataire spécifié.'
+envoie_mail_specifique: 'Envoie un courriel spécifique'
+'envoyer maintenant mail retard': 'Envoyer immédiatement un courriel de notification de retard (non restitution dans les délais)'
+envoyer_email_avec_formulaire_non: 'Utiliser les balises "mailto" : dans ce cas, un clic sur un "lien courriel" ouvre le logiciel de courrier par défaut de la machine du client et prépare un nouveau message en complétant automatiquement le champ des destinataires (à noter que bien que les adresses courriel apparaissent en clair dans GRR, un mécanisme d''encodage permet d''éviter que celles-ci ne soient récupérées par les robots-spameurs).'
+envoyer_email_avec_formulaire_oui: 'Utiliser le formulaire d''envoi de courriels : dans ce cas, un clic sur un "lien courriel" affiche un formulaire qui permet d''envoyer un courriel au(x) destinataire(s), sans divulguer leur adresse courriel.'
+envoyer_maintenant_mail_retard: 'Envoyer immédiatement un courriel de notification de retard (non restitution dans les délais)'
+est_prevenu_par_mail: 'Cet utilisateur est averti automatiquement par courriel pour le(s) ressource(s) suivante(s).'
+explain_automatic_mail: "Dans un certain nombres de cas (création d'une réservation, suppression/modification, modération, ...), GRR peut envoyer automatiquement des courriels à certains utilisateurs. Consultez l'aide pour en savoir plus à ce sujet."
+explain_automatic_mail1: "Lorsqu'un utilisateur réserve une ressource, modifie ou bien supprime une réservation pour lui-même (dont il est bénéficiaire), cochez la case ci-contre pour qu'un courriel de confirmation soit systématiquement envoyé."
+explain_automatic_mail2: "Par ailleurs, lorsqu'un utilisateur réserve une ressource, modifie ou bien supprime une réservation, certains utilisateurs peuvent être prévenus par courriel. Pour chaque ressource, vous pouvez désigner un ou plusieurs utilisateurs à prévenir :"
+explain_automatic_mail3: "Lorsqu'un utilisateur réserve une ressource, modifie ou bien supprime une réservation au nom d'un autre utilisateur, ce dernier (si le champ courriel a été renseigné) en est averti automatiquement par un message courriel."
+explain_champs_recherche: "Dans le cas d'une authentification HTTP, il est possible de tenter de récupérer les noms, prénoms et adresses courriel des utilisateurs grâce aux informations contenues dans le tableau $_SERVER et transmises par le système d'authentification.\r\n\r\nPar exemple, si $_SERVER[\"sn\"] contient le nom de l'utilisateur, indiquer \"sn\" dans le premier champ ci-dessous. De même indiquez \"givenName\" dans la deuxième ligne si $_SERVER[\"givenName\"] contient le prénom et indiquez \"courriel\" dans la troisième ligne si $_SERVER[\"courriel\"] contient le courriel."
+Explications_methode_mail_1: 'Serveur de courriel'
+grr_mail_sender: 'Toujours envoyer les courriels depuis le compte SMTP'
+grr_mail_sender_explain: "Certains serveurs de courriel refusent de relayer les messages dont l'expéditeur est inconnu. Dans ce cas il faut cocher la case ci-dessous afin que le courriel soit envoyé depuis le compte SMTP renseigné ci-dessus."
+http_explain_statut_domaine: 'Si vous avez renseigné le champ "Courriel" ci-dessus, vous pouvez préciser ci-dessous un nom de domaine (exemple "mon-domaine.fr" et un statut. les nouveaux utilisateurs dont l''adresse courriel appartient au domaine ci-dessous (exemple "f.dupont@mon-domaine.fr") se verront attribuer le statut précisé ci-dessous.'
+invalid_owner_email_address: 'Adresse courriel du bénéficiaire incorrecte'
+invalid_test_mail_address: "L'adresse courriel de test n'est pas valide"
+langue_fr-ca: 'Français (Canada)'
+langue_fr-fr: 'Français (France)'
+les_journees_cochees_sont_ignorees_warning: 'Si des réservations ont déjà été enregistrées sur les journées cochées, celles-ci seront automatiquement et irrémédiablement supprimées. De plus, les personnes concernées par les suppressions ne seront pas prévenues par courriel.'
+log_mail: 'Journal des envois de courriel depuis le '
+login_name: "Nom d'utilisateur"
+mail_admin_off: "Ne pas activer l'envoi automatique de courriels"
+mail_admin_on: "Activer l'envoi automatique de courriels"
+mail_demandeur: 'Courriel du demandeur'
+mail_desc_admin_test: "Courriel de test envoyé depuis l'administration de GRR."
+mail_desc_compte_creation: 'Courriel au demandeur et aux gestionnaire(s) des utilisateurs lors de la demande de création de compte.'
+mail_desc_compte_creation_admin: "Courriel envoyé à l'utilisateur lorsqu'un administrateur crée son compte et coche l'option d'envoi. Codes disponibles : %identifiant%, %nom%, %prenom%, %courriel%, %motdepasse% (mot de passe saisi, envoyé en clair), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
+mail_desc_compte_decision1: 'Courriel au bénéficiaire pour une réponse favorable à la demande.'
+mail_desc_compte_decision2: 'Courriel au bénéficiaire pour une négative à la demande.'
+mail_desc_dest_adm: "Courriel pour les personnes notifiées via l'administration et/ou un champ additionnel."
+mail_desc_dest_beneficiaire: 'Courriel au bénéficiaire de la réservation.'
+mail_desc_dest_gestionnaire: 'Courriel au gestionnaire de la ressource'
+mail_desc_dest_supauto: "Courriel de supression automatique pour le bénéficiaire et les personnes notifiées via l'administration et/ou un champ additionnel."
+mail_desc_reinit_mdp: "Courriel envoyé à l'utilisateur qui demande la réinitialisation de son mot de passe. Codes disponibles : %identifiant%, %nom%, %prenom%, %lienreinit% (lien de réinitialisation), %dureevalidite% (en minutes), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
+mail_modele_vide_repli: 'Modèle vide : le courriel sera envoyé avec le modèle de la langue principale (ex : fr-fr pour fr-ca), à défaut de la langue par défaut du site.'
+mail_raison_1: 'Vous recevez ce courriel car vous êtes le gestionnaire de la ressource.'
+mail_raison_2: "Vous recevez ce courriel car vous êtes administrateur du domaine et aucun gestionnaire de ressource n'est défini avec une adresse courriel."
+mail_raison_3: "Vous recevez ce courriel car vous êtes administrateur du site et aucun gestionnaire de ressource ou de domaine n'est défini avec une adresse courriel."
+mail_raison_4: "Vous recevez ce courriel car vous êtes administrateur et aucun gestionnaire n'est défini avec une adresse courriel."
+mail_raison_5: "Vous recevez ce courriel car votre adresse est renseignée dans un champ additionnel ou par l'administrateur."
+mail_raison_6: 'Vous recevez ce courriel car vous êtes le bénéficiaire de la réservation.'
+mail_reinit_confirm: 'Remettre ce modèle de courriel à sa valeur par défaut ? Le texte actuel sera perdu.'
+mail_reinit_tous_confirm: 'Remettre tous les modèles de courriels, dans toutes les langues, à leur valeur par défaut ? Les textes actuels seront perdus.'
+mail_sending_impossible: "L'envoi de messages est impossible car l'adresse courriel du destinataire n'a pas été renseignée."
+mail_test: 'Courriel de test'
+mail_user: Courriel
+mail_user_list: 'Liste des utilisateurs prévenus par courriel :'
+mail_user_obligatoire: "L'adresse courriel est obligatoire dans le compte utilisateur"
+mail_user_unique: "L'adresse courriel doit être unique"
+mail_user_unique_error: "L'adresse courriel est déjà utilisée"
+mail_user_unique_error_admin: 'Une ou plusieurs adresses courriel sont en double, veuillez les corriger.'
+methode_mail_bloque: "L'envoi de courriel est désactivée"
+modification_parametre_email: 'Utilisateurs autorisés à modifier leur adresse courriel'
+necessite_fonction_mail_automatique: 'nécessite que la fonction d''envoi automatique de courriel soit activée et que le champ "courriel" de l''emprunteur soit renseignée.'
+Nom_expediteur_messages_automatiques: 'Nom expéditeur des courriels automatiques'
+nomDomaineImapComm: "(Utilisé pour compléter l'adresse courriel)"
+Parametres_configuration_envoi_automatique_mails: "Paramètres serveur d'envoi des courriels"
+reinit_mdp_admin_avert_mail: "L'envoi de courriels est désactivé : la fonction ne sera pas proposée tant qu'il ne sera pas configuré."
+reinit_mdp_admin_config_mail: "Configurer l'envoi de courriels"
+reinit_mdp_admin_explain: "Permettre aux utilisateurs locaux actifs de réinitialiser eux-mêmes leur mot de passe depuis la page de connexion. Un lien à durée limitée, utilisable une seule fois, est envoyé à l'adresse courriel de leur compte."
+reinit_mdp_admin_mode_email: "L'utilisateur saisit son identifiant ou son adresse courriel (les adresses courriel sont uniques)."
+reinit_mdp_admin_mode_login: "L'utilisateur saisit son identifiant. Activez « L'adresse courriel doit être unique » (paramètres des comptes) pour permettre aussi la saisie de l'adresse courriel."
+reinit_mdp_admin_modele: 'Modifier le modèle du courriel de réinitialisation'
+reinit_mdp_demande_ok: "Si un compte correspondant existe, un courriel contenant un lien de réinitialisation vient d'être envoyé. Ce lien est valable %duree% minutes."
+reinit_mdp_explain_login: "Saisissez votre identifiant. Un lien de réinitialisation sera envoyé à l'adresse courriel associée à votre compte."
+reinit_mdp_explain_login_email: "Saisissez votre identifiant ou votre adresse courriel. Un lien de réinitialisation sera envoyé à l'adresse courriel associée à votre compte."
+reinit_mdp_identifiant_email: 'Identifiant ou adresse courriel'
+send_a_mail: 'Envoyer un courriel'
+signaler_reservation_en_cours_option_2: 'Signaler que la ressource est empruntée dans le cadre de cette réservation et envoyer quotidiennement un courriel notifiant le retard.'
+sso_IsNotAllowedModify: 'Les utilisateurs externes ne peuvent pas modifier leur nom, prénom et courriel dans GRR.'
+technical_support_email: 'Adresse courriel du support technique'
+telephone_mobile: 'Téléphone cellulaire'
+title_automatic_mail: 'Envoi de courriels automatiques'
+un_email_envoye: "Un courriel notifiant le retard a été envoyé à l'adresse "
+utilisateurs_mail_automatique: 'Les utilisateurs suivants sont avertis par courriel :'
+warning_message_mail: "Certains hébergeurs désactivent l'envoi automatique de courriels depuis leurs serveurs. Dans ce cas, la fonctionnalité suivante ne fonctionnera pas."
+webmaster_email: 'Adresse courriel du gestionnaire du site'

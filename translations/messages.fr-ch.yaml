@@ -1,0 +1,7 @@
+# Français (Suisse) : uniquement les différences avec fr-fr.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+langue_fr-ch: 'Français (Suisse)'
+langue_fr-fr: 'Français (France)'
+modification_parametre_telephone: 'Utilisateurs autorisés à modifier leur téléphone (natel et fixe)'
+site_cp: NPA
+telephone_mobile: Natel

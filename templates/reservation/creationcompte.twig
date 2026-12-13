@@ -145,8 +145,9 @@
 {% block javascript %}
 	<!-- Validation du formulaire -->
 	<script src="jslib/jquery-validation/jquery.validate.min.js?v={{d.versionCache}}"></script>
-	{% set langueValidation = d.locale|default('fr-fr')|slice(0, 2) %}
-	{% if langueValidation in ['fr', 'de', 'es', 'it'] %}
+	{# Fichier de traduction de jquery-validation selon la langue (pt -> pt_PT) #}
+	{% set langueValidation = {'de': 'de', 'el': 'el', 'es': 'es', 'fr': 'fr', 'it': 'it', 'pt': 'pt_PT'}[d.locale|default('fr-fr')|slice(0, 2)]|default('') %}
+	{% if langueValidation %}
 	<script src="jslib/jquery-validation/localization/messages_{{ langueValidation }}.min.js?v={{d.versionCache}}"></script>
 	{% endif %}
 	<script>

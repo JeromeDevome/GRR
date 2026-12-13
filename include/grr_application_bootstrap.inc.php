@@ -94,10 +94,16 @@ if (Settings::get('langues_dispo') != '') {
     $d['listeLangues'] = ['fr-fr'];
 }
 $d['listeLangues'] = array_values(array_filter(array_map('trim', $d['listeLangues'])));
+sort($d['listeLangues']); // ordre alphabétique, quel que soit l'ordre d'enregistrement
 // Nom de chaque langue dans sa propre langue (« Français », « Deutsch »…) pour le sélecteur du bandeau
 $d['nomsLangues'] = [];
+$languesDeBase = array_count_values(array_map(fn($code) => substr($code, 0, 2), $d['listeLangues']));
 foreach ($d['listeLangues'] as $codeLangue) {
-    $nomLangue = class_exists('Locale') ? (string) \Locale::getDisplayLanguage($codeLangue, $codeLangue) : '';
+    // Deux variantes d'une même langue (fr-fr / fr-ca) : on affiche aussi le pays
+    $avecPays = ($languesDeBase[substr($codeLangue, 0, 2)] ?? 0) > 1;
+    $nomLangue = '';
+    if (class_exists('Locale'))
+        $nomLangue = (string) ($avecPays ? \Locale::getDisplayName($codeLangue, $codeLangue) : \Locale::getDisplayLanguage($codeLangue, $codeLangue));
     if ($nomLangue === '' || $nomLangue === $codeLangue) {
         $nomLangue = get_vocab('langue_'.$codeLangue);
     }

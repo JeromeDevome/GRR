@@ -1,0 +1,6 @@
+# Français (Luxembourg) : uniquement les différences avec fr-fr.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+langue_fr-fr: 'Français (France)'
+langue_fr-lu: 'Français (Luxembourg)'
+modification_parametre_telephone: 'Utilisateurs autorisés à modifier leur téléphone (GSM et fixe)'
+telephone_mobile: GSM

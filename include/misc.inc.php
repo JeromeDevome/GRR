@@ -128,13 +128,19 @@ $gm_liste_name_themes = array(
 	"Personnalisé via l'admin"
 	);
 
-# Liste des langues
+# Liste des langues (ordre alphabétique)
 $gm_liste_language = array(
-	"fr-fr",
 	"de-de",
+	"el-gr",
 	"en-gb",
+	"es-es",
+	"fr-be",
+	"fr-ca",
+	"fr-ch",
+	"fr-fr",
+	"fr-lu",
 	"it-it",
-	"es-es"
+	"pt-pt"
 	);
 
 # Liste des noms des variables de config
@@ -264,7 +270,7 @@ $gm_liste_settings = array(
 	"javascript_info_disabled" => "0",
 	"jour_debut_Jours_Cycles" => "1",
 	"jours_cycles_actif" => "0",
-	"langues_dispo" => "fr-fr;en-gb;de-de;it-it;es-es",
+	"langues_dispo" => "de-de;en-gb;es-es;fr-fr;it-it",
 	"ldap_champ_email" => "mail",
 	"ldap_champ_nom" => "sn",
 	"ldap_champ_prenom" => "givenname",

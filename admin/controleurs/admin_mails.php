@@ -144,6 +144,6 @@ elseif ($p_reinit != '')
 
 $pages = Pages::getAll();
 
-echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'pages' => $pages, 'liste_language' => $langues_mails, 'mails_onglets' => $mails_onglets));
+echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'pages' => $pages, 'liste_language' => $langues_mails, 'mails_onglets' => $mails_onglets, 'mails_defaut' => array_keys(Pages::mailsDefaut())));
 
 ?>

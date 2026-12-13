@@ -79,7 +79,7 @@ $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 		if (!Pages::load())
 			die(get_vocab('admin_msg_erreur_chargement_pages'));
 		
-		$templateMail = Pages::get('mails_test_'.$locale);
+		$templateMail = Pages::getMail('mails_test', $locale);
 		$codes = ['%nomdusite%' => Settings::get('title_home_page'), '%nometablissement%' => Settings::get('company'),'%urlgrr%' =>  traite_grr_url("","y")];
 		$sujetMail = str_replace(array_keys($codes), $codes, $templateMail[0]);
 		$txtMail = str_replace(array_keys($codes), $codes, $templateMail[1]);

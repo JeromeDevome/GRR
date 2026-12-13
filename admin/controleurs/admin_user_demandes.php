@@ -126,7 +126,7 @@ if ($p_choix == 1 || $p_choix == 2)
 					$codes['%identifiant%'] = $p_login;
 
 					// Mail au demandeur
-					$templateMail1 = Pages::get('mails_demandecompte2_'.$locale);
+					$templateMail1 = Pages::getMail('mails_demandecompte2', $locale);
 					$sujetEncode1 = str_replace(array_keys($codes), $codes, $templateMail1[0]);
 					$msgEncode1 = str_replace(array_keys($codes), $codes, $templateMail1[1]);
 					Email::Envois($demande['email'], $sujetEncode1, $msgEncode1, $expediteur, '', '', '', 'mails_demandecompte2_'.$locale);
@@ -143,7 +143,7 @@ if ($p_choix == 1 || $p_choix == 2)
 		elseif($p_choix == 2) // Refus de la demande
 		{
 			// Mail au demandeur
-			$templateMail2 = Pages::get('mails_demandecompte3_'.$locale);
+			$templateMail2 = Pages::getMail('mails_demandecompte3', $locale);
 			$sujetEncode2 = str_replace(array_keys($codes), $codes, $templateMail2[0]);
 			$msgEncode2 = str_replace(array_keys($codes), $codes, $templateMail2[1]);
 			Email::Envois($demande['email'], $sujetEncode2, $msgEncode2, $expediteur, '', '', '', 'mails_demandecompte3_'.$locale);

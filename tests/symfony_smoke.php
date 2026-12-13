@@ -23,9 +23,25 @@ foreach ([
     'de-de' => 'Ressourcen',
     'es-es' => 'Recursos',
     'it-it' => 'Risorse',
+    'pt-pt' => 'Recursos',
+    'el-gr' => 'Πόροι',
 ] as $locale => $expectedTranslation) {
     if ($translator->trans('rooms', [], 'messages', $locale) !== $expectedTranslation) {
         throw new RuntimeException(sprintf('Symfony did not load the expected "rooms" translation for locale "%s".', $locale));
+    }
+}
+
+// fr-ca ne contient que ses différences : le reste vient de fr-fr (langue de repli)
+if ($translator->trans('mail_user', [], 'messages', 'fr-ca') !== 'Courriel'
+    || $translator->trans('rooms', [], 'messages', 'fr-ca') !== 'Ressources'
+) {
+    throw new RuntimeException('Symfony did not resolve the fr-ca catalogue with its fr-fr fallback.');
+}
+foreach (['fr-be' => 'GSM', 'fr-ch' => 'Natel', 'fr-lu' => 'GSM'] as $locale => $mobile) {
+    if ($translator->trans('telephone_mobile', [], 'messages', $locale) !== $mobile
+        || $translator->trans('rooms', [], 'messages', $locale) !== 'Ressources'
+    ) {
+        throw new RuntimeException(sprintf('Symfony did not resolve the %s catalogue with its fr-fr fallback.', $locale));
     }
 }
 
@@ -34,7 +50,7 @@ if ($translator->trans('deux_points', [], 'messages', 'fr-fr') !== ' : '
 ) {
     throw new RuntimeException('Symfony did not load the expected legacy-backed translation catalogues.');
 }
-foreach (['fr-fr', 'en-gb', 'de-de', 'es-es', 'it-it'] as $locale) {
+foreach (['fr-fr', 'en-gb', 'de-de', 'es-es', 'it-it', 'pt-pt', 'el-gr'] as $locale) {
     if ($translator->trans('pwa_install_title', [], 'messages', $locale) === 'pwa_install_title') {
         throw new RuntimeException(sprintf('Symfony did not load the installation prompt translation for "%s".', $locale));
     }
