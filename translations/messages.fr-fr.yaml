@@ -36,9 +36,9 @@ addarea: 'Ajouter un domaine'
 addentry: 'Ajouter une réservation'
 addroom: 'Ajouter une ressource'
 addsite: 'Ajouter un site'
-adm_cfg5_err1: 'Erreur 1 - Le module n\''a pas pu être importé : la seule extention autorisée est zip.'
-adm_cfg5_err2: 'Erreur 2 - Le module n\''a pas pu être importé : la seule extention autorisée est zip.'
-adm_cfg5_err3d: 'Erreur 3 - Le module n\''a pas pu être importé : problème de transfert. Le fichier '
+adm_cfg5_err1: 'Erreur 1 - Le module n''a pas pu être importé : la seule extention autorisée est zip.'
+adm_cfg5_err2: 'Erreur 2 - Le module n''a pas pu être importé : la seule extention autorisée est zip.'
+adm_cfg5_err3d: 'Erreur 3 - Le module n''a pas pu être importé : problème de transfert. Le fichier '
 adm_cfg5_err3f: |2
    n\'a pas pu être transféré sur le répertoire "temp". Veuillez signaler ce problème à l\'administrateur du serveur.
 adm_cfg5_err5: |
@@ -824,8 +824,8 @@ choose_language: 'Choix de la langue par défaut'
 choose_room: 'Sélectionnez une ressource ou cliquez sur ce '
 cleaning_log: 'Nettoyage du journal'
 clef: 'Clé prêtée'
-click_here_for_series_close: '>>>Cliquez ici pour fermer les options de périodicité<<<'
-click_here_for_series_open: '>>>Cliquez ici pour ouvrir les options de périodicité<<<'
+click_here_for_series_close: 'Cliquez ici pour fermer les options de périodicité'
+click_here_for_series_open: 'Cliquez ici pour ouvrir les options de périodicité'
 click_here_to_hide_connexions: "Cliquez ici pour masquer l'historique de connexion"
 click_here_to_modify_pwd: '>>>Cliquez ici pour modifier votre mot de passe<<<'
 click_here_to_see_connexions: 'Cliquez ici pour voir votre historique de connexion'
@@ -860,7 +860,7 @@ connect_local: 'Se connecter localement'
 connexion_a_grr_ip: 'IP non autorisé.'
 connexion_a_grr_non_autorisee: "Vous n'êtes pas autorisé à accéder à cette application."
 connexionTest: 'Test de connexion :'
-connKO: 'Impossible d\''établir la connexion'
+connKO: 'Impossible d''établir la connexion'
 connOK_idKO: "Connexion établie mais l'identification auprès du serveur a échoué"
 contient: contient
 copie_cachee: "Mettre les destinataires en copie cachée lorsqu'un message est adressé à plusieurs personnes."
@@ -885,6 +885,7 @@ database: 'Base de données : '
 date: 'Début de la réservation'
 Date: ' Date'
 date2: Date
+date_invalide: 'Date invalide'
 datefin: 'Fin de la réservation'
 dayafter: 'Voir le jour suivant '
 daybefore: ' Voir le jour précédent'
@@ -1049,11 +1050,11 @@ envoyer_email_avec_formulaire_oui: 'Utiliser le formulaire d''envoi de mails : d
 envoyer_email_avec_formulaire_save_err: "Erreur lors de l'enregistrement de envoyer_email_avec_formulaire !"
 envoyer_maintenant_mail_retard: 'Envoyer immédiatement un mail de notification de retard (non restitution dans les délais)'
 erase_log: 'Les entrées du journal antérieures à la date ci-dessous seront effacées.'
-errCorruptedFile: 'L\''image n\''a pas pu être enregistrée : fichier corrompu.'
+errCorruptedFile: 'L''image n''a pas pu être enregistrée : fichier corrompu.'
 erreur_caract_login: "L'identifiant ne peut contenir que les caractères suivants : A-Z a-z 0-9 _ @ . - (Espace interdit)"
 erreur_choix_statut: "Vous n'avez pas les droits suffisants pour modifier ou créer un utilisateur ayant un statut d'administrateur ou de gestionnaire d'utilisateurs."
 Erreur_lecture: 'Erreur lecture'
-errImgTransfer: 'L\''image n\''a pas pu être enregistrée : problème de transfert. Le fichier n\''a pas pu être transféré sur le répertoire IMAGES. Veuillez signaler ce problème à l\''administrateur du serveur.'
+errImgTransfer: 'L''image n''a pas pu être enregistrée : problème de transfert. Le fichier n''a pas pu être transféré sur le répertoire IMAGES. Veuillez signaler ce problème à l''administrateur du serveur.'
 errInvalidFile: "L\\'image n\\'a pas pu être enregistrée : le fichier image sélectionné n'est pas valide !"
 error: Erreur
 error_area: 'Erreur : domaine '
@@ -1071,10 +1072,10 @@ error_qui_peut_reserver_pour: "Attention, réservation impossible : Vous tentez 
 error_room: 'Erreur : ressource '
 error_settings_load: 'Erreur chargement settings'
 errRecLogo: "Erreur lors de l'enregistrement du logo !"
-errRecMimeLogo: 'L\''image n\''a pas pu être enregistrée : type mime incompatible.'
-errSuppLogo: 'L\''image n\''a pas pu être supprimée : problème d\''écriture sur le répertoire. Veuillez signaler ce problème à l\''administrateur du serveur.'
+errRecMimeLogo: 'L''image n''a pas pu être enregistrée : type mime incompatible.'
+errSuppLogo: 'L''image n''a pas pu être supprimée : problème d''écriture sur le répertoire. Veuillez signaler ce problème à l''administrateur du serveur.'
 errTempLogo: "Erreur lors de l'enregistrement du logo ! (suppression du fichier temporaire)"
-errTypeLogo: 'L\''image n\''a pas pu être enregistrée : les seules extentions autorisées sont gif, png et jpg.'
+errTypeLogo: 'L''image n''a pas pu être enregistrée : les seules extentions autorisées sont gif, png et jpg.'
 est_prevenu_par_mail: 'Cet utilisateur est averti automatiquement par mail pour le(s) ressource(s) suivante(s).'
 et: et
 etape_n: 'Etape n° '
@@ -1119,7 +1120,12 @@ Explications_suppression_automatique_des_reservations: "L'activation de certaine
 failed_connect_db: 'Erreur grave : Echec de la connexion à la base de données'
 failed_to_acquire: "Erreur, impossible d'obtenir l'accès exclusif à la base de données"
 familyName: 'Nom de famille : '
+fermer: 'Fermer'
 fiche_ressource: 'Fiche de présentation de la ressource'
+fichier_joint: 'Fichier joint'
+fichier_joint_aide: 'Choisissez le fichier que vous allez insérer dans cette réservation.'
+fichier_joint_nom: 'Nom du fichier'
+fichier_joint_parcourir: 'Parcourir…'
 fieldname: 'Intitulé du champ'
 fieldtype: 'Type du champ'
 filtreLdapSupp: 'Filtre LDAP supplémentaire'
@@ -1163,6 +1169,7 @@ grr_url: 'Adresse (URL) exacte de GRR'
 grr_url_explain: 'Utiliser l''adresse ci-dessus pour certains liens, notamment les liens "format imprimable". Si vous ne cochez pas la case, ou bien si le champ ci-dessus est vide, GRR tentera lui-même de déterminer l''adresse du site.'
 grr_version: 'Version '
 help: Aide
+heure_invalide: 'L''heure doit être comprise entre 00:00 et 23:59.'
 hide_left_menu: 'Cacher le menu à gauche'
 hide_header: 'Masquer le bandeau'
 holidays: ' jours fériés'
@@ -1275,7 +1282,7 @@ LDAPpossible: 'Si vous avez accès à un annuaire LDAP, vous pouvez configurer G
 ldapPwdWarning: 'Remarque : des problèmes liés à un mot de passe contenant un ou plusieurs caractères accentués ont déjà été constatés.'
 ldapSE3Expl: 'Cas particulier des serveur SE3 : dans le champ ci-dessous, vous pouvez préciser la liste des groupes SE3 autorisés à accéder à GRR. Si le champ est laissé vide, il n''y a pas de restrictions. Dans le cas contraire, seuls les utilisateurs appartenant à au moins l''un des groupes listés seront autorisés à accéder à GRR. Ecrivez les groupes en les séparant par un point-vigule, par exemple : "Profs;Administratifs". Seuls les groupes de type "posixGroup" sont supportés (les groupes de type "groupOfNames" ne sont pas supportés).'
 LDAPstatutExpl: " Activez l'authentification LDAP en choisissant le statut qui sera attribué aux personnes présentes dans l'annuaire LDAP lorsqu'elles se connectent pour la première fois. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
-LDAPV3impossible: 'Impossible d\''utiliser la norme LDAP V3'
+LDAPV3impossible: 'Impossible d''utiliser la norme LDAP V3'
 le: ' le '
 legend_msg: 'Affichage de la légende'
 lemon_SSO_explain: "Si vous disposez d'un environnement Lemonldap, vous pouvez activer la prise en compte de ce service par GRR ci-dessous. Reportez-vous à la documentation de GRR pour en savoir plus."
@@ -1427,8 +1434,8 @@ module_info_missing: |
 Module_Int_Gestion: 'Gestion des modules internes'
 module_not_installed: |
   Le module n\'a pas pu être installé
-module_not_recorded: 'Le module n\''a pas pu être enregistré !'
-module_transfer_err: 'Le module n\''a pas pu être importé : problème de transfert.'
+module_not_recorded: 'Le module n''a pas pu être enregistré !'
+module_transfer_err: 'Le module n''a pas pu être importé : problème de transfert.'
 moi: 'Mes coordonnées'
 month: Mois
 monthafter: 'Voir le mois suivant'
@@ -1578,6 +1585,7 @@ periodicite_msg: 'Autoriser la périodicité dans les réservations'
 periodicite_msg1: 'Cocher pour activer la périodicité'
 periodicite_option_feries: 'Option « Hors jours fériés »'
 periodicite_option_vacances: 'Option « Hors vacances scolaires »'
+periodicite_titre: 'Périodicité'
 periods: créneau(x)
 personne: personne
 personne_exterieure: '(personne extérieure)'
@@ -1834,7 +1842,7 @@ tables_liaison: 'Tables de liaison'
 tables_reservations: 'Tables des réservations'
 technical_contact: 'Contacter le support technique'
 technical_support_email: 'Adresse email du support technique'
-temp_access: ' Problème d\''écriture sur le répertoire "temp".'
+temp_access: ' Problème d''écriture sur le répertoire "temp".'
 tentative_reservation_ressource_indisponible: 'PROBLEME : Vous avez tenté de réserver une ressource non autorisée ou temporairement indisponible !'
 Terminer: Terminer
 Test: Test
@@ -1868,14 +1876,14 @@ title_session_max_length: "Durée d'une session"
 titre_config_Jours_Cycles: 'Configuration des "jours cycles"'
 titreLdap: "Configuration de l'authentification LDAP"
 TLSexplain: "TLS : force l'utilisation de start-TLS pour crypter la session et rejette les connexions aux serveurs qui ne le supportent pas."
-TLSimpossible: 'Impossible d\''utiliser TLS'
+TLSimpossible: 'Impossible d''utiliser TLS'
 to: ' à '
 too_may_entrys: "Les options choisies créeront trop de réservations.\r\nChoisissez des options différentes !"
 top_of_page: '^ Haut de la page'
 total: Total
 tous_les_utilisateurs: 'tous les utilisateurs'
 traite_moderation: ' a traité la demande de réservation de '
-transfer_err: ' n\''a pas pu être transféré sur le répertoire "temp".'
+transfer_err: ' n''a pas pu être transféré sur le répertoire "temp".'
 trier_par: 'Trier par'
 twentyfourhour_format_12: 'Affichage 12 h.'
 twentyfourhour_format_24: 'Affichage 24 h.'
@@ -1970,6 +1978,9 @@ validate_cert_explain: " : valide les certificats depuis le serveur TLS/SSL (c'e
 valide_au_moins_une_des_conditions_suivantes: 'Valide au moins une des conditions suivantes'
 valide_toutes_les_conditions_suivantes: 'Valide toutes les conditions suivantes'
 valide_toutes_moderation: 'Valider toutes les réservations en attente de modération (sans notification)'
+verif_resa_conflit_gestionnaire: 'En tant que gestionnaire, vous pourrez supprimer ou ignorer les réservations en conflit à l''enregistrement.'
+verif_resa_encours: 'Vérification de la disponibilité…'
+verif_resa_ok: 'Aucun conflit : la réservation peut être enregistrée.'
 verif_reservation_auto0: 'La tâche automatique est déclenchée une fois par jour lors de la connexion du premier utilisateur'
 verif_reservation_auto1: "La tâche automatique est déclenchée par l'exécution du script « verif_auto_grr.php ». (nécessite la possibilité de programmer l'exécution automatique et périodique du script verif_auto_grr.php)"
 verif_reservation_auto2: "Mot de passe utilisé pour l'exécution du script verif_auto_grr.php (uniquement si vous avez choisi la 2ème option)"
@@ -2024,7 +2035,7 @@ wrong_pwd2: 'Erreur lors de la saisie du mot de passe, veuillez recommencer !'
 wrong_pwd3: "Vous devez mettre une mot de passe différent de l'actuel !"
 years: années
 'YES': OUI
-you_have_not_entered: 'Vous n\''avez pas saisi '
+you_have_not_entered: 'Vous n''avez pas saisi '
 Your_email: 'Votre adresse de courriel'
 YourPhoneNr: 'Votre numéro de téléphone'
 zip_import_err: |

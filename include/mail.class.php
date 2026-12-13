@@ -94,9 +94,14 @@ class Email{
 					],
 				);
 
-				if(!$mail->send()) {
+				try {
+					if(!$mail->send()) {
+						$success = false;
+						$error = $mail->ErrorInfo;
+					}
+				} catch (\Throwable $e) { // serveur injoignable, adresse refusée… : l'erreur est retournée, pas propagée
 					$success = false;
-					$error = $mail->ErrorInfo;
+					$error = $e->getMessage();
 				}
 
 		/**  Envois via méthode mail **/
@@ -131,9 +136,21 @@ class Email{
 					$to = str_replace(";", ",", $A);
 				}
 
-				if (!mail($to, $sujet, $message, $headers)) {
+				// Serveur de mail injoignable : mail() émet un avertissement (transformé en exception par Symfony en développement)
+				// on le capture pour retourner l'erreur au lieu d'interrompre la page
+				$erreurMail = '';
+				set_error_handler(function ($errno, $errstr) use (&$erreurMail) { $erreurMail = $errstr; return true; });
+				try {
+					$envoye = mail($to, $sujet, $message, $headers);
+				} catch (\Throwable $e) {
+					$envoye = false;
+					$erreurMail = $e->getMessage();
+				} finally {
+					restore_error_handler();
+				}
+				if (!$envoye) {
 					$success = false;
-					$error = error_get_last() ? error_get_last()['message'] : 'Erreur inconnue lors de l\'envoi du mail.';
+					$error = ($erreurMail != '') ? $erreurMail : 'Erreur inconnue lors de l\'envoi du mail.';
 				}
 			}
 

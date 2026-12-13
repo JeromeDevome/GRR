@@ -816,8 +816,8 @@ choose_language: Standardsprache
 choose_room: 'Wählen Sie eine Ressource aus oder klicken Sie auf dieses'
 cleaning_log: 'Säuberung des Logbuchs'
 clef: 'Schlüssel bereit'
-click_here_for_series_close: '>>>Hier klicken, wenn Sie die Periodenoptionen schliessen wollen<<<'
-click_here_for_series_open: '>>>Hier klicken, wenn Sie die Periodenoptionen öffnen wollen<<<'
+click_here_for_series_close: 'Hier klicken, wenn Sie die Periodenoptionen schliessen wollen'
+click_here_for_series_open: 'Hier klicken, wenn Sie die Periodenoptionen öffnen wollen'
 click_here_to_hide_connexions: 'Klicken Sie hier, um die Anmeldechronik auszublenden'
 click_here_to_modify_pwd: '>>>Hier klicken, um Ihr Passwort zu ändern<<<'
 click_here_to_see_connexions: 'Klicken Sie hier, um eine Chronik Ihrer Anmeldungen zu sehen'
@@ -877,6 +877,7 @@ database: 'Datenbank: '
 date: 'Beginn der Reservierung'
 Date: Datum
 date2: Datum
+date_invalide: 'Ungültiges Datum'
 datefin: 'Ende der Reservierung'
 dayafter: 'Zum folgenden Tag gehen'
 daybefore: 'Zum vorigen Tag gehen'
@@ -1111,7 +1112,12 @@ Explications_suppression_automatique_des_reservations: ' Die Aktivierung bestimm
 failed_connect_db: 'Schwerer Fehler: fehlgeschlagene Anmeldung zur Datenbank'
 failed_to_acquire: 'Fehler, es ist unmöglich einen exklusiven Zugang zur Datenbank zu erhalten'
 familyName: 'Nachname:'
+fermer: 'Schließen'
 fiche_ressource: 'Blatt der Ressource'
+fichier_joint: 'Angehängte Datei'
+fichier_joint_aide: 'Wählen Sie die Datei, die dieser Reservierung beigefügt werden soll.'
+fichier_joint_nom: 'Dateiname'
+fichier_joint_parcourir: 'Durchsuchen…'
 fieldname: Feldname
 fieldtype: Feldart
 filtreLdapSupp: 'Additional LDAP filter'
@@ -1155,6 +1161,7 @@ grr_url: 'Adresse der Webseite'
 grr_url_explain: 'Verwenden Sie die oben angegebene Adresse für bestimmte Links, insbesondere für Links im "druckbaren Format". Wenn Sie das Kästchen nicht ankreuzen oder das obenstehende Feld leer lassen, versucht GRR selbst, die Adresse der Website zu ermitteln.'
 grr_version: 'Version '
 help: Hilfe
+heure_invalide: 'Die Uhrzeit muss zwischen 00:00 und 23:59 liegen.'
 hide_left_menu: 'Linkes Menü ausblenden'
 hide_header: 'Kopfzeile ausblenden'
 holidays: Feiertage
@@ -1567,6 +1574,7 @@ periodicite_msg: 'Periodizität bei Reservierungen zulassen'
 periodicite_msg1: 'Ankreuzen, um die Frequenz zu aktivieren'
 periodicite_option_feries: 'Option „Ohne Feiertage“'
 periodicite_option_vacances: 'Option „Ohne Schulferien“'
+periodicite_titre: 'Wiederholung'
 periods: Zeitraum
 personne: Person
 personne_exterieure: '(externe Person)'
@@ -1958,6 +1966,9 @@ validate_cert_explain: ': Zertifikate vom TLS/SSL-Server validieren (dies ist da
 valide_au_moins_une_des_conditions_suivantes: 'bestätigt wenigstens eine dieser folgenden Voraussetzungen'
 valide_toutes_les_conditions_suivantes: 'bestätigt folgende Voraussetzungen'
 valide_toutes_moderation: 'Alle Reservierungen bestätigen, die auf Freigabe warten (ohne Benachrichtigung)'
+verif_resa_conflit_gestionnaire: 'Als Verwalter können Sie beim Speichern die Reservierungen im Konflikt löschen oder überspringen.'
+verif_resa_encours: 'Verfügbarkeit wird geprüft…'
+verif_resa_ok: 'Keine Konflikte: Die Reservierung kann gespeichert werden.'
 verif_reservation_auto0: 'Der automatische Vorgang wird einmal täglich bei der Anmeldung des ersten Benutzers ausgelöst.'
 verif_reservation_auto1: 'Die automatische Aufgabe wird durch die Ausführung des Skripts „verif_auto_grr.php” ausgelöst. (Erfordert die Möglichkeit, die automatische und regelmäßige Ausführung des Skripts verif_auto_grr.php zu programmieren.)'
 verif_reservation_auto2: 'Passwort für die Ausführung des Skripts verif_auto_grr.php (nur wenn Sie die zweite Option gewählt haben)'

@@ -198,6 +198,12 @@ final class ReservationEditSubmitController
                     }
                 }
             }
+            // Mode vérification (formulaire de réservation, avant enregistrement) : tous les contrôles sont faits,
+            // rien n'est enregistré ni supprimé ; la réponse est un JSON (voir repondreVerification)
+            $verification = (isset($_REQUEST['verifier']) && $_REQUEST['verifier'] == '1');
+            if ($verification) {
+                unset($del_entry_in_conflict, $skip_entry_in_conflict);
+            }
             // vérification
             /*echo "<br>vérification<br>";
             foreach($form_vars as $var => $var_type)
@@ -212,7 +218,7 @@ final class ReservationEditSubmitController
             $d['err_msg'] = ''; // contient la partie complémentaire du message d'erreur
             $message_error = "";
             try {
-                if ((!isset($name) or (trim($name) == "")) && (Settings::get("remplissage_description_breve") != '0')){
+                if (!$verification && (!isset($name) or (trim($name) == "")) && (Settings::get("remplissage_description_breve") != '0')){
                     $d['err_type'] = 'required';
                     throw new Exception('erreur');
                 }
@@ -225,7 +231,7 @@ final class ReservationEditSubmitController
                     $beneficiaire = $user;
                 elseif ($beneficiaire == "0")
                 {
-                    if ($beneficiaire_ext == "-1")// est-ce possible ?
+                    if (($beneficiaire_ext == "-1") && !$verification)// est-ce possible ?
                     {
                         $d['err_type']="required";
                         throw new Exception('erreur');
@@ -266,7 +272,7 @@ final class ReservationEditSubmitController
                         $d['err_msg'] = $overload_fields_list[$overfield]["name"].$this->translator->trans("deux_points").$this->translator->trans("is_not_numeric");
                         throw new Exception('erreur');
                     }
-                    if (($overload_fields_list[$overfield]["obligatoire"] == "y") && (isset($$fieldname) && ($$fieldname != '')) == false)
+                    if (!$verification && ($overload_fields_list[$overfield]["obligatoire"] == "y") && (isset($$fieldname) && ($$fieldname != '')) == false)
                     {
                         $d['err_type'] = 'required';
                         throw new Exception('erreur');
@@ -286,7 +292,7 @@ final class ReservationEditSubmitController
                 }
                 if (check_begin_end_bookings($start_day, $start_month, $start_year))
                 {
-                    $date = mktime(0, 0, 0, $month, $day,$year);
+                    $date = mktime(0, 0, 0, $start_month, $start_day, $start_year); // date saisie (et non la date affichée par la page)
                     $d['err_type'] = "nobookings";
                     $d['err_msg'] = '<h3> '.affiche_date($date).'</h3>';
                     $d['err_msg'] .= $this->translator->trans("begin_bookings").'<b>'.affiche_date(Settings::get("begin_bookings")).'</b><br />';
@@ -739,6 +745,11 @@ final class ReservationEditSubmitController
             		{
             			if (UserRoomMaxBooking(getUserName(), $room_id, count($reps) - 1 + $compt + $compt_room) == 0)
             			{
+            				if ($verification) {
+            					grr_sql_mutex_unlock("".TABLE_PREFIX."_entry");
+            					$this->repondreVerification('erreur', $this->translator->trans('accessdenied'), $this->translator->trans('accessdeniedtoomanybooking'));
+            					return;
+            				}
             				showAccessDeniedMaxBookings($day, $month, $year, $room_id, $back);
             				return;
             			}
@@ -749,12 +760,22 @@ final class ReservationEditSubmitController
             		{
             			if (UserRoomMaxBooking(getUserName(), $room_id, $compt + $compt_room) == 0)
             			{
+            				if ($verification) {
+            					grr_sql_mutex_unlock("".TABLE_PREFIX."_entry");
+            					$this->repondreVerification('erreur', $this->translator->trans('accessdenied'), $this->translator->trans('accessdeniedtoomanybooking'));
+            					return;
+            				}
             				showAccessDeniedMaxBookings($day, $month, $year, $room_id, $back);
             				return;
             			}
             			else
             				$compt_room += 1;
             		}
+            	}
+            	if ($verification) { // tous les contrôles sont passés : rien n'est enregistré
+            		grr_sql_mutex_unlock("".TABLE_PREFIX."_entry");
+            		$this->repondreVerification('ok');
+            		return;
             	}
             	foreach ($rooms as $room_id)
             	{
@@ -893,9 +914,9 @@ final class ReservationEditSubmitController
                 {
                     $_SESSION['session_message_error'] = $message_error;
                         if (($room_back != '0')&&(strpos($page, '0') === false)){
-                            Header("Location: {$page}?year=$year&month=$month&day=$day&area=$area&room=$room_back");
+                            Header("Location: {$page}?year=$start_year&month=$start_month&day=$start_day&area=$area&room=$room");
                         }
-                        else Header("Location: {$page}?year=$year&month=$month&day=$day&area=$area");
+                        else Header("Location: {$page}?year=$start_year&month=$start_month&day=$start_day&area=$area");
                 }
             	else // sinon, retour sur la page de la réservation validée
                 {
@@ -908,7 +929,12 @@ final class ReservationEditSubmitController
             	return;
             }// fin try
             catch (Exception $e){
+                // redirection ou fin de page demandée par une fonction de GRR : ce n'est pas une erreur de saisie
+                if ($e instanceof \Devome\Grr\Http\PageInterruption)
+                    throw $e;
                 $ex = $e->getMessage();
+                if (!in_array($ex, array('erreur', 'conflit', 'serie_vide'))) // exception inattendue : journalisée, affichée comme une erreur
+                    error_log('GRR editentreetrt : '.get_class($e).' : '.$ex.' ('.$e->getFile().':'.$e->getLine().')');
                 $Err = "y";
                 // dans tous les cas, calcul des hidden inputs
                 $hiddenInputs = ""; // chaîne des hidden inputs 
@@ -974,6 +1000,19 @@ final class ReservationEditSubmitController
 
             // if we were invoked by drag&drop, output a simple status string instead of rendering the full page
             aftersubmit:
+            if ($verification) {
+                grr_sql_mutex_unlock("".TABLE_PREFIX."_entry");
+                $ex = isset($ex) ? $ex : 'erreur';
+                if ($ex == 'conflit' || $ex == 'serie_vide') {
+                    // les gestionnaires du domaine peuvent enregistrer malgré tout : la page suivante propose de supprimer ou d'ignorer les réservations en conflit
+                    $peutForcer = isset($area) && (SecuAccess::UserLevel($user, $area, 'area') >= 4);
+                    $detail = ($ex == 'serie_vide') ? $this->translator->trans('all_entries_in_conflict') : $this->translator->trans('conflict').'<ul>'.$conflits.'</ul>';
+                    $this->repondreVerification('conflit', $this->translator->trans('sched_conflict'), $detail, $peutForcer);
+                }
+                else
+                    $this->repondreVerification('erreur', $this->translator->trans($d['err_type'] != '' ? $d['err_type'] : 'error'), ($d['err_msg'] != '' || $ex == 'erreur') ? $d['err_msg'] : htmlspecialchars($ex, ENT_QUOTES, 'UTF-8'));
+                return;
+            }
             if (isset($_REQUEST['dragdrop'])) {
                 if (isset($d['err_type']) && $d['err_type'] !== '') {
                     echo $d['err_type'];
@@ -986,6 +1025,21 @@ final class ReservationEditSubmitController
             echo $twig->render('editentreetrt.twig', array('d' => $d, 'settings' => $AllSettings));
 
         });
+    }
+
+    /**
+     * Réponse du mode vérification : statut 'ok', 'erreur' ou 'conflit'
+     * $message est du HTML construit par le contrôleur (liste des conflits, explications)
+     */
+    private function repondreVerification(string $statut, string $titre = '', string $message = '', bool $peutForcer = false): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'statut' => $statut,
+            'titre' => htmlspecialchars($titre, ENT_QUOTES, 'UTF-8'),
+            'message' => $message,
+            'peutForcer' => $peutForcer,
+        ], JSON_UNESCAPED_UNICODE);
     }
 
     private function populateLegacyUploads(Request $request): void

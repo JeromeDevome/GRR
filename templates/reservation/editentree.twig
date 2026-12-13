@@ -7,6 +7,41 @@
 	<link rel="stylesheet" type="text/css" href="jslib/select2/css/select2.min.css?v={{d.versionCache}}">
 	<link rel="stylesheet" type="text/css" href="jslib/clockpicker/bootstrap-clockpicker.min.css?v={{d.versionCache}}">
 	<link rel="stylesheet" type="text/css" href="jslib/jquery-ui/themes/base/jquery-ui.min.css?v={{d.versionCache}}">
+	<style>
+		/* Le thème (themes/default/css/style.css) embarque Bootstrap 3, chargé après Bootstrap 5 (html à 10px, .input-group en table, .form-control en bloc) :
+		   on rétablit le comportement Bootstrap 5 dans le formulaire de réservation, aux dimensions des champs du thème (34px, 14px) */
+		#main .input-group { display: flex; flex-wrap: nowrap; align-items: stretch; width: 100%; }
+		#main .input-group.w-auto { width: auto; }
+		#main .input-group > .form-control,
+		#main .input-group > .form-select { float: none; width: auto; flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+		#main .input-group > .input-group-text,
+		#main .input-group > .input-group-addon { display: flex; align-items: center; width: auto; }
+		#main .form-control-sm,
+		#main .input-group-sm > .form-control,
+		#main .form-select,
+		#main .input-group-text { height: 34px; padding: 6px 12px; font-size: 14px; line-height: 1.42857143; margin-bottom: 0; font-weight: normal; }
+		#main .form-select { padding-right: 36px; background-position: right 10px center; }
+		#main input[type="date"].form-control { display: inline-block; width: auto; }
+		#main .form-check-input { font-size: 14px; }
+		#main .form-check-label { font-weight: normal; margin-bottom: 0; }
+		#main .card-header { font-size: 14px; }
+		#main .card-header h2 { text-align: left; font-size: 16px; font-weight: 600; }
+		/* Grille libellé | champ, à partir du début de la réservation */
+		#main .ligne-champ { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 12px; align-items: center; margin-bottom: 12px; }
+		#main .ligne-champ > .libelle { font-weight: 700; margin: 0; }
+		#main .select2-container { min-width: 250px; }
+		#main .ligne-champ .form-text { margin-top: 4px; }
+		#main .ligne-champ-haut { align-items: start; }
+		/* Messages de jquery-validation (masqués par le plugin en style en ligne quand l'erreur est corrigée) */
+		#main .invalid-feedback { display: block; font-size: 13px; }
+		#main .d-flex > .invalid-feedback { flex-basis: 100%; margin-top: 0; }
+		/* Résultat de la vérification avant enregistrement, au-dessus des boutons */
+		#verification_resa { max-width: 420px; max-height: 40vh; overflow: auto; font-size: 13px; }
+		#verification_resa ul { margin: 4px 0 0; padding-left: 18px; }
+		#verification_resa h3 { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+		#main .ligne-champ-haut > .libelle { padding-top: 6px; }
+		@media (max-width: 575px) { #main .ligne-champ { grid-template-columns: minmax(0, 1fr); row-gap: 4px; } }
+	</style>
 {% endblock %}
 
 {% block content %}
@@ -18,7 +53,6 @@
 		<br>{{ msgSyst.messageSuccess("", d.msgOk) }}
 	{% endif %}
 
-	<h2>{{d.titre}}</h2>
 	{% if settings.form_layout_centered == '1' %}
         <div class="form-layout-wrapper">
 	{% endif %}
@@ -43,9 +77,14 @@
 		<div id="error"></div>
 		
 
-		<div class="row2{% if settings.form_layout_centered == '1' %} form-layout-centered{% endif %}">
+		<div class="row2 pt-3{% if settings.form_layout_centered == '1' %} form-layout-centered{% endif %}">
 			<!-- Colonne de Gauche : Données de la réservation -->
 			<div class="col col-sm-6 col-xs-12">
+				<div class="card mb-3">
+					<div class="card-header">
+						<h2 class="h5 mb-0">{{d.titre}}</h2>
+					</div>
+					<div class="card-body">
 
 				{% if settings.grr_mail_method != "bloque" and d.levelUserRessource >= 3 %}
 					<div class="alert alert-info" role="alert">
@@ -55,119 +94,125 @@
 
 				<!-- Bénéficiare -->
 				{% if d.flag_qui_peut_reserver_pour %}
-					<div id="choix_beneficiaire" class="row">
-						<div class="col col-sm-9">
-							<div class="input-group">
-								<label for="beneficiaire">{{'reservation_au_nom_de'|trans}}{{ 'deux_points'|trans }}</label>
-								<select style="min-width:200px;" class="form-select" name="beneficiaire" id="beneficiaire" onchange="setdefault('beneficiaire_default','');check_4();">
-									{{d.selectBeneficiare|raw}}
-								</select>
-							</div>
-						</div>
-						<div class="col col-sm-3">
-							<input type="button" id="bnfdef" class="btn btn-primary" value="{{'definir_par_defaut'|trans}}" onclick="setdefault('beneficiaire_default',document.getElementById('main').beneficiaire.options[document.getElementById('main').beneficiaire.options.selectedIndex].value)" />
+					<div id="choix_beneficiaire" class="ligne-champ">
+						<label for="beneficiaire" class="libelle">{{'reservation_au_nom_de'|trans}}</label>
+						<div class="d-flex flex-wrap align-items-center gap-2">
+							<select style="min-width:250px;" class="form-select w-auto" name="beneficiaire" id="beneficiaire" onchange="setdefault('beneficiaire_default','');check_4();">
+								{{d.selectBeneficiare|raw}}
+							</select>
+							<input type="button" id="bnfdef" class="btn btn-primary btn-sm" value="{{'definir_par_defaut'|trans}}" onclick="setdefault('beneficiaire_default',document.getElementById('main').beneficiaire.options[document.getElementById('main').beneficiaire.options.selectedIndex].value)" />
 						</div>
 					</div>
 
-					<div id="menu4" class="row" {% if d.selectBeneficiaireExt == "" %}style="display:none"{% endif %}>
-						<div class="form-group col-sm-6">
-							<div class="input-group">
-								<div class="input-group-addon"><i class="fa-regular fa-user"></i></div>
-								<input class="form-control" type="text" name="benef_ext_nom" value="{{d.selectBeneficiaireExt|decode_saisie}}" placeholder="{{'nom_beneficiaire'|trans}}" required onchange="check_4()">
-							</div>
-						</div>
-
-						{% if settings.automatic_mail == 1 %}
-							<div class="form-group col-sm-6">
-								<div class="input-group">
-									<div class="input-group-addon"><i class="fa-solid fa-envelope"></i></div>
-									<input class="form-control" type="email" name="benef_ext_email" value="{{d.benef_ext_email|decode_saisie}}" placeholder="{{'email_beneficiaire'|trans}}">
+					{# check_4() affiche ce bloc en display:block : la grille est portée par le bloc intérieur #}
+					<div id="menu4" {% if d.selectBeneficiaireExt == "" %}style="display:none"{% endif %}>
+						<div class="ligne-champ">
+							<span class="libelle"></span>
+							<div class="d-flex flex-wrap gap-2">
+								<div class="input-group w-auto">
+									<span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+									<input class="form-control" type="text" name="benef_ext_nom" value="{{d.selectBeneficiaireExt|decode_saisie}}" placeholder="{{'nom_beneficiaire'|trans}}" aria-label="{{'nom_beneficiaire'|trans}}" required onchange="check_4()">
 								</div>
+								{% if settings.automatic_mail == 1 %}
+								<div class="input-group w-auto">
+									<span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+									<input class="form-control" type="email" name="benef_ext_email" value="{{d.benef_ext_email|decode_saisie}}" placeholder="{{'email_beneficiaire'|trans}}" aria-label="{{'email_beneficiaire'|trans}}">
+								</div>
+								{% endif %}
 							</div>
-						{% endif %}
+						</div>
 					</div>
-
-
 				{% else %}
 					<input type="hidden" name="beneficiaire" value="{{d.gNomUser}}" />
 				{% endif %}
 
-				<label for="name">{{ 'namebooker'|trans }}{% if d.description_breve != 0 %} *{% endif %}{{ 'deux_points'|trans }}</label>
+				<label for="name">{{ 'namebooker'|trans }}{% if d.description_breve != 0 %} <span class="text-danger">*</span>{% endif %}{{ 'deux_points'|trans }}</label>
 				<input id="name" class="pleine form-control" name="name" maxlength="80" size="60" autocomplete="on" value="{{d.resaBreveDescription|decode_saisie}}" />
 
 				<!-- Description complète -->
 				<div id="div_description_container" style="{% if d.description_complete == 2 %}display:none;{% endif %}">
-					<label for="description">{{ 'fulldescription'|trans }}{% if d.description_complete == 1 %} *{% endif %}{{ 'deux_points'|trans }}</label>
+					<label for="description">{{ 'fulldescription'|trans }}{% if d.description_complete == 1 %} <span class="text-danger">*</span>{% endif %}{{ 'deux_points'|trans }}</label>
 					<textarea id="description" name="description" class="pleine form-control" rows="4" columns="60" >{{d.resaDescription|decode_saisie}}</textarea>
 				</div>
 
-				<!-- Section date & heure-->
-					<!-- Date & Heure de début -->
-					<div class="E form-inline">
-						<label for="start_day" class="form-label" >{{'date'|trans}}{{'deux_points'|trans}}</label>
-					
+				<!-- Section date & heure : grille libellé | champ -->
+					<!-- Date & heure de début -->
+					<div class="ligne-champ mt-3">
+						<label for="start_date" class="libelle">{{'date'|trans}}</label>
+						<div class="d-flex flex-wrap align-items-center gap-2">
 							{{ d.selectionDateDebut |raw }}
-							<input type="hidden" id="mydate_start_" disabled>
 							{% if d.enable_periods == 'y' %}
-								<b>{{'period'|trans}}</b>
-								<select name="period">
-									{{d.optionHeureDebut |raw}}
-								</select>
+								<div class="input-group input-group-sm w-auto">
+									<label class="input-group-text" for="period">{{'period'|trans}}</label>
+									<select class="form-select" name="period" id="period">
+										{{d.optionHeureDebut |raw}}
+									</select>
+								</div>
 							{% else %}
-								<!--<b>{{'time'|trans}}</b>-->
 								{{ d.jQuery_TimePickerStart |raw }}
 							{% endif %}
+						</div>
 					</div>
-					<!-- Pour la fin : Si c'est une durée : -->
+					<!-- Pour la fin : si c'est une durée -->
 					{% if d.type_affichage_reser == 0 %}
-						<div class="E form-inline">
-							<b>{{'duration'|trans}}</b>
-							<div class="form-group">
-								<input class="form-control" id="duree" name="duration" type="number" value="{{ d.duration }}" min="1">
-								<select class="form-control" name="dur_units">
-									{{d.option_unite_temps  |raw}}
-								</select>
-								<b>
-									<input name="all_day" type="checkbox" value="yes" /> {{'all_day'|trans}} 
-									{% if d.enable_periods != 'y' %}
-										( {{d.morningstarts}} H - {{d.af_fin_jour}} ) 
-									{% endif %}
-								</b>
+						<div class="ligne-champ">
+							<label for="duree" class="libelle">{{'duration'|trans}}</label>
+							<div class="d-flex flex-wrap align-items-center gap-3">
+								<div class="input-group input-group-sm w-auto">
+									<input class="form-control" id="duree" name="duration" type="number" value="{{ d.duration }}" min="1" style="width:80px;">
+									<select class="form-select" name="dur_units" aria-label="{{'duration'|trans}}">
+										{{d.option_unite_temps |raw}}
+									</select>
+								</div>
+								<div class="form-check mb-0">
+									<input class="form-check-input" name="all_day" id="all_day" type="checkbox" value="yes" />
+									<label class="form-check-label" for="all_day">
+										{{'all_day'|trans}}
+										{% if d.enable_periods != 'y' %}
+											<span class="text-muted small">({{d.morningstarts}} h - {{d.af_fin_jour}})</span>
+										{% endif %}
+									</label>
+								</div>
 							</div>
 						</div>
 					<!-- Sinon date et heure de fin -->
 					{% else %}
-						<div class="E form-inline">
-							<label for="end_day" class="form-label">{{'fin_reservation'|trans}}{{'deux_points'|trans}}</label>
+						<div class="ligne-champ">
+							<label for="end_date" class="libelle">{{'fin_reservation'|trans}}</label>
+							<div class="d-flex flex-wrap align-items-center gap-2">
 								{{d.selectionDateFin |raw}}
-								<input type="hidden" id="mydate_end_" disabled>
 								{% if d.enable_periods == 'y' %}
-									<b>{{'period'|trans}}</b>
-									<select name="end_period">
-										{{d.optionHeureFin |raw}}
-									</select>
+									<div class="input-group input-group-sm w-auto">
+										<label class="input-group-text" for="end_period">{{'period'|trans}}</label>
+										<select class="form-select" name="end_period" id="end_period">
+											{{d.optionHeureFin |raw}}
+										</select>
+									</div>
 								{% else %}
-									<!--<b>{{'time'|trans}}</b>-->
 									{{d.jQuery_TimePickerEnd |raw}}
 								{% endif %}
+							</div>
 						</div>
 					{% endif %}
 
 				<!-- Section domaine & ressource(s) -->
-					<div {% if d.nb_domaines == 1 %}style="display:none"{% endif %} class="E form-inline">
-						<label for="areas" class="control-label">{{'match_area'|trans}} {{'deux_points'|trans}}</label>
-
-						<select class="form-control" id="areas" name="areas" onchange="changeRooms(this.form);" >
-							{{d.optionsDomaine |raw}}
-						</select>
+					<div class="ligne-champ"{% if d.nb_domaines == 1 %} style="display:none"{% endif %}>
+						<label for="areas" class="libelle">{{'match_area'|trans}}</label>
+						<div>
+							<select class="form-select w-auto" id="areas" name="areas" onchange="changeRooms(this.form);">
+								{{d.optionsDomaine |raw}}
+							</select>
+						</div>
 					</div>
 
-					<div class="E form-inline">
-						<label for="rooms[]" class="control-label">{{'rooms'|trans}} {{'deux_points'|trans}}</label>
-						<select class="form-control" id="rooms[]" name="rooms[]" size="{{d.taille_champ_res}}" multiple="multiple">
-							{{d.optionsRessource |raw}}
-						</select>
-						&nbsp; {{'ctrl_click'|trans}}
+					<div class="ligne-champ">
+						<label for="rooms[]" class="libelle">{{'rooms'|trans}}</label>
+						<div>
+							<select class="form-select w-auto" id="rooms[]" name="rooms[]" size="{{d.taille_champ_res}}" multiple="multiple" style="height:auto; min-width:200px;">
+								{{d.optionsRessource |raw}}
+							</select>
+							<small class="form-text text-muted d-block">{{'ctrl_click'|trans}}</small>
+						</div>
 					</div>
 
 				<!-- Réservation conditionnelle -->
@@ -189,218 +234,206 @@
 						</div>
 					{% endif %}
 
-				<!-- Section type resa -->
-				<div class="E form-inline">
-					<div id="div_types"></div>
-				</div>
-					
+				<!-- Section type resa (libellé et liste fournis par edit_entry_types.php) -->
+					<div id="div_types" class="ligne-champ"></div>
+
 				<!-- Participants -->
 					{% if d.active_participant > 0 %}
-						<div class="E">
-							<label>{{'nb_participant_max'|trans}}{{'deux_points'|trans}}
-							<input name="nbparticipantmax" type="number" value="{{d.nbparticipantmax}}" ></label> {{'nb_participant_zero'|trans}}
+						<div class="ligne-champ">
+							<label for="nbparticipantmax" class="libelle">{{'nb_participant_max'|trans}}</label>
+							<div>
+								<input class="form-control form-control-sm d-inline-block" style="width:100px;" name="nbparticipantmax" id="nbparticipantmax" type="number" min="0" value="{{d.nbparticipantmax}}">
+								<small class="form-text text-muted d-block">{{'nb_participant_zero'|trans}}</small>
+							</div>
 						</div>
 					{% else %}
-						<input name="nbparticipantmax" type="hidden" value="0" />	
+						<input name="nbparticipantmax" type="hidden" value="0" />
 					{% endif %}
 
 				<!-- Clef -->
 					{% if d.active_cle == "y" %}
-						<div class="E">
-							<label for="clef">{{'status_clef'|trans}}{{'deux_points'|trans}}</label>
-							<input name="clef" id="clef" type="checkbox" value="1" {% if d.clef == 1%}checked{% endif %} > {{'msg_clef'|trans}}
+						<div class="ligne-champ">
+							<span class="libelle">{{'status_clef'|trans}}</span>
+							<div class="form-check mb-0">
+								<input class="form-check-input" name="clef" id="clef" type="checkbox" value="1" {% if d.clef == 1 %}checked{% endif %}>
+								<label class="form-check-label" for="clef">{{'msg_clef'|trans}}</label>
+							</div>
 						</div>
 					{% endif %}
-				
+
 				<!-- Courrier -->
 					{% if settings.show_courrier == 1 %}
-						<div class="E">
-							<label for="courrier">{{'status_courrier'|trans}}{{'deux_points'|trans}}</label>
-							<input name="courrier" id="courrier" type="checkbox" value="1" {% if d.courrier == 1%}checked{% endif %} > {{'msg_courrier'|trans}}
+						<div class="ligne-champ">
+							<span class="libelle">{{'status_courrier'|trans}}</span>
+							<div class="form-check mb-0">
+								<input class="form-check-input" name="courrier" id="courrier" type="checkbox" value="1" {% if d.courrier == 1 %}checked{% endif %}>
+								<label class="form-check-label" for="courrier">{{'msg_courrier'|trans}}</label>
+							</div>
 						</div>
 					{% endif %}
 
 				<!-- Ressource empruntée -->
 					{% if d.active_ressource_empruntee == "y" and d.levelUserRessource >= 3 %}
-						<div class="E">
-							<input name="statut_entry" type="checkbox" value="y" {% if d.statut_entry == 1%}checked{% endif %} > <b>{{'signaler_reservation_en_cours'|trans}}</b>
+						<div class="ligne-champ">
+							<span class="libelle"></span>
+							<div class="form-check mb-0">
+								<input class="form-check-input" name="statut_entry" id="statut_entry" type="checkbox" value="y" {% if d.statut_entry == 1 %}checked{% endif %}>
+								<label class="form-check-label fw-bold" for="statut_entry">{{'signaler_reservation_en_cours'|trans}}</label>
+							</div>
 						</div>
 					{% endif %}
-
-				<!-- Champs additionnels -->
-					<br>
+				<!-- Champs additionnels et fichier joint (lignes de grille fournies par edit_entry_champs_add.php) -->
 					<div id="div_champs_add"></div>
 
-				<!-- Infos -->
-					<br>
-					<div class="bg-info">
-						<p><b>{{'required'|trans}}</b></p>
 					</div>
-
+					<!-- Infos -->
+					<div class="card-footer text-muted" style="font-size:13px;">
+						{{ 'required'|trans|e|replace({'*': '<span class="text-danger">*</span>'})|raw }}
+					</div>
+				</div>
 			</div>
 
-			<!-- Colonne de droite : Périodicité (masquée si le domaine n'autorise pas de périodicité : durée maximale 0, sauf pour les gestionnaires) -->
-			<div class='col-sm-6 col-xs-12'{% if d.periodiciteAttache == 0 and d.dureeMaxPeriodicite == 0 and d.levelUserRessource < 3 %} style="display:none;"{% endif %}>
+			<!-- Colonne de droite : Périodicité, fermée par défaut (masquée si la périodicité n'est pas proposée ou si le domaine ne l'autorise pas : durée maximale 0, sauf pour les gestionnaires) -->
+			{% set periodiciteMasquee = d.periodiciteAttache == 0 and (settings.periodicite != 1 or (d.dureeMaxPeriodicite == 0 and d.levelUserRessource < 3)) %}
+			<div class='col-sm-6 col-xs-12'{% if periodiciteMasquee %} style="display:none;"{% endif %}>
+				<div class="card mb-3">
 				{% if d.periodiciteAttache == 0 %}
-
-					{% if settings.periodicite == 1 %}
-					<div id="ouvrir" class="CC">
-						<input type="button" class="btn btn-primary" value="{{'click_here_for_series_open'|trans|raw}}" onclick="clicMenu(1);check_5();" />
-            		</div>
-					{% endif %}
-          			<div style="display:none" id="fermer" class="CC">
-							<input type="button" class="btn btn-primary" value="{{'click_here_for_series_close'|trans|raw}}" onclick="clicMenu(1);check_5();" />
+					<div class="card-header d-flex justify-content-between align-items-center" role="button" onclick="clicMenu(1);check_5();">
+						<h2 class="h5 mb-0"><i class="fas fa-repeat"></i> {{'periodicite_titre'|trans}}</h2>
+						<span id="ouvrir" title="{{'click_here_for_series_open'|trans}}"><i class="fas fa-chevron-down"></i></span>
+						<span id="fermer" title="{{'click_here_for_series_close'|trans}}" style="display:none"><i class="fas fa-chevron-up"></i></span>
 					</div>
-					<div id="menu1" style="display:none;">
-						<p class="F"><b>{{'rep_type'|trans}}</b></p>
+					<div id="menu1" class="card-body" style="display:none;">
+						<p class="fw-bold mb-2">{{'rep_type'|trans}}</p>
+						{# L'ordre des boutons radio rep_type est utilisé par le JavaScript (rep_type[2], rep_type[3], rep_type[5]) : ne pas le modifier #}
 
 						<!-- 0: Aucune -->
-						<div>
+						<div class="form-check mb-2">
 							<input name="rep_type" id="rep_type0" type="radio" value="0" class="form-check-input" onclick="check_1()" {% if d.rep_type == 0 %}checked{% endif %}/>
 							<label for="rep_type0" class="form-check-label">{{'rep_type_0'|trans}}</label>
 						</div>
 
 						<!-- 1: Chaque jour -->
-						<div>
+						<div class="form-check mb-2">
 							<input name="rep_type" id="rep_type1" type="radio" value="1" class="form-check-input" onclick="check_1()" {% if d.rep_type == 1 %}checked{% endif %}/>
 							<label for="rep_type1" class="form-check-label">{{'rep_type_1'|trans}}</label>
 						</div>
 
 						<!-- 2: Chaque semaine -->
-						<div>
-							<div class="row">
-								<div class="col-lg-1">
-									<input name="rep_type" id="rep_type2" type="radio" value="2" class="form-check-input" onclick="check_1()" {% if d.rep_type == 2 %}checked{% endif %}/>
+						<div class="d-flex align-items-center mb-2">
+							<input name="rep_type" id="rep_type2" type="radio" value="2" class="form-check-input mt-0 me-2 flex-shrink-0" onclick="check_1()" {% if d.rep_type == 2 %}checked{% endif %}/>
+							<select class="form-control form-control-sm w-auto" id="rep_num_weeks" name="rep_num_weeks" size="1" aria-label="{{'rep_type_2'|trans}}" onfocus="check_2()" onclick="check_2()">
+								<option value="1" {% if d.rep_num_weeks == 1 %}selected{% endif %}>{{'every_week'|trans}}</option>
+								<option value="2" {% if d.rep_num_weeks == 2 %}selected{% endif %}>{{'week_1_of_2'|trans}}</option>
+								<option value="3" {% if d.rep_num_weeks == 3 %}selected{% endif %}>{{'week_1_of_3'|trans}}</option>
+								<option value="4" {% if d.rep_num_weeks == 4 %}selected{% endif %}>{{'week_1_of_4'|trans}}</option>
+								<option value="5" {% if d.rep_num_weeks == 5 %}selected{% endif %}>{{'week_1_of_5'|trans}}</option>
+							</select>
+						</div>
+						<div id="menu2" class="ms-4 mb-2" style="display:none">
+							<small class="fw-bold d-block mb-1">{{'rep_rep_day'|trans}}</small>
+							{% for da in 0..6 %}
+								{% set wday = (da + d.weekstarts) % 7 %}
+								<div class="form-check form-check-inline">
+									<input name="rep_day[{{ wday }}]" id="rep_day_{{ wday }}" type="checkbox" class="form-check-input" {% if d.rep_day[wday] == 1 %}checked{% endif %} onclick="check_1()" />
+									<label for="rep_day_{{ wday }}" class="form-check-label">{{ d['day' ~ wday] }}</label>
 								</div>
-
-								<div class="col-lg-11">
-									<select class="form-control" name="rep_num_weeks" size="1" onfocus="check_2()" onclick="check_2()">
-										<option value="1" {% if d.rep_num_weeks == 1 %}selected{% endif %}>{{'every_week'|trans}}</option>
-										<option value="2" {% if d.rep_num_weeks == 2 %}selected{% endif %}>{{'week_1_of_2'|trans}}</option>
-										<option value="3" {% if d.rep_num_weeks == 3 %}selected{% endif %}>{{'week_1_of_3'|trans}}</option>
-										<option value="4" {% if d.rep_num_weeks == 4 %}selected{% endif %}>{{'week_1_of_4'|trans}}</option>
-										<option value="5" {% if d.rep_num_weeks == 5 %}selected{% endif %}>{{'week_1_of_5'|trans}}</option>
-									</select>
-								</div>
-							</div>
-							<div style="display:none" id="menu2" width="100%">
-								<div class="F">
-									<b>{{'rep_rep_day'|trans}}</b>
-								</div>
-								<div class="CL">
-									{% for da in 0..6 %}
-										{% set wday = (da + d.weekstarts) % 7 %}
-										<input name="rep_day[{{ wday }}]" type="checkbox" class="form-check-input" {%if d.rep_day[wday] == 1 %}checked{%endif%} onclick="check_1()" {% if rep_day[wday] %} checked {% endif %} /> {{ d['day' ~ wday] }}
-									{% endfor %}
-								</div>
-							</div>
+							{% endfor %}
 						</div>
 
 						<!-- 3&5: Chaque mois -->
-						<div>
-							<div class="row">
-								<div class="col-lg-1">
-									<input name="rep_type" type="radio" value="3" class="form-check-input" onclick="check_1()" {% if d.rep_type == 3 %}checked{% endif %}/>
-								</div>
-
-								<div class="col-lg-11">
-									<select class="form-control" name="rep_month" size="1" onfocus="check_3()" onclick="check_3();check_1()">
-										<option value="3" {% if d.rep_type == 3 %}selected{% endif %}>{{'rep_type_3'|trans}}</option>
-										<option value="5" {% if d.rep_type == 5 %}selected{% endif %}>{{'rep_type_5'|trans}}</option>
-									</select>
-								</div>
-							</div>
+						<div class="d-flex align-items-center mb-2">
+							<input name="rep_type" id="rep_type3" type="radio" value="3" class="form-check-input mt-0 me-2 flex-shrink-0" onclick="check_1()" {% if d.rep_type == 3 or d.rep_type == 5 %}checked{% endif %}/>
+							<select class="form-control form-control-sm w-auto" name="rep_month" size="1" aria-label="{{'rep_type_3'|trans}}" onfocus="check_3()" onclick="check_3();check_1()">
+								<option value="3" {% if d.rep_type == 3 %}selected{% endif %}>{{'rep_type_3'|trans}}</option>
+								<option value="5" {% if d.rep_type == 5 %}selected{% endif %}>{{'rep_type_5'|trans}}</option>
+							</select>
 						</div>
-						<!-- 4: Chaque annnée -->
-						<div>
+
+						<!-- 4: Chaque année -->
+						<div class="form-check mb-2">
 							<input name="rep_type" id="rep_type4" type="radio" value="4" class="form-check-input" onclick="check_1()" {% if d.rep_type == 4 %}checked{% endif %}/>
 							<label for="rep_type4" class="form-check-label">{{'rep_type_4'|trans}}</label>
 						</div>
 
 						<!-- 6: Chaque jour cycle -->
 						{% if settings.jours_cycles_actif == 1 %}
-						<div>
+						<div class="form-check mb-2">
 							<input name="rep_type" id="rep_type6" type="radio" value="6" class="form-check-input" onclick="check_1()" {% if d.rep_type == 6 %}checked{% endif %}/>
 							<label for="rep_type6" class="form-check-label">{{'rep_type_6'|trans}}</label>
-							<div id='menuP'>
-								<div class='form-inline'>
-									{% for da in 1..settings.nombre_jours_Jours_Cycles %}
-										{% set wday = da %}
-										<input type="radio" name="rep_jour_" value="{{ wday }}" class="form-check-input" onclick="check_1()" {% if jours_c is defined and da == jours_c %} checked {% endif %} /> {{ 'rep_type_6'|trans }} {{ wday }} 
-									{% endfor %}
+						</div>
+						<div id="menuP" class="ms-4 mb-2">
+							{% for da in 1..settings.nombre_jours_Jours_Cycles %}
+								<div class="form-check form-check-inline">
+									<input type="radio" name="rep_jour_" id="rep_jour_{{ da }}" value="{{ da }}" class="form-check-input" onclick="check_1()" {% if jours_c is defined and da == jours_c %}checked{% endif %} />
+									<label for="rep_jour_{{ da }}" class="form-check-label">{{ 'rep_type_6'|trans }} {{ da }}</label>
 								</div>
-							</div>
-
+							{% endfor %}
 						</div>
 						{% endif %}
 
 						<!-- 7: Chaque X Y du mois -->
-						<div>
-							<div class="row">
-								<div class="col-lg-2">
-									<input name="rep_type" id="rep_type7" type="radio" value="7" class="form-check-input" onclick="check_1()" {% if d.rep_type == 7 %}checked{% endif %}/>
-									<label for="rep_type7" class="form-check-label">{{'rep_type_7'|trans}}</label>
-								</div>
-
-								<div class="col-lg-2">
-									<select class="form-control" name="rep_month_abs1" size="1" onfocus="check_7()" onclick="check_7()">
-										<option value="0" {% if d.rep_month_abs1 == 0 %}selected{% endif %}>{{'firstofmonth'|trans}}</option>
-										<option value="1" {% if d.rep_month_abs1 == 1 %}selected{% endif %}>{{'secondofmonth'|trans}}</option>
-										<option value="2" {% if d.rep_month_abs1 == 1 %}selected{% endif %}>{{'thirdofmonth'|trans}}</option>
-										<option value="3" {% if d.rep_month_abs1 == 1 %}selected{% endif %}>{{'fouthofmonth'|trans}}</option>
-										<option value="4" {% if d.rep_month_abs1 == 1 %}selected{% endif %}>{{'fiveofmonth'|trans}}</option>
-										<option value="5" {% if d.rep_month_abs1 == 1 %}selected{% endif %}>{{'lastofmonth'|trans}}</option>
-									</select>
-								</div>
-
-								<div class="col-lg-3">
-								<select class="form-control" name="rep_month_abs2" size="1" onfocus="check_8()" onclick="check_8()">
-									{% for da in 0..6 %}
-										{% set wday = (da + d.weekstarts) % 7 %}
-										<option value="{{wday}}" {% if da == d.rep_month_abs2 %} selected {% endif %}>{{ d['day' ~ wday] }}</option>
-									{% endfor %}
-								</select>
-								</div>
-								<label for="rep_type7" class="col-lg-2 form-check-label">{{'ofmonth'|trans}}</label>
-							</div>
+						<div class="d-flex flex-wrap align-items-center mb-2">
+							<input name="rep_type" id="rep_type7" type="radio" value="7" class="form-check-input mt-0 me-2 flex-shrink-0" onclick="check_1()" {% if d.rep_type == 7 %}checked{% endif %}/>
+							<label for="rep_type7" class="form-check-label me-2">{{'rep_type_7'|trans}}</label>
+							<select class="form-control form-control-sm w-auto me-2" name="rep_month_abs1" size="1" aria-label="{{'rep_type_7'|trans}}" onfocus="check_7()" onclick="check_7()">
+								<option value="0" {% if d.rep_month_abs1 == 0 %}selected{% endif %}>{{'firstofmonth'|trans}}</option>
+								<option value="1" {% if d.rep_month_abs1 == 1 %}selected{% endif %}>{{'secondofmonth'|trans}}</option>
+								<option value="2" {% if d.rep_month_abs1 == 2 %}selected{% endif %}>{{'thirdofmonth'|trans}}</option>
+								<option value="3" {% if d.rep_month_abs1 == 3 %}selected{% endif %}>{{'fouthofmonth'|trans}}</option>
+								<option value="4" {% if d.rep_month_abs1 == 4 %}selected{% endif %}>{{'fiveofmonth'|trans}}</option>
+								<option value="5" {% if d.rep_month_abs1 == 5 %}selected{% endif %}>{{'lastofmonth'|trans}}</option>
+							</select>
+							<select class="form-control form-control-sm w-auto me-2" name="rep_month_abs2" size="1" aria-label="{{'rep_type_7'|trans}}" onfocus="check_7()" onclick="check_7()">
+								{% for da in 0..6 %}
+									{% set wday = (da + d.weekstarts) % 7 %}
+									<option value="{{wday}}" {% if wday == d.rep_month_abs2 %}selected{% endif %}>{{ d['day' ~ wday] }}</option>
+								{% endfor %}
+							</select>
+							<span>{{'ofmonth'|trans}}</span>
 						</div>
 
 						{% set optionFeries = settings.show_feries == 1 and settings.periodicite_hors_feries == 1 %}
 						{% set optionVacances = settings.show_holidays == 1 and settings.periodicite_hors_vacances == 1 %}
 						{% if optionFeries or optionVacances %}
-						<div class="F">
-							{% if optionFeries %}
-							<div>
-								<input name="feries" id="rep_hors_feries" type="checkbox" value="2" class="form-check-input" {% if d.feries == 2 %}checked{% endif %} />
-								<label for="rep_hors_feries" class="form-check-label">{{'rep_hors_feries'|trans}}</label>
-							</div>
-							{% endif %}
-							{% if optionVacances %}
-							<div>
-								<input name="vacances" id="rep_hors_vacances" type="checkbox" value="2" class="form-check-input" {% if d.vacances == 2 %}checked{% endif %} />
-								<label for="rep_hors_vacances" class="form-check-label">{{'rep_hors_vacances'|trans}}</label>
-							</div>
-							{% endif %}
+						<hr class="my-2">
+						{% if optionFeries %}
+						<div class="form-check">
+							<input name="feries" id="rep_hors_feries" type="checkbox" value="2" class="form-check-input" {% if d.feries == 2 %}checked{% endif %} />
+							<label for="rep_hors_feries" class="form-check-label">{{'rep_hors_feries'|trans}}</label>
 						</div>
 						{% endif %}
-
-						<div class="F">
-							<b>{{'rep_end_date'|trans}}</b>
-							{{d.jQuery_DatePickerRepEnd|raw}}
-							{% if d.dureeMaxPeriodicite != -1 and d.levelUserRessource < 3 %}
-							<small class="text-muted">{{'duree_max_periodicite_2'|trans}} {{d.dureeMaxPeriodicite}} {{'days'|trans}}</small>
-							{% endif %}
+						{% if optionVacances %}
+						<div class="form-check">
+							<input name="vacances" id="rep_hors_vacances" type="checkbox" value="2" class="form-check-input" {% if d.vacances == 2 %}checked{% endif %} />
+							<label for="rep_hors_vacances" class="form-check-label">{{'rep_hors_vacances'|trans}}</label>
 						</div>
+						{% endif %}
+						{% endif %}
+
+						<hr class="my-2">
+						<label for="rep_end_date" class="fw-bold d-block mb-1">{{'rep_end_date'|trans}}</label>
+						{{d.jQuery_DatePickerRepEnd|raw}}
+						{% if d.dureeMaxPeriodicite != -1 and d.levelUserRessource < 3 %}
+						<small class="form-text text-muted d-block"><i class="fas fa-info-circle"></i> {{'duree_max_periodicite_2'|trans}} {{d.dureeMaxPeriodicite}} {{'days'|trans}}</small>
+						{% endif %}
 					</div>
 				{% else %}
-					<p><b>{{ 'periodicite_associe'|trans}} {{'deux_points'|trans}}</b></p>
-					{{d.repHTML|raw}}
+					<div class="card-header">
+						<h2 class="h5 mb-0"><i class="fas fa-repeat"></i> {{'periodicite_titre'|trans}}</h2>
+					</div>
+					<div class="card-body">
+						<p><b>{{ 'periodicite_associe'|trans}} {{'deux_points'|trans}}</b></p>
+						{{d.repHTML|raw}}
+					</div>
 				{% endif %}
+				</div>
 			</div>
 
 			<div id="fixe">
-				<input type="button" class="btn btn-primary" value="{{ 'cancel'|trans }}" onclick="window.location.href='{{ d.page_ret }}'" /> 
-				<input type="button" class="btn btn-primary" value="{{ 'save'|trans }}" onclick="validate_and_submit();" />
+				<div id="verification_resa" aria-live="polite"></div>
+				<button type="button" class="btn btn-secondary" onclick="window.location.href='{{ d.page_ret }}'"><i class="fa-solid fa-xmark me-1"></i> {{ 'cancel'|trans }}</button>
+				<button type="button" class="btn btn-primary" onclick="validate_and_submit();"><i class="fa-solid fa-floppy-disk me-1"></i> {{ 'save'|trans }}</button>
 			</div>
 		</div>
 	</form>
@@ -414,6 +447,12 @@
 <script src="jslib/jquery-ui/jquery-ui.min.js"></script>
 <script src="jslib/jquery-ui/ui/i18n/datepicker-fr.js"></script>
 <script src="jslib/clockpicker/bootstrap-clockpicker.min.js"></script>
+<!-- Validation du formulaire -->
+<script src="jslib/jquery-validation/jquery.validate.min.js?v={{d.versionCache}}"></script>
+{% set langueValidation = d.locale|default('fr-fr')|slice(0, 2) %}
+{% if langueValidation in ['fr', 'de', 'es', 'it'] %}
+<script src="jslib/jquery-validation/localization/messages_{{ langueValidation }}.min.js?v={{d.versionCache}}"></script>
+{% endif %}
 <!-- Select2 JS -->
 <script src="jslib/select2/js/select2.min.js"></script>
 <script>
@@ -427,45 +466,17 @@
 
 
 <script type="text/javascript" >
-	$(function() {
-		$.datepicker.setDefaults( $.datepicker.regional['fr'] );
- 		$('#mydate_start_').datepicker({
-			beforeShow: readSelected, onSelect: updateSelected,
-			showOn: 'both', buttonImageOnly: true, buttonImage: 'img_grr/calendar.png',buttonText: "Choisir la date"});
-			function readSelected()
-			{
-				$('#mydate_start_').val($('#start_day').val() + '/' +
-				$('#start_month').val() + '/' + $('#start_year').val());
-				return {};
-			}
-			function updateSelected(date)
-			{
-				$('#start_day').val(date.substring(0, 2));
-				$('#start_month').val(date.substring(3, 5));
-				$('#start_year').val(date.substring(6, 10));
-			}
-    });
-
-	{% if d.type_affichage_reser != 0 %}
-	$(function() {
-		$.datepicker.setDefaults( $.datepicker.regional['fr'] );
- 		$('#mydate_end_').datepicker({
-			beforeShow: readSelected, onSelect: updateSelected,
-			showOn: 'both', buttonImageOnly: true, buttonImage: 'img_grr/calendar.png',buttonText: "Choisir la date"});
-			function readSelected()
-			{
-				$('#mydate_end_').val($('#end_day').val() + '/' +
-				$('#end_month').val() + '/' + $('#end_year').val());
-				return {};
-			}
-			function updateSelected(date)
-			{
-				$('#end_day').val(date.substring(0, 2));
-				$('#end_month').val(date.substring(3, 5));
-				$('#end_year').val(date.substring(6, 10));
-			}
-    });
-	{% endif %}
+	// Champs date : recopie de la date saisie dans les champs cachés jour / mois / année lus par le serveur
+	$('input[type="date"][data-prefixe]').on('change input', function() {
+		var prefixe = $(this).data('prefixe');
+		var morceaux = this.value.split('-');
+		if (morceaux.length == 3)
+		{
+			$('#' + prefixe + 'year').val(morceaux[0]);
+			$('#' + prefixe + 'month').val(morceaux[1]);
+			$('#' + prefixe + 'day').val(morceaux[2]);
+		}
+	});
 
 	$('.clockpicker').clockpicker({
 		align: 'left',
@@ -478,7 +489,7 @@
 	document.getElementById('main').name.focus();
 
 	check_4();
-	{% if d.idresa != 0 and d.flag_periodicite %}
+	{% if d.idresa != 0 and d.flag_periodicite and d.periodiciteAttache == 0 %}
 		clicMenu('1');
 		check_5();
 	{% endif %}
@@ -487,65 +498,138 @@
 	{% endif %}
 
 
+	// Validation du formulaire (jquery-validation) : les erreurs s'affichent sous chaque champ
+	// Champs ignorés s'ils sont masqués : bénéficiaire extérieur, bloc périodicité fermé, description complète désactivée…
+	var descriptionBreve = {{ d.description_breve|default(0) }};     // mis à jour par updateDescriptionHTML() au changement de domaine
+	var descriptionComplete = {{ d.description_complete|default(0) }};
+
+	$.validator.addMethod('typeChoisi', function(value) {
+		return value != '0';
+	}, '{{ 'choose_a_type'|trans|e('js') }}');
+	$.validator.addMethod('jourSemaine', function(value, element) {
+		// Périodicité "chaque semaine" : au moins un jour coché
+		return !$('#rep_type2').is(':checked') || $('#menu2 input[name^="rep_day"]:checked').length > 0;
+	}, '{{ 'choose_a_day'|trans|e('js') }}');
+
+	$.validator.addMethod('heure', function(value, element) {
+		// Heure au format HH:MM, de 00:00 à 23:59
+		return this.optional(element) || /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test($.trim(value));
+	}, '{{ 'heure_invalide'|trans|e('js') }}');
+	var validateur = $('#main').validate({
+		ignore: ':hidden',
+		errorElement: 'div',
+		errorClass: 'invalid-feedback',
+		errorPlacement: function(error, element) {
+			// Dans la grille libellé | champ : sous le contenu de la cellule du champ
+			var cellule = element.closest('.ligne-champ > div');
+			if (cellule.length)
+				cellule.append(error);
+			else
+				error.insertAfter(element);
+		},
+		highlight: function(element) {
+			$(element).addClass('is-invalid');
+		},
+		unhighlight: function(element) {
+			$(element).removeClass('is-invalid');
+		},
+		rules: {
+			name: { required: function() { return descriptionBreve != 0; } },
+			description: { required: function() { return descriptionComplete == 1; } },
+			type: { typeChoisi: true },
+			start_: { required: true, heure: true },
+			end_: { required: true, heure: true },
+			rep_num_weeks: { jourSemaine: true }
+		},
+		messages: {
+			benef_ext_nom: '{{ 'you_have_not_entered'|trans|e('js') }}{{ 'nom_beneficiaire'|trans|e('js') }}',
+			name: '{{ 'you_have_not_entered'|trans|e('js') }}{{ 'brief_description'|trans|e('js') }}',
+			description: '{{ 'you_have_not_entered'|trans|e('js') }}{{ 'fulldescription'|trans|e('js') }}'
+		},
+		submitHandler: function(form) {
+			// Dernière vérification : enregistrement bloqué en cas d'erreur, ou de conflit que l'utilisateur ne peut pas lever
+			verifierReservation(function(r) {
+				if (!r || r.statut == 'ok' || (r.statut == 'conflit' && r.peutForcer))
+					form.submit();
+			});
+		}
+	});
+
+	// Dates : bornes des réservations (attributs min / max du champ date)
+	function dateAffichee(iso) {
+		var morceaux = iso.split('-');
+		return morceaux.length == 3 ? morceaux[2] + '/' + morceaux[1] + '/' + morceaux[0] : iso;
+	}
+	$('input[type="date"][data-prefixe]').each(function() {
+		$(this).rules('add', { messages: {
+			min: '{{ 'begin_bookings'|trans|e('js') }}' + dateAffichee(this.min),
+			max: '{{ 'end_bookings'|trans|e('js') }}' + dateAffichee(this.max)
+		}});
+	});
+	// Un jour coché ou un autre type choisi : on revalide le type de périodicité
+	$('#menu1').on('change', 'input[name^="rep_day"], input[name="rep_type"]', function() {
+		if ($('#rep_num_weeks').length)
+			validateur.element('#rep_num_weeks');
+	});
+
+	// Vérification avant enregistrement : mêmes contrôles que l'enregistrement (droits, délais, périodicité, conflits, quotas),
+	// sans rien enregistrer (editentreetrt avec verifier=1). Résultat affiché au-dessus du bouton Enregistrer.
+	var verificationEnCours = null;
+	var minuteurVerification = null;
+	function afficherVerification(r) {
+		var zone = $('#verification_resa');
+		if (!r) {
+			zone.empty();
+			return;
+		}
+		if (r.statut == 'encours') {
+			zone.html('<div class="alert alert-light border py-2 mb-2"><span class="spinner-border spinner-border-sm me-2" role="status"></span>{{ 'verif_resa_encours'|trans|e('js') }}</div>');
+		} else if (r.statut == 'ok') {
+			zone.html('<div class="alert alert-success py-2 mb-2"><i class="fas fa-circle-check me-1"></i> {{ 'verif_resa_ok'|trans|e('js') }}</div>');
+		} else {
+			var classe = (r.statut == 'conflit') ? 'alert-warning' : 'alert-danger';
+			var html = '<div class="alert ' + classe + ' py-2 mb-2"><strong><i class="fas fa-triangle-exclamation me-1"></i> ' + r.titre + '</strong>';
+			if (r.message)
+				html += '<div class="mt-1">' + r.message + '</div>';
+			if (r.statut == 'conflit' && r.peutForcer)
+				html += '<div class="mt-1 fst-italic">{{ 'verif_resa_conflit_gestionnaire'|trans|e('js') }}</div>';
+			zone.html(html + '</div>');
+			// liens de la liste des conflits (réservation, jour, semaine, mois) : nouvel onglet, pour ne pas perdre la saisie
+			zone.find('a').attr({ target: '_blank', rel: 'noopener' });
+		}
+	}
+	function verifierReservation(suite) {
+		if (verificationEnCours)
+			verificationEnCours.abort();
+		clearTimeout(minuteurVerification);
+		afficherVerification({ statut: 'encours' });
+		verificationEnCours = $.ajax({
+			url: 'editentreetrt',
+			type: 'POST',
+			data: $('#main').serialize() + '&verifier=1',
+			dataType: 'json'
+		}).done(function(r) {
+			afficherVerification(r);
+			if (suite) suite(r);
+		}).fail(function(xhr, statut) {
+			if (statut == 'abort')
+				return;
+			afficherVerification(null);
+			if (suite) suite(null); // vérification impossible : l'enregistrement fera les contrôles
+		}).always(function() {
+			verificationEnCours = null;
+		});
+	}
+	function planifierVerification() {
+		clearTimeout(minuteurVerification);
+		minuteurVerification = setTimeout(function() { verifierReservation(); }, 600);
+	}
+	// Champs qui changent le créneau, la ressource ou les droits (les textes libres ne déclenchent rien)
+	$('#main').on('change', 'input[type="date"], input[type="number"], input[type="checkbox"], input[type="radio"], select, input[name="start_"], input[name="end_"]', planifierVerification);
+	setTimeout(function() { verifierReservation(); }, 800);
+
 	function validate_and_submit(){
-		var err;
-
-		$("#error").html("");
-		if (document.forms["main"].benef_ext_nom)
-		{
-			if ((document.forms["main"].beneficiaire.options[0].selected) && (document.forms["main"].benef_ext_nom.value == ""))
-			{
-				$("#error").append('<div class="alert alert-danger alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>{{'you_have_not_entered'|trans}}{{'deux_points'|trans}}{{'nom_beneficiaire'|trans}}</div>');
-				err = 1;
-			}
-		}
-
-		{% if d.description_breve == 1 or d.description_breve == 2 %}
-			if (document.forms["main"].name.value == "")
-			{
-				$("#error").append('<div class="alert alert-danger alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>{{'you_have_not_entered'|trans}}{{'deux_points'|trans}}{{'brief_description'|trans}}</div>');
-				err = 1;
-			}
-		{% endif %}
-
-		{% if d.description_complete == 1 %}
-		if (document.forms["main"].description.value == "")
-			{
-				$("#error").append('<div class="alert alert-danger alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>{{'you_have_not_entered'|trans}}{{'deux_points'|trans}}{{'fulldescription'|trans}}</div>');
-				err = 1;
-			}
-		{% endif %}
-
-
-
-		if  (document.forms["main"].type.value=='0')
-		{
-			$("#error").append('<div class="alert alert-danger alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>{{'choose_a_type'|trans}}</div>');
-			err = 1;
-		}
-
-		{% if d.edit_type == "series" and settings.periodiciteConfig == 1 %}
-			i1 = parseInt(document.forms["main"].id.value);
-			i2 = parseInt(document.forms["main"].rep_id.value);
-			n = parseInt(document.forms["main"].rep_num_weeks.value);
-			if ((document.forms["main"].elements['rep_day[0]'].checked || document.forms["main"].elements['rep_day[1]'].checked || document.forms["main"].elements['rep_day[2]'].checked || document.forms["main"].elements['rep_day[3]'].checked || document.forms["main"].elements['rep_day[4]'].checked || document.forms["main"].elements['rep_day[5]'].checked || document.forms["main"].elements['rep_day[6]'].checked) && (!document.forms["main"].rep_type[2].checked))
-			{
-				$("#error").append('<div class="alert alert-danger alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>{{'no_compatibility_with_repeat_type'|trans}}</div>');
-				err = 1;
-			}
-			if ((!document.forms["main"].elements['rep_day[0]'].checked && !document.forms["main"].elements['rep_day[1]'].checked && !document.forms["main"].elements['rep_day[2]'].checked && !document.forms["main"].elements['rep_day[3]'].checked && !document.forms["main"].elements['rep_day[4]'].checked && !document.forms["main"].elements['rep_day[5]'].checked && !document.forms["main"].elements['rep_day[6]'].checked) && (document.forms["main"].rep_type[2].checked))
-			{
-				$("#error").append('<div class="alert alert-danger alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>{{'choose_a_day'|trans}}</div>');
-				err = 1;
-			}
-		{% endif %}
-
-		if (err == 1)
-			return false;
-
-		document.forms["main"].submit();
-
-		return true;
+		$('#main').submit();
 	}
 
 
@@ -643,6 +727,8 @@
 	}
 
 	function updateDescriptionHTML(description_breve, description_complete){
+		descriptionBreve = description_breve;
+		descriptionComplete = description_complete;
 		var nameField = document.getElementById('name');
 		var nameLabel = document.querySelector('label[for="name"]');
 		var descriptionContainer = document.getElementById('div_description_container');
@@ -650,7 +736,7 @@
 		// Mettre à jour le label du champ "name" (namebooker)
 		if (nameLabel) {
 			if (description_breve != 0) {
-				nameLabel.innerHTML = '{{ 'namebooker'|trans }} *{{ 'deux_points'|trans }}';
+				nameLabel.innerHTML = '{{ 'namebooker'|trans|e('js') }} <span class="text-danger">*</span>{{ 'deux_points'|trans|e('js') }}';
 			} else {
 				nameLabel.innerHTML = '{{ 'namebooker'|trans }}{{ 'deux_points'|trans }}';
 			}
@@ -664,7 +750,7 @@
 				var descriptionLabel = descriptionContainer.querySelector('label[for="description"]');
 				if (descriptionLabel) {
 					if (description_complete == 1) {
-						descriptionLabel.innerHTML = '{{ 'fulldescription'|trans }} *{{ 'deux_points'|trans }}';
+						descriptionLabel.innerHTML = '{{ 'fulldescription'|trans|e('js') }} <span class="text-danger">*</span>{{ 'deux_points'|trans|e('js') }}';
 					} else {
 						descriptionLabel.innerHTML = '{{ 'fulldescription'|trans }}{{ 'deux_points'|trans }}';
 					}
@@ -739,6 +825,11 @@
 		document.forms["main"].rep_type[3].checked=true;
 	}
 
+	function check_7 (){
+		document.getElementById('rep_type7').checked=true;
+		check_1();
+	}
+
 	function check_4 (){
 		menu = document.getElementById('menu4');
 		if (menu)
@@ -769,8 +860,8 @@
 		menu2 = document.getElementById('menu2');
 		if ((menu)&&(menu.style.display == "none"))
 		{
-			menup.style.display = "none";
-			menu2.style.display = "none";
+			if (menup) menup.style.display = "none";
+			if (menu2) menu2.style.display = "none";
 		}
 		else
 			check_1();

@@ -64,6 +64,15 @@
         <input class="btn btn-primary" type="submit" value="{{'returnprev'|trans}}" />
       </form>
       <a href="{{d.page_ret}}" class="btn btn-warning">{{'cancel'|trans}}</a>
+    {% elseif d.ex %} {# exception inattendue : jamais de page vide #}
+      <form method="post" action="editentree">
+        {{d.hiddenInputs|raw}}
+        <input type="hidden" name="Err" value="yes" >
+        <h2>{{'error'|trans}}</h2>
+        <p>{{ d.ex }}</p>
+        <input class="btn btn-primary" type="submit" value="{{'returnprev'|trans}}" />
+      </form>
+      <a href="{{d.page_ret}}" class="btn btn-warning">{{'cancel'|trans}}</a>
     {% endif %}
               
     </div>

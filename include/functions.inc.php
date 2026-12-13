@@ -1583,6 +1583,45 @@ function genDateSelector($prefix, $day, $month, $year, $option)
 }
 
 /**
+ * Champ date HTML5 : remplace les listes jour / mois / année de genDateSelectorForm
+ * Les champs {prefix}day, {prefix}month et {prefix}year sont conservés en champs cachés (mis à jour en JavaScript) :
+ * le traitement côté serveur et ses contrôles restent inchangés.
+ * Les bornes min / max reprennent les dates de début et de fin des réservations
+ * @param string $prefix
+ * @param string $option "more_years" pour élargir les bornes de $nb_year_calendar années autour de l'année courante
+ */
+function genDateInputForm($prefix, $day, $month, $year, $option = "")
+{
+	global $nb_year_calendar;
+	if (!isset($nb_year_calendar))
+		$nb_year_calendar = 5;
+	if ($day == 0)
+		$day = date("d");
+	if ($month == 0)
+		$month = date("m");
+	if ($year == 0)
+		$year = date("Y");
+	$day = sprintf("%02d", $day);
+	$month = sprintf("%02d", $month);
+	$year = sprintf("%04d", $year);
+	if ($option == "more_years")
+	{
+		$min = (date("Y") - $nb_year_calendar)."-01-01";
+		$max = (date("Y") + $nb_year_calendar)."-12-31";
+	}
+	else
+	{
+		$min = date("Y-m-d", Settings::get("begin_bookings"));
+		$max = date("Y-m-d", Settings::get("end_bookings"));
+	}
+	$selector_data = "<input type=\"date\" class=\"form-control form-control-sm w-auto d-inline-block\" id=\"{$prefix}date\" data-prefixe=\"{$prefix}\" value=\"{$year}-{$month}-{$day}\" min=\"{$min}\" max=\"{$max}\" required>\n";
+	$selector_data .= "<input type=\"hidden\" name=\"{$prefix}day\" id=\"{$prefix}day\" value=\"{$day}\">\n";
+	$selector_data .= "<input type=\"hidden\" name=\"{$prefix}month\" id=\"{$prefix}month\" value=\"{$month}\">\n";
+	$selector_data .= "<input type=\"hidden\" name=\"{$prefix}year\" id=\"{$prefix}year\" value=\"{$year}\">\n";
+	return $selector_data;
+}
+
+/**
  * @param integer $need_header
  */
 function fatal_error($need_header, $message, $show_form_data = true)
@@ -3080,7 +3119,9 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		$templateMail1 = Pages::get('mails_resa_'.$action.'_1_'.$locale);
 		$sujetEncode1 = str_replace(array_keys($codes), $codes, $templateMail1[0]);
 		$msgEncode1 = str_replace(array_keys($codes), $codes, $templateMail1[1]);
-		Email::Envois($destinataire1, $sujetEncode1, $msgEncode1, $expediteur1, '', '', $repondre1,'mails_resa_'.$action.'_1_'.$locale, $id_entry, 1);
+		$envoi = Email::Envois($destinataire1, $sujetEncode1, $msgEncode1, $expediteur1, '', '', $repondre1,'mails_resa_'.$action.'_1_'.$locale, $id_entry, 1);
+		if (is_array($envoi) && !$envoi['success'])
+			$message_erreur .= ($message_erreur != '' ? "\n" : '').$envoi['error'];
 	}
 
 	/*
@@ -3111,7 +3152,9 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		$templateMail2 = Pages::get('mails_resa_'.$action.'_2_'.$locale);
 		$sujetEncode2 = str_replace(array_keys($codes), $codes, $templateMail2[0]);
 		$msgEncode2 = str_replace(array_keys($codes), $codes, $templateMail2[1]);
-		Email::Envois($destinataire2, $sujetEncode2, $msgEncode2, $expediteur2, '', '', $repondre2,'mails_resa_'.$action.'_2_'.$locale, $id_entry, 2);
+		$envoi = Email::Envois($destinataire2, $sujetEncode2, $msgEncode2, $expediteur2, '', '', $repondre2,'mails_resa_'.$action.'_2_'.$locale, $id_entry, 2);
+		if (is_array($envoi) && !$envoi['success'])
+			$message_erreur .= ($message_erreur != '' ? "\n" : '').$envoi['error'];
 	}
 
 	/*
@@ -3150,7 +3193,9 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 			$templateMail3 = Pages::get('mails_resa_'.$action.'_3_'.$locale);
 			$sujetEncode3 = str_replace(array_keys($codes), $codes, $templateMail3[0]);
 			$msgEncode3 = str_replace(array_keys($codes), $codes, $templateMail3[1]);
-			Email::Envois($destinataire3, $sujetEncode3, $msgEncode3, $expediteur3, '', '', $repondre3,'mails_resa_'.$action.'_3_'.$locale, $id_entry, 3);
+			$envoi = Email::Envois($destinataire3, $sujetEncode3, $msgEncode3, $expediteur3, '', '', $repondre3,'mails_resa_'.$action.'_3_'.$locale, $id_entry, 3);
+			if (is_array($envoi) && !$envoi['success'])
+				$message_erreur .= ($message_erreur != '' ? "\n" : '').$envoi['error'];
 		}
 	}
 
@@ -5356,9 +5401,9 @@ function jQuery_TimePickerTwig($typeTime, $hour, $minute)
 {
   $hour = str_pad($hour, 2, 0, STR_PAD_LEFT); // Affichage heure sur 2 digits
   $minute = str_pad($minute, 2, 0, STR_PAD_LEFT); // Affichage minutes sur 2 digits
-	$html = '<div class="input-group clockpicker" style="width:auto;">
-		<input name="' .$typeTime. '" type="text" id="clockpicker" class="form-control" value="' .$hour. ':' .$minute. '">
-		<span class="input-group-addon">
+	$html = '<div class="input-group input-group-sm clockpicker w-auto">
+		<input name="' .$typeTime. '" type="text" id="' .$typeTime. 'heure" class="form-control" style="width:80px;" value="' .$hour. ':' .$minute. '" autocomplete="off">
+		<span class="input-group-text">
 			<i class="fa-regular fa-clock"></i>
 		</span>
 	</div>';

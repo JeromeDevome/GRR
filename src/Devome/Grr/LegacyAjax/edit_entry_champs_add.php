@@ -80,7 +80,7 @@ foreach ($overload_fields as $fieldname=>$fieldtype)
 {
 	if ($overload_fields[$fieldname]["obligatoire"] == "y")
 	{
-		$flag_obli = " *" ;
+		$flag_obli = ' <span class="text-danger">*</span>';
 		$required = "required";
 	}
 	else
@@ -88,32 +88,43 @@ foreach ($overload_fields as $fieldname=>$fieldtype)
 		$flag_obli = "";
 		$required = "";
 	}
-	echo "<table class='pleine' id=\"id_".$areas."_".$overload_fields[$fieldname]["id"]."\">";
-	echo "<tr><td class=E><b>".removeMailUnicode($fieldname).$flag_obli."</b></td></tr>\n";
+	// Une ligne de la grille libellé | champ du formulaire de réservation
+	$idChamp = "addon_".$overload_fields[$fieldname]["id"];
+	$libelle = removeMailUnicode($fieldname).$flag_obli;
 	if (isset($overload_data[$fieldname]["valeur"]))
 		$data = $overload_data[$fieldname]["valeur"];
 	else
 		$data = "";
-	if ($overload_fields[$fieldname]["type"] == "textarea" )
-		echo "<tr><td><div class=\"col-xs-12\"><textarea class=\"form-control\" name=\"addon_".$overload_fields[$fieldname]["id"]."\">".htmlspecialchars($data,ENT_QUOTES | ENT_SUBSTITUTE)."</textarea></div></td></tr>\n";
-	else if ($overload_fields[$fieldname]["type"] == "text" )
-		echo "<tr><td><div class=\"col-xs-12\"><input class=\"form-control\" type=\"text\" name=\"addon_".$overload_fields[$fieldname]["id"]."\" value=\"".htmlspecialchars($data,ENT_QUOTES | ENT_SUBSTITUTE)."\" ".$required." /></div></td></tr>\n";
-	else if ($overload_fields[$fieldname]["type"] == "numeric" )
-		echo "<tr><td><div class=\"col-xs-12\"><input class=\"form-control\" size=\"20\" type=\"number\" name=\"addon_".$overload_fields[$fieldname]["id"]."\" value=\"".htmlspecialchars($data,ENT_SUBSTITUTE)."\" ".$required." /></div></td></tr>\n";
-    // ELM - Gestion des champs aditionnels multivalués (lignes 86 - 95)
-	else if ($overload_fields[$fieldname]["type"] == "checkbox" ) {
-		echo "<tr><td><div class=\"col-xs-12\">\n";
-		foreach ($overload_fields[$fieldname]["list"] as $value) {
-			$valeurs = explode("|", $data);
-			echo "<input type=\"checkbox\" name=\"addon_".$overload_fields[$fieldname]["id"]."[]\" id=\"addon_".$overload_fields[$fieldname]["id"]."[]\" value=\"".trim($value,"&")."\" ";
-			if (in_array(trim($value,"&"), $valeurs) or (empty($valeurs)=="" and $value[0]=="&")) echo " checked=\"checked\"";
-			echo ">\n<label for=\"addon_".$overload_fields[$fieldname]["id"]."[]\">".(trim($value,"&"))."</label>\n";
+	$type = $overload_fields[$fieldname]["type"];
+	echo "<div class=\"ligne-champ".($type == "textarea" ? " ligne-champ-haut" : "")."\" id=\"id_".$areas."_".$overload_fields[$fieldname]["id"]."\">\n";
+	if ($type == "checkbox")
+		echo "<span class=\"libelle\">".$libelle."</span>\n";
+	else
+		echo "<label for=\"".$idChamp."\" class=\"libelle\">".$libelle."</label>\n";
+	if ($type == "textarea")
+		echo "<div><textarea class=\"form-control\" rows=\"3\" id=\"".$idChamp."\" name=\"".$idChamp."\">".htmlspecialchars($data,ENT_QUOTES | ENT_SUBSTITUTE)."</textarea></div>\n";
+	else if ($type == "text")
+		echo "<div><input class=\"form-control\" type=\"text\" id=\"".$idChamp."\" name=\"".$idChamp."\" value=\"".htmlspecialchars($data,ENT_QUOTES | ENT_SUBSTITUTE)."\" ".$required." /></div>\n";
+	else if ($type == "numeric")
+		echo "<div><input class=\"form-control d-inline-block\" style=\"width:150px;\" type=\"number\" id=\"".$idChamp."\" name=\"".$idChamp."\" value=\"".htmlspecialchars($data,ENT_SUBSTITUTE)."\" ".$required." /></div>\n";
+	// Champs additionnels multivalués
+	else if ($type == "checkbox")
+	{
+		echo "<div>\n";
+		$valeurs = explode("|", $data);
+		foreach ($overload_fields[$fieldname]["list"] as $i => $value)
+		{
+			echo "<div class=\"form-check form-check-inline\">";
+			echo "<input class=\"form-check-input\" type=\"checkbox\" name=\"".$idChamp."[]\" id=\"".$idChamp."_".$i."\" value=\"".trim($value,"&")."\"";
+			if (in_array(trim($value,"&"), $valeurs) or (empty($valeurs)=="" and $value[0]=="&"))
+				echo " checked=\"checked\"";
+			echo "><label class=\"form-check-label\" for=\"".$idChamp."_".$i."\">".(trim($value,"&"))."</label></div>\n";
 		}
-		echo "</td></tr></div>\n";
+		echo "</div>\n";
 	}
 	else
 	{
-		echo "<tr><td><div class=\"col-xs-12\"><select class=\"form-control\" name=\"addon_".$overload_fields[$fieldname]["id"]."\" size=\"1\">\n";
+		echo "<div><select class=\"form-select w-auto\" id=\"".$idChamp."\" name=\"".$idChamp."\" size=\"1\">\n";
 		if ($overload_fields[$fieldname]["obligatoire"] == 'y')
 			echo '<option value="">'.$translator->trans('choose').'</option>';
 		foreach ($overload_fields[$fieldname]["list"] as $value)
@@ -123,9 +134,9 @@ foreach ($overload_fields as $fieldname=>$fieldtype)
 				echo " selected=\"selected\"";
 			echo ">".trim($value,"&")."</option>\n";
 		}
-		echo "</select></div>\n</td></tr>\n";
+		echo "</select></div>\n";
 	}
-	echo "</table>\n";
+	echo "</div>\n";
 }
 
 /** Import de documents **/
@@ -147,15 +158,18 @@ else{
 if ($droit_acces >= $user_right && $access_file==1){
     if ($droit_acces >= $upload_file) { // droit de téléverser
 
-		echo '<br>
-		    <div class="upload">
-                <label for="upload">Choisissez le fichier que vous allez insérer dans cette réservation :</label>
-                    <input type="file" id="hiddenfile" style="display:none" name="myFiles[]" onChange="getvalue();"/>
-                    <input type="button" value="Parcourir..." onclick="getfile();"/>
-                    <input type="text" id="selectedfile" name="selectedfile" placeholder="Nom du fichier" />
-                </form>
-                <output id="infos"> </output>
-            </div>';
+		echo '<div class="ligne-champ upload">
+			<label for="selectedfile" class="libelle">'.$translator->trans('fichier_joint').'</label>
+			<div>
+				<input type="file" id="hiddenfile" style="display:none" name="myFiles[]" onChange="getvalue();"/>
+				<div class="input-group w-auto">
+					<input type="text" class="form-control" id="selectedfile" name="selectedfile" placeholder="'.$translator->trans('fichier_joint_nom').'" />
+					<button type="button" class="btn btn-default" onclick="getfile();"><i class="fa-solid fa-paperclip"></i> '.$translator->trans('fichier_joint_parcourir').'</button>
+				</div>
+				<small class="form-text text-muted d-block">'.$translator->trans('fichier_joint_aide').'</small>
+				<output id="infos"> </output>
+			</div>
+		</div>';
 
     }
 }

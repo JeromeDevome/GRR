@@ -70,9 +70,10 @@ $aff_type = max(SecuAccess::UserLevel(getUserName(),-1,"room"),SecuAccess::UserL
 $nb_type = 0;
 $type_nom_unique = "??";
 $type_id_unique = "??";
-$display_type = '<b>'.$translator->trans("type")." *".$translator->trans("deux_points").'</b>'.PHP_EOL;
-$display_type .= PHP_EOL;
-$display_type .= '<select id="type" class="form-control" name="type" size="1" onclick="setdefault(\'type_default\',\'\')">'.PHP_EOL;
+// Libellé + bloc de champs : s'insère dans la grille libellé | champ du formulaire de réservation (#div_types)
+$display_type = '<label for="type" class="libelle">'.$translator->trans("type").' <span class="text-danger">*</span></label>'.PHP_EOL;
+$display_type .= '<div class="d-flex flex-wrap align-items-center gap-2">'.PHP_EOL;
+$display_type .= '<select id="type" class="form-select w-auto" name="type" size="1" onclick="setdefault(\'type_default\',\'\')">'.PHP_EOL;
 $display_type .= '<option value="0">'.$translator->trans("choose").PHP_EOL;
 $sql = "SELECT DISTINCT t.type_name, t.type_letter, t.id, t.order_display FROM ".TABLE_PREFIX."_type_area t
 LEFT JOIN ".TABLE_PREFIX."_j_type_area j on j.id_type=t.id
@@ -127,10 +128,10 @@ if (grr_sql_count($res) != 0)
 }
 $display_type .=  '</select>'.PHP_EOL;
 if ($aff_default)
-	$display_type .= '<input type="button" class="btn btn-primary" value="'.$translator->trans("definir_par_defaut").'" onclick="setdefault(\'type_default\',document.getElementById(\'main\').type.options[document.getElementById(\'main\').type.options.selectedIndex].text)" />'.PHP_EOL;
-$display_type .= ''.PHP_EOL;
+	$display_type .= '<input type="button" class="btn btn-primary btn-sm" value="'.$translator->trans("definir_par_defaut").'" onclick="setdefault(\'type_default\',document.getElementById(\'main\').type.options[document.getElementById(\'main\').type.options.selectedIndex].text)" />'.PHP_EOL;
+$display_type .= '</div>'.PHP_EOL;
 if ($nb_type > 1)
 	echo $display_type;
 else
-	echo '<b>'.$translator->trans("type").$translator->trans("deux_points").htmlentities($type_nom_unique).'</b>'.PHP_EOL.'<input name="type" type="hidden" value="'.$type_id_unique.'" />'.PHP_EOL;
+	echo '<span class="libelle">'.$translator->trans("type").'</span>'.PHP_EOL.'<div>'.htmlentities($type_nom_unique).'<input name="type" type="hidden" value="'.$type_id_unique.'" /></div>'.PHP_EOL;
 ?>

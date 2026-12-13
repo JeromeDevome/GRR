@@ -120,8 +120,14 @@
 {% macro erreurMailAuto(settings, sessionMessageErreur) %}
 
     {% if settings.javascript_info_disabled == 0 and sessionMessageErreur %}
+        {# Échec d'envoi des mails automatiques : la réservation est enregistrée, on prévient par un toast #}
+        <link rel="stylesheet" type="text/css" href="./jslib/toastr/toastr.min.css">
+        <script type="text/javascript" src="./jslib/toastr/toastr.min.js"></script>
         <script type="text/javascript">
-            alert("{{'title_automatic_mail'|trans}}\n{{sessionMessageErreur}}\n{{'technical_contact'|trans}}");
+            $(function() {
+                toastr.options = { closeButton: true, timeOut: 10000, extendedTimeOut: 5000, positionClass: 'toast-bottom-right' };
+                toastr.warning({{ sessionMessageErreur|e|nl2br|json_encode|raw }} + '<br><small>' + {{ 'technical_contact'|trans|e|json_encode|raw }} + '</small>', {{ 'title_automatic_mail'|trans|json_encode|raw }});
+            });
         </script>
     {% endif %}
 

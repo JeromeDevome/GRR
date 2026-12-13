@@ -671,7 +671,7 @@ final class ReservationEditController
                 $d['selectBeneficiaireExt'] = $benef_ext_nom;
             }
             // début de la réservation
-            $d['selectionDateDebut'] = genDateSelectorForm('start_',$day,$month,$year,"");
+            $d['selectionDateDebut'] = genDateInputForm('start_',$day,$month,$year,"");
 
             if ($enable_periods == 'y')
             {
@@ -735,7 +735,7 @@ final class ReservationEditController
             }
             else // sélection de l'heure ou du créneau de fin
             {
-              $d['selectionDateFin'] = genDateSelectorForm('end_',$end_day,$end_month,$end_year,"");
+              $d['selectionDateFin'] = genDateInputForm('end_',$end_day,$end_month,$end_year,"");
 
               if ($enable_periods=='y')
               {
@@ -911,6 +911,7 @@ final class ReservationEditController
             $weeklist = array("unused","every_week","week_1_of_2","week_1_of_3","week_1_of_4","week_1_of_5");
 
             $d['rep_type'] = $rep_type;
+            $d['flag_periodicite'] = ($rep_type > 0); // réservation périodique : la carte Périodicité est ouverte à l'affichage
             $d['weekstarts'] = $weekstarts;
             $d['rep_month_abs1'] = $rep_month_abs1;
             $d['rep_month_abs2'] = $rep_month_abs2;
@@ -928,7 +929,7 @@ final class ReservationEditController
               if ( ($edit_type == "series") || ($flag_periodicite == 'y') || ($copier == "copier"))
               { // Formulaire périodicité
                     $d['periodiciteAttache'] = 0;
-                    $d['jQuery_DatePickerRepEnd'] = genDateSelectorForm('rep_end_',$rep_end_day,$rep_end_month,$rep_end_year,"");
+                    $d['jQuery_DatePickerRepEnd'] = genDateInputForm('rep_end_',$rep_end_day,$rep_end_month,$rep_end_year,"");
               }
               else
               {
