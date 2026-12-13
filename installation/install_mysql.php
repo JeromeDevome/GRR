@@ -201,13 +201,18 @@ if ($etape === 4)
 		"VariableInstal07"			=> mysqli_real_escape_string($db, $version_grr),
 	);
 
-	// Structure et données initiales : une requête par ligne de tables.my.sql
+	// Structure et données initiales : tables.my.sql, une requête pouvant tenir sur plusieurs lignes
+	// (terminée par « ; » en fin de ligne), lignes de commentaire « -- » ignorées
 	$erreursSql = array();
 	$fd = fopen(__DIR__."/tables.my.sql", "r");
-	while ($fd && !feof($fd))
+	$query = '';
+	while ($fd && ($ligne = fgets($fd)) !== false)
 	{
-		$query = trim((string) fgets($fd, 5000));
-		if ($query == '')
+		$ligne = trim($ligne);
+		if ($ligne == '' || str_starts_with($ligne, '--'))
+			continue;
+		$query .= ($query == '' ? '' : "\n").$ligne;
+		if (substr($ligne, -1) != ';')
 			continue;
 		$query = strtr($query, $remplacements);
 		try {
@@ -217,7 +222,10 @@ if ($etape === 4)
 		}
 		if (!$reg)
 			$erreursSql[] = mb_strimwidth($query, 0, 300, '…').' — '.mysqli_error($db);
+		$query = '';
 	}
+	if (trim($query) != '') // dernière requête sans « ; » final
+		$erreursSql[] = "Requête incomplète en fin de tables.my.sql : ".mb_strimwidth($query, 0, 300, '…');
 	if ($fd)
 		fclose($fd);
 	else
