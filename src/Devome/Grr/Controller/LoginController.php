@@ -116,7 +116,7 @@ final class LoginController
         }
 
         $d['liensPerso2'] = liensPerso(2, $d['levelUser'] ?? 0);
-        $d['lienGRR'] = $context['grr_devel_url'] ?? '';
+        $d['lienGRR'] = $context['gm_grr_devel_url'] ?? '';
         $d['reinitMdp'] = PasswordReset::isEnabled();
         $templateNumber = Settings::get('login_template') > 0 ? Settings::get('login_template') : 1;
         $template = 'login'.$templateNumber.'.twig';
@@ -140,7 +140,7 @@ final class LoginController
         Settings::set('cronstat', time() + 60 * 60 * 24);
         $query = [
             'id' => Settings::get('idinstallation'),
-            'versiongrr' => $context['version_grr'] ?? '',
+            'versiongrr' => $context['gm_version_grr'] ?? '',
             'versionrepo' => $context['gm_versionReposite'] ?? '',
             'versionbdd' => Settings::get('version'),
             'versionbddprevious' => Settings::get('previousversion'),

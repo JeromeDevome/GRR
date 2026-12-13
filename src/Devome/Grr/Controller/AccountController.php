@@ -604,10 +604,10 @@ final class AccountController
     private function loadThemes(array $context): array
     {
         $themes = [];
-        foreach (($context['liste_themes'] ?? []) as $index => $theme) {
+        foreach (($context['gm_liste_themes'] ?? []) as $index => $theme) {
             $themes[] = [
                 'idtheme' => $theme,
-                'nomtheme' => encode_message_utf8($context['liste_name_themes'][$index] ?? $theme),
+                'nomtheme' => encode_message_utf8($context['gm_liste_name_themes'][$index] ?? $theme),
             ];
         }
 

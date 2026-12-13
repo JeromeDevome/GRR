@@ -1,70 +1,224 @@
-/* personnalisations - MODE SOMBRE */
-:root{
-    --header-bgcolor: #22242A;
-    --header-text: #e0e0e0;
-    --header-hover: #0078D7;
-    --menuG-bgcolor: #22242A;
-    --menuG-color: #f0f0f0;
-    --cal-titrecolor: #f0f0f0;
-    --cal-titrebgcolor: #22242A;
-    --cal-joursbgcolor: #2d2d2d;
-    --cal-jourscolor: #e0e0e0;
-    --cal-sembgcolor: #2d2d2d;
-    --cal-semcolor: #e0e0e0;
-    --cal-semhovercolor: #FFF;
-    --cal-weekbgcolor: #3a3a3a;
-    --cal-weekcolor: #e0e0e0;
-    --cal-cellbgcolor: #2D2D2D;
-    --cal-cellcolor: #f0f0f0;
-    --cal-cellhoverbgcolor: #0078D7;
-    --cal-cellhovercolor: #FFF;
-    --cal-current-day-bg: #0078D7;
-    --cal-current-day-col: #22242A;
-    --pl2-titrebgcolor: #22242A;
-    --pl2-titrecolor: #f0f0f0;
-    --pl2-entetebgcolor: #2d2d2d;
-    --pl2-entetecolor: #e0e0e0;
-    --pl2-cellbgcolor: transparent;
-    --pl2-cellcolor: #e0e0e0;
-    --icons-color: #e0e0e0;
-    --btn-primary-color: #22242A;
-    --btn-primary-bgcolor: #0078D7;
-    --btn-primary-bordcolor: #0078D7; 
-    --active-btn-primary-color: #f0f0f0;
-    --active-btn-primary-bgcolor: #2d5aa0;
-    --active-btn-primary-bordcolor: #1a3a6b; 
-    --focus-btn-primary-bgcolor: #2d5aa0;
-    --focus-btn-primary-bordcolor: #1a3a6b;
-    --focus-btn-primary-color: #f0f0f0;
-    --menuadm-item-actif: #0078D7;
-    --ssmenuadm-actif-bg: #1a3a6b; 
-    --ssmenuadm-actif-color: #0078D7;
-}
-body{background-color: var(--header-bgcolor);color:var(--header-text);}
-.form-control{background-color: var(--header-bgcolor); color:var(--header-text);}
-header, header a,#Date{background-color: var(--header-bgcolor);color: var(--header-text);}
-header a:hover{color: var(--header-hover);}
-#menuGauche2, #menuGauche2 caption{background-color: var(--menuG-bgcolor); color: var(--menuG-color);}
-#calendriers .calendar caption{background-color: var(--cal-titrebgcolor);color: var(--cal-titrecolor);} 
-.calendar th{background-color: var(--cal-joursbgcolor);color: var(--cal-jourscolor);}
-.calendar td, .calendar td>a{background-color: var(--cal-cellbgcolor);color: var(--cal-cellcolor);}
-.calendar td>a:hover{background-color: var(--cal-cellhoverbgcolor);color: var(--cal-cellhovercolor);}
-td.calendarcol1, td.calendarcol1>a {background-color: var(--cal-sembgcolor);color: var(--cal-semcolor);}
-td.calendarcol1>a:hover{color: var(--cal-semhovercolor);}
-.week td, .week td a, tr.week>td.calendarcol1, tr.week>td.calendarcol1>a{background-color: var(--cal-weekbgcolor);color: var(--cal-weekcolor);}
-.week td, .week td a, tr.week>td.calendarcol1, tr.week>td.calendarcol1>a{background-color: var(--cal-weekbgcolor);color: var(--cal-weekcolor);}
-.cal_current_day{background-color: var(--cal-current-day-bg); color: var(--cal-current-day-col);} 
-#planning2 caption, #planning2 caption a .glyphicon{background-color: var(--pl2-titrebgcolor); color: var(--pl2-titrecolor);}
-#planning2 thead, .jour th, a.lienPlanning, #planning2 thead .glyphicon {background-color: var(--pl2-entetebgcolor); color: var(--pl2-entetecolor);}
-#planning2 tbody{background-color: var(--pl2-cellbgcolor); color: var(--pl2-cellcolor);}
-.monthday a {background-color: transparent; color: var(--pl2-cellcolor);}
-.glyphicon {color: var(--icons-color);}
-.btn-primary{color: var(--btn-primary-color);background-color: var(--btn-primary-bgcolor);border-color: var(--btn-primary-bordcolor)}
-.btn-primary:hover,.btn-primary:focus{background-color: var(--focus-btn-primary-bgcolor);border-color: var(--focus-btn-primary-bordcolor);color: var(--focus-btn-primary-color);}
-.btn-primary:active{background-color: var(--active-btn-primary-bgcolor);border-color: var(--active-btn-primary-bordcolor);color: var(--active-btn-primary-color);}
-.dropdown-menu > li > a.active{color:var(--menuadm-item-actif);}
-.dropdown .actif{background-color: var(--ssmenuadm-actif-bg); color: var(--ssmenuadm-actif-color);}
-.panel-default{background-color: var(--cal-cellbgcolor);}
-.panel-body .btn-default{background-color: var(--cal-cellbgcolor);border-color: var(--cal-cellbgcolor); color:var(--header-hover);;}
-.table-striped > tbody > tr:nth-of-type(odd) {background-color: #000;}
+/* Thème GRR - MODE SOMBRE
+ * Chargé après Bootstrap 5 et themes/default/css/style.css (qui embarque des règles Bootstrap 3 à fond blanc).
+ * 1. Palette et variables lues par les autres feuilles (bandeau grr-header.css, calendriers, plannings)
+ * 2. Variables Bootstrap 5 : cartes, modales, menus, formulaires, tableaux passent en sombre
+ * 3. Neutralisation des fonds clairs de Bootstrap 3 / GRR
+ * 4. Plannings et calendriers
+ * 5. Extensions (select2, clockpicker, toastr)
+ */
 
+/* 1. Palette */
+:root{
+    color-scheme: dark; /* champs date, listes déroulantes et barres de défilement natives en sombre */
+    --sombre-fond: #1b1d22;
+    --sombre-surface: #24272e;
+    --sombre-surface-2: #2c3038;
+    --sombre-survol: #343944;
+    --sombre-bord: #3d434e;
+    --sombre-texte: #e4e6eb;
+    --sombre-texte-2: #a9afba;
+    --sombre-accent: #3d8bfd;
+    --sombre-accent-survol: #6ea8fe;
+    --sombre-accent-fonce: #2563c4;
+
+    --header-bgcolor: var(--sombre-surface);
+    --header-text: var(--sombre-texte);
+    --header-hover: var(--sombre-accent-survol);
+    --menuG-bgcolor: var(--sombre-surface);
+    --menuG-color: var(--sombre-texte);
+    --cal-titrecolor: var(--sombre-texte);
+    --cal-titrebgcolor: var(--sombre-surface-2);
+    --cal-joursbgcolor: var(--sombre-surface);
+    --cal-jourscolor: var(--sombre-texte-2);
+    --cal-sembgcolor: var(--sombre-surface);
+    --cal-semcolor: var(--sombre-texte-2);
+    --cal-semhovercolor: #fff;
+    --cal-weekbgcolor: var(--sombre-survol);
+    --cal-weekcolor: var(--sombre-texte);
+    --cal-cellbgcolor: var(--sombre-surface);
+    --cal-cellcolor: var(--sombre-texte);
+    --cal-cellhoverbgcolor: var(--sombre-accent);
+    --cal-cellhovercolor: #fff;
+    --cal-current-day-bg: var(--sombre-accent);
+    --cal-current-day-col: #fff;
+    --pl2-titrebgcolor: var(--sombre-surface);
+    --pl2-titrecolor: var(--sombre-texte);
+    --pl2-entetebgcolor: var(--sombre-surface-2);
+    --pl2-entetecolor: var(--sombre-texte);
+    --pl2-cellbgcolor: transparent;
+    --pl2-cellcolor: var(--sombre-texte);
+    --icons-color: var(--sombre-texte);
+    --btn-primary-color: #fff;
+    --btn-primary-bgcolor: var(--sombre-accent-fonce);
+    --btn-primary-bordcolor: var(--sombre-accent-fonce);
+    --active-btn-primary-color: #fff;
+    --active-btn-primary-bgcolor: #1d4f9e;
+    --active-btn-primary-bordcolor: #1d4f9e;
+    --focus-btn-primary-bgcolor: var(--sombre-accent);
+    --focus-btn-primary-bordcolor: var(--sombre-accent);
+    --focus-btn-primary-color: #fff;
+    --menuadm-item-actif: var(--sombre-accent-survol);
+    --ssmenuadm-actif-bg: #1d3a66;
+    --ssmenuadm-actif-color: var(--sombre-accent-survol);
+
+    /* 2. Bootstrap 5 (équivalent de data-bs-theme="dark", sans modifier les gabarits) */
+    --bs-body-bg: var(--sombre-fond);
+    --bs-body-bg-rgb: 27, 29, 34;
+    --bs-body-color: var(--sombre-texte);
+    --bs-body-color-rgb: 228, 230, 235;
+    --bs-emphasis-color: #fff;
+    --bs-emphasis-color-rgb: 255, 255, 255;
+    --bs-secondary-color: var(--sombre-texte-2);
+    --bs-secondary-bg: var(--sombre-surface-2);
+    --bs-secondary-bg-rgb: 44, 48, 56;
+    --bs-tertiary-color: rgba(228, 230, 235, .5);
+    --bs-tertiary-bg: var(--sombre-surface);
+    --bs-tertiary-bg-rgb: 36, 39, 46;
+    --bs-heading-color: inherit;
+    --bs-link-color: var(--sombre-accent-survol);
+    --bs-link-color-rgb: 110, 168, 254;
+    --bs-link-hover-color: #9ec5fe;
+    --bs-link-hover-color-rgb: 158, 197, 254;
+    --bs-border-color: var(--sombre-bord);
+    --bs-border-color-translucent: rgba(255, 255, 255, .15);
+    --bs-code-color: #e685b5;
+    --bs-highlight-bg: #664d03;
+    --bs-form-valid-color: #75b798;
+    --bs-form-valid-border-color: #75b798;
+    --bs-form-invalid-color: #ea868f;
+    --bs-form-invalid-border-color: #ea868f;
+    --bs-primary-text-emphasis: #6ea8fe;
+    --bs-secondary-text-emphasis: #a7acb1;
+    --bs-success-text-emphasis: #75b798;
+    --bs-info-text-emphasis: #6edff6;
+    --bs-warning-text-emphasis: #ffda6a;
+    --bs-danger-text-emphasis: #ea868f;
+    --bs-primary-bg-subtle: #031633;
+    --bs-secondary-bg-subtle: #161719;
+    --bs-success-bg-subtle: #051b11;
+    --bs-info-bg-subtle: #032830;
+    --bs-warning-bg-subtle: #332701;
+    --bs-danger-bg-subtle: #2c0b0e;
+    --bs-primary-border-subtle: #084298;
+    --bs-secondary-border-subtle: #41464b;
+    --bs-success-border-subtle: #0f5132;
+    --bs-info-border-subtle: #087990;
+    --bs-warning-border-subtle: #997404;
+    --bs-danger-border-subtle: #842029;
+}
+
+body{background-color: var(--sombre-fond); color: var(--sombre-texte);}
+a{color: var(--sombre-accent-survol);}
+a:hover, a:focus{color: #9ec5fe;}
+hr{border-color: var(--sombre-bord); opacity: 1;}
+legend, fieldset{border-color: var(--sombre-bord); color: var(--sombre-texte);}
+.text-muted, .help-block, small.text-muted, .form-text{color: var(--sombre-texte-2) !important;}
+.card{--bs-card-bg: var(--sombre-surface); --bs-card-cap-bg: var(--sombre-surface-2); --bs-card-border-color: var(--sombre-bord);}
+.modal{--bs-modal-bg: var(--sombre-surface); --bs-modal-border-color: var(--sombre-bord); --bs-modal-header-border-color: var(--sombre-bord); --bs-modal-footer-border-color: var(--sombre-bord);}
+.dropdown-menu{--bs-dropdown-bg: var(--sombre-surface); --bs-dropdown-color: var(--sombre-texte); --bs-dropdown-border-color: var(--sombre-bord); --bs-dropdown-link-color: var(--sombre-texte); --bs-dropdown-link-hover-color: #fff; --bs-dropdown-link-hover-bg: var(--sombre-survol); --bs-dropdown-divider-bg: var(--sombre-bord);}
+.table{--bs-table-color: var(--sombre-texte); --bs-table-bg: transparent; --bs-table-border-color: var(--sombre-bord); --bs-table-striped-color: var(--sombre-texte); --bs-table-striped-bg: rgba(255, 255, 255, .04); --bs-table-hover-color: #fff; --bs-table-hover-bg: rgba(255, 255, 255, .07);}
+.list-group{--bs-list-group-bg: var(--sombre-surface); --bs-list-group-color: var(--sombre-texte); --bs-list-group-border-color: var(--sombre-bord); --bs-list-group-action-hover-bg: var(--sombre-survol);}
+.nav-tabs{--bs-nav-tabs-border-color: var(--sombre-bord); --bs-nav-tabs-link-active-bg: var(--sombre-surface); --bs-nav-tabs-link-active-color: var(--sombre-texte); --bs-nav-tabs-link-hover-border-color: var(--sombre-bord);}
+.btn-close{filter: invert(1) grayscale(100%) brightness(200%);}
+.form-select{--bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");}
+.form-check-input{background-color: var(--sombre-surface-2); border-color: var(--sombre-bord);}
+.form-check-input:checked{background-color: var(--sombre-accent); border-color: var(--sombre-accent);}
+.alert-success{background-color: var(--bs-success-bg-subtle); border-color: var(--bs-success-border-subtle); color: var(--bs-success-text-emphasis);}
+.alert-info{background-color: var(--bs-info-bg-subtle); border-color: var(--bs-info-border-subtle); color: var(--bs-info-text-emphasis);}
+.alert-warning{background-color: var(--bs-warning-bg-subtle); border-color: var(--bs-warning-border-subtle); color: var(--bs-warning-text-emphasis);}
+.alert-danger{background-color: var(--bs-danger-bg-subtle); border-color: var(--bs-danger-border-subtle); color: var(--bs-danger-text-emphasis);}
+.alert a, .alert .alert-link{color: inherit;}
+
+/* 3. Fonds clairs imposés par Bootstrap 3 (themes/default) */
+.form-control, .form-select, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="tel"], input[type="date"], input[type="time"], input[type="search"], input[type="url"]{
+    background-color: var(--sombre-surface-2); color: var(--sombre-texte); border-color: var(--sombre-bord);
+}
+.form-control:focus, .form-select:focus, select:focus, textarea:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="password"]:focus, input[type="tel"]:focus, input[type="date"]:focus, input[type="time"]:focus, input[type="search"]:focus{background-color: var(--sombre-surface-2); color: #fff; border-color: var(--sombre-accent); box-shadow: 0 0 0 .2rem rgba(61, 139, 253, .25);}
+.form-control::placeholder, textarea::placeholder, input::placeholder{color: var(--sombre-texte-2); opacity: 1;}
+.form-control[disabled], .form-control[readonly], .form-control:disabled, fieldset[disabled] .form-control, select:disabled, input:disabled, textarea:disabled{background-color: var(--sombre-fond); color: var(--sombre-texte-2); opacity: 1;}
+.input-group-addon, .input-group-text{background-color: var(--sombre-survol); color: var(--sombre-texte); border-color: var(--sombre-bord);}
+.btn-default, .btn-light{color: var(--sombre-texte); background-color: var(--sombre-surface-2); border-color: var(--sombre-bord);}
+.btn-default:hover, .btn-default:focus, .btn-default.focus, .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default, .btn-light:hover{color: #fff; background-color: var(--sombre-survol); border-color: #4b5260;}
+.btn-secondary{color: #fff; background-color: #4b5260; border-color: #4b5260;}
+.btn-secondary:hover, .btn-secondary:focus{color: #fff; background-color: #5a6271; border-color: #5a6271;}
+.btn-link{color: var(--sombre-accent-survol);}
+.btn-primary{color: var(--btn-primary-color); background-color: var(--btn-primary-bgcolor); border-color: var(--btn-primary-bordcolor);}
+.btn-primary:hover, .btn-primary:focus{background-color: var(--focus-btn-primary-bgcolor); border-color: var(--focus-btn-primary-bordcolor); color: var(--focus-btn-primary-color);}
+.btn-primary:active, .btn-primary.active{background-color: var(--active-btn-primary-bgcolor); border-color: var(--active-btn-primary-bordcolor); color: var(--active-btn-primary-color);}
+.well, .panel, .panel-default, .thumbnail, .img-thumbnail{background-color: var(--sombre-surface); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+.panel-default > .panel-heading, .panel-footer{background-color: var(--sombre-surface-2); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+.panel-body .btn-default{background-color: var(--sombre-surface-2); border-color: var(--sombre-bord); color: var(--sombre-accent-survol);}
+.dropdown-menu > li > a{color: var(--sombre-texte);}
+.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus{background-color: var(--sombre-survol); color: #fff;}
+.dropdown-menu > li > a.active{color: var(--menuadm-item-actif);}
+.dropdown-menu .divider, .nav .nav-divider{background-color: var(--sombre-bord);}
+.dropdown .actif{background-color: var(--ssmenuadm-actif-bg); color: var(--ssmenuadm-actif-color);}
+.nav > li > a:hover, .nav > li > a:focus, .nav .open > a, .nav .open > a:hover, .nav .open > a:focus{background-color: var(--sombre-survol);}
+.list-group-item, a.list-group-item, button.list-group-item{background-color: var(--sombre-surface); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+a.list-group-item:hover, button.list-group-item:hover, a.list-group-item:focus, button.list-group-item:focus{background-color: var(--sombre-survol); color: #fff;}
+.modal-content{background-color: var(--sombre-surface); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+.modal-header, .modal-footer{border-color: var(--sombre-bord);}
+.close{color: #fff; text-shadow: none; opacity: .7;}
+.breadcrumb{background-color: var(--sombre-surface);}
+.table, .table > thead > tr > th, .table > tbody > tr > td, .table > tbody > tr > th, .table > tfoot > tr > td, .table-bordered, .table-bordered > thead > tr > th, .table-bordered > tbody > tr > td{border-color: var(--sombre-bord); color: var(--sombre-texte);}
+.table-striped > tbody > tr:nth-of-type(odd){background-color: rgba(255, 255, 255, .04);}
+.table-hover > tbody > tr:hover{background-color: rgba(255, 255, 255, .07);}
+code, pre, kbd{background-color: var(--sombre-surface-2); color: var(--bs-code-color); border-color: var(--sombre-bord);}
+mark, .mark{background-color: var(--bs-highlight-bg); color: #fff;}
+.avertissement{background-color: #842029; color: #fff;}
+/* Fenêtre de consultation d'une réservation (#popup_name, contenu chargé par jslib/_grr/popup.js) */
+html #fade{background-color: #000;}
+html #popup_name, html .popup_block{background-color: var(--sombre-surface); color: var(--sombre-texte); border-color: var(--sombre-bord); box-shadow: 0 0 24px rgba(0, 0, 0, .8);}
+html #popup_name fieldset, html #popup_name legend, html #popup_name table, html #popup_name th, html #popup_name td{background-color: transparent; color: var(--sombre-texte); border-color: var(--sombre-bord);}
+#toTop{background-color: var(--sombre-surface-2); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+
+/* Bandeau et menus */
+header, header a, #Date{background-color: var(--header-bgcolor); color: var(--header-text);}
+header a:hover{color: var(--header-hover);}
+#menuGauche2, #menuGauche2 caption, #menuHaut{background-color: var(--menuG-bgcolor); color: var(--menuG-color);}
+
+/* 4. Calendriers (menu gauche, année) */
+#calendriers .calendar caption{background-color: var(--cal-titrebgcolor); color: var(--cal-titrecolor);}
+.calendar th{background-color: var(--cal-joursbgcolor); color: var(--cal-jourscolor);}
+.calendar td, .calendar td > a{background-color: var(--cal-cellbgcolor); color: var(--cal-cellcolor);}
+.calendar td > a:hover{background-color: var(--cal-cellhoverbgcolor); color: var(--cal-cellhovercolor);}
+td.calendarcol1, td.calendarcol1 > a{background-color: var(--cal-sembgcolor); color: var(--cal-semcolor);}
+td.calendarcol1 > a:hover{color: var(--cal-semhovercolor);}
+.week td, .week td a, tr.week > td.calendarcol1, tr.week > td.calendarcol1 > a{background-color: var(--cal-weekbgcolor); color: var(--cal-weekcolor);}
+.cal_current_day, .calendar td.cal_current_day > a{background-color: var(--cal-current-day-bg); color: var(--cal-current-day-col);}
+.cellcalendar a:hover{background-color: var(--sombre-accent); color: #fff;}
+.vacance, .vacance a{background-color: #1e6b45 !important; color: #fff !important;}
+
+/* Plannings (jour, semaine, mois) */
+#planning2 caption, #planning2 caption a .glyphicon{background-color: var(--pl2-titrebgcolor); color: var(--pl2-titrecolor);}
+#planning2 thead, .jour th, .mois th, .semaine th, a.lienPlanning, #planning2 thead .glyphicon{background-color: var(--pl2-entetebgcolor); color: var(--pl2-entetecolor);}
+#planning2 tbody{background-color: var(--pl2-cellbgcolor); color: var(--pl2-cellcolor);}
+#planning2 td, #planning2 th{border-color: var(--sombre-bord);}
+.empty_cell a:hover{background: var(--sombre-survol);}
+/* Colonne des heures / des ressources : lignes alternées cell_hours et cell_hours2 */
+html td.cell_hours, html th.cell_hours{background-color: #3d4452 !important; color: var(--sombre-texte);}
+html td.cell_hours2{background-color: var(--sombre-surface-2) !important; color: var(--sombre-texte);}
+html td.cell_hours a, html td.cell_hours2 a, html td.cell_hours a.lienPlanning, html td.cell_hours2 a.lienPlanning{background-color: transparent; color: var(--sombre-texte);}
+html td.cell_hours a:hover, html td.cell_hours2 a:hover{color: var(--sombre-accent-survol);}
+html td.cell_month_o{background-color: var(--sombre-surface-2);}
+.monthday a{background-color: transparent; color: var(--pl2-cellcolor);}
+.glyphicon{color: var(--icons-color);}
+
+/* Bannière et fenêtre d'installation de l'application (css/pwa-install.css) */
+.grr-install-banner, .grr-install-dialog{background: var(--sombre-surface); color: var(--sombre-texte); border-color: var(--sombre-bord); box-shadow: 0 6px 24px rgba(0, 0, 0, .6);}
+.grr-install-button{background: var(--sombre-accent-fonce); color: #fff;}
+.grr-install-button:hover, .grr-install-button:focus{background: var(--sombre-accent); color: #fff;}
+.grr-install-later{color: var(--sombre-texte-2);}
+
+/* 5. Extensions chargées après le thème : sélecteurs renforcés par html */
+html .select2-container--default .select2-selection--single, html .select2-container--default .select2-selection--multiple{background-color: var(--sombre-surface-2); border-color: var(--sombre-bord);}
+html .select2-container--default .select2-selection--single .select2-selection__rendered{color: var(--sombre-texte);}
+html .select2-container--default .select2-selection--multiple .select2-selection__choice{background-color: var(--sombre-survol); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+html .select2-dropdown{background-color: var(--sombre-surface); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+html .select2-container--default .select2-search--dropdown .select2-search__field{background-color: var(--sombre-surface-2); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+html .select2-container--default .select2-results__option--highlighted[aria-selected], html .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable{background-color: var(--sombre-accent-fonce); color: #fff;}
+html .select2-container--default .select2-results__option[aria-selected=true], html .select2-container--default .select2-results__option--selected{background-color: var(--sombre-survol);}
+html .popover, html .clockpicker-popover .popover-title, html .clockpicker-popover .popover-content, html .clockpicker-plate, html .clockpicker-button{background-color: var(--sombre-surface); border-color: var(--sombre-bord); color: var(--sombre-texte);}
+html .clockpicker-tick{color: var(--sombre-texte);}
+html .clockpicker-button:hover{background-color: var(--sombre-survol);}
+html #toast-container > div{box-shadow: 0 0 12px rgba(0, 0, 0, .6);}
