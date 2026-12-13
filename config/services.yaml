@@ -13,6 +13,9 @@ services:
     Devome\Grr\EventListener\:
         resource: ../src/Devome/Grr/EventListener/
 
+    Devome\Grr\Twig\:
+        resource: ../src/Devome/Grr/Twig/
+
     Devome\Grr\Api\:
         resource: ../src/Devome/Grr/Api/
         exclude:

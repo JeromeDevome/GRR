@@ -80,7 +80,7 @@ foreach($form_vars as $var => $params)
 		elseif($erreurTypeDefaut == true)
 		{
 			$d['enregistrement'] = 2;
-			$d['msgToast'] = "La valeur par défaut doit-être un type valide pour le domaine !";
+			$d['msgToast'] = get_vocab('admin_msg_type_defaut_invalide');
 		}
 		else
 		{

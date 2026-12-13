@@ -65,13 +65,13 @@ Class Adm_Import
 		if ($type === 'groupes')
 		{
 			if ($valeur === '' && in_array($nomChamp, array('gr_nom'), true)) {
-				$erreur = 'Valeur obligatoire';
+				$erreur = get_vocab('admin_import_err_obligatoire');
 			} elseif ($nomChamp === 'gr_nom' && $longueur > 120) {
-				$erreur = '120 caractères maximum';
+				$erreur = str_replace('%n%', '120', get_vocab('admin_import_err_max'));
 			} elseif ($nomChamp === 'description' && $longueur > 65535) {
-				$erreur = 'Description trop longue';
+				$erreur = get_vocab('admin_import_err_trop_long');
 			} elseif ($nomChamp === 'gr_archiver' && !in_array($valeur, array('0', '1'), true)) {
-				$erreur = 'Valeur attendue : 0, 1';
+				$erreur = str_replace('%valeurs%', '0, 1', get_vocab('admin_import_err_valeur_attendue'));
 			}
 		}
 
@@ -79,47 +79,47 @@ Class Adm_Import
 		if ($type === 'utilisateurs')
 		{
 			if ($valeur === '' && in_array($nomChamp, array('user_identifiant', 'user_nom', 'user_prenom', 'user_statut'), true)) {
-				$erreur = 'Valeur obligatoire';
+				$erreur = get_vocab('admin_import_err_obligatoire');
 			} elseif ($nomChamp === 'user_identifiant' && ($longueur > 40 || !preg_match('/^[A-Za-z0-9_@.\-]+$/', $valeur))) {
-				$erreur = 'Identifiant invalide (40 caractères maximum, sans espace)';
+				$erreur = get_vocab('admin_import_err_identifiant');
 			} elseif ($nomChamp === 'user_nom' && $longueur > 30) {
-				$erreur = '30 caractères maximum';
+				$erreur = str_replace('%n%', '30', get_vocab('admin_import_err_max'));
 			} elseif ($nomChamp === 'user_prenom' && $longueur > 30) {
-				$erreur = '30 caractères maximum';
+				$erreur = str_replace('%n%', '30', get_vocab('admin_import_err_max'));
 			} elseif ($nomChamp === 'user_statut' && !in_array(strtolower($valeur), array('visiteur', 'utilisateur', 'administrateur', 'gestionnaire_utilisateur'), true)) {
-				$erreur = 'Statut non reconnu';
+				$erreur = get_vocab('admin_import_err_statut');
 			} elseif ($nomChamp === 'user_email' && ($longueur > 100 || ($valeur !== '' && !filter_var($valeur, FILTER_VALIDATE_EMAIL)))) {
-				$erreur = 'Adresse e-mail invalide ou trop longue';
+				$erreur = get_vocab('admin_import_err_email');
 			} elseif ($nomChamp === 'user_mot_de_passe' && strtolower($authentification) === 'local') {
 				if ($longueur > 184) {
-					$erreur = '184 caractères maximum';
+					$erreur = str_replace('%n%', '184', get_vocab('admin_import_err_max'));
 				} elseif ($valeur === '') {
-					$erreur = 'Valeur obligatoire';
+					$erreur = get_vocab('admin_import_err_obligatoire');
 				} elseif ($valeur !== '' && !check_password_difficult($valeur)) {
-					$erreur = 'Le mot de passe ne respecte pas les critères de complexité';
+					$erreur = get_vocab('admin_import_err_mot_de_passe');
 				}
 			} elseif ($nomChamp === 'user_authentification' && !in_array(strtolower($valeur), array('local', 'ext'), true)) {
-				$erreur = 'Valeur attendue : local, ext';
+				$erreur = str_replace('%valeurs%', 'local, ext', get_vocab('admin_import_err_valeur_attendue'));
 			} elseif ($nomChamp === 'user_actif' && !in_array(strtolower($valeur), array('actif', 'inactif'), true)) {
-				$erreur = 'Valeur attendue : actif, inactif';
+				$erreur = str_replace('%valeurs%', 'actif, inactif', get_vocab('admin_import_err_valeur_attendue'));
 			} elseif ($nomChamp === 'user_changement_mdp' && !in_array(strtolower($valeur), array('0', '1'), true)) {
-				$erreur = 'Valeur attendue : 0, 1';
+				$erreur = str_replace('%valeurs%', '0, 1', get_vocab('admin_import_err_valeur_attendue'));
 			} elseif ($nomChamp === 'user_groupes' && $valeur !== '') {
 				// Pour chaque groupe, vérifier si le groupe existe dans la base de données
 				$nomsGroupes = array_map('trim', explode($separateurMultiples, $valeur));
 				foreach ($nomsGroupes as $nomGroupe) {
 					$nomGroupe = SecuChaine::ProtectDataSql($nomGroupe);
 					if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_groupes WHERE nom = '$nomGroupe'") <= 0) {
-						$erreur = 'Groupe inexistant';
+						$erreur = get_vocab('admin_import_err_groupe');
 						break;
 					}
 				}
 			} elseif ($nomChamp === 'user_commentaire' && $longueur > 65535) {
-				$erreur = 'Commentaire trop long';
+				$erreur = get_vocab('admin_import_err_trop_long');
 			} elseif ($nomChamp === 'user_desactiver_mails' && !in_array(strtolower($valeur), array('0', '1'), true)) {
-				$erreur = 'Valeur attendue : 0, 1';
+				$erreur = str_replace('%valeurs%', '0, 1', get_vocab('admin_import_err_valeur_attendue'));
 			} elseif ($nomChamp === 'user_commentaire' && $longueur > 65535) {
-				$erreur = 'Commentaire trop long';
+				$erreur = get_vocab('admin_import_err_trop_long');
 			}
 		}
 
@@ -127,17 +127,17 @@ Class Adm_Import
 		if ($type === 'types')
 		{
 			if ($valeur === '' && in_array($nomChamp, array('type_identifiant', 'type_nom'), true)) {
-				$erreur = 'Valeur obligatoire';
+				$erreur = get_vocab('admin_import_err_obligatoire');
 			} elseif ($nomChamp === 'type_identifiant' && ($longueur > 2 || !preg_match('/^[A-Z]{1,2}$/', $valeur))) {
-				$erreur = 'Identifiant de type invalide';
+				$erreur = get_vocab('admin_import_err_identifiant_type');
 			} elseif ($nomChamp === 'type_nom' && $longueur > 120) {
-				$erreur = '120 caractères maximum';
+				$erreur = str_replace('%n%', '120', get_vocab('admin_import_err_max'));
 			} elseif ($nomChamp === 'type_ordre' && !preg_match('/^-?\d+$/', $valeur)) {
-				$erreur = 'Nombre entier attendu';
+				$erreur = get_vocab('admin_import_err_entier');
 			} elseif (in_array($nomChamp, array('type_couleur_fond', 'type_couleur_texte', 'type_couleur_icones'), true) && !preg_match('/^#[0-9A-Fa-f]{6}$/', $valeur)) {
-				$erreur = 'Couleur attendue au format #RRGGBB';
+				$erreur = get_vocab('admin_import_err_couleur');
 			} elseif ($nomChamp === 'type_disponible' && !in_array(strtolower($valeur), array('2', '3', '5'), true)) {
-				$erreur = 'Valeur attendue : 2, 3, 5';
+				$erreur = str_replace('%valeurs%', '2, 3, 5', get_vocab('admin_import_err_valeur_attendue'));
 			}
 		}
 
@@ -145,31 +145,45 @@ Class Adm_Import
 		if ($type === 'reservations')
 		{
 			if ($valeur === '' && in_array($nomChamp, array('date', 'date_fin', 'heure_debut', 'heure_fin', 'ressource', 'description', 'type_reservation'), true) && $nomChamp !== 'date_fin') {
-				$erreur = 'Valeur obligatoire';
+				$erreur = get_vocab('admin_import_err_obligatoire');
 			} elseif (in_array($nomChamp, array('date', 'date_fin'), true) && $valeur !== '') {
 				$dateValide = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $valeur, $partiesDate)
 					&& checkdate((int) $partiesDate[2], (int) $partiesDate[3], (int) $partiesDate[1]);
 				if (!$dateValide) {
-					$erreur = 'Date invalide (format attendu : YYYY-MM-DD)';
+					$erreur = get_vocab('admin_import_err_date');
 				}
 			} elseif ($nomChamp === 'heure_debut' && !preg_match('/^\d{2}:\d{2}$/', $valeur)) {
-				$erreur = 'Heure invalide (format attendu : HH:MM)';
+				$erreur = get_vocab('admin_import_err_heure');
 			} elseif ($nomChamp === 'heure_fin' && !preg_match('/^\d{2}:\d{2}$/', $valeur)) {
-				$erreur = 'Heure invalide (format attendu : HH:MM)';
+				$erreur = get_vocab('admin_import_err_heure');
 			} elseif ($nomChamp === 'ressource') {
 				// Vérifier si la ressource existe dans la base de données
 				$nomRessource = SecuChaine::ProtectDataSql($valeur);
 				if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_room WHERE room_name = '$nomRessource'") <= 0) {
-					$erreur = 'Ressource inexistante';
+					$erreur = get_vocab('admin_import_err_ressource');
 				}
 			} elseif ($nomChamp === 'description' && $longueur > 65535) {
-				$erreur = 'Description trop longue';
+				$erreur = get_vocab('admin_import_err_trop_long');
 			} elseif ($nomChamp === 'type_reservation') {
 				// Vérifier si le type de réservation existe dans la base de données
 				$lettreType = SecuChaine::ProtectDataSql($valeur);
 				if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_type_area WHERE type_letter = '$lettreType'") <= 0) {
-					$erreur = 'Type de réservation inexistant';
+					$erreur = get_vocab('admin_import_err_type_reservation');
 				}
+			} elseif ($nomChamp === 'udt_jour' && Adm_Import::JourSemaineUdt($valeur) < 0) {
+				$erreur = get_vocab('admin_import_err_jour');
+			} elseif ($nomChamp === 'udt_horaire' && Adm_Import::HoraireUdt($valeur) === false) {
+				$erreur = get_vocab('admin_import_err_horaire');
+			} elseif ($nomChamp === 'udt_salle') {
+				if ($valeur === '') {
+					$erreur = get_vocab('admin_import_err_salle_absente');
+				} elseif (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_room WHERE room_name = ?", "s", [$valeur]) <= 0) {
+					$erreur = get_vocab('admin_import_err_ressource');
+				}
+			} elseif ($nomChamp === 'udt_discipline' && strtolower($valeur) === 'repas') {
+				$erreur = get_vocab('admin_import_err_repas');
+			} elseif (in_array($nomChamp, array('udt_classe', 'udt_discipline', 'udt_enseignant'), true) && $longueur > 255) {
+				$erreur = str_replace('%n%', '255', get_vocab('admin_import_err_max'));
 			}
 			
 		}
@@ -275,7 +289,7 @@ Class Adm_Import
 				$nomGroupeProtege = SecuChaine::ProtectDataSql($nomGroupe);
 				$idGroupe = (int) grr_sql_query1("SELECT idgroupes FROM ".TABLE_PREFIX."_groupes WHERE nom = '$nomGroupeProtege'");
 				if ($idGroupe <= 0 || !grr_sql_query("INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login = '$identifiant', idgroupes = $idGroupe")) {
-					$messageErreur = $idGroupe <= 0 ? 'Groupe introuvable : '.$nomGroupe : grr_sql_error();
+					$messageErreur = $idGroupe <= 0 ? str_replace('%nom%', $nomGroupe, get_vocab('admin_import_err_groupe_introuvable')) : grr_sql_error();
 					return false;
 				}
 			}
@@ -344,14 +358,14 @@ Class Adm_Import
 		$nomRessource = SecuChaine::ProtectDataSql(strtoupper($valeurs['ressource']));
 		$idRessource = (int) grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE room_name = '$nomRessource'");
 		if ($idRessource <= 0) {
-			return 'Ressource inexistante';
+			return get_vocab('admin_import_err_ressource');
 		}
 
 		$dateFin = !empty($valeurs['date_fin']) ? $valeurs['date_fin'] : $valeurs['date'];
 		$heureDebut = strtotime($valeurs['date'].' '.$valeurs['heure_debut']);
 		$heureFin = strtotime($dateFin.' '.$valeurs['heure_fin']);
 		if ($heureDebut === false || $heureFin === false || $heureFin <= $heureDebut) {
-			return 'Plage horaire invalide';
+			return get_vocab('admin_import_err_plage');
 		}
 
 		if ($heureDebut < time()) {
@@ -359,7 +373,7 @@ Class Adm_Import
 		}
 
 		$creneauOccupe = mrbsCheckFree($idRessource, $heureDebut, $heureFin, 0, 0, "../");
-		return $creneauOccupe ? 'Le créneau est déjà occupé' : '';
+		return $creneauOccupe ? get_vocab('admin_import_err_occupe') : '';
 	}
 
 
@@ -374,6 +388,150 @@ Class Adm_Import
 		return true;
 	}
 
+
+	/** Numéro du jour (0 = dimanche) d'après les trois premières lettres, -1 si inconnu */
+	public static function JourSemaineUdt($valeur)
+	{
+		$jours = array('dim' => 0, 'lun' => 1, 'mar' => 2, 'mer' => 3, 'jeu' => 4, 'ven' => 5, 'sam' => 6);
+		$cle = substr(strtolower(trim((string) $valeur)), 0, 3);
+		return $jours[$cle] ?? -1;
+	}
+
+
+	/**
+	 * Horaire UnDeuxTemps : « 8h00 » (créneau d'une heure) ou « 8h00-9h30 »
+	 * Retourne array(heure début, minute début, heure fin, minute fin), false si invalide
+	 */
+	public static function HoraireUdt($valeur)
+	{
+		$h = '([01]?\d|2[0-3])(?:h([0-5]\d)?)?';
+		if (!preg_match('/^'.$h.'(?:-'.$h.')?$/', strtolower(str_replace(' ', '', (string) $valeur)), $m))
+			return false;
+		$debut = array((int) $m[1], (int) ($m[2] ?? 0));
+		$fin = (isset($m[3]) && $m[3] !== '') ? array((int) $m[3], (int) ($m[4] ?? 0)) : array($debut[0] + 1, $debut[1]);
+		if (($fin[0] * 60 + $fin[1]) > 24 * 60 || ($fin[0] * 60 + $fin[1]) <= ($debut[0] * 60 + $debut[1]))
+			return false;
+		return array($debut[0], $debut[1], $fin[0], $fin[1]);
+	}
+
+
+	/**
+	 * Import d'un emploi du temps UnDeuxTemps : chaque créneau devient une réservation hebdomadaire entre $debutPeriode et $finPeriode
+	 * Les classes d'un même créneau dans une même salle sont regroupées, les créneaux consécutifs d'un même cours sont fusionnés,
+	 * et les réservations existantes en conflit sont supprimées.
+	 * Retourne array('series', 'reservations', 'supprimees', 'echecs', 'erreurs' => array(libellé => message))
+	 */
+	public static function ImportUnDeuxTemps($lignes, $colonnesCorrespondantes, $debutPeriode, $finPeriode)
+	{
+		global $max_rep_entrys;
+		$resultat = array('series' => 0, 'reservations' => 0, 'supprimees' => 0, 'echecs' => 0, 'erreurs' => array());
+
+		// Lecture des créneaux
+		$creneaux = array();
+		foreach ($lignes as $ligne) {
+			$v = Adm_Import::ImportValeurs($colonnesCorrespondantes, $ligne);
+			$horaire = Adm_Import::HoraireUdt($v['udt_horaire'] ?? '');
+			$jour = Adm_Import::JourSemaineUdt($v['udt_jour'] ?? '');
+			if ($horaire === false || $jour < 0 || ($v['udt_salle'] ?? '') === '')
+				continue;
+			$creneaux[] = array('jour' => $jour, 'salle' => $v['udt_salle'], 'debut' => $horaire[0] * 60 + $horaire[1], 'fin' => $horaire[2] * 60 + $horaire[3],
+				'classes' => array($v['udt_classe'] ?? ''), 'discipline' => $v['udt_discipline'] ?? '', 'enseignant' => $v['udt_enseignant'] ?? '');
+		}
+		usort($creneaux, function ($a, $b) {
+			return array($a['jour'], $a['salle'], $a['debut'], $a['fin'], $a['classes'][0], $a['discipline']) <=> array($b['jour'], $b['salle'], $b['debut'], $b['fin'], $b['classes'][0], $b['discipline']);
+		});
+
+		// Même jour, même salle, même horaire : une seule réservation pour toutes les classes
+		$regroupes = array();
+		foreach ($creneaux as $c) {
+			$cle = $c['jour'].'|'.$c['salle'].'|'.$c['debut'].'|'.$c['fin'];
+			if (isset($regroupes[$cle])) {
+				if (!in_array($c['classes'][0], $regroupes[$cle]['classes'], true))
+					$regroupes[$cle]['classes'][] = $c['classes'][0];
+			} else
+				$regroupes[$cle] = $c;
+		}
+
+		// Créneaux qui se suivent pour le même cours : fusionnés
+		$fusionnes = array();
+		foreach ($regroupes as $c) {
+			$n = count($fusionnes) - 1;
+			if ($n >= 0 && $fusionnes[$n]['jour'] == $c['jour'] && $fusionnes[$n]['salle'] === $c['salle'] && $fusionnes[$n]['classes'] == $c['classes']
+				&& $fusionnes[$n]['discipline'] === $c['discipline'] && $fusionnes[$n]['fin'] == $c['debut'])
+				$fusionnes[$n]['fin'] = $c['fin'];
+			else
+				$fusionnes[] = $c;
+		}
+
+		// Type de réservation : « A » s'il existe, sinon le premier type
+		$type = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE type_letter = 'A'");
+		if ($type === -1 || $type === '-1')
+			$type = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area ORDER BY order_display LIMIT 1");
+		$finReservations = (int) Settings::get("end_bookings");
+		$utilisateur = getUserName();
+
+		foreach ($fusionnes as $c) {
+			$libelle = ucfirst(utf8_strftime('%A', mktime(12, 0, 0, 1, 4 + $c['jour'], 1970))).' '.sprintf('%dh%02d-%dh%02d', intdiv($c['debut'], 60), $c['debut'] % 60, intdiv($c['fin'], 60), $c['fin'] % 60).' '.$c['salle'];
+			$idRessource = (int) grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE room_name = ?", "s", [$c['salle']]);
+			$zone = ($idRessource > 0) ? (int) mrbsGetRoomArea($idRessource) : 0;
+			if ($zone <= 0) {
+				$resultat['echecs']++;
+				$resultat['erreurs'][$libelle] = get_vocab('admin_import_err_ressource');
+				continue;
+			}
+
+			// Première date du jour de la semaine dans la période
+			$premier = (new DateTime('@'.$debutPeriode))->setTimezone(new DateTimeZone(date_default_timezone_get()));
+			$premier->modify('+'.((($c['jour'] - (int) $premier->format('w')) + 7) % 7).' days');
+			$debut = mktime(intdiv($c['debut'], 60), $c['debut'] % 60, 0, (int) $premier->format('n'), (int) $premier->format('j'), (int) $premier->format('Y'));
+			$fin = mktime(intdiv($c['fin'], 60), $c['fin'] % 60, 0, (int) $premier->format('n'), (int) $premier->format('j'), (int) $premier->format('Y'));
+			$finSerie = min($finReservations, mktime(intdiv($c['debut'], 60), $c['debut'] % 60, 0, (int) date('n', $finPeriode), (int) date('j', $finPeriode), (int) date('Y', $finPeriode)));
+			if ($debut > $finSerie) {
+				$resultat['echecs']++;
+				$resultat['erreurs'][$libelle] = get_vocab('admin_import_err_aucune_date');
+				continue;
+			}
+			if (!verif_heure_debut_fin($debut, $fin, $zone)) {
+				$resultat['echecs']++;
+				$resultat['erreurs'][$libelle] = get_vocab('error_heure_debut_fin');
+				continue;
+			}
+
+			$options = str_repeat('0', 7);
+			$options[$c['jour']] = '1';
+			$dates = mrbsGetRepeatEntryList($debut, $finSerie, 2, $options, $max_rep_entrys, 1, 0, $zone, 0, 0);
+			if (count($dates) == 0 || count($dates) > $max_rep_entrys) {
+				$resultat['echecs']++;
+				$resultat['erreurs'][$libelle] = get_vocab('too_may_entrys');
+				continue;
+			}
+
+			if (!grr_sql_mutex_lock(TABLE_PREFIX."_entry"))
+				fatal_error(1, get_vocab('failed_to_acquire'));
+			// Réservations en conflit : supprimées
+			$duree = $fin - $debut;
+			foreach ($dates as $date) {
+				$conflits = (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_entry WHERE start_time < ? AND end_time > ? AND room_id = ? AND supprimer = 0", "iii", [$date + $duree, $date, $idRessource]);
+				if ($conflits > 0) {
+					grrDelEntryInConflict($idRessource, $date, $date + $duree, 0, 0, 1);
+					$resultat['supprimees'] += $conflits;
+				}
+			}
+			$nom = mb_substr(implode(' et ', array_filter($c['classes'])).' - '.$c['discipline'], 0, 80);
+			$premiere = mrbsCreateRepeatingEntrys($debut, $fin, 2, $finSerie, $options, $idRessource, $utilisateur, $utilisateur, '', $nom, $type, $c['enseignant'], 1, -1, array(), 0, 0, 0, 0, 0, 0);
+			grr_sql_mutex_unlock(TABLE_PREFIX."_entry");
+
+			if ($premiere) {
+				$resultat['series']++;
+				$resultat['reservations'] += count($dates);
+			} else {
+				$resultat['echecs']++;
+				$resultat['erreurs'][$libelle] = get_vocab('admin_import_err_serie');
+			}
+		}
+
+		return $resultat;
+	}
 
 	private static function ImportValeurs($colonnesCorrespondantes, $ligne)
 	{
@@ -413,6 +571,11 @@ Class Adm_Import
 					$ligne[$colonne] = Adm_Import::CorrectionDate($ligne[$colonne] ?? '');
 				} elseif (in_array($nomChamp, array('heure_debut', 'heure_fin'), true)) {
 					$ligne[$colonne] = preg_replace('/^([01]\d|2[0-3])h([0-5]\d)$/i', '$1:$2', trim((string) ($ligne[$colonne] ?? '')));
+				} elseif ($nomChamp === 'udt_classe') {
+					// Excel transforme une classe comme 2E1 en 2,00E+01
+					$ligne[$colonne] = str_replace(',00E+0', 'E', strtoupper(trim((string) ($ligne[$colonne] ?? ''))));
+				} elseif (in_array($nomChamp, array('udt_salle', 'udt_horaire'), true)) {
+					$ligne[$colonne] = ($nomChamp === 'udt_salle' ? 'strtoupper' : 'strtolower')(trim((string) ($ligne[$colonne] ?? '')));
 				}
 			}
 
@@ -524,11 +687,11 @@ Class Adm_Import
 		// echo $libre ;
 		//echo "créneau libre ";
 		if($creneauOccupe){
-			$txtRetour .= "Créneau occupé".$creneauOccupe."</br>";
+			$txtRetour .= get_vocab('admin_msg_creneau_occupe').$creneauOccupe."</br>";
 			$erreurRessourceIndisponible = true ;
 		}
 		else
-			$txtRetour .= "Créneau libre </br>";
+			$txtRetour .= get_vocab('admin_msg_creneau_libre')." </br>";
 
 		// on vérifie qu'on ne réserve pas dans le passé
 		$erreurReservationPasse = $debutReservation < $dateActuelle ;

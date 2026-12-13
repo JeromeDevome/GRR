@@ -73,7 +73,7 @@
 						<div class="form-group col-sm-6">
 							<div class="input-group">
 								<div class="input-group-addon"><i class="fa-regular fa-user"></i></div>
-								<input class="form-control" type="text" name="benef_ext_nom" value="{{d.selectBeneficiaireExt}}" placeholder="{{'nom_beneficiaire'|trans}}" required onchange="check_4()">
+								<input class="form-control" type="text" name="benef_ext_nom" value="{{d.selectBeneficiaireExt|decode_saisie}}" placeholder="{{'nom_beneficiaire'|trans}}" required onchange="check_4()">
 							</div>
 						</div>
 
@@ -81,7 +81,7 @@
 							<div class="form-group col-sm-6">
 								<div class="input-group">
 									<div class="input-group-addon"><i class="fa-solid fa-envelope"></i></div>
-									<input class="form-control" type="email" name="benef_ext_email" value="{{d.benef_ext_email}}" placeholder="{{'email_beneficiaire'|trans}}">
+									<input class="form-control" type="email" name="benef_ext_email" value="{{d.benef_ext_email|decode_saisie}}" placeholder="{{'email_beneficiaire'|trans}}">
 								</div>
 							</div>
 						{% endif %}
@@ -93,12 +93,12 @@
 				{% endif %}
 
 				<label for="name">{{ 'namebooker'|trans }}{% if d.description_breve != 0 %} *{% endif %}{{ 'deux_points'|trans }}</label>
-				<input id="name" class="pleine form-control" name="name" maxlength="80" size="60" autocomplete="on" value="{{d.resaBreveDescription}}" />
+				<input id="name" class="pleine form-control" name="name" maxlength="80" size="60" autocomplete="on" value="{{d.resaBreveDescription|decode_saisie}}" />
 
 				<!-- Description complète -->
 				<div id="div_description_container" style="{% if d.description_complete == 2 %}display:none;{% endif %}">
 					<label for="description">{{ 'fulldescription'|trans }}{% if d.description_complete == 1 %} *{% endif %}{{ 'deux_points'|trans }}</label>
-					<textarea id="description" name="description" class="pleine form-control" rows="4" columns="60" >{{d.resaDescription}}</textarea>
+					<textarea id="description" name="description" class="pleine form-control" rows="4" columns="60" >{{d.resaDescription|decode_saisie}}</textarea>
 				</div>
 
 				<!-- Section date & heure-->

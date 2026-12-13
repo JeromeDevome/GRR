@@ -58,7 +58,7 @@ foreach($form_vars as $var => $params)
 	{
 		synchro_groupe($p_groupe, 0);
 		$d['enregistrement'] = 1;
-		$d['msgToast'] = "Synchronisation du groupe terminé";
+		$d['msgToast'] = get_vocab('admin_msg_groupe_synchro');
 	}
 
 

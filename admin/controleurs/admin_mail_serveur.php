@@ -47,6 +47,7 @@ $form_vars = array(
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
+$trad['TitrePage'] = get_vocab('admin_mail_serveur');
 
 /** Enregistrement **/
 	if($p_submit == 1)
@@ -76,7 +77,7 @@ foreach($form_vars as $var => $params)
 		require_once '../include/pages.class.php';
 		require_once '../include/mail.class.php';
 		if (!Pages::load())
-			die('Erreur chargement pages');
+			die(get_vocab('admin_msg_erreur_chargement_pages'));
 		
 		$templateMail = Pages::get('mails_test_'.$locale);
 		$codes = ['%nomdusite%' => Settings::get('title_home_page'), '%nometablissement%' => Settings::get('company'),'%urlgrr%' =>  traite_grr_url("","y")];
@@ -85,9 +86,9 @@ foreach($form_vars as $var => $params)
 		
 		$resultat_mail = Email::Envois($p_mail_test, $sujetMail, $txtMail, Settings::get('grr_mail_from'), '', '', '', 'mails_test_'.$locale);
 		if (!$resultat_mail['success']) {
-			$d['message'] .= "Erreur envoi mail de test: " . htmlspecialchars($resultat_mail['error']) . "<br />";
+			$d['message'] .= get_vocab('admin_msg_mail_test_erreur')." " . htmlspecialchars($resultat_mail['error']) . "<br />";
 		} else {
-			$d['message'] .= "Mail de test envoyé avec succès<br />";
+			$d['message'] .= get_vocab('admin_msg_mail_test_ok')."<br />";
 		}
 	}
 

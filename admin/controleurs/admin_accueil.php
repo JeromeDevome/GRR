@@ -20,6 +20,16 @@ $grr_script_name = "admin_accueil.php";
 
 $trad = $vocab;
 
+// les variables attendues : type et valeur par défaut
+$form_vars = array(
+	'p_id_site' => array('int', 0),
+	'p_id_area' => array('int', 0),
+	'p_room'    => array('int', 0)
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+
 $trad['TitrePage'] = $trad['admin_accueil'];
 $trad['SousTitrePage'] = 'Administration';
 
@@ -39,7 +49,7 @@ $d['alerteTDB'] = AdminFonctions::Warning();
 $d['dernieresConnexions'] = AdminFonctions::DernieresConnexion(5);
 
 // Widget réservations à modérer
-list($d['nombreModeration'], $d['listeModeration'])  = AdminFonctions::ReservationsAModerer(getUserName());
+list($d['nombreModeration'], $d['listeModeration'])  = AdminFonctions::ReservationsAModerer(getUserName(), $p_id_site, $p_id_area, $p_room);
 
 // Widget recherche de mise à jour GRR
 list($d['maj_SiteGRR'], $d['maj_SiteGRR_Num'], $d['maj_SiteGRR_Version']) = AdminFonctions::RechercheMajGRR();

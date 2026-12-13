@@ -1,9 +1,9 @@
 <?php
 /**
- * admin_config_calend2.php
- * interface permettant la la réservation en bloc de journées entières
+ * admin_calend_jour_cycle2.php
+ * Interface de création ou de régénération du calendrier des jours cycles
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-06-15 18:10$
+ * Dernière modification : $Date: 2026-12-12 18:10$
  * @author    Laurent Delineau & JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -20,134 +20,58 @@ $grr_script_name = "admin_calend_jour_cycle2.php";
 
 SecuAccess::CheckAccess(6, $back);
 
-get_vocab_admin("titre_config_Jours_Cycles");
+require_once "./modeles/admin_calend_jour_cycle.php";
 
-get_vocab_admin("admin_config_calend1");
-get_vocab_admin("admin_config_calend2");
-get_vocab_admin("admin_config_calend3");
+// les variables attendues : array(type, valeur par défaut)
+$form_vars = array(
+	'p_action' => array('int', 0),      // 1 : création ou régénération du calendrier
+	'p_jours'  => array('array', array()) // timestamps des journées cochées
+);
+foreach ($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+$p_action = (int) $p_action;
 
-get_vocab_admin("les_journees_cochees_sont_valides");
-get_vocab_admin("nombre_jours_Jours_Cycles");
-get_vocab_admin("debut_Jours_Cycles");
-get_vocab_admin("uncheck_all_the");
+$debut = (int) Settings::get("begin_bookings");
+$fin   = (int) Settings::get("end_bookings");
 
-get_vocab_admin("check_all_the");
-get_vocab_admin("deux_points");
-get_vocab_admin("uncheck_all_");
+$trad['TitrePage'] = get_vocab('admin_calend_jour_cycle_titre');
 
-get_vocab_admin("deux_points");
-get_vocab_admin("save");
-
-//
-// Enregistrement
-//
-if (isset($_POST['record']) && ($_POST['record'] == 'yes'))
+if ($p_action == 1 && $_SERVER['REQUEST_METHOD'] === 'POST')
 {
-	// On vide la table
-	$sql = "truncate table ".TABLE_PREFIX."_calendrier_jours_cycle";
-	if (grr_sql_command($sql) < 0)
-		fatal_error(1, "<p>" . grr_sql_error());
-	$result = 0;
-	$end_bookings = Settings::get("end_bookings");
-	$n = Settings::get("begin_bookings");
-	$month = date('m', Settings::get("begin_bookings"));
-	$year = date('Y', Settings::get("begin_bookings"));
-	$day = 1;
-	// Pour aller chercher le Jour cycle qui débutera le premier cycle de jours
-	$m = Settings::get("jour_debut_Jours_Cycles");
-	while ($n <= $end_bookings)
-	{
-		$daysInMonth = getDaysInMonth($month, $year);
-		$day = 1;
-		while ($day <= $daysInMonth)
-		{
-			$n = mktime(0, 0, 0, $month, $day, $year);
-			if (isset($_POST[$n]))
-			{
-				// Le jour a été selectionné dans le calendrier
-				$starttime = mktime($morningstarts, 0, 0, $month, $day  , $year);
-				$endtime   = mktime($eveningends, 0, $resolution, $month, $day, $year);
-				 // On efface toutes les résa en conflit
-				$sql = "select id from ".TABLE_PREFIX."_room";
-				$res = grr_sql_query($sql);
-				if ($res)
-				{
-					for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-					{
-						$grrDelEntryInConflict = grrDelEntryInConflict($row[0], $starttime, $endtime, 0, 0, 1);
-						if( !is_numeric($grrDelEntryInConflict) )
-							$grrDelEntryInConflict = 0;
+	VerifyModeDemo();
 
-						$result += $grrDelEntryInConflict;
-					}
-				}
-				// On enregistre la valeur
-				$m = cree_calendrier_date_valide($n,$m);
-			}
-			$day++;
-		}
-		$month++;
-		if ($month == 13)
-		{
-			$year++;
-			$month = 1;
-		}
+	// journées cochées, dans la plage de réservation, par ordre chronologique
+	$journees = array();
+	foreach ((array) $p_jours as $ts)
+	{
+		$ts = (int) $ts;
+		if ($ts >= mktime(0, 0, 0, date('n', $debut), 1, date('Y', $debut)) && $ts <= $fin && date('H:i:s', $ts) === '00:00:00')
+			$journees[$ts] = $ts;
 	}
+	ksort($journees);
+
+	$nombre = max(1, (int) Settings::get("nombre_jours_Jours_Cycles"));
+	$cycle  = (int) Settings::get("jour_debut_Jours_Cycles");
+	if ($cycle < 1 || $cycle > $nombre)
+		$cycle = 1;
+
+	// le calendrier est entièrement recréé ; les numéros se suivent de 1 à $nombre
+	$ok = (grr_sql_command("DELETE FROM ".TABLE_PREFIX."_calendrier_jours_cycle") >= 0);
+	foreach ($journees as $ts)
+	{
+		if (!$ok)
+			break;
+		$ok = (grr_sql_command("INSERT INTO ".TABLE_PREFIX."_calendrier_jours_cycle (DAY, Jours) VALUES (?, ?)", "is", [$ts, (string) $cycle]) >= 0);
+		$cycle = ($cycle >= $nombre) ? 1 : $cycle + 1;
+	}
+	$d['enregistrement'] = $ok ? 1 : get_vocab('message_records_error');
 }
 
-//
-// Affichage
-//
-$basetime = mktime(12, 0, 0, 6, 11 + $weekstarts, 2000);
-for ($i = 0; $i < 7; $i++)
-{
-	$show = $basetime + ($i * 24 * 60 * 60);
-	$jourssemaines[] = utf8_strftime('%A',$show);
-}
+$d['joursSemaine'] = JoursCycles::joursSemaine(isset($weekstarts) ? (int) $weekstarts : 0);
+$d['mois']         = JoursCycles::mois($debut, $fin, isset($weekstarts) ? (int) $weekstarts : 0);
+$d['jours']        = JoursCycles::charger();
 
-$n = Settings::get("begin_bookings");
-$end_bookings = Settings::get("end_bookings");
-$debligne = 1;
-$month = date('m', Settings::get("begin_bookings"));
-$year = date('Y', Settings::get("begin_bookings"));
-$inc = 0;
-$trad['dCalendrier'] = "";
+$AllSettings = Settings::getAll();
 
-while ($n <= $end_bookings)
-{
-	if ($debligne == 1)
-	{
-		$trad['dCalendrier'] .= "<tr>\n";
-		$inc = 0;
-		$debligne = 0;
-	}
-	$inc++;
-	$trad['dCalendrier'] .= "<td>\n";
-	$trad['dCalendrier'] .= cal($month, $year, 0);
-	$trad['dCalendrier'] .= "</td>";
-	if ($inc == 3)
-	{
-		$trad['dCalendrier'] .= "</tr>";
-		$debligne = 1;
-	}
-	$month++;
-	if ($month == 13)
-	{
-		$year++;
-		$month = 1;
-	}
-	$n = mktime(0, 0, 0, $month, 1, $year);
-}
-if ($inc < 3)
-{
-	$k=$inc;
-	while ($k < 3)
-	{
-		$trad['dCalendrier'] .= "<td> </td>\n";
-		$k++;
-	}
-	$trad['dCalendrier'] .= "</tr>";
-}
-
-echo $twig->render('admin_calend_jour_cycle2.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'jourssemaines' => $jourssemaines));
+echo $twig->render('admin_calend_jour_cycle2.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 ?>

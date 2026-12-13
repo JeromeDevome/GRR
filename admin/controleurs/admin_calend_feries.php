@@ -20,40 +20,36 @@ $grr_script_name = "admin_calend_feries.php";
 
 SecuAccess::CheckAccess(6, $back);
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'p_submitCalend' => 'int',
-    'From_year' => 'int'
+	'p_submitCalend' => array('int', 0),
+	'p_From_year'    => array('int', 0),
+	'p_jours'        => array('array', array())   // cases cochées : [timestamp du jour => nom du jour]
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-
-if(empty($From_year)){
-	$From_year = date('Y');
-}
+if ($p_From_year < 1970 || $p_From_year > 2100)
+	$p_From_year = (int) date('Y');
 
 $trad['TitrePage']	= $trad['admin_calend_feries'];
 
-// premier test : l'affichage des fériés est-il activé ?
-if (Settings::get("show_feries") == 1)
-{
-	$d['liste_annees']	= genDateSelectorForm("From_", "", "", $From_year,"");
-	$d['From_year']		= $From_year;
 
-	$premier_jour_annee = mktime(0, 0, 0, 1, 1, $From_year);
-	$dernier_jour_annee = mktime(0, 0, 0, 12, 31, $From_year);
-	$begin_bookings		= Settings::get("begin_bookings");
-	$end_bookings		= Settings::get("end_bookings");
+$d['liste_annees']	= genDateSelectorForm("p_From_", "", "", $p_From_year,"");
+$d['From_year']		= $p_From_year;
 
-	if($begin_bookings < $premier_jour_annee){
-		$begin_bookings = $premier_jour_annee;
-	}
+$premier_jour_annee = mktime(0, 0, 0, 1, 1, $p_From_year);
+$dernier_jour_annee = mktime(0, 0, 0, 12, 31, $p_From_year);
+$begin_bookings		= Settings::get("begin_bookings");
+$end_bookings		= Settings::get("end_bookings");
 
-	if($end_bookings > $dernier_jour_annee){
-		$end_bookings = $dernier_jour_annee;
-	}
+if($begin_bookings < $premier_jour_annee){
+	$begin_bookings = $premier_jour_annee;
+}
+
+if($end_bookings > $dernier_jour_annee){
+	$end_bookings = $dernier_jour_annee;
 }
 
 /** Actions **/
@@ -85,7 +81,7 @@ if (Settings::get("show_feries") == 1)
 			while ($day <= $daysInMonth)
 			{
 				$n = mktime(0, 0, 0, $month, $day, $year);
-				if (isset($_POST[$n]))
+				if (isset($p_jours[$n]))
 				{
 					// On enregistre la valeur dans ".TABLE_PREFIX."_calendrier_feries
 					$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_feries set DAY='".$n."'";
@@ -107,9 +103,9 @@ if (Settings::get("show_feries") == 1)
 	$n		= $begin_bookings;
 
 	// Génération du code javascript pour cocher les jours fériés
-	$feries = setHolidays($From_year);
+	$feries = setHolidays($p_From_year);
 	foreach ($feries as &$value) {
-		$d['cocheFeries'] .= "setCheckboxesGrrName(document.getElementById('formulaireF'), true, '$value'); ";
+		$d['cocheFeries'] .= "setCheckboxesGrrName(document.getElementById('formulaireF'), true, 'p_jours[$value]'); ";
 	}
 	unset($feries);
 
@@ -117,10 +113,10 @@ if (Settings::get("show_feries") == 1)
 	while ($n <= $end_bookings)
 	{
 		$d['calendrier'] .= "<div class=\"col-auto\">\n";
-		$d['calendrier'] .= cal($month, $From_year, 2);
+		$d['calendrier'] .= cal($month, $p_From_year, 2, 'p_jours');
 		$d['calendrier'] .= "</div>";
 		$month++;
-		$n = mktime(0,0,0,$month,1,$From_year);
+		$n = mktime(0,0,0,$month,1,$p_From_year);
 	}
 
 

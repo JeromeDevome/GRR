@@ -1,9 +1,9 @@
 <?php
 /**
  * admin_page.php
- * Interface permettant à l'administrateur la configuration de certains paramètres généraux
+ * Interface permettant à l'administrateur de gérer les liens personnalisés (menu haut droit et page de connexion)
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2026-02-28 12:20$
+ * Dernière modification : $Date: 2026-12-12 17:30$
  * @author    JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -18,150 +18,105 @@
 
 $grr_script_name = "admin_page.php";
 
-$trad = $vocab;
 
 SecuAccess::CheckAccess(6, $back);
 
-if (isset($_POST["action"]))
-	$action = $_POST["action"];
-else
-	$action = "default";
+// les variables attendues et leur type
+$form_vars = array(
+	'p_action' => array('alphanumeric', ''), // add : ajout, change : modification, delete : suppression
+	'p_nom' => array('alphanumeric', ''), // identifiant du lien (modification, suppression)
+	'p_emplacement' => array('int', 0), // 1 : menu haut droit, 2 : page de connexion (ajout uniquement)
+	'p_titre' => array('string', ''), // texte du lien (échappé à l'affichage)
+	'p_statutmini' => array('alphanumeric', ''), // statut minimum pour voir le lien
+	'p_lien' => array('string', ''), // URL du lien
+	'p_nouveauonglet' => array('int', 0), // 1 : ouverture dans un nouvel onglet
+	'p_ordre' => array('int', 0), // ordre d'affichage
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-//
-if ($action == "add")
+// Statuts proposés selon l'emplacement (la page de connexion n'est vue que par des non connectés)
+$statutsEmplacement = array(
+	1 => array('nc', 'visiteur', 'utilisateur', 'gestionnaire_utilisateur', 'administrateur'),
+	2 => array('nc'),
+);
+
+$trad['TitrePage'] = get_vocab('admin_page');
+
+/**
+ * Lien accepté : relatif, ancre, ou schéma http, https, mailto, tel (refuse javascript:, data:...)
+ */
+function lien_page_valide($lien)
 {
-    VerifyModeDemo();
-	if (isset($_POST["titre"]))
-		$titre = $_POST["titre"];
-	else
-		$titre = "";
-
-	if (isset($_POST["statutmini"]))
-		$statutmini = $_POST["statutmini"];
-	else
-		$statutmini = "";
-
-	if (isset($_POST["lien"]))
-		$lien = $_POST["lien"];
-	else
-		$lien = "";
-
-    if (isset($_POST["nouveauonglet"]))
-        $nouveauonglet = intval($_POST["nouveauonglet"]);
-    else
-        $nouveauonglet = 1;
-
-     if (isset($_POST["ordre"]))
-        $ordre = intval($_POST["ordre"]);
-    else
-        $ordre = 0;
-
-
-    if (isset($_POST["emplacement"]))
-        $emplacement = intval($_POST["emplacement"]);
-    else
-        $emplacement = 0;
-
-	$sql = "INSERT INTO ".TABLE_PREFIX."_page (nom, titre, systeme, valeur, statutmini, lien, nouveauonglet, ordre, emplacement) VALUES ('".uniqid()."', '".SecuChaine::ProtectDataSql($titre)."', 0, '', '".SecuChaine::ProtectDataSql($statutmini)."', '".SecuChaine::ProtectDataSql($lien)."', $nouveauonglet,  $ordre, '".SecuChaine::ProtectDataSql($emplacement)."');";
-	if (grr_sql_command($sql) < 0)
-		fatal_error(0, "$sql \n\n" . grr_sql_error());
+	// les navigateurs ignorent espaces et caractères de contrôle dans un schéma ("java\tscript:")
+	$lien = preg_replace('/[\x00-\x20]/', '', $lien);
+	if (!preg_match('/^([a-z][a-z0-9+.\-]*):/i', $lien, $schema))
+		return true;
+	return in_array(strtolower($schema[1]), array('http', 'https', 'mailto', 'tel'), true);
 }
-elseif ($action == "change")
+
+$msg = '';
+
+if (in_array($p_action, array('add', 'change', 'delete'), true))
 {
-    VerifyModeDemo();
-	$arearight = false ;
-	if (isset($_POST["nom"]))
-		$nom = $_POST["nom"];
+	VerifyModeDemo();
+
+	// Modification / suppression : le lien doit exister et être un lien personnalisé (jamais une page système : CGU, mails...)
+	if ($p_action != 'add')
+	{
+		$p_emplacement = 0;
+		$res = grr_sql_query("SELECT emplacement FROM ".TABLE_PREFIX."_page WHERE nom = ? AND emplacement IN (1, 2)", "s", [$p_nom]);
+		if ($res && ($row = mysqli_fetch_row($res)))
+			$p_emplacement = (int)$row[0];
+	}
+
+	if (!isset($statutsEmplacement[$p_emplacement]))
+		$msg = get_vocab('admin_page_lien_introuvable');
+	elseif ($p_action == 'delete')
+	{
+		if (grr_sql_command("DELETE FROM ".TABLE_PREFIX."_page WHERE nom = ? AND emplacement IN (1, 2)", "s", [$p_nom]) < 0)
+			fatal_error(0, grr_sql_error());
+	}
 	else
-		$nom = "";
+	{
+		$p_titre = trim((string)$p_titre);
+		$p_lien = trim((string)$p_lien);
+		$p_nouveauonglet = ($p_nouveauonglet == 1) ? 1 : 0;
+		if (!in_array($p_statutmini, $statutsEmplacement[$p_emplacement], true))
+			$p_statutmini = 'nc';
 
-	if (isset($_POST["titre"]))
-		$titre = $_POST["titre"];
-	else
-		$titre = "";
+		if ($p_titre == '' || $p_lien == '')
+			$msg = get_vocab('admin_page_champs_obligatoires');
+		elseif (!lien_page_valide($p_lien))
+			$msg = get_vocab('admin_page_lien_invalide');
+		elseif ($p_action == 'add')
+		{
+			$sql = "INSERT INTO ".TABLE_PREFIX."_page (nom, titre, systeme, valeur, statutmini, lien, nouveauonglet, ordre, emplacement) VALUES (?, ?, 0, '', ?, ?, ?, ?, ?)";
+			if (grr_sql_command($sql, "ssssiii", [uniqid(), $p_titre, $p_statutmini, $p_lien, $p_nouveauonglet, $p_ordre, $p_emplacement]) < 0)
+				fatal_error(0, grr_sql_error());
+		}
+		else
+		{
+			$sql = "UPDATE ".TABLE_PREFIX."_page SET titre = ?, statutmini = ?, lien = ?, nouveauonglet = ?, ordre = ? WHERE nom = ? AND emplacement IN (1, 2)";
+			if (grr_sql_command($sql, "sssiis", [$p_titre, $p_statutmini, $p_lien, $p_nouveauonglet, $p_ordre, $p_nom]) < 0)
+				fatal_error(0, grr_sql_error());
+		}
+	}
 
-	if (isset($_POST["statutmini"]))
-		$statutmini = $_POST["statutmini"];
-	else
-		$statutmini = "";
-
-	if (isset($_POST["lien"]))
-		$lien = $_POST["lien"];
-	else
-		$lien = "";
-
-    if (isset($_POST["nouveauonglet"]))
-		$nouveauonglet = $_POST["nouveauonglet"];
-	else
-		$nouveauonglet = "0";
-
-	if (isset($_POST["ordre"]))
-		$ordre = $_POST["ordre"];
-	else
-		$ordre = "0";
-
-
-
-    $sql = "UPDATE ".TABLE_PREFIX."_page SET
-    titre='".SecuChaine::ProtectDataSql($titre)."',
-    statutmini='".SecuChaine::ProtectDataSql($statutmini)."',
-    lien='".$lien."',
-    nouveauonglet='".$nouveauonglet."',
-    ordre='".$ordre."'
-    WHERE nom='".$nom."';";
-    if (grr_sql_command($sql) < 0)
-        fatal_error(0, "$sql \n\n" . grr_sql_error());
-
-}
-elseif ($action == "delete")
-{
-    VerifyModeDemo();
-    if (isset($_POST["nom"]))
-    {
-        $nom = $_POST["nom"];
-
-        $sql = "DELETE FROM ".TABLE_PREFIX."_page WHERE nom='".$nom."';";
-        if (grr_sql_command($sql) < 0)
-            fatal_error(0, "$sql \n\n" . grr_sql_error());
-    }
-}
-        
-
-
-// Si pas de problème, message de confirmation
-if (isset($_POST['ok'])) {
-    $_SESSION['displ_msg'] = 'yes';
-    if ($msg == '') {
-        $d['enregistrement'] = 1;
-    } else{
-        $d['enregistrement'] = $msg;
-    }
-}
-if ((isset($_GET['msg'])) && isset($_SESSION['displ_msg']) && ($_SESSION['displ_msg'] == 'yes')) {
-    $msg = $_GET['msg'];
-} else {
-    $msg = '';
+	$d['enregistrement'] = ($msg == '') ? 1 : $msg;
 }
 
-
-get_vocab_admin('cgu_titre');
-get_vocab_admin('cgu_grr');
-get_vocab_admin('save');
-get_vocab_admin('message_records');
-
-$lesPages = array();
-$res = grr_sql_query("SELECT nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement FROM ".TABLE_PREFIX."_page WHERE emplacement > 0 ORDER BY ordre ASC;");
+// Liens personnalisés, regroupés par emplacement
+$lesPages = array(1 => array(), 2 => array());
+$res = grr_sql_query("SELECT nom, titre, statutmini, lien, nouveauonglet, ordre, emplacement FROM ".TABLE_PREFIX."_page WHERE emplacement IN (1, 2) ORDER BY ordre ASC, titre ASC");
 if (!$res)
-    fatal_error(0, grr_sql_error());
+	fatal_error(0, grr_sql_error());
 
-if (grr_sql_count($res) != 0)
-{
-    for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-    {	
-        $lesPages[] = array('nom' => $row[0], 'titre' => $row[1], 'valeur' => $row[2], 'systeme' => $row[3], 'statutmini' => $row[4], 'lien' => $row[5], 'nouveauonglet' => $row[6], 'ordre' => $row[7], 'emplacement' => $row[8]);
-    }
-}
+while ($row = mysqli_fetch_assoc($res))
+	$lesPages[(int)$row['emplacement']][] = $row;
+mysqli_free_result($res);
 
-echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'lesPages' => $lesPages));
+echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'lesPages' => $lesPages, 'statutsEmplacement' => $statutsEmplacement));
 
 ?>

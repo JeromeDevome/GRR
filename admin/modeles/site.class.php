@@ -33,10 +33,10 @@ Class Adm_Site
 			if (is_array($sites))
 				return $sites[0];
 			else
-				$d['mesgSysteme'] = "Une erreur est survenue pendant le comptage des sites.";
+				$d['mesgSysteme'] = get_vocab('admin_msg_sites_erreur_comptage');
 		}
 		else
-			$d['mesgSysteme'] = "Une erreur est survenue pendant la préparation de la requète de comptage des sites.";
+			$d['mesgSysteme'] = get_vocab('admin_msg_sites_erreur_requete_comptage');
 	}
 
 
@@ -115,7 +115,7 @@ Class Adm_Site
 				}
 			}
 			else
-				$d['mesgSysteme'] = 'Une erreur est survenue pendant la préparation de la requète de lecture des sites.';
+				$d['mesgSysteme'] = get_vocab('admin_msg_sites_erreur_requete_lecture');
 		}
 
 		return $sites;

@@ -12,7 +12,7 @@
 	<div class="row">
 		<form enctype="multipart/form-data" action="?p=admin_page_generale" method="post" class="col col-12">
 			<input type="hidden" name="p" value="admin_page_generale" />
-			<input type="hidden" name="submit" value="1" />
+			<input type="hidden" name="p_submit" value="1" />
 
 			<div class="col col-12">
 
@@ -24,10 +24,10 @@
 						</h3>
 					</div>
 					<div class="card-body">
-						{{ form.switch('authentification_obli', trad.authentification_obli1, settings.authentification_obli, {classGroup: 'col-12 custom-switch-off-warning custom-switch-on-success', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{{ form.switch('p_authentification_obli', trad.authentification_obli1, settings.authentification_obli, {classGroup: 'col-12 custom-switch-off-warning custom-switch-on-success', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 						<i>{{ trad.authentification_obli0 }}</i>
 						{{ form.switch('p_redirection_https', trad.redirection_https, settings.redirection_https, {classGroup: 'col-12 custom-switch-off-warning custom-switch-on-warning', classLabel: 'col-10', classDivInput: 'col-2'}) }}
-						<i class="text-danger">Attention : Avant d'activer la redirection https, votre serveur doit-être configuré pour l'accepter.</i>
+						<i class="text-danger">{{ trad.admin_generale_https_avertissement }}</i>
 					</div>
 				</div>
 
@@ -39,13 +39,13 @@
 						</h3>
 					</div>
 					<div class="card-body">
-						{{ form.input('company', trad.company, settings.company, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-						{{ form.input('grr_url', trad.grr_url, settings.grr_url, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', require:1}) }}
-						{{ form.switch('use_grr_url', trad.grr_url_explain, settings.use_grr_url, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
-						{{ form.input('webmaster_name', trad.webmaster_name, settings.webmaster_name, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+						{{ form.input('p_company', trad.company, settings.company, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+						{{ form.input('p_grr_url', trad.grr_url, settings.grr_url, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', require:1}) }}
+						{{ form.switch('p_use_grr_url', trad.grr_url_explain, settings.use_grr_url, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{{ form.input('p_webmaster_name', trad.webmaster_name, settings.webmaster_name, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
 
-						{{ form.input('webmaster_email', trad.webmaster_email, settings.webmaster_email, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-						{{ form.input('technical_support_email', trad.technical_support_email, settings.technical_support_email, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+						{{ form.input('p_webmaster_email', trad.webmaster_email, settings.webmaster_email, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+						{{ form.input('p_technical_support_email', trad.technical_support_email, settings.technical_support_email, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
 						<div class="form-group row col-sm-12">
 							<br><i>{{ trad.plusieurs_adresses_separees_points_virgules }}</i>
 						</div>
@@ -70,8 +70,8 @@
 								</div>
 								<div class="input-group-append">
 									{% if settings.logo != '' %}
-										<a href="?p=admin_page_generale&amp;sup_img=1" class="btn btn-danger">
-											Supprimer
+										<a href="?p=admin_page_generale&amp;p_sup_img=1" class="btn btn-danger">
+											{{ trad.delete }}
 										</a>
 									{% endif %}
 								</div>
@@ -80,7 +80,7 @@
 
 						{% if settings.logo %}
 							<div class="form-group row col-sm-12">
-								<img src="{{d.dossierLogo}}{{ settings.logo }}" alt="logo" title="{{ settings.logo }}" height="100"/>
+								<img src="{{d.dossierLogo}}{{ settings.logo }}" alt="{{ trad.admin_logo }}" title="{{ settings.logo }}" height="100"/>
 							</div>
 						{% endif %}
 
@@ -90,14 +90,14 @@
 						<section id="message_accueil">
 							<h5 class="page-header">{{ trad.message_perso }}</h5>
 							<p>{{ trad.message_perso_explain }}</p>
-							{{ form.summernote('summernote', '', settings.message_accueil, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-12 control-label', name: 'message_accueil'}) }}
+							{{ form.summernote('summernote', '', settings.message_accueil, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-12 control-label', name: 'p_message_accueil'}) }}
 						</section>
 
 						<hr>
 
 						<!-- Langues disponibles -->
 						<div class="form-group row">
-							<label class="col col-sm-4">Langues disponibles</label>
+							<label class="col col-sm-4">{{ trad.admin_generale_langues_dispo }}</label>
 							<div class="col col-sm-8">
 								<select class="select2" multiple="multiple" name="langues_dispo" style="width:100%">
 									{% for langue in liste_language %}
@@ -114,9 +114,9 @@
 
 						<!-- Style -->
 						<div class="form-group row">
-							<label class="col col-sm-6 col-xl-4" for="default_css">{{ trad.explain_css }}</label>
+							<label class="col col-sm-6 col-xl-4" for="p_default_css">{{ trad.explain_css }}</label>
 							<div class="col col-sm-5 col-xl-3">
-								<select class="form-control" name="default_css">
+								<select class="form-control" id="p_default_css" name="p_default_css">
 									{% for theme in themesDispo %}
 										<option value="{{ theme.id }}" {% if settings.default_css == theme.id %}selected{% endif %}>{{ theme.nom }}</option>
 									{% endfor %}
@@ -127,9 +127,9 @@
 
 						<!-- Langue -->
 						<div class="form-group row">
-							<label class="col col-sm-6 col-xl-4" for="default_language">{{ trad.choose_language }}</label>
+							<label class="col col-sm-6 col-xl-4" for="p_default_language">{{ trad.choose_language }}</label>
 							<div class="col col-sm-5 col-xl-3">
-								<select class="form-control" name="default_language">
+								<select class="form-control" id="p_default_language" name="p_default_language">
 									{% for langue in liste_language %}
 										<option value="{{ langue }}" {% if langue == settings.default_language %} selected {% endif %}> {{ trad['langue_' ~ langue] }}</option>
 									{% endfor %}
@@ -143,8 +143,8 @@
 						<!-- Mail, choix formulaire ou mailto -->
 						<section id="liensemail">
 							<h5 class="page-header">{{ trad.configuration_liens_adresses }}</h5>
-							<input type="radio" name="envoyer_email_avec_formulaire" value="1" id="label_2a" {% if settings.envoyer_email_avec_formulaire == 1 %} checked {% endif %} /> <label for="label_2a">{{ trad.envoyer_email_avec_formulaire_oui }}</label><br>
-							<input type="radio" name="envoyer_email_avec_formulaire" value="0" id="label_2b" {% if settings.envoyer_email_avec_formulaire == 0 %} checked {% endif %} /> <label for="label_2b">{{ trad.envoyer_email_avec_formulaire_non }}</label><br>
+							<input type="radio" name="p_envoyer_email_avec_formulaire" value="1" id="label_2a" {% if settings.envoyer_email_avec_formulaire == 1 %} checked {% endif %} /> <label for="label_2a">{{ trad.envoyer_email_avec_formulaire_oui }}</label><br>
+							<input type="radio" name="p_envoyer_email_avec_formulaire" value="0" id="label_2b" {% if settings.envoyer_email_avec_formulaire == 0 %} checked {% endif %} /> <label for="label_2b">{{ trad.envoyer_email_avec_formulaire_non }}</label><br>
 						</section>
 
 						<hr>
@@ -157,7 +157,7 @@
 			</div><!-- /.col 12 -->
 
 			<!-- Enregistrer -->
-			<button type="submit" name="ok" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+			<button type="submit" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
 				<i class="fas fa-save"></i> {{ trad.save }}
 			</button>
 
@@ -171,8 +171,8 @@
 			<div class="modal-dialog">
 				<div class="modal-content bg-warning">
 					<div class="modal-header">
-						<h4 class="modal-title">Synchronisation</h4>
-						<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+						<h4 class="modal-title">{{ trad.admin_synchronisation }}</h4>
+						<button type="button" class="close" data-bs-dismiss="modal" aria-label="{{ trad.admin_fermer }}">
 							<span aria-hidden="true">×</span>
 						</button>
 					</div>
@@ -215,7 +215,7 @@
 			  .done(function(data) {
 				$('#html').html(data);
 				$('#modal-warning').modal('hide');
-				document.location.href='?p=admin_page_generale&sync='+v;
+				document.location.href='?p=admin_page_generale&p_sync='+v;
 			  })
 			  .fail(function() {
 				alert('Une erreur est survenue : GRRJS')
@@ -236,7 +236,7 @@
 				$('[name="langues_dispo_hidden"]').remove();
 				if (selectedValues && selectedValues.length > 0) {
 					$.each(selectedValues, function(i, val) {
-						$('form').append('<input type="hidden" name="langues_dispo_array[]" value="' + val + '" />');
+						$('form').append('<input type="hidden" name="p_langues_dispo_array[]" value="' + val + '" />');
 					});
 				}
 			});

@@ -299,10 +299,16 @@ $menuAdminComplNiv1 = [
 */
 
 $menuAdminComplNiv1 = [];
+$menuAdminComplNiv2Parametrage = []; // affiché dans le groupe Système (ancien groupe Paramétrage)
+$menuAdminComplNiv2Structure = [];
+$menuAdminComplNiv2Calendriers = [];
 $menuAdminComplNiv2User = [];
+$menuAdminComplNiv2Droits = [];
+$menuAdminComplNiv2Resa = [];
 $menuAdminComplNiv2Mail = [];
-$menuAdminComplNiv2Divers = [];
-$menuAdminComplNiv2Connexions = [];
+$menuAdminComplNiv2Apparence = [];
+$menuAdminComplNiv2Connexions = []; // groupe Authentification
+$menuAdminComplNiv2Divers = []; // groupe Système
 
 
 if(file_exists('../personnalisation/configperso.inc.php'))

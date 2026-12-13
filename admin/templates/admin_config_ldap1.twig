@@ -4,59 +4,44 @@
 {% import 'champs.twig' as form %}
 
 {% block content %}
-	<div class="row">
-		<div class="col col-md-12">
+	{% set optionsTexte = {classLabel: 'col-sm-4 col-form-label font-weight-normal', classDivInput: 'col-sm-8'} %}
 
-			{% if trad.dMesgSysteme %}
-				{{ msgSyst.messageAlerte(trad.dMesgTitreSysteme, trad.dMesgSysteme) }}
-			{% endif %}
+	<form action="?p=admin_config_ldap" method="post">
+		<input type="hidden" name="p_etape" value="2">
+		<div class="card card-primary card-outline">
+			<div class="card-header">
+				<h3 class="card-title"><i class="fas fa-plug"></i> {{ trad.ldapConnInfo }}</h3>
+				<div class="card-tools"><span class="badge badge-primary">{{ trad.admin_config_ldap_etape }} 1 / 3</span></div>
+			</div>
+			<div class="card-body">
+				{{ form.input('p_adresse', trad.LDAPadresse, d.connexion.adresse, optionsTexte|merge({require: 1})) }}
+				<small class="form-text text-muted mt-n2 mb-3">{{ trad.dirURIexpl|nl2br }}</small>
+				{{ form.input('p_port', trad.admin_config_ldap_port, d.connexion.port, optionsTexte|merge({type: 'number', min: 1, max: 65535, require: 1})) }}
+				<small class="form-text text-muted mt-n2 mb-3">{{ trad.dirURIPortExpl|nl2br }}</small>
+				<hr>
 
-
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.titre_ldap }}</h3>
+				<p class="text-muted">{{ trad.typeAccesExpl }}</p>
+				{{ form.input('p_login_ldap', trad.login, d.connexion.login, optionsTexte|merge({autocomplete: 'off'})) }}
+				<div class="form-group row">
+					<label class="col-sm-4 col-form-label font-weight-normal" for="p_pwd_ldap">{{ trad.pwd }}</label>
+					<div class="col-sm-8">
+						<input type="password" class="form-control" id="p_pwd_ldap" name="p_pwd_ldap" autocomplete="new-password" {% if d.connexion.pwdExistant %}placeholder="{{ trad.admin_config_ldap_pwd_inchange }}"{% endif %}>
+					</div>
 				</div>
-				<!-- /.box-header -->
-				
-				<div class="box-body no-padding">
-					<form action="?p=admin_config_ldap" method="post">
+				<small class="form-text text-muted mt-n2 mb-3">{{ trad.ldapPwdWarning }}</small>
 
-						<input type="hidden" name="p" value="admin_config_ldap" />
-						<input type="hidden" name="etape" value="2" />
-						<input type="hidden" name="valid" value="{{ trad.dValid }}" />
-						<input type="hidden" name="ldap_filter" value="{{ trad.dFilterLDAP }}" />
-						<input type="hidden" name="ldap_base" value="{{ trad.dBaseLDAP }}" />
+				{{ form.switch('p_use_tls', trad.admin_config_ldap_tls, d.connexion.tls ? 1 : 0) }}
 
-						<h3>Informations de connexion à l'annuaire LDAP</h3>
-
-						{{ form.input('adresse', 'Adresse de l\'annuaire. Laissez «ldap://localhost» si l\'annuaire est installé sur la même machine que GRR. Sinon, indiquez l\'adresse du serveur. Utilisez le protocole ldaps:// si c\'est votre cas.', trad.dAdresseLDAP, {classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', require:1}) }}
-						{{ form.input('port', 'Numéro de port de LDAP. Dans le doute, laissez la valeur par défaut : 389 (3268 pour serveur de catalogues global AD, 636 pour ldaps (LDAP over SSH))', trad.dPortLDAP, {classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number', require:1}) }}
-
-						<p>Si le serveur LDAP n'accepte pas d'accès anonyme, veuillez préciser un identifiant (par exemple « cn=jean, o=lycée, c=fr »). Laissez les champs suivants vides pour un accès anonyme.</p>
-
-						{{ form.input('login_ldap', trad.login, trad.dLoginLDAP, {classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label'}) }}
-						{{ form.input('pwd_ldap', trad.pwd, trad.dPwdLDAP, {classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'password'}) }}
-						<p>Remarque : des problèmes liés à un mot de passe contenant un ou plusieurs caractères accentués ont déjà été constatés.</p>
-
-						<div class="form-group row col-sm-12">
-							<p>Utiliser TLS :</p>
-							<input type="radio" name="use_tls" value="y" id="label_1a" {% if trad.dUseTLS == 'y' %}checked{% endif %} /> <label for="label_1a">{{ trad.YES }}</label><br>
-							<input type="radio" name="use_tls" value="n" id="label_1b" {% if trad.dUseTLS != 'y' %}checked{% endif %} /> <label for="label_1b">{{ trad.NO }}</label><br>
-						</div>
-
-						<p><b>Remarque : pour le moment, aucune modification n'a été apportée au fichier de configuration "config_ldap.inc.php".</b>
-						<br />Les informations ne seront enregistrées qu'à la fin de la procédure de configuration.</p>
-
-						<div style="text-align:center;">
-							<input type="submit" name="Valider1" value="{{ trad.next }}" class="btn btn-info btn-md" />
-						</div>
-
-					</form>
+				<div class="callout callout-warning mb-0">
+					<p class="mb-0">{{ trad.saveInfosLDAPWarning }} {{ trad.saveInfosLDAPWarning2 }}</p>
 				</div>
 			</div>
-
+			<div class="card-footer">
+				<a href="?p=admin_config_ldap" class="btn btn-default">{{ trad.cancel }}</a>
+				<button type="submit" class="btn btn-primary float-right">{{ trad.next }} <i class="fas fa-arrow-right"></i></button>
+			</div>
 		</div>
-	</div>
+	</form>
 {% endblock %}
 
 {% block javascript %}

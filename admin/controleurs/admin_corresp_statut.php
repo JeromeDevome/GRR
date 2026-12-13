@@ -17,115 +17,95 @@
 
 $grr_script_name = "admin_corresp_statut.php";
 
-if (Settings::get("sso_ac_corr_profil_statut") != 1)
+if (Settings::get("sso_ac_corr_profil_statut") != 1) // Si la correspondance profil/statut n'est pas activée, on interdit l'accès à la page
 {
 	showAccessDenied($back);
 	exit();
 }
 SecuAccess::CheckAccess(5, $back);
 
+// Statuts GRR autorisés (liste blanche) ; seul un administrateur général peut attribuer le statut administrateur
+$administrateurGeneral = (SecuAccess::UserLevel(getUserName(), -1) >= 6);
+$statutsAutorises = array('visiteur', 'utilisateur', 'gestionnaire_utilisateur');
+if ($administrateurGeneral)
+	$statutsAutorises[] = 'administrateur';
 
-get_vocab_admin('admin_corresp_statut');
-get_vocab_admin('admin_corresp_statut_desc');
-get_vocab_admin('ajout_correspondance_profil_statut');
-get_vocab_admin('code_fonction');
-get_vocab_admin('deux_points');
-get_vocab_admin('libelle_fonction');
-get_vocab_admin('statut_grr');
-get_vocab_admin('statut_visitor');
-get_vocab_admin('statut_user');
-get_vocab_admin('statut_user_administrator');
-get_vocab_admin('statut_administrator');
-get_vocab_admin('statut_grr_modif');
-get_vocab_admin('OK');
-get_vocab_admin('edit');
-get_vocab_admin('delete');
-get_vocab_admin('confirm_del');
-get_vocab_admin('cancel');
+// les variables attendues : array(type, valeur par défaut)
+$form_vars = array(
+	'p_action'           => array('int', 0),         // 1 : ajout, 2 : modification du statut, 3 : suppression
+	'p_id'               => array('int', 0),         // identifiant de la correspondance (2 et 3)
+	'p_code_fonction'    => array('', ''),       // brut : requêtes préparées, échappé à l'affichage
+	'p_libelle_fonction' => array('', ''),
+	'p_statut_grr'       => array('alphanumeric', '')
+);
+foreach ($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-$identifiantsLDAP = array();
-// Statuts GRR autorisés (liste blanche)
-$statutsAutorises = array('visiteur', 'utilisateur', 'gestionnaire_utilisateur', 'administrateur');
-//
-// Ajout d'une correspondance fonction/statut
-//
-$msg = "";
-if ( isset($_GET['action_add']) && ($_GET['action_add'] == 'yes'))
+
+$trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
+$trad['SousTitrePage'] = get_vocab('admin_titre_corresp_statut');
+
+if ($p_action > 0 && $_SERVER['REQUEST_METHOD'] === 'POST')
 {
-	$codefonc = isset($_POST['codefonc']) ? trim($_POST['codefonc']) : '';
-	$libfonc = isset($_POST['libfonc']) ? trim($_POST['libfonc']) : '';
-	$statutgrr = isset($_POST['statutgrr']) ? $_POST['statutgrr'] : '';
-	if (($codefonc != "") && ($libfonc != "") && in_array($statutgrr, $statutsAutorises, true))
+	VerifyModeDemo();
+
+	// Statut actuel de la correspondance modifiée ou supprimée
+	$statutActuel = null;
+	if ($p_id > 0)
 	{
-		$sql = "INSERT INTO ".TABLE_PREFIX."_correspondance_statut (code_fonction, libelle_fonction, statut_grr) VALUES ('".SecuChaine::ProtectDataSql(strtoupper($codefonc))."', '".SecuChaine::ProtectDataSql(ucfirst($libfonc))."','".$statutgrr."')";
-		if (grr_sql_command($sql) < 0)
-			fatal_error(0, "<p>" . grr_sql_error());
+		$res = grr_sql_query("SELECT statut_grr FROM ".TABLE_PREFIX."_correspondance_statut WHERE id = ?", "i", [$p_id]);
+		if ($res && ($ligne = mysqli_fetch_row($res)))
+			$statutActuel = $ligne[0];
+	}
+
+	if ($p_action == 1)
+	{
+		$code = mb_strtoupper(trim((string) $p_code_fonction));
+		$libelle = trim((string) $p_libelle_fonction);
+		if ($code === '' || $libelle === '' || !in_array($p_statut_grr, $statutsAutorises, true))
+			$d['enregistrement'] = get_vocab("champs_non_remplis");
+		elseif (mb_strlen($code) > 30 || mb_strlen($libelle) > 200)
+			$d['enregistrement'] = get_vocab("admin_corresp_statut_trop_long");
+		elseif (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_correspondance_statut WHERE code_fonction = ?", "s", [$code]) > 0)
+			$d['enregistrement'] = get_vocab("admin_corresp_statut_existe");
+		elseif (grr_sql_command("INSERT INTO ".TABLE_PREFIX."_correspondance_statut (code_fonction, libelle_fonction, statut_grr) VALUES (?, ?, ?)", "sss", [$code, mb_strtoupper(mb_substr($libelle, 0, 1)).mb_substr($libelle, 1), $p_statut_grr]) < 0)
+			$d['enregistrement'] = get_vocab("message_records_error");
 		else
-			$msg = get_vocab("message_records");
+			$d['enregistrement'] = 1;
 	}
-	else
-		$msg = get_vocab("champs_non_remplis");
-}
-//
-// Modification d'une correspondance fonction/statut
-//
-if (isset($_GET['action_mod']) && ($_GET['action_mod'] == 'yes'))
-{
-	if (isset($_POST['idselect']))
+	// une correspondance vers administrateur ne peut être modifiée ou supprimée que par un administrateur général
+	elseif ($statutActuel === null || ($statutActuel == 'administrateur' && !$administrateurGeneral))
+		$d['enregistrement'] = get_vocab("message_records_error");
+	elseif ($p_action == 2)
 	{
-		$select = "statut".intval($_POST['idselect']);
-		$idfonc = isset($_POST['idfonc']) ? intval($_POST['idfonc']) : 0;
-		$statutgrr = isset($_POST[$select]) ? $_POST[$select] : '';
-		if (($idfonc > 0) && in_array($statutgrr, $statutsAutorises, true))
-		{
-			$sql = "UPDATE ".TABLE_PREFIX."_correspondance_statut SET statut_grr = '".$statutgrr."' WHERE id='".$idfonc."'";
-			if (grr_sql_command($sql) < 0)
-				fatal_error(0, "<p>" . grr_sql_error());
-			else
-				$msg = get_vocab("message_records");
-		}
+		if (!in_array($p_statut_grr, $statutsAutorises, true))
+			$d['enregistrement'] = get_vocab("champs_non_remplis");
+		elseif (grr_sql_command("UPDATE ".TABLE_PREFIX."_correspondance_statut SET statut_grr = ? WHERE id = ?", "si", [$p_statut_grr, $p_id]) < 0)
+			$d['enregistrement'] = get_vocab("message_records_error");
 		else
-			$msg = get_vocab("champs_non_remplis");
+			$d['enregistrement'] = 1;
 	}
-}
-//
-// Suppression d'une correspondance fonction/statut
-//
-if ((isset($_GET['action_del']) && isset($_GET['js_confirmed'])) && ($_GET['js_confirmed'] == 1) && ($_GET['action_del'] == 'yes'))
-{
-	$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-	if ($id > 0)
+	elseif ($p_action == 3)
 	{
-		$sql = "DELETE FROM ".TABLE_PREFIX."_correspondance_statut WHERE id='".$id."'";
-		if (grr_sql_command($sql) < 0)
-			fatal_error(0, "<p>" . grr_sql_error());
+		if (grr_sql_command("DELETE FROM ".TABLE_PREFIX."_correspondance_statut WHERE id = ?", "i", [$p_id]) < 0)
+			$d['enregistrement'] = get_vocab("message_records_error");
 		else
-			$msg = get_vocab("message_records");
+			$d['enregistrement'] = 1;
 	}
 }
 
-
-$sql = "SELECT code_fonction, libelle_fonction, statut_grr, id FROM  ".TABLE_PREFIX."_correspondance_statut";
-$res = grr_sql_query($sql);
-$nb_lignes = grr_sql_count($res);
-
-if ($nb_lignes == 0) // Si aucune ligne à afficher
-	get_vocab_admin('aucune_correspondance');
-else
-{
-	// S'il y a des lignes à afficher
-	if ($res)
+// Liste des correspondances
+$correspondances = array();
+$res = grr_sql_query("SELECT id, code_fonction, libelle_fonction, statut_grr FROM ".TABLE_PREFIX."_correspondance_statut ORDER BY code_fonction");
+if ($res)
+	while ($ligne = mysqli_fetch_assoc($res))
 	{
-		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-		{
-			$identifiantsLDAP[] = array('i' => $i, 'id' => $row[3], 'codefonc' => $row[0], 'libfonc' => $row[1],'statutgrr' => $row[2]);
-		}
+		$ligne['modifiable'] = ($ligne['statut_grr'] != 'administrateur' || $administrateurGeneral);
+		$correspondances[] = $ligne;
 	}
 
-}
+$d['correspondances'] = $correspondances;
+$d['statutsAutorises'] = $statutsAutorises;
 
-// Affichage d'un pop-up
-affiche_pop_up($msg,"admin");
-
-echo $twig->render('admin_corresp_statut.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'identifiantsldap' => $identifiantsLDAP));
+echo $twig->render('admin_corresp_statut.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 ?>

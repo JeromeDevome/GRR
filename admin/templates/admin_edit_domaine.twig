@@ -185,7 +185,7 @@
 				<div class="col col-md-12">
 					<div class="card">
 						<div class="card-header">
-							<h3 class="card-title"><i class="fas fa-cog"></i> Fonctionnalités</h3>
+							<h3 class="card-title"><i class="fas fa-cog"></i> {{ trad.admin_config7 }}</h3>
 						</div>
 						<div class="card-body">
 							<section id="remplissagedescriptionbreve">
@@ -212,7 +212,7 @@
 								<small>{{ trad.ajout_fichier_joint_explain|raw }}</small>
 
 								<div class="form-group row col-sm-12">
-									<label class="col col-sm-4" for="p_user_right">Droit pour consulter les fichiers</label>
+									<label class="col col-sm-4" for="p_user_right">{{ trad.admin_domaine_droit_consulter_fichiers }}</label>
 
 									<div class="col col-sm-8">
 										<select class="form-control" name="p_user_right">
@@ -227,7 +227,7 @@
 								</div>
 
 								<div class="form-group row col-sm-12">
-									<label class="col col-sm-4" for="p_upload_file">Droit pour téléverser les fichiers</label>
+									<label class="col col-sm-4" for="p_upload_file">{{ trad.admin_domaine_droit_televerser_fichiers }}</label>
 
 									<div class="col col-sm-8">
 										<select class="form-control" name="p_upload_file">
@@ -250,7 +250,7 @@
 				<div class="col col-md-12">
 					<div class="card">
 						<div class="card-header">
-							<h3 class="card-title"><i class="fas fa-exclamation"></i> Fonctionnalités avancées</h3>
+							<h3 class="card-title"><i class="fas fa-exclamation"></i> {{ trad.admin_domaine_fonctionnalites_avancees }}</h3>
 						</div>
 						<div class="card-body">
 							{% if d.gOptionIp == 1 %}
@@ -259,7 +259,7 @@
 								<hr>
 							{% endif %}
 
-							<h5>Restrictions</h5>
+							<h5>{{ trad.admin_domaine_restrictions }}</h5>
 							<small class="text-muted">{{ trad.noAdminRestrict }}</small><br><br>
 
 							{{ form.input('p_max_booking', trad.max_booking, domaine.max_booking, {classGroup: 'col-sm-12', classLabel: 'col-sm-9', classDivInput: 'col-sm-3 control-label', type: 'number', min: '-1'}) }}
@@ -276,7 +276,7 @@
 			</div>
 		</div>
 		<!-- Enregistrer -->
-		<a href="?p=admin_room{% if d.idSite %}&amp;id_site={{ d.idSite }}{% endif %}" class="btn btn-default position-fixed elevation-4" style="bottom:125px; right:20px; z-index:99;">
+		<a href="?p=admin_room{% if d.idSite %}&amp;p_id_site={{ d.idSite }}{% endif %}" class="btn btn-default position-fixed elevation-4" style="bottom:125px; right:20px; z-index:99;">
 			<i class="fas fa-circle-left"></i> {{ trad.back }}
 		</a>
 		<button type="submit" name="p_submit" value="1" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">

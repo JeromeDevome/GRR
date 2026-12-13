@@ -22,19 +22,19 @@ SecuAccess::CheckAccess(6, $back);
 
 include_once('modeles/site.class.php');
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'p_idsite' => 'int',
-	'p_action' => 'int', // 1 : create, 2 : read, 3 : update, 4 : delete, 5 : check_right
-	'p_submit' => 'int',
+	'p_idsite' => array('int', 0),
+	'p_action' => array('int', 0),  // 1 : create, 2 : read, 3 : update, 4 : delete, 5 : check_right
+	'p_submit' => array('int', 0)   // 1 : enregistrement (lu en global par Adm_Site)
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-$trad['TitrePage']	= $trad['admin_site'];
-$d['action']		= $p_action;
-$d['idsite']		= $p_idsite;
+$trad['TitrePage']		= $trad['admin_site'];
+$d['action']	= $p_action;
+$d['idsite']			= $p_idsite;
 
 
 switch($p_action)

@@ -25,7 +25,7 @@
 			<!-- Actions rapide -->
 			<div class="col col-md-2 col-sm-2 col-xs-12">
 				{% if d.level >=6 %}
-					<a  href="admin_save_mysql.php?flag_connect=yes" class="btn btn-app">
+					<a  href="admin_save_mysql.php?p_flag_connect=yes" class="btn btn-app">
 						<i class="fa fa-save"></i> Backup
 					</a>
 				{% endif %}
@@ -58,7 +58,7 @@
 						<span class="info-box-icon"><i class="fas fa-info"></i></span>
 
 						<div class="info-box-content">
-							<p>Aucune anomalie</p>
+							<p>{{ trad.admin_accueil_aucune_anomalie }}</p>
 						</div>
 					</div>
 				{% endif %}
@@ -96,7 +96,7 @@
 						<div class="card-header">
 							<h3 class="card-title">
 							<i class="fas fa-newspaper mr-1"></i>
-							Actualités DEVOME
+							{{ trad.admin_accueil_actualites }}
 							</h3>
 						</div><!-- /.card-header -->
 						<div class="card-body">
@@ -111,7 +111,7 @@
 						<div class="card-header">
 							<h3 class="card-title">
 							<i class="fas fa-columns mr-1"></i>
-							Dernières connexions
+							{{ trad.admin_accueil_dernieres_connexions }}
 							</h3>
 						</div><!-- /.card-header -->
 						<div class="card-body">
@@ -147,7 +147,7 @@
 					<div class="card-header">
 						<h3 class="card-title">
 						<i class="fas fa-th mr-1"></i>
-						{{ d.nombreModeration }} réservation(s) à modérer
+						{{ d.nombreModeration }} {{ trad.admin_accueil_a_moderer }}
 						</h3>
 					</div><!-- /.card-header -->
 					<div class="card-body">

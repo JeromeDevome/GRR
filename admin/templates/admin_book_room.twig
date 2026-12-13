@@ -121,16 +121,16 @@
 			if (destination) location.href = destination;
 		}
 
-		$('#p_utilisateurs').bootstrapDualListbox({
-			nonSelectedListLabel: 'Utilisateurs disponibles',
-			selectedListLabel: 'Utilisateurs sélectionnés'
-		});
+		$('#p_utilisateurs').bootstrapDualListbox($.extend({}, grrDualListbox, {
+			nonSelectedListLabel: '{{ trad.admin_dual_utilisateurs_dispo|e('js') }}',
+			selectedListLabel: '{{ trad.admin_dual_utilisateurs_select|e('js') }}'
+		}));
 
-		$('#p_groupes').bootstrapDualListbox({
-			nonSelectedListLabel: 'Groupes disponibles',
-			selectedListLabel: 'Groupes sélectionnés'
-		});
+		$('#p_groupes').bootstrapDualListbox($.extend({}, grrDualListbox, {
+			nonSelectedListLabel: '{{ trad.admin_dual_groupes_dispo|e('js') }}',
+			selectedListLabel: '{{ trad.admin_dual_groupes_select|e('js') }}'
+		}));
 
-		$('.duallistbox').bootstrapDualListbox()
+		$('.duallistbox').bootstrapDualListbox(grrDualListbox)
 	</script>
 {% endblock %}

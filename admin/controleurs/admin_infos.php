@@ -31,9 +31,9 @@ $d['num_versionbdd'] = Settings::get("version");
 $d['prefixe'] = TABLE_PREFIX;
 
 if (verif_version())
-	$d['maj_bdd'] = "<a href=\"../installation/maj.php\" target=\"blank\"><span class=\"label label-danger\">".get_vocab("maj_bdd_not_update")." Cliquez ici pour la mettre à jour.</span></a>";
+	$d['maj_bdd'] = "<a href=\"../installation/maj.php\" target=\"blank\"><span class=\"label label-danger\">".get_vocab("maj_bdd_not_update")." ".get_vocab("admin_msg_maj_bdd_lien")."</span></a>";
 else
-	$d['maj_bdd'] = "<span class=\"label label-success\">Aucune</span>";
+	$d['maj_bdd'] = "<span class=\"label label-success\">".get_vocab("admin_msg_maj_bdd_aucune")."</span>";
 
 /* Serveur */
 $d['system'] = php_uname();

@@ -9,11 +9,11 @@
 {% block content %}
 	<div class="row">
 		<div class="col col-md-12">
-		<div class="callout callout-danger">{{ trad.avertissement_actions_irreverssibles }} <a href="admin_save_mysql.php">{{trad.submit_backup}}</a></div>
+		<div class="callout callout-danger">{{ trad.avertissement_actions_irreverssibles }} <a href="admin_save_mysql.php?p_flag_connect=yes">{{trad.submit_backup}}</a></div>
 
          <div class="box box-success">
             <div class="box-header">
-              <h3 class="box-title">{{ trad.admin_type_titre }}</h3>
+              <h3 class="box-title">{{ trad.admin_nettoyage_bdd_bloc }}</h3>
             </div>
 
 				<div class="box-body">
@@ -45,7 +45,7 @@
 
                             {% if d.dbSys == "mysql" %}
                                 <form action="admin_save_mysql.php" method="get">
-                                    <input type="hidden" name="flag_connect" value="yes" />
+                                    <input type="hidden" name="p_flag_connect" value="yes" />
 
                                     <div class="card card-success">
                                         <div class="card-header">
@@ -70,9 +70,9 @@
                                                 <h3 class="card-title">{{ trad.Restauration_de_la_base_GRR }}</h3>
                                             </div>
                                             <div class="card-body">
-                                                <p>En cas de perte de donnée ou de problème sur la base GRR, cette fonction vous permet de la retrouver dans l'état antérieur lors d'une sauvegarde. Vous devez sélectionner un fichier créé à l'aide de la fonction Lancer une sauvegarde.</p>
-                                                <p><i>Attention! Restaurer la base vous fera perdre toutes les données qu'elle contient actuellement. De plus, tous les utilisateurs présentement connectés, ainsi que vous-mêmes, serez déconnectés. Alors, il est conseillé de créer d'abord une sauvegarde et de vous assurer que vous êtes le seul connecté.</i></p>
-                                                <br><input type="file" name="sql_file" size="30" /><br>
+                                                <p>{{ trad.explain_restore }}</p>
+                                                <p><i>{{ trad.warning_restore }}</i></p>
+                                                <input type="file" name="sql_file" required />
                                             </div>
                                             <div class="card-footer">
                                                  <input class="btn btn-danger" type="submit" value="{{ trad.Restaurer_la_sauvegarde }}" />
@@ -88,7 +88,7 @@
                                   <h3 class="card-title">{{trad.action }}</h3>
                                 </div>
                                 <div class="card-body">
-                                    <a class="btn btn-outline-warning btn-block btn-flat" href="?p=admin_nettoyage_bdd&amp;numaction=1"><i class="fa fa-check"></i> {{ trad.valide_toutes_moderation }}</a>
+                                    <a class="btn btn-outline-warning btn-block btn-flat" href="?p=admin_nettoyage_bdd&amp;p_numaction=1"><i class="fa fa-check"></i> {{ trad.valide_toutes_moderation }}</a>
                                 	{% if settings.ldap_statut != '' or settings.sso_statut != '' or settings.imap_statut != '' %}
                                         <a href="?p=admin_purge_accounts" class="btn btn-primary btn-block">{{ trad.admin_purge_accounts }}</a>
                                     {% endif %}
@@ -97,11 +97,11 @@
                             </div>
 
 
-                            <form class="form-horizontal" method="post">
+                            <form class="form-horizontal" method="post" action="?p=admin_nettoyage_bdd">
                                 <div class="card card-danger">
                                     
                                         <input type="hidden" name ="p" value="admin_nettoyage_bdd">
-                                        <input type="hidden" name ="numform" value="1">
+                                        <input type="hidden" name="p_numform" value="1">
 
                                         <div class="card-header">
                                         <h3 class="card-title">{{ trad.supprimer_avant_date }}</h3>
@@ -112,39 +112,39 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                                                 </div>
-                                                <input type="text" name="1cleanlog" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" inputmode="numeric">
+                                                <input type="text" name="p_date" required class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" inputmode="numeric">
                                             </div>
 
                                             <div class="custom-control custom-checkbox" >
-                                                <input class="custom-control-input custom-control-input-warning" type="checkbox" id="1logconnexion" name="1logconnexion">
+                                                <input class="custom-control-input custom-control-input-warning" type="checkbox" id="1logconnexion" name="p_logconnexion" value="1">
                                                 <label for="1logconnexion" class="custom-control-label">{{ trad.admin_view_connexions }}</label>
                                             </div>
                                             <div class="custom-control custom-checkbox">
-                                                <input class="custom-control-input custom-control-input-warning" type="checkbox" id="1logmail" name="1logmail">
+                                                <input class="custom-control-input custom-control-input-warning" type="checkbox" id="1logmail" name="p_logmail" value="1">
                                                 <label for="1logmail" class="custom-control-label">{{ trad.admin_view_emails }}</label>
                                             </div>
                                             <div class="custom-control custom-checkbox">
-                                                <input class="custom-control-input custom-control-input-warning" type="checkbox" id="1logresa" name="1logresa">
+                                                <input class="custom-control-input custom-control-input-warning" type="checkbox" id="1logresa" name="p_logresa" value="1">
                                                 <label for="1logresa" class="custom-control-label">{{ trad.admin_log_resa_liste }}</label>
                                             </div>
                                             <div class="custom-control custom-checkbox">
-                                                <input class="custom-control-input custom-control-input-danger" type="checkbox" id="1resa" name="1resa">
-                                                <label for="1resa" class="custom-control-label">Réservations</label>
+                                                <input class="custom-control-input custom-control-input-danger" type="checkbox" id="1resa" name="p_resa" value="1">
+                                                <label for="1resa" class="custom-control-label">{{ trad.admin_nettoyage_resa }}</label>
                                             </div>
                                             
                                         </div>
                                         <div class="card-footer">
-                                            <input type="submit" name="supprimer" value="{{trad.delete}}" class="btn btn-danger btn-md" />
+                                            <input type="submit" value="{{trad.delete}}" class="btn btn-danger btn-md" onclick="return confirm({{ trad.avertissement_actions_irreverssibles|json_encode|e('html_attr') }});" />
                                         </div>
                                     
                                 </div>
                             </form>
-                            <form class="form-horizontal" method="post">
+                            <form class="form-horizontal" method="post" action="?p=admin_nettoyage_bdd">
                                 <div class="card card-danger">
 
                                
                                     <input type="hidden" name ="p" value="admin_nettoyage_bdd">
-                                    <input type="hidden" name ="numform" value="2">
+                                    <input type="hidden" name="p_numform" value="2">
 
                                         
                                     <div class="card-header">
@@ -153,48 +153,48 @@
                                     <div class="card-body">
 
                                         <div class="custom-control custom-checkbox" >
-                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2logconnexion" name="2logconnexion">
+                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2logconnexion" name="p_logconnexion" value="1">
                                             <label for="2logconnexion" class="custom-control-label">{{ trad.admin_view_connexions }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2logmail" name="2logmail">
+                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2logmail" name="p_logmail" value="1">
                                             <label for="2logmail" class="custom-control-label">{{ trad.admin_view_emails }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2logresa" name="2logresa">
+                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2logresa" name="p_logresa" value="1">
                                             <label for="2logresa" class="custom-control-label">{{ trad.admin_log_resa_liste }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2vacances" name="2vacances">
+                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2vacances" name="p_vacances" value="1">
                                             <label for="2vacances" class="custom-control-label">{{ trad.calendrier_vacances }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2feries" name="2feries">
+                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2feries" name="p_feries" value="1">
                                             <label for="2feries" class="custom-control-label">{{ trad.calendrier_feries }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2horsreservation" name="2horsreservation">
+                                            <input class="custom-control-input custom-control-input-warning" type="checkbox" id="2horsreservation" name="p_horsreservation" value="1">
                                             <label for="2horsreservation" class="custom-control-label">{{ trad.admin_calend_ignore }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2resasup" name="2resasup">
+                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2resasup" name="p_resasup" value="1">
                                             <label for="2resasup" class="custom-control-label">{{ trad.reservations_supprimes }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2resa" name="2resa">
+                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2resa" name="p_resa" value="1">
                                             <label for="2resa" class="custom-control-label">{{ trad.reservations_et_logs }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2uservisiteur" name="2uservisiteur">
+                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2uservisiteur" name="p_uservisiteur" value="1">
                                             <label for="2uservisiteur" class="custom-control-label">{{ trad.admin_user }} - {{ trad.statut_visitor }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2userusager" name="2userusager">
+                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2userusager" name="p_userusager" value="1">
                                             <label for="2userusager" class="custom-control-label">{{ trad.admin_user }} - {{ trad.statut_user }}</label>
                                         </div>
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2usergroupe" name="2usergroupe">
-                                            <label for="2usergroupe" class="custom-control-label">{{ trad.admin_user }} {{ trad.admin_groupe }} - <select name="2usergroupeid">
+                                            <input class="custom-control-input custom-control-input-danger" type="checkbox" id="2usergroupe" name="p_usergroupe" value="1">
+                                            <label for="2usergroupe" class="custom-control-label">{{ trad.admin_user }} {{ trad.admin_groupe }} - <select name="p_usergroupeid" class="custom-select custom-select-sm w-auto">
                                                 <option value="0">---</option>
                                                 {% for groupe in listeGroupes %}
                                                     <option value="{{ groupe.idgroupe }}">{{ groupe.nom }}</option>
@@ -204,7 +204,7 @@
                                         
                                     </div>
                                     <div class="card-footer">
-                                        <input type="submit" name="supprimer" value="{{trad.delete}}" class="btn btn-danger btn-md" />
+                                        <input type="submit" value="{{trad.delete}}" class="btn btn-danger btn-md" onclick="return confirm({{ trad.avertissement_actions_irreverssibles|json_encode|e('html_attr') }});" />
                                     </div>
 
                                
@@ -213,8 +213,6 @@
 
                         </div> <!-- Colonne droite -->
 				</div>
-
-			</form>
           </div>
           <!-- /.box -->
 		</div>
@@ -227,6 +225,14 @@
 <script src="../jslib/inputmask/jquery.inputmask.min.js"></script>
 <script>
     $(function(){
+        {% if d.enregistrement %}
+            {% if d.enregistrement == 1 %}
+                toastr.success({{ trad.message_records|json_encode|raw }})
+            {% else %}
+                toastr.warning({{ d.enregistrement|json_encode|raw }})
+            {% endif %}
+        {% endif %}
+
         $('#datemask').inputmask('dd/mm/yyyy', { 'placeholder': 'dd/mm/yyyy' })
         $('[data-mask]').inputmask()
     })

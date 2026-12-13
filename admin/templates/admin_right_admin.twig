@@ -9,15 +9,9 @@
 	</style>
 {% endblock %}
 
-{% import 'messagesysteme.twig' as msgSyst %}
-
 {% block content %}
 	<div class="row">
 		<div class="col col-md-12">
-
-			{% if trad.dMessage %}
-				{{ msgSyst.messageInfo(trad.admin_email_manager, trad.dMessage) }}
-			{% endif %}
 
 			<div class="box">
 				<div class="box-body no-padding">
@@ -33,7 +27,7 @@
 								<select id="f_area" name="area" class="form-control" onchange="area_go()">
 									<option value="-1">{{ trad.select }}</option>
 									{% for domaine in domaines %}
-										<option value="{{ domaine.id }}" {% if domaine.id == trad.dIdDomaine %} selected {% endif %}>{{ domaine.nom }}</option>
+										<option value="{{ domaine.id }}" {% if domaine.id == d.idDomaine %} selected {% endif %}>{{ domaine.nom }}</option>
 									{% endfor %}
 								</select>
 							</div>
@@ -84,6 +78,16 @@
 {% block javascript %}
 	<script src="../jslib/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
 	<script>
+		$(function () {
+			{% if d.enregistrement == 1 %}
+				toastr.success("{{d.msgToast}}")
+			{% elseif d.enregistrement == 2 %}
+				toastr.warning("{{d.msgToast}}")
+			{% elseif d.enregistrement == 3 %}
+				toastr.error("{{d.msgToast}}")
+			{% endif %}
+		});
+
 		function area_go()
 		{
 			box = document.getElementById("area").area;
@@ -91,11 +95,11 @@
 			if (destination) location.href = "?p=admin_right_admin&p_id_area="+destination;
 		}
 
-		$('#p_utilisateurs').bootstrapDualListbox({
-			nonSelectedListLabel: 'Utilisateurs disponibles',
-			selectedListLabel: 'Utilisateurs sélectionnés'
-		});
+		$('#p_utilisateurs').bootstrapDualListbox($.extend({}, grrDualListbox, {
+			nonSelectedListLabel: '{{ trad.admin_dual_utilisateurs_dispo|e('js') }}',
+			selectedListLabel: '{{ trad.admin_dual_utilisateurs_select|e('js') }}'
+		}));
 
-		$('.duallistbox').bootstrapDualListbox()
+		$('.duallistbox').bootstrapDualListbox(grrDualListbox)
 	</script>
 {% endblock %}

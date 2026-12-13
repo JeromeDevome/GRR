@@ -19,31 +19,31 @@ $grr_script_name = "admin_room.php";
 
 SecuAccess::CheckAccess(4, $back);
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'id_site' => 'int',
-	'id_area' => 'int',
-	'ok' => 'int',
-	'msg' => 'string',
-	'p_module_multisite' => 'int'
+	'p_id_site'          => array('int', -1),
+	'p_id_area'          => array('int', 0),
+	'p_ok'               => array('int', 0),
+	'p_msg'              => array('string', ''),
+	'p_module_multisite' => array('int', 0)
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
 
-if ((isset($id_area))&&($id_area > 0))
-	$id_site = mrbsGetAreaSite($id_area);
+if ($p_id_area > 0)
+	$p_id_site = mrbsGetAreaSite($p_id_area);
 
 
 $trad['TitrePage']	= $trad['admin_room'];
 
 
 // Afffichage d'un éventuel message
-if (isset($msg) && $msg != "")
+if ($p_msg != "")
 {
-	$d['enregistrement'] = $ok;
-	$d['msgToast'] = $msg;
+	$d['enregistrement'] = $p_ok;
+	$d['msgToast'] = $p_msg;
 }
 
 /** Actions **/
@@ -56,19 +56,19 @@ if (isset($msg) && $msg != "")
 			$activeModuleInt = 1;
 
 		if (!Settings::set("module_multisite", $activeModuleInt))
-			echo "Erreur lors de l'enregistrement de module_multisite ! <br />";
+			echo get_vocab('message_records_error')." : module_multisite<br />";
 		else
 		{
 			if ($activeModuleInt == 1)
 			{
 				// On crée un site par défaut s'il n'en existe pas
-				$id_site = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_site");
-				if ($id_site == -1)
+				$p_id_site = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_site");
+				if ($p_id_site == -1)
 				{
 					$sql="INSERT INTO ".TABLE_PREFIX."_site SET sitecode='1', sitename='site par defaut'";
 					if (grr_sql_command($sql) < 0)
 						fatal_error(0,'<p>'.grr_sql_error().'</p>');
-					$id_site = mysqli_insert_id($GLOBALS['db_c']);
+					$p_id_site = mysqli_insert_id($GLOBALS['db_c']);
 				}
 				// On affecte tous les domaines à un site.
 				$sql = "SELECT id FROM ".TABLE_PREFIX."_area";
@@ -81,7 +81,7 @@ if (isset($msg) && $msg != "")
 						$test_site = grr_sql_query1("SELECT count(id_area) FROM ".TABLE_PREFIX."_j_site_area WHERE id_area='".$row[0]."'");
 						if ($test_site == 0)
 						{
-							$sql="INSERT INTO ".TABLE_PREFIX."_j_site_area SET id_site='".$id_site."', id_area='".$row[0]."'";
+							$sql="INSERT INTO ".TABLE_PREFIX."_j_site_area SET id_site='".$p_id_site."', id_area='".$row[0]."'";
 							if (grr_sql_command($sql) < 0)
 								fatal_error(0,'<p>'.grr_sql_error().'</p>');
 						}
@@ -138,23 +138,23 @@ if (isset($msg) && $msg != "")
 		else // un seul site
 		{
 			$row = grr_sql_row($res, 0);
-			$id_site = $row[0];
+			$p_id_site = $row[0];
 		}
 	}
 
 
-	$d['idSite'] = $id_site;
-	$d['idDomaine'] = $id_area;
+	$d['idSite'] = $p_id_site;
+	$d['idDomaine'] = $p_id_area;
 
 	// Seul l'administrateur a le droit d'ajouter des domaines
-	if ((SecuAccess::UserLevel(getUserName(),-1,'area') >= 5) && $id_area != -1)
+	if ((SecuAccess::UserLevel(getUserName(),-1,'area') >= 5) && $p_id_area != -1)
 		$d["ajoutDomaine"] = 1;
 
 	// Liste des domaines du site selectionné
-	if ((Settings::get("module_multisite") == 1) && ($id_site > 0))
+	if ((Settings::get("module_multisite") == 1) && ($p_id_site > 0))
 		$sql="SELECT ".TABLE_PREFIX."_area.id,".TABLE_PREFIX."_area.area_name,".TABLE_PREFIX."_area.access
 			FROM ".TABLE_PREFIX."_j_site_area,".TABLE_PREFIX."_area
-			WHERE ".TABLE_PREFIX."_j_site_area.id_site='".$id_site."'
+			WHERE ".TABLE_PREFIX."_j_site_area.id_site='".$p_id_site."'
 			AND ".TABLE_PREFIX."_area.id=".TABLE_PREFIX."_j_site_area.id_area
 			ORDER BY order_display";
 	else
@@ -198,7 +198,7 @@ if (isset($msg) && $msg != "")
 	}
 
 	if (!Settings::load())
-		die("Erreur chargement settings");
+		die(get_vocab('admin_msg_erreur_chargement_settings'));
 	$AllSettings = Settings::getAll();
 
 	echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'sites' => $sites, 'domaines' => $domaines, 'ressources' => $ressources));

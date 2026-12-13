@@ -27,22 +27,53 @@ $form_vars = array(
     'p_etape' => array('int', 1), // 1 : selection type/format/fichier, 2 : Sélection des données, 3 : Contrôle avant import
     'p_type' => array('alphanumeric', ''), // id du type à importer
     'p_format' => array('alphanumeric', ''), // id du format à importer
-    'p_sepateur_champs' => array('string', ';'), // séparateur de champs
-    'p_sepateur_multiples' => array('string', ','), // séparateur de valeurs multiples
+    'p_sepateur_champs' => array('', ';'), // séparateur de champs (brut : CleanInput encoderait " ' & < >)
+    'p_sepateur_multiples' => array('', ','), // séparateur de valeurs multiples (brut)
     'p_ignorer_premiere_ligne' => array('int', 0), // 1 : ignorer la première ligne, 0 : ne pas l'ignorer
+    'p_date_debut' => array('string', ''), // UnDeuxTemps : premier jour de la période (jj/mm/aaaa)
+    'p_date_fin' => array('string', ''), // UnDeuxTemps : dernier jour de la période (jj/mm/aaaa)
+    'p_mapping' => array('array', array()), // étape 3 : correspondance [n° de colonne => champ GRR]
 );
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
+// séparateurs : un seul caractère, valeur par défaut si vide ou invalide
+$p_sepateur_champs = (is_string($p_sepateur_champs) && $p_sepateur_champs !== '') ? substr($p_sepateur_champs, 0, 1) : ';';
+$p_sepateur_multiples = (is_string($p_sepateur_multiples) && $p_sepateur_multiples !== '') ? substr($p_sepateur_multiples, 0, 1) : ',';
 $p_ignorer_premiere_ligne = (int) $p_ignorer_premiere_ligne;
 $p_etape = (int) $p_etape;
 $types_importation_connus = array('reservations', 'utilisateurs', 'groupes', 'types');
 $type_importation_connu = in_array($p_type, $types_importation_connus, true);
 
 if (in_array($p_etape, array(2, 3, 4), true) && !$type_importation_connu) {
-    $d['erreurImportation'] = 'Le type d’importation sélectionné est inconnu.';
+    $d['erreurImportation'] = get_vocab('admin_import_type_inconnu');
     $p_etape = 1;
+}
+if (!in_array($p_format, array('grr_standard', 'elycee', 'undeuxtemps'), true)) {
+    $p_format = 'grr_standard';
+}
+// UnDeuxTemps : emploi du temps hebdomadaire, réservé aux réservations
+$importUdt = ($p_type === 'reservations' && $p_format === 'undeuxtemps');
+$debutReservations = (int) Settings::get('begin_bookings');
+$finReservations = (int) Settings::get('end_bookings');
+
+// Période d'import UnDeuxTemps, contrôlée à l'envoi du fichier puis conservée en session
+if ($importUdt && $p_etape == 2) {
+    $dateDebut = DateTime::createFromFormat('!d/m/Y', $p_date_debut);
+    $dateFin = DateTime::createFromFormat('!d/m/Y', $p_date_fin);
+    if ($dateDebut === false || $dateFin === false || $dateDebut->format('d/m/Y') !== $p_date_debut || $dateFin->format('d/m/Y') !== $p_date_fin) {
+        $d['erreurImportation'] = get_vocab('admin_import_periode_invalide');
+        $p_etape = 1;
+    } elseif ($dateFin < $dateDebut) {
+        $d['erreurImportation'] = get_vocab('admin_import_periode_ordre');
+        $p_etape = 1;
+    } elseif ($dateDebut->getTimestamp() < mktime(0, 0, 0, date('n', $debutReservations), date('j', $debutReservations), date('Y', $debutReservations)) || $dateFin->getTimestamp() > $finReservations) {
+        $d['erreurImportation'] = str_replace(array('%debut%', '%fin%'), array(date('d/m/Y', $debutReservations), date('d/m/Y', $finReservations)), get_vocab('admin_import_periode_plage'));
+        $p_etape = 1;
+    } else {
+        $periodeUdt = array($dateDebut->getTimestamp(), $dateFin->getTimestamp());
+    }
 }
 
 if($p_etape == 2)
@@ -52,14 +83,11 @@ if($p_etape == 2)
     $lignes_apercu = array();
     $nombre_colonnes_apercu = 0;
     $fichier_transmis = isset($_FILES['p_import_file']) ? $_FILES['p_import_file'] : null;
-    $separateur = isset($_POST['p_sepateur_champs']) && $_POST['p_sepateur_champs'] !== ''
-        ? substr((string) $_POST['p_sepateur_champs'], 0, 1)
-        : ';';
 
     if ($fichier_transmis && $fichier_transmis['error'] === UPLOAD_ERR_OK) {
         $handle_fichier = fopen($fichier_transmis['tmp_name'], 'r');
         if ($handle_fichier !== false) {
-            while (($ligne = fgetcsv($handle_fichier, 8000, $separateur)) !== false) {
+            while (($ligne = fgetcsv($handle_fichier, 8000, $p_sepateur_champs)) !== false) {
                 $toutes_les_lignes[] = $ligne;
                 if (count($lignes_apercu) < 10) {
                     $lignes_apercu[] = $ligne;
@@ -74,7 +102,8 @@ if($p_etape == 2)
         'rows' => $toutes_les_lignes,
         'columnCount' => $nombre_colonnes_apercu,
         'fileName' => $fichier_transmis['name'] ?? '',
-        'separator' => $separateur,
+        'separator' => $p_sepateur_champs,
+        'periode' => $periodeUdt ?? null,
     );
 
     $d['lignesApercu'] = $lignes_apercu;
@@ -84,12 +113,11 @@ if($p_etape == 2)
 elseif ($p_etape == 3)
 {
     $donnees_importation = $_SESSION['admin_import'] ?? array();
-    $correspondance = isset($_POST['p_mapping']) && is_array($_POST['p_mapping']) ? $_POST['p_mapping'] : array();
     $colonnes_correspondantes = array();
 
-    foreach ($correspondance as $colonne => $champ) {
-        if ($champ !== '') {
-            $colonnes_correspondantes[(int) $colonne] = (string) $champ;
+    foreach ($p_mapping as $colonne => $champ) {
+        if (is_string($champ) && $champ !== '') {
+            $colonnes_correspondantes[(int) $colonne] = $champ;
         }
     }
 
@@ -164,12 +192,17 @@ elseif ($p_etape == 4)
     $nombre_importees = 0;
     $nombre_echecs = 0;
 
+    $lignes_udt = array();
     foreach ($lignes as $index_ligne => $ligne) {
         if ($p_ignorer_premiere_ligne === 1 && $index_ligne === 0) {
             continue;
         }
         if (!isset($lignes_validees[$index_ligne]) || !Adm_Import::LigneValide($lignes_validees[$index_ligne])) {
             $nombre_ignorees++;
+            continue;
+        }
+        if ($importUdt) {
+            $lignes_udt[] = $ligne;
             continue;
         }
         $erreur_ligne = '';
@@ -181,6 +214,16 @@ elseif ($p_etape == 4)
         }
     }
 
+    if ($importUdt) {
+        $periode = $donnees_importation['periode'] ?? null;
+        if (!is_array($periode)) {
+            $d['erreurImportation'] = get_vocab('admin_import_periode_absente');
+        } else {
+            @set_time_limit(0);
+            $d['resultatUdt'] = Adm_Import::ImportUnDeuxTemps($lignes_udt, $correspondance, $periode[0], $periode[1]);
+            $nombre_importees = count($lignes_udt);
+        }
+    }
     $d['resultatImportation'] = array('importees' => $nombre_importees, 'ignorees' => $nombre_ignorees, 'echecs' => $nombre_echecs);
     $d['erreursImportation'] = $d['erreursImportation'] ?? array();
     $d['nombreTotalLignes'] = count($lignes) - ($p_ignorer_premiere_ligne === 1 ? 1 : 0);
@@ -196,6 +239,11 @@ $d['p_format']      = $p_format;
 $d['p_sepateur_champs']      = $p_sepateur_champs;
 $d['p_sepateur_multiples']   = $p_sepateur_multiples;
 $d['p_ignorer_premiere_ligne'] = $p_ignorer_premiere_ligne;
+$d['importUdt']     = $importUdt;
+$d['p_date_debut']  = $p_date_debut !== '' ? $p_date_debut : date('d/m/Y');
+$d['p_date_fin']    = $p_date_fin !== '' ? $p_date_fin : date('d/m/Y', $finReservations);
+$periodeSession = $_SESSION['admin_import']['periode'] ?? null;
+$d['periodeUdt']    = ($importUdt && is_array($periodeSession)) ? date('d/m/Y', $periodeSession[0]).' - '.date('d/m/Y', $periodeSession[1]) : '';
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 

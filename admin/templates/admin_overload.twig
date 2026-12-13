@@ -2,164 +2,188 @@
 
 {% import 'messagesysteme.twig' as msgSyst %}
 
-{% block content %}
-	<div class="row">
-		<div class="col col-md-12">
-        <div style="overflow:auto;">
-
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.admin_overload }}</h3>
-				</div>
-				<!-- /.box-header -->
-				<div class="box-body no-padding">
-					<p>{{ trad.explication_champs_additionnels }}</p>
-
-					
-					<table class="table table-striped">
-						<tr>
-							<th>{{trad.match_area}}</th>
-							<th>{{trad.fieldname}}</th>
-							<th>{{trad.fieldtype}}</th>
-							<th>{{trad.champ_obligatoire}}</th>
-							<th>{{trad.affiche_dans_les_vues}}</th>
-							<th>{{trad.affiche_dans_les_mails}}</th>
-							<th>{{trad.champ_confidentiel}}</th>
-							<th>{{trad.envoie_mail_specifique}}*(1)(2)</th>
-							<th colspan="2">{{trad.action}}</th>
-						</tr>
-
-						<form method="post" action="admin.php?p=admin_overload" >
-							<input type="hidden" name="p" value="admin_overload" />
-							<input type="hidden" name="action" value="add" />
-							<tr>
-								<td>
-									<select name="id_area" size="1">
-										{% for domaine in domaines %}
-											<option value="{{ domaine.id }}">{{ domaine.nom }}</option>
-										{% endfor %}
-									</select>
-								</td>
-								<td><input type="text" name="fieldname" size="20" /></td>
-								<td>
-									<select name="fieldtype" size="1">
-										<option value="text">{{ trad.type_text }}</option>
-										<option value="numeric">{{ trad.type_numeric }}</option>
-										<option value="checkbox">{{ trad.type_checkbox }}</option>
-										<option value="textarea">{{ trad.type_area }}</option>
-										<option value="list">{{ trad.type_list }}</option>
-									</select>
-								</td>
-								<td><input type="checkbox" id="obligatoire" name="obligatoire" value="y" /></td>
-								<td><input type="checkbox" id="affichage" name="affichage" value="y" /></td>
-								<td><input type="checkbox" id="overload_mail" name="overload_mail" value="y" /></td>
-								<td><input type="checkbox" id="confidentiel" name="confidentiel" value="y" /></td>
-								<td><div><input type="text" name="mail_spec" size="20" /></div></td>
-								<td colspan="2"><input type="submit" name="submit" value="{{ trad.add }}" class="btn bg-green" /></td>
-							</tr>
-						</form>
-
-						{% for champAdd in champsAdd %}
-							
-							<tr>
-								<form method="post" action="?p=admin_overload">
-									<input type="hidden" name="p" value="admin_overload" />
-									<input type="hidden" name="id_overload" value="{{champAdd.id}}" />
-									<input type="hidden" name="action" value="change" />
-									<td>{{champAdd.domaine}}</td>
-									<td><input type="text" name="fieldname" value="{{ champAdd.nom }}"></td>
-									<td>
-										<select name="fieldtype" size="1">
-											<option value="text" {% if champAdd.type == 'text' %} selected {% endif %}>{{ trad.type_text }}</option>
-											<option value="numeric" {% if champAdd.type == 'numeric' %} selected {% endif %}>{{ trad.type_numeric }}</option>
-											<option value="checkbox" {% if champAdd.type == 'checkbox' %} selected {% endif %}>{{ trad.type_checkbox }}</option>
-											<option value="textarea" {% if champAdd.type == 'textarea' %} selected {% endif %}>{{ trad.type_area }}</option>
-											<option value="list" {% if champAdd.type == 'list' %} selected {% endif %}>{{ trad.type_list }}</option>
-										</select>
-										{% if champAdd.type == 'list' or champAdd.type == 'checkbox' %}
-											<br>{{ trad.Liste_des_champs |raw }}<br>
-											<input type="text" name="fieldlist" value="{{ champAdd.liste }}" size="50" />
-										{% endif %}
-									</td>
-									<td><input type="checkbox" id="obligatoire" name="obligatoire" value="y"  {% if champAdd.obligatoire == 'y' %} checked {% endif %}></td>
-									<td><input type="checkbox" id="affichage" name="affichage" value="y"  {% if champAdd.affichagevue == 'y' %} checked {% endif %}></td>
-									<td><input type="checkbox" id="overload_mail" name="overload_mail" value="y"  {% if champAdd.affichagemail == 'y' %} checked {% endif %}></td>
-									<td><input type="checkbox" id="confidentiel" name="confidentiel" value="y"  {% if champAdd.confidentiel == 'y' %} checked {% endif %}></td>
-									<td><div><input type="text" name="mail_spec" size="20" value="{{ champAdd.mail_spec }}" /></div></td>
-									<td><button type="submit" class="btn btn-info btn-md"><i class="icon fa fa-check"></i></button></td>
-								</form>	
-								<form method="post" id="supChampAdd{{champAdd.id}}" action="?p=admin_overload">
-									<input type="hidden" name="p" value="admin_overload" />
-									<input type="hidden" name="id_overload" value="{{champAdd.id}}" />
-									<input type="hidden" name="action" value="delete" />
-									<td><button type="button" class="btn btn-danger btn-md" data-bs-toggle="modal" data-bs-target="#modal-warning" data-texte="{{trad.confirm_del}} : {{champAdd.nom}}" data-idsup="{{ champAdd.id }}"><i class="icon fa fa-trash"></i></button></td>
-									
-								</form>	
-							</tr>
-						{% endfor %}
-					</table>
-					<p>(1) {{ trad.cas_fonctionnalite_mail_actif }}</p>
-					<p>(2) {{ trad.envois_mail_spec_exp }}</p>
-				</div>
-			</div>
-		</div>
-        </div>
+{#
+	Case à cocher d'une option du champ (obligatoire, affichage...)
+	cle : nom du paramètre sans p_, idForm : formulaire de rattachement, coche : état initial
+#}
+{% macro option(cle, libelle, idForm, coche) %}
+	<div class="custom-control custom-checkbox">
+		<input type="checkbox" class="custom-control-input" id="{{ idForm }}-{{ cle }}" name="p_{{ cle }}" form="{{ idForm }}" value="1" {% if coche %}checked{% endif %}>
+		<label class="custom-control-label font-weight-normal" for="{{ idForm }}-{{ cle }}">{{ libelle }}</label>
 	</div>
+{% endmacro %}
 
-	<!-- popup modal -->
-	<div class="modal fade" id="modal-warning" style="display: none;" aria-hidden="true">
-		<form action="?p=admin_overload" id="formmodal">
-		  <div class="modal-dialog">
-			<div class="modal-content bg-warning">
-			  <div class="modal-header">
-				<h4 class="modal-title">{{trad.confirm_del}}</h4>
-				<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-				  <span aria-hidden="true">×</span>
-				</button>
-			  </div>
-			  <div class="modal-body">
-				<span class="modaltexte" id="modaltexte"></span><span class="modalidsup" id="modalidsup" hidden></span>
-			  </div>
-			  <div class="modal-footer justify-content-between">
-				  <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">{{trad.NO}}</button>
-				  <button type="submit" id="liensup" class="btn btn-outline-dark">{{trad.YES}}</button>
-			  </div>
-			</div><!-- /.modal-content -->
-		  </div><!-- /.modal-dialog -->
-		</form>
-	  </div><!-- /.modal -->
+{# Liste déroulante des types, et zone de saisie des choix (affichée pour les types liste et case à cocher) #}
+{% macro type(idForm, valeur, liste, typesChamp, libellesType, trad) %}
+	<select name="p_fieldtype" form="{{ idForm }}" class="form-control" data-choix="#{{ idForm }}-choix">
+		{% for type in typesChamp %}
+			<option value="{{ type }}" {% if valeur == type %}selected{% endif %}>{{ libellesType[type] }}</option>
+		{% endfor %}
+	</select>
+	<div id="{{ idForm }}-choix" class="mt-2" {% if valeur != 'list' and valeur != 'checkbox' %}style="display: none;"{% endif %}>
+		<input type="text" name="p_fieldlist" form="{{ idForm }}" value="{{ liste|decode_saisie }}" class="form-control" placeholder="choix1|&amp;choix2|choix3">
+		<small class="form-text text-muted">{{ trad.Liste_des_champs }}</small>
+	</div>
+{% endmacro %}
+
+{% block content %}
+	{% import _self as champ %}
+	{% set libellesType = {
+		'text': trad.type_text,
+		'numeric': trad.type_numeric,
+		'checkbox': trad.type_checkbox,
+		'textarea': trad.type_area,
+		'list': trad.type_list
+	} %}
+
+	<div class="row">
+		<div class="col-12">
+			<div class="callout callout-info">
+				<p>{{ trad.explication_champs_additionnels }}</p>
+			</div>
+
+			{# Ajout d'un champ #}
+			<div class="card card-success card-outline">
+				<div class="card-header">
+					<h3 class="card-title"><i class="fa fa-plus"></i> {{ trad.admin_overload_ajout }}</h3>
+				</div>
+				<form id="champ-ajout" method="post" action="?p=admin_overload">
+					<input type="hidden" name="p_action" value="add">
+					<div class="card-body">
+						<div class="form-row">
+							<div class="form-group col-md-4">
+								<label for="champ-ajout-domaine">{{ trad.match_area }}</label>
+								<select name="p_id_area" id="champ-ajout-domaine" class="form-control">
+									{% for domaine in domaines %}
+										<option value="{{ domaine.id }}" {% if domaine.id == idDomaine %}selected{% endif %}>{{ domaine.nom }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="champ-ajout-nom">{{ trad.fieldname }}</label>
+								<input type="text" name="p_fieldname" id="champ-ajout-nom" class="form-control" maxlength="55" required>
+							</div>
+							<div class="form-group col-md-4">
+								<label>{{ trad.fieldtype }}</label>
+								{{ champ.type('champ-ajout', 'text', '', typesChamp, libellesType, trad) }}
+							</div>
+						</div>
+						<div class="form-row">
+							<div class="form-group col-md-4">
+								{{ champ.option('obligatoire', trad.champ_obligatoire, 'champ-ajout', false) }}
+								{{ champ.option('affichage', trad.affiche_dans_les_vues, 'champ-ajout', false) }}
+								{{ champ.option('overload_mail', trad.affiche_dans_les_mails, 'champ-ajout', false) }}
+								{{ champ.option('confidentiel', trad.champ_confidentiel, 'champ-ajout', false) }}
+							</div>
+							<div class="form-group col-md-8">
+								<label for="champ-ajout-mail">{{ trad.envoie_mail_specifique }} <sup>(1)(2)</sup></label>
+								<input type="text" name="p_mail_spec" id="champ-ajout-mail" class="form-control">
+							</div>
+						</div>
+					</div>
+					<div class="card-footer text-center">
+						<button type="submit" class="btn bg-green"><i class="icon fa fa-plus"></i> {{ trad.add }}</button>
+					</div>
+				</form>
+			</div>
+
+			{# Champs existants, par domaine #}
+			{% for domaine in domaines %}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title">{{ trad.match_area }} : {{ domaine.nom }} <span class="badge badge-secondary ml-1">{{ domaine.champs|length }}</span></h3>
+						<div class="card-tools">
+							<button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+						</div>
+					</div>
+
+					{% if domaine.champs is empty %}
+						<div class="card-body text-muted">{{ trad.admin_overload_aucun }}</div>
+					{% else %}
+						{# Un formulaire par champ, placé hors du tableau : les éléments de la ligne s'y rattachent par l'attribut form #}
+						{% for c in domaine.champs %}
+							<form id="champ-{{ c.id }}" method="post" action="?p=admin_overload">
+								<input type="hidden" name="p_id_overload" value="{{ c.id }}">
+							</form>
+						{% endfor %}
+
+						<div class="card-body table-responsive p-0">
+							<table class="table table-striped mb-0">
+								<thead>
+									<tr>
+										<th style="width: 20%;">{{ trad.fieldname }}</th>
+										<th style="width: 25%;">{{ trad.fieldtype }}</th>
+										<th>{{ trad.admin_overload_options }}</th>
+										<th style="width: 20%;">{{ trad.envoie_mail_specifique }} <sup>(1)(2)</sup></th>
+										<th class="text-right">{{ trad.action }}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for c in domaine.champs %}
+										{% set idForm = 'champ-' ~ c.id %}
+										<tr>
+											<td><input type="text" name="p_fieldname" form="{{ idForm }}" value="{{ c.nom|decode_saisie }}" class="form-control" maxlength="55" required></td>
+											<td>{{ champ.type(idForm, c.type, c.liste, typesChamp, libellesType, trad) }}</td>
+											<td class="text-nowrap">
+												{{ champ.option('obligatoire', trad.champ_obligatoire, idForm, c.obligatoire == 'y') }}
+												{{ champ.option('affichage', trad.affiche_dans_les_vues, idForm, c.affichagevue == 'y') }}
+												{{ champ.option('overload_mail', trad.affiche_dans_les_mails, idForm, c.affichagemail == 'y') }}
+												{{ champ.option('confidentiel', trad.champ_confidentiel, idForm, c.confidentiel == 'y') }}
+											</td>
+											<td><input type="text" name="p_mail_spec" form="{{ idForm }}" value="{{ c.mail_spec|decode_saisie }}" class="form-control"></td>
+											<td class="text-right text-nowrap">
+												<button type="submit" form="{{ idForm }}" name="p_action" value="change" class="btn btn-primary btn-sm" title="{{ trad.save }}"><i class="icon fa fa-check"></i></button>
+												<button type="submit" form="{{ idForm }}" name="p_action" value="delete" class="btn btn-danger btn-sm" title="{{ trad.delete }}" formnovalidate
+													data-confirm="{{ trad.confirm_del }} : {{ c.nom }}"><i class="icon fa fa-trash"></i></button>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					{% endif %}
+				</div>
+			{% endfor %}
+
+			<p class="text-muted small mb-1"><sup>(1)</sup> {{ trad.cas_fonctionnalite_mail_actif }}</p>
+			<p class="text-muted small"><sup>(2)</sup> {{ trad.envoie_mail_spec_exp }}</p>
+		</div>
+	</div>
 {% endblock %}
 
 {% block javascript %}
 	<script>
-		// Modal
-		$('#modal-warning').on('show.bs.modal', function (event) {
-			var button = $(event.relatedTarget) // Button that triggered the modal
-			var idasup = button.data('idsup')// Extract info from data-* attributes
-			var texte = button.data('texte')
-		    // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
-		    // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
-		    var modal = $(this)
-		    modal.find('.modalidsup').text(idasup)
-			modal.find('.modaltexte').text(texte)
-		})
+		$(function () {
+			{% if d.enregistrement %}
+				{% if d.enregistrement == 1 %}
+					toastr.success({{ trad.message_records|json_encode|raw }})
+				{% else %}
+					toastr.warning({{ d.enregistrement|json_encode|raw }})
+				{% endif %}
+			{% endif %}
 
-		$(function(){
-			$('#formmodal').submit(function(e) {
-			  e.preventDefault()
-			  var $form = $(this)
-			  var v=document.getElementById('modalidsup').innerHTML
-			  $.post($form.attr('action'), $form.serialize())
-			  .done(function(data) {
-				$('#html').html(data);
-				$('#modal-warning').modal('hide');
-				//document.location.href='?p=admin_overload&action=delete&id_overload='+v+';
-				document.getElementById("supChampAdd"+v).submit(); 
-			  })
-			  .fail(function() {
-				alert('Une erreur est survenue : GRRJS')
-			  })
-			})
-		})
+			// Choix de la liste : uniquement pour les types liste et case à cocher
+			$('select[data-choix]').on('change', function () {
+				$($(this).data('choix')).toggle(this.value === 'list' || this.value === 'checkbox');
+			});
+
+			// Un champ confidentiel n'est affiché ni dans les vues, ni dans les mails
+			function appliquerConfidentiel(caseConf) {
+				var f = caseConf.form;
+				$([f.elements['p_affichage'], f.elements['p_overload_mail']]).each(function () {
+					if (caseConf.checked)
+						this.checked = false;
+					this.disabled = caseConf.checked;
+				});
+			}
+			$('input[name="p_confidentiel"]').each(function () { appliquerConfidentiel(this); })
+				.on('change', function () { appliquerConfidentiel(this); });
+
+			// Confirmation avant suppression
+			$('button[data-confirm]').on('click', function (e) {
+				if (!confirm($(this).data('confirm')))
+					e.preventDefault();
+			});
+		});
 	</script>
 {% endblock %}

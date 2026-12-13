@@ -10,7 +10,7 @@
 	<div class="row">
         <form enctype="multipart/form-data" action="?p=admin_page_compte" method="post" class="col col-12">
 			<input type="hidden" name="p" value="admin_page_compte" />
-			<input type="hidden" name="submit" value="1" />
+			<input type="hidden" name="p_submit" value="1" />
 
 			<div class="col col-12">
 
@@ -26,9 +26,9 @@
 						<section id="profilutilisateur">
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_parametres_personnels }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_profil">{{ trad.modification_parametres_personnels }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_profil">
+									<select class="form-control" id="p_allow_users_modify_profil" name="p_allow_users_modify_profil">
 										<option value="1" {% if settings.allow_users_modify_profil == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_profil == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_profil == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -37,9 +37,9 @@
 							</div>
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_parametre_email }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_email">{{ trad.modification_parametre_email }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_email">
+									<select class="form-control" id="p_allow_users_modify_email" name="p_allow_users_modify_email">
 										<option value="1" {% if settings.allow_users_modify_email == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_email == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_email == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -48,9 +48,9 @@
 							</div>
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_mdp }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_mdp">{{ trad.modification_mdp }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_mdp">
+									<select class="form-control" id="p_allow_users_modify_mdp" name="p_allow_users_modify_mdp">
 										<option value="1" {% if settings.allow_users_modify_mdp == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_mdp == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_mdp == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -59,9 +59,9 @@
 							</div>
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_parametre_affichage }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_affichage">{{ trad.modification_parametre_affichage }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_affichage">
+									<select class="form-control" id="p_allow_users_modify_affichage" name="p_allow_users_modify_affichage">
 										<option value="1" {% if settings.allow_users_modify_affichage == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_affichage == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_affichage == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -70,9 +70,9 @@
 							</div>
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_parametre_domaine }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_domaine">{{ trad.modification_parametre_domaine }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_domaine">
+									<select class="form-control" id="p_allow_users_modify_domaine" name="p_allow_users_modify_domaine">
 										<option value="1" {% if settings.allow_users_modify_domaine == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_domaine == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_domaine == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -81,9 +81,9 @@
 							</div>
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_parametre_theme }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_theme">{{ trad.modification_parametre_theme }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_theme">
+									<select class="form-control" id="p_allow_users_modify_theme" name="p_allow_users_modify_theme">
 										<option value="1" {% if settings.allow_users_modify_theme == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_theme == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_theme == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -92,9 +92,9 @@
 							</div>
 
 							<div class="form-group row">
-								<label class="col col-sm-6" for="default_css">{{ trad.modification_parametre_langue }}</label>
+								<label class="col col-sm-6" for="p_allow_users_modify_langue">{{ trad.modification_parametre_langue }}</label>
 								<div class="col col-sm-6">
-									<select class="form-control" name="allow_users_modify_langue">
+									<select class="form-control" id="p_allow_users_modify_langue" name="p_allow_users_modify_langue">
 										<option value="1" {% if settings.allow_users_modify_langue == 1 %} selected {% endif %}>{{ trad.all }}</option>
 										<option value="2" {% if settings.allow_users_modify_langue == 2 %} selected {% endif %}>{{ trad.all_but_visitors }}</option>
 										<option value="5" {% if settings.allow_users_modify_langue == 5 %} selected {% endif %}>{{ trad.only_administrators }}</option>
@@ -102,10 +102,10 @@
 								</div>
 							</div>
 
-							{{ form.switch('mail_user_obligatoire', trad.mail_user_obligatoire, settings.mail_user_obligatoire, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
-							{{ form.switch('mail_user_unique', trad.mail_user_unique, settings.mail_user_unique, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
-							{{ form.switch('allow_my_connections', "L'utilisateur a accès à \"Mes connexions\"", settings.allow_my_connections, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
-							{{ form.switch('allow_my_reservations', "L'utilisateur a accès à \"Mes réservations\"", settings.allow_my_reservations, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.switch('p_mail_user_obligatoire', trad.mail_user_obligatoire, settings.mail_user_obligatoire, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.switch('p_mail_user_unique', trad.mail_user_unique, settings.mail_user_unique, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.switch('p_allow_my_connections', "L'utilisateur a accès à \"Mes connexions\"", settings.allow_my_connections, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.switch('p_allow_my_reservations', "L'utilisateur a accès à \"Mes réservations\"", settings.allow_my_reservations, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 
 
 						</section>
@@ -120,14 +120,14 @@
 						</h3>
 					</div>
 					<div class="card-body">
-						{{ form.input('pass_leng', trad.pass_leng_explain, settings.pass_leng, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:1, require:1}) }}
-						{{ form.input('pass_nb_min', trad.pass_nb_min, settings.pass_nb_min, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
-						{{ form.input('pass_nb_maj', trad.pass_nb_maj, settings.pass_nb_maj, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
-						{{ form.input('pass_nb_ch', trad.pass_nb_ch, settings.pass_nb_ch, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
-						{{ form.input('pass_nb_sp', trad.pass_nb_sp, settings.pass_nb_sp, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
+						{{ form.input('p_pass_leng', trad.pass_leng_explain, settings.pass_leng, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:1, require:1}) }}
+						{{ form.input('p_pass_nb_min', trad.pass_nb_min, settings.pass_nb_min, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
+						{{ form.input('p_pass_nb_maj', trad.pass_nb_maj, settings.pass_nb_maj, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
+						{{ form.input('p_pass_nb_ch', trad.pass_nb_ch, settings.pass_nb_ch, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
+						{{ form.input('p_pass_nb_sp', trad.pass_nb_sp, settings.pass_nb_sp, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:0, require:1}) }}
 
-						{{ form.switch('pass_simple', trad.pass_faciles, settings.pass_simple, {classGroup: 'col-12 custom-switch-on-success', classLabel: 'col-10', classDivInput: 'col-2'}) }}
-						{{ form.switch('pass_change_conditions', trad.pass_change_conditions, settings.pass_change_conditions, {classGroup: 'col-12 custom-switch-on-success', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{{ form.switch('p_pass_simple', trad.pass_faciles, settings.pass_simple, {classGroup: 'col-12 custom-switch-on-success', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{{ form.switch('p_pass_change_conditions', trad.pass_change_conditions, settings.pass_change_conditions, {classGroup: 'col-12 custom-switch-on-success', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 					</div>
 			  	</div>
 
@@ -137,7 +137,7 @@
 			
 
 			<!-- Enregistrer -->
-			<button type="submit" name="ok" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+			<button type="submit" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
 				<i class="fas fa-save"></i> {{ trad.save }}
 			</button>
 

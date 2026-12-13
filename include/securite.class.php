@@ -49,6 +49,22 @@ class SecuChaine {
         $data = htmlspecialchars($data);
         return $data;
     }
+
+    /* Inverse de CleanInput, pour réafficher dans un champ de formulaire (que Twig échappe) un texte enregistré encodé.
+     * Décode aussi les valeurs encodées plusieurs fois par des enregistrements successifs.
+     * @param string $data - The stored data
+     * @return string - The decoded data
+    */
+    public static function DecodeInput($data){
+        $data = (string) $data;
+        for ($i = 0; $i < 5; $i++) {
+            $decode = htmlspecialchars_decode($data, ENT_QUOTES | ENT_HTML401);
+            if ($decode === $data)
+                break;
+            $data = $decode;
+        }
+        return $data;
+    }
     
     /* Elimine d'une chaîne tous les caractères non autorisés dans un identifiant d'utilisateur [a-zA-Z0-9_@.-]
      * @param string $login - The user login to clean
@@ -98,8 +114,8 @@ class SecuChaine {
             switch($type) {
                 case 'int':
                     $valeur = SecuChaine::Numeric($valeur);
-                    if ($valeur === '')
-                        $valeur = $default;
+                   // if ($valeur === '')
+                    //    $valeur = $default;
                     break;
                 case 'alphanumeric':
                     $valeur = SecuChaine::Alphanumeric($valeur);
@@ -155,10 +171,8 @@ class SecuChaine {
 
         $data = preg_replace('/(?!^)-|[^\d-]/', '', (string) $data);
 
-        if($data == '')
-            $data = 0;
-
-        return $data;
+        // "" et "-" donnent 0
+        return (int) $data;
     }
 
     /* Transforms a string into a format safe for SQL queries, preventing SQL injection.

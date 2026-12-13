@@ -20,86 +20,85 @@ $grr_script_name = "admin_room_del.php";
 
 include('../include/fichier.class.php');
 
-$type = isset($_GET["type"]) ? $_GET["type"] : NULL;
-$confirm = isset($_GET["confirm"]) ? $_GET["confirm"] : NULL;
-$room = isset($_GET["room"]) ? $_GET["room"] : NULL;
-$id_area = isset($_POST["id_area"]) ? $_POST["id_area"] : (isset($_GET["id_area"]) ? $_GET["id_area"] : NULL);
-$id_site = isset($_POST['id_site']) ? $_POST['id_site'] : (isset($_GET['id_site']) ? $_GET['id_site'] : -1);
-if (isset($room))
-	settype($room,"integer");
-if (isset($id_area))
-	settype($id_area,"integer");
-if (isset($id_site))
-	settype($id_site,"integer");
-if (isset($_SERVER['HTTP_REFERER']))
-	$back = htmlspecialchars($_SERVER['HTTP_REFERER']);
+// les variables attendues : type et valeur par défaut
+$form_vars = array(
+	'p_type'    => array('alphanumeric', ''),
+	'p_confirm' => array('int', 0),
+	'p_room'    => array('int', 0),
+	'p_id_area' => array('int', 0),
+	'p_id_site' => array('int', -1)
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+$back = isset($_SERVER['HTTP_REFERER']) ? htmlspecialchars($_SERVER['HTTP_REFERER']) : '';
 
 /* Suppression Ressource */
-if ($type == "room")
+if ($p_type == "room")
 {
-	if ((SecuAccess::UserLevel(getUserName(),$room) < 4) || (!SecuAccess::UserResource(getUserName(), $room)))
+	if ((SecuAccess::UserLevel(getUserName(),$p_room) < 4) || (!SecuAccess::UserResource(getUserName(), $p_room)))
 	{
 		showAccessDenied($back);
 		exit();
 	}
-	if (isset($confirm))
+	if ($p_confirm == 1)
 	{
 		//They have confirmed it already, so go blast!
 		//First take out all appointments for this room
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE room_id=$room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE room_id=$room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room  WHERE id_room=$room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room=$room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room=$room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE room_id=$p_room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE room_id=$p_room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room  WHERE id_room=$p_room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room=$p_room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room=$p_room");
 		//Now take out the room itself
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_room WHERE id=$room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_room WHERE id=$p_room");
 
 		// Supprimer les images de la ressources
-		$cledDossier = hash('ripemd128', $room.Settings::get("tokenprivee"));
-		$dossier = '../personnalisation/'.$gcDossierImg.'/ressources/'.$room.'-'.$cledDossier.'/';
-		Fichier::SupprimeDossier($room.'-'.$cledDossier,1);
+		$cledDossier = hash('ripemd128', $p_room.Settings::get("tokenprivee"));
+		$dossier = '../personnalisation/'.$gcDossierImg.'/ressources/'.$p_room.'-'.$cledDossier.'/';
+		Fichier::SupprimeDossier($p_room.'-'.$cledDossier,1);
 
 		//Go back to the admin page
-		Header("Location: ?p=admin_room&id_area=$id_area&id_site=$id_site");
+		Header("Location: ?p=admin_room&p_id_area=$p_id_area&p_id_site=$p_id_site");
 	}
 	else
 	{
 		//We tell them how bad what theyre about to do is
 		//Find out how many appointments would be deleted
-		$sql = "SELECT name, start_time, end_time FROM ".TABLE_PREFIX."_entry WHERE room_id=$room";
+		$sql = "SELECT name, start_time, end_time FROM ".TABLE_PREFIX."_entry WHERE room_id=$p_room";
 		$res = grr_sql_query($sql);
 		if (!$res)
 			echo grr_sql_error();
 		else if (grr_sql_count($res) > 0)
 		{
-			$trad['dMessageConfirmation'] = get_vocab("deletefollowing") . ":<ul>";
+			$d['messageConfirmation'] = get_vocab("deletefollowing") . ":<ul>";
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-				$trad['dMessageConfirmation'] .= "<li>$row[0] (".time_date_string($row[1],$dformat) . " -> ".time_date_string($row[2],$dformat) . ")</li>";
-			$trad['dMessageConfirmation'] .= "</ul>";
+				$d['messageConfirmation'] .= "<li>$row[0] (".time_date_string($row[1],$dformat) . " -> ".time_date_string($row[2],$dformat) . ")</li>";
+			$d['messageConfirmation'] .= "</ul>";
 		}
-		$trad['dTitreConfirmation'] = get_vocab("sure");
-		$trad['dAction1Confirmation'] = "<a href=\"?p=admin_room&id_area=$id_area\" class=\"btn btn-outline pull-left\">".get_vocab("NO")."</a>";
-		$trad['dAction2Confirmation'] = "<a href=\"?p=admin_room_del&type=room&amp;room=$room&amp;confirm=Y&amp;id_area=$id_area\" class=\"btn btn-danger pull-right\">".get_vocab("YES")."</a>";
+		$d['titreConfirmation'] = get_vocab("sure");
+		$d['action1Confirmation'] = "<a href=\"?p=admin_room&amp;p_id_area=$p_id_area&amp;p_id_site=$p_id_site\" class=\"btn btn-outline pull-left\">".get_vocab("NO")."</a>";
+		$d['action2Confirmation'] = "<a href=\"?p=admin_room_del&amp;p_type=room&amp;p_room=$p_room&amp;p_confirm=1&amp;p_id_area=$p_id_area&amp;p_id_site=$p_id_site\" class=\"btn btn-danger pull-right\">".get_vocab("YES")."</a>";
 	}
 }
 
 
 /* Suppression Domaine*/
-if ($type == "area")
+if ($p_type == "area")
 {
 	// Seul l'admin peut supprimer un domaine
-	if (SecuAccess::UserLevel(getUserName(), $id_area, 'area') < 5)
+	if (SecuAccess::UserLevel(getUserName(), $p_id_area, 'area') < 5)
 	{
 		showAccessDenied($back);
 		exit();
 	}
 	//We are only going to let them delete an area if there are
 	//no rooms. its easier
-	$n = grr_sql_query1("SELECT count(*) FROM ".TABLE_PREFIX."_room WHERE area_id=$id_area");
+	$n = grr_sql_query1("SELECT count(*) FROM ".TABLE_PREFIX."_room WHERE area_id=$p_id_area");
 	if ($n == 0)
 	{
 		// Suppression des champ additionnels
-		$sqlstring = "SELECT id FROM ".TABLE_PREFIX."_overload WHERE id_area='".$id_area."'";
+		$sqlstring = "SELECT id FROM ".TABLE_PREFIX."_overload WHERE id_area='".$p_id_area."'";
 		$result = grr_sql_query($sqlstring);
 		for ($i = 0; ($field_row = grr_sql_row($result, $i)); $i++)
 		{
@@ -110,16 +109,16 @@ if ($type == "area")
 			grr_sql_command($sql);
 		}
 		//OK, nothing there, lets blast it away
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area WHERE id=$id_area");
-		grr_sql_command("update ".TABLE_PREFIX."_utilisateurs set default_area = '-1', default_room = '-1' WHERE default_area='".$id_area."'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area_periodes WHERE id_area=$id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area=$id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area=$id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area=$id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area WHERE id_area=$id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area=$id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area WHERE id=$p_id_area");
+		grr_sql_command("update ".TABLE_PREFIX."_utilisateurs set default_area = '-1', default_room = '-1' WHERE default_area='".$p_id_area."'");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area_periodes WHERE id_area=$p_id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area=$p_id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area=$p_id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area=$p_id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area WHERE id_area=$p_id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area=$p_id_area");
 		$test = grr_sql_query1("select VALUE from ".TABLE_PREFIX."_setting WHERE NAME='default_area'");
-		if ($test == $id_area)
+		if ($test == $p_id_area)
 		{
 			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_setting WHERE NAME='default_area'");
 			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_setting WHERE NAME='default_room'");
@@ -127,15 +126,15 @@ if ($type == "area")
 			require_once("../include/settings.class.php");
 			//Chargement des valeurs de la table settingS
 			if (!Settings::load())
-				die("Erreur chargement settings");
+				die(get_vocab('admin_msg_erreur_chargement_settings'));
 		}
 		//Redirect back to the admin page
-		header("Location: ?p=admin_room&id_site=$id_site");
+		header("Location: ?p=admin_room&p_id_site=$p_id_site");
 	}
 	else
 	{
-		$trad['dTitreConfirmation'] = get_vocab('delarea');
-		$trad['dAction1Confirmation'] = "<a href=\"?p=admin_room&id_area=$id_area&amp;id_site=$id_site\" class=\"btn btn-outline pull-left\">".get_vocab('back')."</a>";
+		$d['titreConfirmation'] = get_vocab('delarea');
+		$d['action1Confirmation'] = "<a href=\"?p=admin_room&amp;p_id_area=$p_id_area&amp;p_id_site=$p_id_site\" class=\"btn btn-outline pull-left\">".get_vocab('back')."</a>";
 	}
 }
 	$var = array(); // Variables libre

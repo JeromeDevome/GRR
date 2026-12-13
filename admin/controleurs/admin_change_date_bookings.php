@@ -3,7 +3,7 @@
  * admin_change_date_bookings.php
  * interface de confirmation des changements de date de début et de fin de réservation
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2018-07-29 14:00$
+ * Dernière modification : $Date: 2026-12-12 20:35$
  * @author    Laurent Delineau & JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -20,48 +20,61 @@ $grr_script_name = "admin_change_date_bookings.php";
 
 SecuAccess::CheckAccess(6, $back);
 
-// les variables attendues et leur type
+// les variables attendues : array(type, valeur par défaut)
 $form_vars = array(
-    'valid' => 'int',
-    'begin_bookings' => 'int',
-    'end_bookings' => 'int'
+	'p_valider'        => array('int', 0), // 1 : confirmation des nouvelles dates
+	'p_begin_bookings' => array('int', 0), // timestamp du début de la plage de réservation
+	'p_end_bookings'   => array('int', 0)  // timestamp de la fin de la plage de réservation
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = (int) SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-if ($valid == 1)
+// Sans plage valide, rien à confirmer : une date de fin à 0 supprimerait toutes les réservations
+if ($p_begin_bookings <= 0 || $p_end_bookings <= 0 || $p_end_bookings < $p_begin_bookings)
 {
-	if (!Settings::set("begin_bookings", $begin_bookings))
-		echo "Erreur lors de l'enregistrement de begin_bookings !<br />";
-	else
-	{
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry WHERE (end_time < ".Settings::get('begin_bookings').")");
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_repeat WHERE end_date < ".Settings::get("begin_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE (end_time < ".Settings::get('begin_bookings').")");
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_calendar WHERE DAY < ".Settings::get("begin_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_calendrier_feries WHERE DAY < ".Settings::get("begin_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_calendrier_vacances WHERE DAY < ".Settings::get("begin_bookings"));
-	}
-	if (!Settings::set("end_bookings", $end_bookings))
-		echo "Erreur lors de l'enregistrement de end_bookings !<br />";
-	else
-	{
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry WHERE start_time > ".Settings::get("end_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_repeat WHERE start_time > ".Settings::get("end_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE (start_time > ".Settings::get('end_bookings').")");
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_calendar WHERE DAY > ".Settings::get("end_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_calendrier_feries WHERE DAY > ".Settings::get("end_bookings"));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_calendrier_vacances WHERE DAY > ".Settings::get("end_bookings"));
-	}
 	header("Location: ?p=admin_page_reservation");
-
+	exit();
 }
 
-//data
-$trad['dBegin_bookings']	= $begin_bookings;
-$trad['dEnd_bookings']		= $end_bookings;
-$trad['dPlageSelectionner']	= date("d/m/Y", $begin_bookings)." - ". date("d/m/Y", $end_bookings);
+if ($p_valider == 1 && $_SERVER['REQUEST_METHOD'] === 'POST')
+{
+	VerifyModeDemo();
+
+	// Suppression de tout ce qui est en dehors de la nouvelle plage
+	$tables = array(
+		'_entry'               => array('end_time', 'start_time'),
+		'_repeat'              => array('end_date', 'start_time'),
+		'_entry_moderate'      => array('end_time', 'start_time'),
+		'_calendar'            => array('DAY', 'DAY'),
+		'_calendrier_feries'   => array('DAY', 'DAY'),
+		'_calendrier_vacances' => array('DAY', 'DAY')
+	);
+
+	$debut = Settings::set2("begin_bookings", $p_begin_bookings);
+	if ($debut[0] == 1) // enregistrement réussi
+		foreach ($tables as $table => $colonnes)
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX.$table." WHERE ".$colonnes[0]." < ?", "i", [$p_begin_bookings]);
+
+	$fin = Settings::set2("end_bookings", $p_end_bookings);
+	if ($fin[0] == 1)
+		foreach ($tables as $table => $colonnes)
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX.$table." WHERE ".$colonnes[1]." > ?", "i", [$p_end_bookings]);
+
+	header("Location: ?p=admin_page_reservation");
+	exit();
+}
+
+// Nombre de réservations qui seront supprimées, pour information
+$nbReservations = 0;
+$res = grr_sql_query("SELECT COUNT(*) FROM ".TABLE_PREFIX."_entry WHERE end_time < ? OR start_time > ?", "ii", [$p_begin_bookings, $p_end_bookings]);
+if ($res && ($ligne = mysqli_fetch_row($res)))
+	$nbReservations = (int) $ligne[0];
+
+$d['beginBookings']    = $p_begin_bookings;
+$d['endBookings']      = $p_end_bookings;
+$d['plageSelectionnee'] = date("d/m/Y", $p_begin_bookings)." - ".date("d/m/Y", $p_end_bookings);
+$d['nbReservations']   = $nbReservations;
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 ?>

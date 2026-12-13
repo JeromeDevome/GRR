@@ -3,169 +3,183 @@
 {% import 'messagesysteme.twig' as msgSyst %}
 
 {% block content %}
-	<div class="row">
-		<div class="col col-md-12">
+	{% set lienRessource = '?p=admin_email_manager&p_id_area=' ~ idDomaine ~ '&p_room=' ~ idRessource %}
 
-			{% if trad.dMessage %}
-				{{ msgSyst.messageInfo(trad.admin_email_manager, trad.dMessage) }}
+	<div class="row">
+		<div class="col-12">
+
+			{% if settings.grr_mail_method != 'mail' and settings.grr_mail_method != 'smtp' %}
+				<div class="callout callout-danger">{{ trad.attention_mail_desactive|raw }}</div>
+			{% endif %}
+			{% if settings.automatic_mail != 1 %}
+				<div class="callout callout-danger">{{ trad.attention_mail_automatique_desactive|raw }}</div>
 			{% endif %}
 
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.admin_email_manager }}</h3>
+			{# Option globale #}
+			<div class="card card-primary card-outline">
+				<div class="card-header">
+					<h3 class="card-title"><i class="fa fa-envelope-open"></i> {{ trad.admin_email_manager }}</h3>
 				</div>
-
-				{% if settings.grr_mail_method != 'mail' and  settings.grr_mail_method != 'smtp' %}
-					<div class="callout callout-danger">{{ trad.attention_mail_desactive|raw }}</div>
-				{% endif %}
-
-				{% if settings.automatic_mail != 1 %}
-					<div class="callout callout-danger">{{ trad.attention_mail_automatique_desactive|raw }}</div>
-				{% endif %}
-
-				<!-- /.box-header -->
-				<div class="box-body no-padding">
-			
-					<p>{{ trad.explain_automatic_mail3 |raw}}</p>
-
-					<hr>
-
-					<form action="?p=admin_email_manager" method="post">
-						<label><input type="checkbox" name="send_always_mail_to_creator" value="y"  {% if settings.send_always_mail_to_creator == '1' %} checked {% endif %} /> {{ trad.explain_automatic_mail1 }}</label>
-						<br>
-						<div style="text-align:center;">
-							<input type="submit" name="mail1" class="btn btn-primary" value="{{ trad.save }}" />
+				<form action="?p=admin_email_manager" method="post">
+					<div class="card-body">
+						<p>{{ trad.explain_automatic_mail3|raw }}</p>
+						<div class="form-check">
+							<input type="checkbox" class="form-check-input" id="send_always_mail_to_creator" name="p_send_always_mail_to_creator" value="1"
+								{% if settings.send_always_mail_to_creator == '1' %}checked{% endif %} {% if not d.adminGeneral %}disabled{% endif %}>
+							<label class="form-check-label" for="send_always_mail_to_creator">{{ trad.explain_automatic_mail1 }}</label>
 						</div>
-					</form>
+					</div>
+					{% if d.adminGeneral %}
+						<div class="card-footer text-center">
+							<button type="submit" name="p_ok" value="1" class="btn btn-primary"><i class="fas fa-save"></i> {{ trad.save }}</button>
+						</div>
+					{% endif %}
+				</form>
+			</div>
 
-					<hr>
+			{# Choix de la ressource #}
+			<div class="card card-primary card-outline">
+				<div class="card-header">
+					<h3 class="card-title"><i class="fa fa-users"></i> {{ trad.mail_user_list }}</h3>
+				</div>
+				<div class="card-body">
+					<p>{{ trad.explain_automatic_mail2|raw }}</p>
 
-					<p>{{ trad.explain_automatic_mail2 |raw }}</p>
-
-					<form id="area" action="?p=admin_email_manager" method="post">
-
-						<div class="form-group">
-							<label class="col col-sm-3" for="area">{{ trad.areas }}</label>
-							<div class="col col-sm-9">
-								<select name="area" class="form-control" onchange="area_go()">
-									<option value="-1">{{ trad.select }}</option>
+					<form action="?p=admin_email_manager" method="get" id="choix-ressource">
+						<input type="hidden" name="p" value="admin_email_manager">
+						<div class="row mb-2">
+							<label class="col-sm-3 col-form-label" for="p_id_area">{{ trad.areas }}</label>
+							<div class="col-sm-9">
+								<select name="p_id_area" id="p_id_area" class="form-control" onchange="this.form.p_room.value = '0'; this.form.submit();">
+									<option value="0">{{ trad.select }}</option>
 									{% for domaine in domaines %}
-										<option value="{{ domaine.id }}" {% if domaine.id == trad.dIdDomaine %} selected {% endif %}>{{ domaine.nom }}</option>
+										<option value="{{ domaine.id }}" {% if domaine.id == d.idDomaine %}selected{% endif %}>{{ domaine.nom }}</option>
 									{% endfor %}
 								</select>
 							</div>
 						</div>
-
-					</form>
-
-					<form id="room" action="?p=admin_email_manager" method="post">
-
-						<div class="form-group">
-							<label class="col col-sm-3" for="room">{{ trad.rooms }}</label>
-							<div class="col col-sm-9">
-								<select name="room" class="form-control" onchange="room_go()">
-									<option value="-1">{{ trad.select }}</option>
+						<div class="row mb-2">
+							<label class="col-sm-3 col-form-label" for="p_room">{{ trad.rooms }}</label>
+							<div class="col-sm-9">
+								<select name="p_room" id="p_room" class="form-control" onchange="this.form.submit();" {% if d.idDomaine <= 0 %}disabled{% endif %}>
+									<option value="0">{{ trad.select }}</option>
 									{% for ressource in ressources %}
-										<option value="{{ ressource.id }}" {% if ressource.id == trad.dIdRessource %} selected {% endif %}>{{ ressource.nom }} - {{ ressource.description }}</option>
+										<option value="{{ ressource.id }}" {% if ressource.id == d.idRessource %}selected{% endif %}>{{ ressource.nom }}{% if ressource.description %} - {{ ressource.description }}{% endif %}</option>
 									{% endfor %}
 								</select>
 							</div>
 						</div>
-
 					</form>
 
-					<hr>
+					{% if d.idDomaine <= 0 %}
+						<div class="callout callout-info mb-0">{{ trad.no_area }}</div>
+					{% elseif d.idRessource <= 0 %}
+						<div class="callout callout-info mb-0">{{ trad.no_room }}</div>
+					{% endif %}
 
-					<h3>{{ trad.mail_user_list }}</h3>
-
-					{% if trad.dIdDomaine > 0 and trad.dIdRessource > 0 %}
-
-						<form action="?p=admin_email_manager" method="get">
-							<input type="hidden" name="p" value="admin_email_manager" />
-							<input type="hidden" name="action" value="add_admin" />
-							<input type="hidden" name="id_area" value="{{ trad.dIdDomaine }}" />
-							<input type="hidden" name="room" value="{{ trad.dIdRessource }}" />
-
-							<div class="form-group">
-								<label class="col col-sm-3" for="reg_admin_login">{{ trad.add_user_to_list }}</label>
-								<div class="col col-sm-9">
-									<select name="reg_admin_login" class="form-control">
-										<option value="">{{ trad.nobody }}</option>
-										{% for utilisateur in utilisateurs %}
-											<option value="{{ utilisateur.login }}">{{ utilisateur.nom }} {{ utilisateur.prenom }}</option>
-										{% endfor %}
-									</select>
-								</div>
+					{# Ajout d'un utilisateur à prévenir pour la ressource #}
+					{% if d.idRessource > 0 %}
+						<hr>
+						<form action="?p=admin_email_manager" method="get" class="form-row align-items-center">
+							<input type="hidden" name="p" value="admin_email_manager">
+							<input type="hidden" name="p_action" value="add_admin">
+							<input type="hidden" name="p_id_area" value="{{ d.idDomaine }}">
+							<input type="hidden" name="p_room" value="{{ d.idRessource }}">
+							<label class="col-sm-3 col-form-label" for="p_reg_admin_login">{{ trad.add_user_to_list }}</label>
+							<div class="col-sm-6">
+								<select name="p_reg_admin_login" id="p_reg_admin_login" class="form-control" required>
+									<option value="">{{ trad.nobody }}</option>
+									{% for utilisateur in utilisateurs %}
+										<option value="{{ utilisateur.login }}">{{ utilisateur.nom }} {{ utilisateur.prenom }}</option>
+									{% endfor %}
+								</select>
 							</div>
-
-							<div style="text-align:center;">
-								<input class="btn btn-primary" type="submit" value="{{ trad.add }}" />
+							<div class="col-sm-3">
+								<button type="submit" class="btn bg-green w-100"><i class="icon fa fa-plus"></i> {{ trad.add }}</button>
 							</div>
 						</form>
-						
-						<table class="table table-striped">
-							<tr>
-								<th>{{ trad.login }}</th>
-								<th>{{ trad.last_name }}</th>
-								<th>{{ trad.first_name }}</th>
-								<th>Mail à chaque réservation</th>
-								<th>Mail hebdomadaire</th>
-								<th>{{ trad.action }}</th>
-							</tr>
-							{% for usernotif in utilisateursnotifier %}
-								<tr>
-									<td>{{ usernotif.login }}</td>
-									<td>{{ usernotif.nom }}</td>
-									<td>{{ usernotif.prenom }}</td>
-									<td>
-										<div class="form-group">
-											<div class="custom-control custom-switch">
-											  <input type="checkbox" class="custom-control-input" id="mailresa{{usernotif.login}}" onclick='window.location.assign("?p=admin_email_manager&amp;reg_admin_login={{ usernotif.login }}&amp;room={{ trad.dIdRessource }}&amp;id_area={{ trad.dIdDomaine }}&amp;action=mailresa&amp;valeur={{usernotif.mailresa}}")' {% if usernotif.mailresa == 1 %} checked {% endif %} > 
-											  <label class="custom-control-label" for="mailresa{{usernotif.login}}"></label>
-											</div>
-										</div>
-									</td>
-									<td>
-										<div class="form-group">
-											<div class="custom-control custom-switch">
-											  <input type="checkbox" class="custom-control-input" id="mailhebdo{{usernotif.login}}" onclick='window.location.assign("?p=admin_email_manager&amp;reg_admin_login={{ usernotif.login }}&amp;room={{ trad.dIdRessource }}&amp;id_area={{ trad.dIdDomaine }}&amp;action=mailhebdo&amp;valeur={{usernotif.mailhebdo}}")' {% if usernotif.mailhebdo == 1 %} checked {% endif %} > 
-											  <label class="custom-control-label" for="mailhebdo{{usernotif.login}}"></label>
-											</div>
-										</div>
-									</td>
-									<td><a href="?p=admin_email_manager&amp;action=del_admin&amp;reg_admin_login={{ usernotif.login }}&amp;room={{ trad.dIdRessource }}&amp;id_area={{ trad.dIdDomaine }}"><i class="fa fa-trash"></i></a></td>
-								</tr>
-							{% endfor %}
-						</table>
-
 					{% endif %}
 				</div>
+
+				{# Utilisateurs prévenus pour la ressource #}
+				{% if d.idRessource > 0 %}
+					<div class="card-body table-responsive p-0 border-top">
+						{% if utilisateursnotifier is empty %}
+							<div class="callout callout-info m-3">{{ trad.no_mail_user_list }}</div>
+						{% else %}
+							<table class="table table-striped align-middle mb-0">
+								<thead>
+									<tr>
+										<th>{{ trad.login }}</th>
+										<th>{{ trad.last_name }}</th>
+										<th>{{ trad.first_name }}</th>
+										<th class="text-center">{{ trad.admin_email_manager_mail_resa }}</th>
+										<th class="text-center">{{ trad.admin_email_manager_mail_hebdo }}</th>
+										<th>{{ trad.action }}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for usernotif in utilisateursnotifier %}
+										{% set lienUser = lienRessource ~ '&p_reg_admin_login=' ~ usernotif.login|url_encode %}
+										<tr>
+											<td>{{ usernotif.login }}</td>
+											<td>{{ usernotif.nom }}</td>
+											<td>{{ usernotif.prenom }}</td>
+											<td class="text-center">
+												<div class="custom-control custom-switch">
+													<input type="checkbox" class="custom-control-input" id="mailresa-{{ loop.index }}"
+														data-lien="{{ lienUser ~ '&p_action=mailresa&p_valeur=' ~ (usernotif.mailresa == 1 ? 0 : 1) }}" {% if usernotif.mailresa == 1 %}checked{% endif %}>
+													<label class="custom-control-label" for="mailresa-{{ loop.index }}"><span class="sr-only">{{ trad.admin_email_manager_mail_resa }}</span></label>
+												</div>
+											</td>
+											<td class="text-center">
+												<div class="custom-control custom-switch">
+													<input type="checkbox" class="custom-control-input" id="mailhebdo-{{ loop.index }}"
+														data-lien="{{ lienUser ~ '&p_action=mailhebdo&p_valeur=' ~ (usernotif.mailhebdo == 1 ? 0 : 1) }}" {% if usernotif.mailhebdo == 1 %}checked{% endif %}>
+													<label class="custom-control-label" for="mailhebdo-{{ loop.index }}"><span class="sr-only">{{ trad.admin_email_manager_mail_hebdo }}</span></label>
+												</div>
+											</td>
+											<td>
+												<a href="{{ lienUser ~ '&p_action=del_admin' }}" class="btn btn-danger btn-sm" title="{{ trad.delete }}"
+													data-confirm="{{ trad.confirm_del }} : {{ usernotif.nom }} {{ usernotif.prenom }}"><i class="icon fa fa-trash"></i></a>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						{% endif %}
+					</div>
+				{% endif %}
 			</div>
+
 		</div>
 	</div>
 {% endblock %}
 
 {% block javascript %}
-	<script>
-		<!--
-		function area_go()
-		{
-			box = document.getElementById("area").area;
-			destination = box.options[box.selectedIndex].value;
-			if (destination) location.href = "?p=admin_email_manager&id_area="+destination;
-		}
-		// -->
+<script>
+	$(function () {
+		{% if d.enregistrement %}
+			{% if d.enregistrement == 1 %}
+				toastr.success({{ trad.message_records|json_encode|raw }})
+			{% else %}
+				toastr.warning({{ d.enregistrement|json_encode|raw }})
+			{% endif %}
+		{% endif %}
+		{% if d.msgToast %}
+			toastr.success({{ d.msgToast|json_encode|raw }})
+		{% endif %}
 
-		<!--
-		function room_go()
-		{
-			boxDomaine = document.getElementById("area").area;
-			destinationDomaine = boxDomaine.options[boxDomaine.selectedIndex].value;
-			
-			box = document.getElementById("room").room;
-			destination = box.options[box.selectedIndex].value;
-			if (destination) location.href = "?p=admin_email_manager&id_area="+destinationDomaine+"&room="+destination;
-		}
-		// -->
-	</script>
+		// Interrupteurs mail à chaque réservation / mail hebdomadaire
+		$('input[data-lien]').on('change', function () {
+			window.location.assign($(this).data('lien'));
+		});
+
+		// Confirmation avant suppression
+		$('a[data-confirm]').on('click', function (e) {
+			if (!confirm($(this).data('confirm')))
+				e.preventDefault();
+		});
+	});
+</script>
 {% endblock %}

@@ -11,82 +11,62 @@
 	<div class="row">
 		<div class="col-md-12">
 
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{trad.admin_user}}</h3>
+			<div class="card card-primary card-outline">
+				<div class="card-header">
+					<h3 class="card-title">{{ trad.admin_user_demandes }}</h3>
 				</div>
-				<!-- /.box-header -->
-				<div class="box-body">
-					<table id="tableuser" class="table table-bordered table-striped">
+				<div class="card-body">
+					<table id="tableuser" class="table table-bordered table-striped align-middle">
 						<thead>
 							<tr>
-								<th></th>
-								<th>{{trad.login_name}}</th>
-								<th>{{trad.names}}</th>
-								<th>{{trad.names}}</th>
-								<th>{{trad.mail_user}}</th>
-								<th>Téléphone</th>
-								<th>Commentaire</th>
-								<th>Date</th>
-								<th>Statut</th>
-								<th>{{trad.action}}</th>
+								<th>{{ trad.login_name }}</th>
+								<th>{{ trad.last_name }}</th>
+								<th>{{ trad.first_name }}</th>
+								<th>{{ trad.mail_user }}</th>
+								<th>{{ trad.admin_user_demandes_telephone }}</th>
+								<th>{{ trad.admin_user_demandes_commentaire }}</th>
+								<th>{{ trad.admin_user_demandes_date }}</th>
+								<th>{{ trad.statut }}</th>
+								<th>{{ trad.action }}</th>
 							</tr>
 						</thead>
 						<tbody>
-							{% for utilisateur in utilisateurs %}
+							{% for demande in demandes %}
+								{% set id_form = 'demande-'~ demande.id %}
 								<tr>
-									<form action="?p=admin_user_demandes" id="validedemande" method="get">
-										<input type="hidden" name="p" value="admin_user_demandes" />
-										<input type="hidden" name="iddemande" value="{{utilisateur.0}}" />
-										<input type="hidden" name="choix" value="1" />
-										<td></td>
-										<td><input type="test" name="login" value="{{utilisateur.1}}" required></td>
-										<td>{{utilisateur.2}}</td>
-										<td>{{utilisateur.3}}</td>
-										<td>{{utilisateur.4}}</td>
-										<td>{{utilisateur.5}}</td>
-										<td>{{utilisateur.6}}</td>
-										<td>{{utilisateur.7}}</td>
-										<td>
-											<select name="statut">
-												<option value="visiteur" {% if settings.fct_crea_cpt_statut == '1' %} selected {% endif %}>Visiteur</option>
-												<option value="utilisateur" {% if settings.fct_crea_cpt_statut == '2' %} selected {% endif %}>Utilisateur</option>
-											</select>
-										</td>
-										<td>
-											<button type="submit" class="btn btn-success btn-xs"><i class="icon fa fa-check"></i></button>
-											<a href="?p=admin_user_demandes&iddemande={{utilisateur.0}}&choix=2" class="btn btn-danger btn-xs"><i class="icon fa fa-trash"></i></a> 
-										</td>
-									</form>
+									<td><input type="text" class="form-control form-control-sm" form="{{ id_form }}" name="p_login" value="{{ demande.login|decode_saisie }}" pattern="[A-Za-z0-9_@.\-]+" required></td>
+									<td>{{ demande.nom }}</td>
+									<td>{{ demande.prenom }}</td>
+									<td>{{ demande.email }}</td>
+									<td>{{ demande.telephone }}</td>
+									<td>{{ demande.commentaire }}</td>
+									<td data-order="{{ demande.date }}">{{ demande.date ? demande.date|date('d/m/Y') : '' }}</td>
+									<td>
+										<select class="form-control form-control-sm" form="{{ id_form }}" name="p_statut">
+											<option value="visiteur" {% if settings.fct_crea_cpt_statut == '1' %}selected{% endif %}>{{ trad.statut_visitor }}</option>
+											<option value="utilisateur" {% if settings.fct_crea_cpt_statut == '2' %}selected{% endif %}>{{ trad.statut_user }}</option>
+										</select>
+									</td>
+									<td class="text-nowrap">
+										<button type="submit" form="{{ id_form }}" class="btn btn-success btn-xs" title="{{ trad.admin_user_demandes_accepter }}"><i class="icon fa fa-check"></i></button>
+										<a href="?p=admin_user_demandes&amp;p_iddemande={{ demande.id }}&amp;p_choix=2" class="btn btn-danger btn-xs" title="{{ trad.admin_user_demandes_refuser }}" onclick="return confirm({{ trad.admin_user_demandes_refuser_confirm|json_encode|e('html_attr') }});"><i class="icon fa fa-trash"></i></a>
+									</td>
 								</tr>
 							{% endfor %}
 						</tbody>
-				  </table>
+					</table>
+
+					{# Un formulaire par demande, hors du tableau (un <form> ne peut pas être enfant d'un <tr>) : les champs de la ligne s'y rattachent par l'attribut form #}
+					{% for demande in demandes %}
+						<form id="demande-{{ demande.id }}" action="?p=admin_user_demandes" method="get">
+							<input type="hidden" name="p" value="admin_user_demandes" />
+							<input type="hidden" name="p_iddemande" value="{{ demande.id }}" />
+							<input type="hidden" name="p_choix" value="1" />
+						</form>
+					{% endfor %}
 				</div>
 			</div>
 		</div>
-	</div>	
-
-	<div class="modal fade" id="modalWarningSupUser" tyle="display: none;" aria-hidden="true">
-		<form action="?p=admin_user">
-          <div class="modal-dialog">
-			<div class="modal-content bg-warning">
-              <div class="modal-header">
-                <h4 class="modal-title">{{trad.confirm_del}}</h4>
-				<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">×</span>
-				  </button>
-              </div>
-              <div class="modal-body">
-				{{trad.confirm_del}} : <span class="modalidsup" id="modalidsup"></span> 
-              </div>
-              <div class="modal-footer justify-content-between">
-                <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">{{trad.cancel}}</button>
-				<button type="submit" id="liensup" class="btn btn-outline-dark">{{trad.delete}}</button>
-              </div>
-            </div>
-          </div>
-		  </form>
 	</div>
 {% endblock %}
 
@@ -108,47 +88,34 @@
 	<script src="../jslib/pdfmake/vfs_fonts.js"></script>
 
 	<script>
-		// Modal
-		$('#modalWarningSupUser').on('show.bs.modal', function (event) {
-			var button = $(event.relatedTarget) // Button that triggered the modal
-			var idasup = button.data('idsup') // Extract info from data-* attributes
-		    // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
-		    // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
-		    var modal = $(this)
-		    modal.find('.modalidsup').text(idasup)
-		})
+		$(function () {
+			{% if d.enregistrement %}
+				{% if d.enregistrement == 1 %}
+					toastr.success({{ trad.message_records|json_encode|raw }})
+				{% else %}
+					toastr.warning({{ d.enregistrement|json_encode|raw }})
+				{% endif %}
+			{% endif %}
 
-		$(function(){
-			$(function () {
-				{% if d.enregistrement %}
-					{%if d.enregistrement == 1 %}
-						toastr.success("{{trad.message_records}}")
-					{% else %}
-						toastr.warning("{{d.enregistrement|raw}}")
-					{%endif%}
-				{%endif%}
-
-				var table = $('#tableuser').DataTable({
-					lengthChange: true,
-					lengthMenu: [[10, 25, 50, 100, -1],[10, 25, 50, 100, 'All']],
-					dom:
-						"<'row mb-2'<'col-md-6 d-flex align-items-center flex-nowrap gap-2'lB><'col-md-6 d-flex justify-content-end'f>>" +
-						"<'row'<'col-12'tr>>" +
-						"<'row mt-2'<'col-md-5'i><'col-md-7 d-flex justify-content-end'p>>",
-
-					pagingType: 'full_numbers',
-
-					buttons: [
-						'copy',
-						'excel',
-						'csv',
-						'pdfHtml5',
-						'colvis'
-					]
-				});
+			$('#tableuser').DataTable({
+				lengthChange: true,
+				lengthMenu: [[10, 25, 50, 100, -1],[10, 25, 50, 100, 'All']],
+				dom:
+					"<'row mb-2'<'col-md-6 d-flex align-items-center flex-nowrap gap-2'lB><'col-md-6 d-flex justify-content-end'f>>" +
+					"<'row'<'col-12'tr>>" +
+					"<'row mt-2'<'col-md-5'i><'col-md-7 d-flex justify-content-end'p>>",
+				pagingType: 'full_numbers',
+				order: [[6, 'asc']],
+				// Colonnes de saisie (identifiant, statut) et actions : ni tri, ni export
+				columnDefs: [{ targets: [0, 7, 8], orderable: false }],
+				buttons: [
+					{ extend: 'copy', exportOptions: { columns: [1, 2, 3, 4, 5, 6] } },
+					{ extend: 'excel', exportOptions: { columns: [1, 2, 3, 4, 5, 6] } },
+					{ extend: 'csv', exportOptions: { columns: [1, 2, 3, 4, 5, 6] } },
+					{ extend: 'pdfHtml5', exportOptions: { columns: [1, 2, 3, 4, 5, 6] } },
+					'colvis'
+				]
 			});
-		})
-
-
+		});
 	</script>
 {% endblock %}

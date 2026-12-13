@@ -20,19 +20,19 @@ $grr_script_name = "admin_type.php";
 // Accès à la page
 SecuAccess::CheckAccess(6, $back);
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'p_action' => 'int', // 1 : tri par lettre, 2 : tri par nom, 3 : Supression d'un type, 4 : fusion de deux types
-	'p_jsconfirmed' => 'int', // 1 : confirmation suppression
-	'p_type_del' => 'int', // id du type à supprimer
-	'p_type1' => 'int', // id du type 1 pour fusion
-	'p_type2' => 'int', // id du type 2 pour fusion
-	'p_enregistrement' => 'int', // 1 : enregistrement effectué, 2 : erreur, 3 : avertissement
-	'p_enregistrement_msg' => 'string' // message d'enregistrement
+	'p_action'             => array('int', 0),       // 1 : tri par lettre, 2 : tri par nom, 3 : Supression d'un type, 4 : fusion de deux types
+	'p_jsconfirmed'        => array('int', 0),       // 1 : confirmation suppression
+	'p_type_del'           => array('int', 0),       // id du type à supprimer
+	'p_type1'              => array('int', 0),       // id du type 1 pour fusion (supprimé)
+	'p_type2'              => array('int', 0),       // id du type 2 pour fusion (conservé)
+	'p_enregistrement'     => array('int', 0),       // 1 : enregistrement effectué, 2 : erreur, 3 : avertissement
+	'p_enregistrement_msg' => array('string', '')    // message d'enregistrement
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
 
 $trad['TitrePage']			= $trad['admin_type'];
@@ -59,7 +59,7 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 
 			}
 			$d['enregistrement'] = 1;
-			$d['enregistrement_msg'] = "Types triés avec succès.";
+			$d['enregistrement_msg'] = get_vocab('admin_msg_types_tries');
 		}
 	}
 	/* Action suppression d'un type */
@@ -72,7 +72,7 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 		if (($test1 != 0) || ($test2 != 0))
 		{
 			$d['enregistrement'] = 3;
-			$d['enregistrement_msg'] = "Suppression impossible : des réservations ont été enregistrées avec ce type.";
+			$d['enregistrement_msg'] = get_vocab('admin_msg_type_suppr_impossible');
 		}
 		else
 		{
@@ -84,17 +84,17 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 				fatal_error(1, "<p>" . grr_sql_error());
 
 			$d['enregistrement'] = 1;
-			$d['enregistrement_msg'] = "Suppression effectuée avec succès.";
+			$d['enregistrement_msg'] = get_vocab('admin_msg_suppr_ok');
 		}
 	}
 	/* Action fusionner */
 	elseif ($p_action == 4)
 	{
-		if (isset($p_type1) && isset($p_type2) && ($p_type1 != $p_type2))
+		if ($p_type1 > 0 && $p_type2 > 0 && ($p_type1 != $p_type2))
 		{
 			$type_letter_1 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type1."'");
 			$type_letter_2 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type2."'");
-			if ($type_letter_1 != '' && $type_letter_2 != '')
+			if ($type_letter_1 != -1 && $type_letter_1 != '' && $type_letter_2 != -1 && $type_letter_2 != '')
 			{
 				// On met à jour les réservations
 				$sql = "UPDATE ".TABLE_PREFIX."_entry SET type = '".$type_letter_2."' WHERE type = '".$type_letter_1."'";
@@ -103,7 +103,7 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 				$sql = "UPDATE ".TABLE_PREFIX."_repeat SET type = '".$type_letter_2."' WHERE type = '".$type_letter_1."'";
 				if (grr_sql_command($sql) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
-				// On supprime le type 2
+				// On supprime le type 1 (ses réservations passent au type 2)
 				$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id='".$p_type1."'";
 				if (grr_sql_command($sql) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
@@ -112,18 +112,18 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 					fatal_error(1, "<p>" . grr_sql_error());
 
 				$d['enregistrement'] = 1;
-				$d['enregistrement_msg'] = "Types fusionnés avec succès.";
+				$d['enregistrement_msg'] = get_vocab('admin_msg_types_fusionnes');
 			}
 			else
 			{
 				$d['enregistrement'] = 3;
-				$d['enregistrement_msg'] = "Erreur lors de la fusion des types.";
+				$d['enregistrement_msg'] = get_vocab('admin_msg_types_fusion_erreur');
 			}
 		}
 		else
 		{
 			$d['enregistrement'] = 3;
-			$d['enregistrement_msg'] = "Erreur : vous devez choisir deux types différents.";
+			$d['enregistrement_msg'] = get_vocab('admin_msg_types_fusion_identiques');
 		}
 
 	}

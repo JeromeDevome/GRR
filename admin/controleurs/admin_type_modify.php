@@ -21,29 +21,30 @@ $grr_script_name = "admin_type_modify.php";
 // Accès à la page
 SecuAccess::CheckAccess(6, $back);
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-	'p_submit' => 'int',
-    'p_id_type' => 'int',
-    'p_type_name' => 'string',
-    'p_order_display' => 'int',
-	'p_type_letter' => 'string',
-	'p_couleurhexa' => 'color',
-	'p_couleurtexte' => 'color',
-	'p_couleuricone' => 'color',
-	'p_disponible' => 'int',
-	'p_change_type' => 'int',
-	'p_change_type_and_back' => 'int',
+	'p_id_type'              => array('int', 0),
+	'p_type_name'            => array('string', 'A définir'),
+	'p_order_display'        => array('int', 0),
+	'p_type_letter'          => array('string', 'A'),
+	'p_couleurhexa'          => array('color', '#2ECC71'),
+	'p_couleurtexte'         => array('color', '#000000'),
+	'p_couleuricone'         => array('color', '#000000'),
+	'p_disponible'           => array('int', 0),
+	'p_change_type'          => array('int', 0),   // 1 : enregistrer
+	'p_change_type_and_back' => array('int', 0)    // 1 : enregistrer et revenir à la liste
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-// Lettre : 1 ou 2 lettres majuscules (A..ZZ)
+// Lettre : 1 ou 2 lettres majuscules (A..ZZ), A si rien ne reste après nettoyage
 $p_type_letter = substr(preg_replace('/[^A-Z]/', '', strtoupper((string)$p_type_letter)), 0, 2);
-// Disponibilité : valeurs proposées par le formulaire uniquement
-if (!in_array((string)$p_disponible, array('2', '3', '5'), true))
-	$p_disponible = '';
+if ($p_type_letter == '')
+	$p_type_letter = 'A';
+// Disponibilité : valeurs proposées par le formulaire uniquement (2 par défaut)
+if (!in_array($p_disponible, array(2, 3, 5), true))
+	$p_disponible = 2;
 
 
 // Initialisation
@@ -53,20 +54,8 @@ $ok = true;
 
 
 /** Actions **/
-	if (isset($p_change_type) || isset($p_change_type_and_back))
+	if ($p_change_type == 1 || $p_change_type_and_back == 1)
 	{
-		if ($p_type_name == '')
-			$type_name = "A définir";
-		if ($p_type_letter == '')
-			$p_type_letter = "A";
-		if ($p_couleurhexa == '')
-			$p_couleurhexa = "#2ECC71";
-		if ($p_couleurtexte == '')
-			$p_couleurtexte = "#000000";
-		if ($p_couleuricone == '')
-			$p_couleuricone = "#000000";
-		if ($p_disponible == '')
-			$p_disponible = "2";
 
 		if ($p_id_type > 0) // Modif
 		{
@@ -74,7 +63,7 @@ $ok = true;
 			if ($test > 0)
 			{
 				$d['enregistrement'] = 3;
-				$d['enregistrement_msg'] = "Enregistrement impossible : Un type portant la même lettre existe déjà.";
+				$d['enregistrement_msg'] = get_vocab('admin_msg_type_lettre_existe');
 				$ok = false;
 			}
 			else
@@ -96,7 +85,7 @@ $ok = true;
 				if (grr_sql_command($sql) < 0)
 				{
 					fatal_error(0, get_vocab('update_type_failed') . grr_sql_error());
-					$ok = 'no';
+					$ok = false;
 				}
 				else
 				{
@@ -110,8 +99,8 @@ $ok = true;
 			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area WHERE type_letter='".$p_type_letter."'");
 			if ($test > 0){
 				$d['enregistrement'] = 3;
-				$d['enregistrement_msg'] = "Enregistrement impossible : Un type portant la même lettre existe déjà !";
-				$ok = 'no';
+				$d['enregistrement_msg'] = get_vocab('admin_msg_type_lettre_existe');
+				$ok = false;
 			}
 			else
 			{
@@ -126,7 +115,8 @@ $ok = true;
 				$sql = $sql . 'couleur=\'1\',';
 				$sql = $sql . 'couleurhexa="'.$p_couleurhexa.'",';
 				$sql = $sql . 'couleurtexte="'.$p_couleurtexte.'",';
-				$sql = $sql . 'couleuricone="'.$p_couleuricone.'"';
+				$sql = $sql . 'couleuricone="'.$p_couleuricone.'",';
+				$sql = $sql . 'disponible="'.$p_disponible.'"';
 				if (grr_sql_command($sql) < 0)
 				{
 					fatal_error(1, "<p>" . grr_sql_error());
@@ -142,15 +132,15 @@ $ok = true;
 		}
 	}
 	// Si pas de problème, retour à la page d'accueil après enregistrement
-	if ((isset($p_change_type_and_back)) && $ok == true)
+	if ($p_change_type_and_back == 1 && $ok === true)
 	{
-		Header("Location: "."?p=admin_type&p_enregistrement=".$d['enregistrement']."&p_enregistrement_msg=".$d['enregistrement_msg']);
+		Header("Location: ?p=admin_type&p_enregistrement=".$d['enregistrement']."&p_enregistrement_msg=".urlencode($d['enregistrement_msg']));
 		exit();
 	}
 
 /** Affichage de la page **/
 	// Données du type de réservation à modifier
-	if ((isset($p_id_type)) && ($p_id_type > 0))
+	if ($p_id_type > 0)
 	{
 		$res = grr_sql_query("SELECT * FROM ".TABLE_PREFIX."_type_area WHERE id=$p_id_type");
 		if (!$res)

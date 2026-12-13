@@ -1,9 +1,17 @@
 <?php
 
 use Twig\Extension\AbstractExtension;
+use Twig\TwigFilter;
 
 class TwigGRR extends AbstractExtension {
 
+	public function getFilters(){
+		return [
+			// Texte enregistré encodé par SecuChaine::CleanInput, à réafficher dans un champ de formulaire :
+			// le résultat n'est pas marqué sûr, l'échappement automatique de Twig s'applique donc ensuite
+			new TwigFilter('decode_saisie', ['SecuChaine', 'DecodeInput'])
+		];
+	}
 
 /*	public function getFilters(){
 		return [

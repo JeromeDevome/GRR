@@ -4,20 +4,27 @@
 
 {% block content %}
 	<div class="row">
-		<div class="col col-md-12">
-
-			<div class="alert alert-warning  alert-dismissible">
-				<h4><i class="icon fa fa-warning"></i> {{ trad.admin_confirm_change_date_bookings }}</h4>
-				{{ trad.msg_del_bookings }} ( {{ trad.dPlageSelectionner }} )
-				<br>
-				<a href="?p=admin_page_reservation" class="btn btn-outline pull-left">{{trad.cancel}}</a>
-				<form action="?p=admin_change_date_bookings" method='post'>
-					<input type="hidden" name="p" value="admin_change_date_bookings" />
-					<input type="hidden" name="valid" value="1" />
-					<input type="hidden" name="begin_bookings" value="{{ trad.dBegin_bookings }}" />
-					<input type="hidden" name="end_bookings" value="{{ trad.dEnd_bookings }}" />
-					<button type="submit" class="btn btn-outline pull-right" data-bs-dismiss="modal">{{ trad.save }}</button>
-				<br>
+		<div class="col-md-12">
+			<div class="card card-warning card-outline">
+				<div class="card-header">
+					<h3 class="card-title"><i class="fas fa-exclamation-triangle text-warning"></i> {{ trad.admin_confirm_change_date_bookings }}</h3>
+				</div>
+				<form action="?p=admin_change_date_bookings" method="post">
+					<div class="card-body">
+						<p><strong>{{ d.plageSelectionnee }}</strong></p>
+						<p class="mb-0">{{ trad.msg_del_bookings }}</p>
+						{% if d.nbReservations > 0 %}
+							<p class="mt-2 mb-0"><span class="badge badge-danger">{{ d.nbReservations }}</span> {{ trad.admin_change_date_bookings_nb }}</p>
+						{% endif %}
+						<input type="hidden" name="p_valider" value="1">
+						<input type="hidden" name="p_begin_bookings" value="{{ d.beginBookings }}">
+						<input type="hidden" name="p_end_bookings" value="{{ d.endBookings }}">
+					</div>
+					<div class="card-footer">
+						<a href="?p=admin_page_reservation" class="btn btn-default">{{ trad.cancel }}</a>
+						<button type="submit" class="btn btn-danger float-right"><i class="fas fa-trash-alt"></i> {{ trad.save }}</button>
+					</div>
+				</form>
 			</div>
 		</div>
 	</div>

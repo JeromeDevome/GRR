@@ -22,7 +22,7 @@ $grr_script_name = "admin_mails.php";
 SecuAccess::CheckAccess(6, $back);
 
 if (!Pages::load()) {
-    die('Erreur chargement pages');
+    die(get_vocab('admin_msg_erreur_chargement_pages'));
 }
 $msg = "";
 
@@ -97,7 +97,7 @@ if ($p_ok == 1)
             if (isset($contenu)) {
                 $titre = SecuChaine::GetFormVarSecure('p_'.$code.'_titre_'.$langue, '', '');
                 if (!Pages::set($code."_".$langue, (string)$titre, (string)$contenu))
-                    $msg .= "Erreur lors de l'enregistrement de ".$code."_".$langue." !<br />";
+                    $msg .= get_vocab('message_records_error')." : ".$code."_".$langue."<br />";
             }
         }
     }
@@ -123,13 +123,13 @@ elseif ($p_reinit != '')
     else
     {
         $a_reinitialiser = array();
-        $msg .= "Aucune valeur par défaut pour le modèle ".$p_reinit." !<br />";
+        $msg .= get_vocab('admin_msg_mail_modele_sans_defaut')." ".$p_reinit." !<br />";
     }
 
     foreach ($a_reinitialiser as $mail_nom)
     {
         if (!Pages::reinitMail($mail_nom))
-            $msg .= "Erreur lors de la réinitialisation de ".$mail_nom." !<br />";
+            $msg .= get_vocab('admin_msg_mail_reinit_erreur')." ".$mail_nom." !<br />";
     }
 
     $_SESSION['displ_msg'] = 'yes';

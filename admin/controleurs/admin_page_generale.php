@@ -30,58 +30,58 @@ $dossier    = '../personnalisation/'.$gcDossierImg.'/logos/';
 $d['dossierLogo'] = $dossier;
 
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'submit' => 'int',
-    'sync' => 'int',
-    'sup_img' => 'int',
-    'authentification_obli' => 'int',
-    'p_redirection_https' => 'int',
-    'company' => 'string',
-    'grr_url' => 'string',
-    'use_grr_url' => 'int',
-    'webmaster_name' => 'string',
-    'webmaster_email' => 'string',
-    'technical_support_email' => 'string',
-    'message_accueil' => '',
-    'langues_dispo_array' => 'array',
-    'default_css' => 'alphanumeric',
-    'default_language'   => 'string',
-    'envoyer_email_avec_formulaire' => 'int'
+	'p_submit'                        => array('int', 0),
+	'p_sync'                          => array('int', 0),            // 1 : thème, 2 : langue
+	'p_sup_img'                       => array('int', 0),            // 1 : suppression du logo
+	'p_authentification_obli'         => array('int', 0),
+	'p_redirection_https'             => array('int', 0),
+	'p_company'                       => array('string', ''),
+	'p_grr_url'                       => array('string', ''),
+	'p_use_grr_url'                   => array('int', 0),
+	'p_webmaster_name'                => array('string', ''),
+	'p_webmaster_email'               => array('string', ''),
+	'p_technical_support_email'       => array('string', ''),
+	'p_message_accueil'               => array('string', ''),              // HTML de l'éditeur, brut
+	'p_langues_dispo_array'           => array('array', array()),
+	'p_default_css'                   => array('alphanumeric', ''),
+	'p_default_language'              => array('string', ''),
+	'p_envoyer_email_avec_formulaire' => array('int', 0)
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
 
 /** Accès & Droits **/
-    if ($submit == 1) {
-         $settings_results[] = Settings::set2("authentification_obli", $authentification_obli);
+    if ($p_submit == 1) {
+         $settings_results[] = Settings::set2("authentification_obli", $p_authentification_obli);
          $settings_results[] = Settings::set2("redirection_https", $p_redirection_https);
     }
 
 /** Configuration **/
-    if ($submit == 1) {
+    if ($p_submit == 1) {
 
         // Nom de l'établissement
-        $settings_results[] = Settings::set2("company", $company);
+        $settings_results[] = Settings::set2("company", $p_company);
 
         // URL de GRR
-        $settings_results[] = Settings::set2("grr_url", $grr_url);
-        $settings_results[] = Settings::set2("use_grr_url", $use_grr_url);
+        $settings_results[] = Settings::set2("grr_url", $p_grr_url);
+        $settings_results[] = Settings::set2("use_grr_url", $p_use_grr_url);
 
         // Nom du gestionnaire
-        $settings_results[] = Settings::set2("webmaster_name", $webmaster_name);
+        $settings_results[] = Settings::set2("webmaster_name", $p_webmaster_name);
 
         // Email du gestionnaire
-        $settings_results[] = Settings::set2("webmaster_email", $webmaster_email);
+        $settings_results[] = Settings::set2("webmaster_email", $p_webmaster_email);
 
         // Email du support technique
-        $settings_results[] = Settings::set2("technical_support_email", $technical_support_email);
+        $settings_results[] = Settings::set2("technical_support_email", $p_technical_support_email);
     }
 
 /** Apparence **/
-    if ($submit == 1) {
+    if ($p_submit == 1) {
 
         // Enregistrement du logo
         if (!empty($_FILES['doc_file']['tmp_name']))
@@ -91,25 +91,25 @@ foreach($form_vars as $var => $var_type)
             if($resultImport == ""){
                 $settings_results[] = Settings::set2("logo", $nomImage);
             } else {
-                $settings_results[] = array(3, "Le logo n'a pas pu être importé : $resultImport");
+                $settings_results[] = array(3, get_vocab('admin_msg_logo_import_erreur').' '.$resultImport);
             }
         }
 
         // Message personnalisé dans le bandeau
-        $settings_results[] = Settings::set2("message_accueil", $message_accueil);
+        $settings_results[] = Settings::set2("message_accueil", $p_message_accueil);
 
         // Langues disponibles
-        if (!empty($langues_dispo_array)) { // Obligé d'avoir une langue de disponible
-            $langues_str = implode(';', $langues_dispo_array);
+        if (!empty($p_langues_dispo_array)) { // Obligé d'avoir une langue de disponible
+            $langues_str = implode(';', $p_langues_dispo_array);
             $settings_results[] = Settings::set2("langues_dispo", $langues_str);
         }
 
         // Style/thème
-        $settings_results[] = Settings::set2("default_css", $default_css);
+        $settings_results[] = Settings::set2("default_css", $p_default_css);
 
         // Langue par défaut
-        if (!Settings::set('default_language', $default_language))
-            $msg .= "Erreur lors de l'enregistrement de default_language !<br />";
+        if (!Settings::set('default_language', $p_default_language))
+            $settings_results[] = array(4, get_vocab('message_records_error')." : default_language");
         else {
             // S'assurer que la langue par défaut est toujours dans les langues disponibles
             // et que seules les langues valides (définies dans $liste_language) sont conservées
@@ -120,8 +120,8 @@ foreach($form_vars as $var => $var_type)
             $langues_valides = array_intersect($langues_dispo_list, $liste_language);
 
             // Ajouter la langue par défaut si elle est valide et pas déjà présente
-            if (in_array($default_language, $liste_language) && !in_array($default_language, $langues_valides)) {
-                $langues_valides[] = $default_language;
+            if (in_array($p_default_language, $liste_language) && !in_array($p_default_language, $langues_valides)) {
+                $langues_valides[] = $p_default_language;
             }
 
             // Réenregistrer les langues filtrées
@@ -132,12 +132,12 @@ foreach($form_vars as $var => $var_type)
         unset($_SESSION['default_language']);
 
         // Lien mail ou fomulaire de contact
-        $settings_results[] = Settings::set2("envoyer_email_avec_formulaire", $envoyer_email_avec_formulaire);
+        $settings_results[] = Settings::set2("envoyer_email_avec_formulaire", $p_envoyer_email_avec_formulaire);
 
     }
 
     // Suppression du logo
-    if (isset($sup_img) && Settings::get('logo') != '') {
+    if ($p_sup_img == 1 && Settings::get('logo') != '') {
         $ok1 = false;
         if ($f = @fopen("$dossier/.test", 'w')) {
             @fputs($f, '<'.'?php $ok1 = true; ?'.'>');
@@ -145,7 +145,7 @@ foreach($form_vars as $var => $var_type)
             include "$dossier/.test";
         }
         if (!$ok1) {
-            $msg .= "L\'image n\'a pas pu être supprimée : problème d\'écriture sur le répertoire. Veuillez signaler ce problème à l\'administrateur du serveur.\\n";
+            $settings_results[] = array(3, get_vocab('admin_msg_image_suppr_erreur'));
             $ok = 'no';
         } else {
             $nom_picture = $dossier.Settings::get('logo');
@@ -157,28 +157,28 @@ foreach($form_vars as $var => $var_type)
     }
 
     // Synchronisation des langues et thèmes pour les utilisateurs
-    if ($sync == 1) {
+    if ($p_sync == 1) {
         $sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET default_style=''"; // Vide = choix admin
         if (grr_sql_command($sql) < 0)
             fatal_error(0, grr_sql_error());
         else
-            $d['enregistrement'] = "Synchronisation terminée !<br />";
-    } elseif ($sync == 2) {
+            $d['enregistrement'] = get_vocab('admin_page_reservation_sync_terminee')."<br />";
+    } elseif ($p_sync == 2) {
         $sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET default_language='".Settings::get('default_language')."'";
         if (grr_sql_command($sql) < 0)
             fatal_error(0, grr_sql_error());
         else
-            $d['enregistrement'] = "Synchronisation terminée !<br />";
+            $d['enregistrement'] = get_vocab('admin_page_reservation_sync_terminee')."<br />";
     }
 
 /** Résultat de l'enregistrement **/
-if ($submit == 1){
+if ($p_submit == 1){
     $d['settings_results'] = $settings_results;
 }
 
 /** Affichage de la page **/
 if (!Settings::load()) {
-    die('Erreur chargement settings');
+    die(get_vocab('admin_msg_erreur_chargement_settings'));
 }
 $AllSettings = Settings::getAll();
 

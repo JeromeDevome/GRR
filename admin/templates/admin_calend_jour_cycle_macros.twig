@@ -1,0 +1,66 @@
+{# Macros communes aux pages de configuration des « jours cycles » #}
+
+{# Onglets des trois pages #}
+{% macro onglets(actif, trad) %}
+	<ul class="nav nav-pills card-header-pills">
+		{% for n in 1..3 %}
+			<li class="nav-item">
+				<a class="nav-link {% if actif == n %}active{% endif %}" href="?p=admin_calend_jour_cycle{{ n }}">{{ trad['admin_config_calend' ~ n] }}</a>
+			</li>
+		{% endfor %}
+	</ul>
+{% endmacro %}
+
+{#
+	Un mois du calendrier ; contenu(jour) est rendu par la page appelante via le paramètre « mode » :
+	- 'cases' : une case à cocher par jour (cochee = jours enregistrés)
+	- 'liens' : le jour cycle de chaque date, avec un lien vers sa modification
+#}
+{% macro mois(m, joursSemaine, mode, jours, dateSelectionnee, initialeCycle, trad) %}
+	<div class="col-md-6 col-xl-4 mb-3">
+		<table class="table table-bordered table-sm text-center mb-0 calendrier-cycle">
+			<thead>
+				<tr><th colspan="8" class="bg-light">{{ m.nom }} {{ m.annee }}</th></tr>
+				<tr>
+					<th class="text-muted small"></th>
+					{% for nom in joursSemaine %}
+						<th class="small" title="{{ nom }}">{{ nom|first|upper }}</th>
+					{% endfor %}
+				</tr>
+			</thead>
+			<tbody>
+				{% for semaine in m.semaines %}
+					<tr>
+						<td class="text-muted small align-middle">S{{ semaine.numero }}</td>
+						{% for j in semaine.jours %}
+							{% if j is null %}
+								<td></td>
+							{% else %}
+								{% set valeur = jours[j.ts] ?? null %}
+								{% if mode == 'cases' %}
+									<td class="p-1">
+										<label class="d-block mb-0 font-weight-normal small" for="jour-{{ j.ts }}">{{ j.jour }}</label>
+										<input type="checkbox" id="jour-{{ j.ts }}" name="p_jours[]" value="{{ j.ts }}" data-indice="{{ j.indice }}" {% if valeur is not null %}checked{% endif %}>
+									</td>
+								{% else %}
+									<td class="p-1 {{ valeur is null ? 'table-danger' : 'table-success' }} {% if j.ts == dateSelectionnee %}border border-primary{% endif %}">
+										<a href="?p=admin_calend_jour_cycle3&amp;p_date={{ j.ts }}" class="d-block text-reset" title="{% if valeur is null %}{{ trad.Cette_journee_ne_correspond_pas_a_un_jour_cycle }}{% else %}{{ trad.jour_cycle }} {{ valeur }}{% endif %}">
+											<span class="small">{{ j.jour }}</span><br>
+											{% if valeur is null %}
+												<span class="small"><i class="fas fa-times text-danger"></i></span>
+											{% elseif valeur matches '/^[0-9]+$/' and valeur > 0 %}
+												<strong class="small">{{ initialeCycle }}{{ valeur }}</strong>
+											{% else %}
+												<strong class="small">{{ valeur|length > 5 ? valeur|slice(0, 3) ~ '..' : valeur }}</strong>
+											{% endif %}
+										</a>
+									</td>
+								{% endif %}
+							{% endif %}
+						{% endfor %}
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+{% endmacro %}

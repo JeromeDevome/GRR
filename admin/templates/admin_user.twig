@@ -21,7 +21,7 @@
 							<table id="tableuser" class="table table-bordered table-striped">
 								<thead>
 									<tr>
-										<th><input type="checkbox" id="selectAllUsers" title="Sélectionner tous les utilisateurs"></th>
+										<th><input type="checkbox" id="selectAllUsers" title="{{ trad.admin_user_tout_selectionner }}"></th>
 										<th>{{trad.login_name}}</th>
 										<th>{{trad.names}}</th>
 										<th>{{trad.mail_user}}</th>
@@ -66,12 +66,12 @@
 					<div class="card-footer">
 						<div class="d-flex align-items-center gap-2">
 							<select name="p_action" class="form-control form-control-sm w-auto" required>
-								<option value="">Action groupée...</option>
-								<option value="2">Rendre actif</option>
-								<option value="3">Rendre inactif</option>
-								<option value="4">Supprimer</option>
+								<option value="">{{ trad.admin_user_action_groupee }}</option>
+								<option value="2">{{ trad.admin_user_rendre_actif }}</option>
+								<option value="3">{{ trad.admin_user_rendre_inactif }}</option>
+								<option value="4">{{ trad.delete }}</option>
 							</select>
-							<button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-check mr-1"></i>Appliquer</button>
+							<button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-check mr-1"></i>{{ trad.admin_appliquer }}</button>
 						</div>
 					</div>
 				</form>
@@ -87,7 +87,7 @@
 			<div class="modal-content bg-warning">
               <div class="modal-header">
                 <h4 class="modal-title">{{trad.confirm_del}}</h4>
-				<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+				<button type="button" class="close" data-bs-dismiss="modal" aria-label="{{ trad.admin_fermer }}">
 					<span aria-hidden="true">×</span>
 				  </button>
               </div>

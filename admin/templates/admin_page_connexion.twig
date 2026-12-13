@@ -60,7 +60,7 @@
 	<div class="row">
         <form enctype="multipart/form-data" action="?p=admin_page_connexion" method="post" class="col col-12">
 			<input type="hidden" name="p" value="admin_page_connexion" />
-			<input type="hidden" name="submit" value="1" />
+			<input type="hidden" name="p_submit" value="1" />
 
 			<div class="col col-12">
 
@@ -73,30 +73,30 @@
 					</div>
 					<div class="card-body">
 						<section id="desactiveconnexion">
-							{{ form.switch('disable_login', trad.disable_login_on, settings.disable_login, {classGroup: 'col-12 custom-switch-on-danger', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.switch('p_disable_login', trad.disable_login_on, settings.disable_login, {classGroup: 'col-12 custom-switch-on-danger', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 							<i>{{ trad.explain_disable_login }}</i>
 						</section>
 						<hr>
 						<section id="ipautorise">
-							{{ form.input('ip_autorise', trad.title_ip_autorise, settings.ip_autorise, {classGroup: 'col-12', classLabel: 'col-4', classDivInput: 'col-sm-8 control-label"', classInput: 'form-control is-warning'}) }}
+							{{ form.input('p_ip_autorise', trad.title_ip_autorise, settings.ip_autorise, {classGroup: 'col-12', classLabel: 'col-4', classDivInput: 'col-sm-8 control-label"', classInput: 'form-control is-warning'}) }}
 							<i>{{ trad.explain_ip_autorise }}</i>
 						</section>
 						<hr>
 						<section id="horaireconnexion">
 							<div class="form-group row">
-								{{ form.input('horaireconnexionde', trad.title_horaire_autorise, settings.horaireconnexionde, {row:0, classLabel: 'col-sm-3', classDivInput: 'col-sm-1 control-label', type: 'time'}) }}
-								{{ form.input('horaireconnexiona', trad.through, settings.horaireconnexiona, {row:0, classLabel: 'col-sm-1', classDivInput: 'col-sm-1 control-label', type: 'time'}) }}
+								{{ form.input('p_horaireconnexionde', trad.title_horaire_autorise, settings.horaireconnexionde, {row:0, classLabel: 'col-sm-3', classDivInput: 'col-sm-1 control-label', type: 'time'}) }}
+								{{ form.input('p_horaireconnexiona', trad.through, settings.horaireconnexiona, {row:0, classLabel: 'col-sm-1', classDivInput: 'col-sm-1 control-label', type: 'time'}) }}
 							</div>
 							<i>{{ trad.explain_horaire_autorise }}</i>
 						</section>
 						<hr>
 						<section id="dureesession">
-							{{ form.input('sessionMaxLength', trad.session_max_length, settings.sessionMaxLength, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:1}) }}
+							{{ form.input('p_sessionMaxLength', trad.session_max_length, settings.sessionMaxLength, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min:1}) }}
 							<i>{{ trad.explain_session_max_length }}</i>
 						</section>
 						<hr>
 						<section id="urldeconnexion">
-							{{ form.input('url_disconnect', trad.Url_de_deconnexion, settings.url_disconnect, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+							{{ form.input('p_url_disconnect', trad.Url_de_deconnexion, settings.url_disconnect, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
 							<i>{{ trad.Url_de_deconnexion_explain }}</i>
 							<p><i>{{ trad.Url_de_deconnexion_explain2 }}</i></p>
 						</section>
@@ -113,20 +113,20 @@
 					<div class="card-body">
 
 						<div class="row">
-							<label class="col col-12" for="login_template">Template de la page de connexion :</label>
+							<label class="col col-12" for="p_login_template">{{ trad.admin_connexion_template }}</label>
 							<!-- Template 1 -->
 							<div>
 								<label class="theme-option w-100">
-									<input type="radio" name="login_template" value="1" {% if settings.login_template == 1 %}checked{% endif %}>
+									<input type="radio" name="p_login_template" value="1" {% if settings.login_template == 1 %}checked{% endif %}>
 									<div class="card">
 										<img src="../img_grr/templatelogin1.png" alt="Template 1">
 
 										<div class="card-body">
 											<div class="theme-title">
-												1 - Centré
+												1 - {{ trad.admin_connexion_template_centre }}
 											</div>
 											<div class="theme-description mt-2">
-												Style historique de GRR, simple et épuré.
+												{{ trad.admin_connexion_template_centre_explain }}
 											</div>
 										</div>
 									</div>
@@ -136,16 +136,16 @@
 							<!-- Template 2 -->
 							<div>
 								<label class="theme-option w-100">
-									<input type="radio" name="login_template" value="2" {% if settings.login_template == 2 %}checked{% endif %}>
+									<input type="radio" name="p_login_template" value="2" {% if settings.login_template == 2 %}checked{% endif %}>
 									<div class="card">
 										<img src="../img_grr/templatelogin2.png" alt="Template 2">
 
 										<div class="card-body">
 											<div class="theme-title">
-												2 - A droite
+												2 - {{ trad.admin_connexion_template_droite }}
 											</div>
 											<div class="theme-description mt-2">
-												Style moderne et professionnel.
+												{{ trad.admin_connexion_template_droite_explain }}
 											</div>
 										</div>
 									</div>
@@ -155,27 +155,27 @@
 
 						<section id="affichage_page_connexion">
 
-							{{ form.input('title_home_page', trad.title_home_page, settings.title_home_page, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-							{{ form.textarea('message_home_page', trad.message_home_page, settings.message_home_page, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+							{{ form.input('p_title_home_page', trad.title_home_page, settings.title_home_page, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+							{{ form.textarea('p_message_home_page', trad.message_home_page, settings.message_home_page, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
 
 							<table class="table table-condensed">
 								<tbody>
 									<tr>
 										<th style="width: 280px"></th>
-										<th style="width: 50px">Afficher</th>
-										<th>Ne pas afficher</th>
+										<th style="width: 50px">{{ trad.afficher_oui }}</th>
+										<th>{{ trad.afficher_non }}</th>
 										<th></th>
 									</tr>
 									<tr>
-										<td>Logo</td>
-										<td><input type="radio" name="login_logo" value="1" id="label_11a" {% if settings.login_logo == 1 %} checked {% endif %} /></td>
-										<td><input type="radio" name="login_logo" value="0" id="label_11b" {% if settings.login_logo == 0 %} checked {% endif %} /></td>
+										<td>{{ trad.admin_logo }}</td>
+										<td><input type="radio" name="p_login_logo" value="1" id="label_11a" {% if settings.login_logo == 1 %} checked {% endif %} /></td>
+										<td><input type="radio" name="p_login_logo" value="0" id="label_11b" {% if settings.login_logo == 0 %} checked {% endif %} /></td>
 										<td></td>
 									</tr>
 									<tr>
 										<td>{{trad.company}}</td>
-										<td><input type="radio" name="login_nom" value="1" id="label_12a" {% if settings.login_nom == 1 %} checked {% endif %} /></td>
-										<td><input type="radio" name="login_nom" value="0" id="label_12b" {% if settings.login_nom == 0 %} checked {% endif %} /></td>
+										<td><input type="radio" name="p_login_nom" value="1" id="label_12a" {% if settings.login_nom == 1 %} checked {% endif %} /></td>
+										<td><input type="radio" name="p_login_nom" value="0" id="label_12b" {% if settings.login_nom == 0 %} checked {% endif %} /></td>
 										<td></td>
 									</tr>
 								</tbody>
@@ -192,8 +192,8 @@
 									</div>
 									<div class="input-group-append">
 										{% if settings.image_connexion != '' %}
-											<a href="?p=admin_page_connexion&amp;sup_img=1" class="btn btn-danger">
-												Supprimer
+											<a href="?p=admin_page_connexion&amp;p_sup_img=1" class="btn btn-danger">
+												{{ trad.delete }}
 											</a>
 										{% endif %}
 									</div>
@@ -202,7 +202,7 @@
 
 							{% if settings.image_connexion %}
 								<div class="form-group row col-sm-12">
-									<img src="{{d.dossierLogo}}{{ settings.image_connexion }}" alt="logo" title="{{ settings.image_connexion }}" height="100"/>
+									<img src="{{d.dossierLogo}}{{ settings.image_connexion }}" alt="{{ trad.admin_logo }}" title="{{ settings.image_connexion }}" height="100"/>
 								</div>
 							{% endif %}
 
@@ -220,17 +220,17 @@
 					</div>
 					<div class="card-body">
 
-						<p>Permettre aux personnes non connectées de demander la création d'un compte. L'utilisateur devra renseigner son nom, prénom, email et mot de passe, une fois. Le gestionnaire d'utilisateur ou l'administrateur pourra valider ou non la demande en lui assignant un identifiant et un statut.</p>
+						<p>{{ trad.admin_connexion_demande_compte_explain }}</p>
 
-						{{ form.switch('fct_crea_cpt', 'Demande de création de compte', settings.fct_crea_cpt, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{{ form.switch('p_fct_crea_cpt', 'Demande de création de compte', settings.fct_crea_cpt, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 
 						<div id="aff_dyn_crea_compte" {% if not settings.fct_crea_cpt %}style="display:none"{% endif %}>
-							<p class="text-danger"><b>Avertissement :</b> Il est conseillé d'activer l'envoi de mails, dans le cas contraire l'utilisateur ne pourrait recevoir son identifiant.</p>
+							<p class="text-danger"><b>{{ trad.admin_avertissement }}</b> {{ trad.admin_connexion_demande_compte_mail }}</p>
 
 							<div class="form-group row row col-sm-12">
-								<label class="col-sm-6" for="fct_creation_compte_identifiant"><p>Par défaut l'identifiant est sous le format :</p></label>
+								<label class="col-sm-6" for="fct_creation_compte_identifiant"><p>{{ trad.admin_connexion_format_identifiant }}</p></label>
 								<div class="col-sm-6 control-label">
-									<select class="form-control" name="fct_crea_cpt_login">
+									<select class="form-control" name="p_fct_crea_cpt_login">
 										<option value="1" {% if settings.fct_crea_cpt_login == 1 %} selected {% endif %}>NOM</option>
 										<option value="2" {% if settings.fct_crea_cpt_login == 2 %} selected {% endif %}>NOM.PRENOM</option>
 										<option value="3" {% if settings.fct_crea_cpt_login == 3 %} selected {% endif %}>NOMPRENOM</option>
@@ -240,21 +240,21 @@
 										<option value="7" {% if settings.fct_crea_cpt_login == 7 %} selected {% endif %}>PR.NOM</option>
 										<option value="8" {% if settings.fct_crea_cpt_login == 8 %} selected {% endif %}>PRENOM.NOM</option>
 										<option value="9" {% if settings.fct_crea_cpt_login == 9 %} selected {% endif %}>PRENOMNOM</option>
-										<option value="10" {% if settings.fct_crea_cpt_login == 10 %} selected {% endif %}>E-Mail</option>
+										<option value="10" {% if settings.fct_crea_cpt_login == 10 %} selected {% endif %}>{{ trad.admin_connexion_format_email }}</option>
 									</select>
 								</div>
 							</div>
 
 							<div class="form-group row row col-sm-12">
-								<label class="col-sm-6" for="fct_creation_compte_statut"><p>Statut par défaut :</p></label>
+								<label class="col-sm-6" for="fct_creation_compte_statut"><p>{{ trad.admin_connexion_statut_defaut }}</p></label>
 								<div class="col-sm-6 control-label">
-									<select class="form-control" name="fct_crea_cpt_statut">
-										<option value="1" {% if settings.fct_crea_cpt_statut == 1 %} selected {% endif %}>Visiteur</option>
-										<option value="2" {% if settings.fct_crea_cpt_statut == 2 %} selected {% endif %}>Usager</option>
+									<select class="form-control" name="p_fct_crea_cpt_statut">
+										<option value="1" {% if settings.fct_crea_cpt_statut == 1 %} selected {% endif %}>{{ trad.statut_visitor }}</option>
+										<option value="2" {% if settings.fct_crea_cpt_statut == 2 %} selected {% endif %}>{{ trad.statut_user }}</option>
 									</select>
 								</div>
 							</div>
-							{{ form.switch('fct_crea_cpt_captcha', trad.captcha_utiliser, settings.fct_crea_cpt_captcha, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.switch('p_fct_crea_cpt_captcha', trad.captcha_utiliser, settings.fct_crea_cpt_captcha, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 						</div>
 					</div>
 				</div>
@@ -270,7 +270,7 @@
 
 						<p>{{ trad.reinit_mdp_admin_explain }}</p>
 
-						{{ form.switch('fct_reinit_mdp', trad.reinit_mdp_admin_activer, settings.fct_reinit_mdp, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+						{{ form.switch('p_fct_reinit_mdp', trad.reinit_mdp_admin_activer, settings.fct_reinit_mdp, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 
 						<div id="aff_dyn_reinit_mdp" {% if not settings.fct_reinit_mdp %}style="display:none"{% endif %}>
 							{% if settings.grr_mail_method == 'bloque' or settings.grr_mail_method == '' %}
@@ -281,8 +281,8 @@
 							{% endif %}
 							<p>{{ settings.mail_user_unique == 1 ? trad.reinit_mdp_admin_mode_email : trad.reinit_mdp_admin_mode_login }}</p>
 							<p><a href="?p=admin_mails">{{ trad.reinit_mdp_admin_modele }}</a></p>
-							{{ form.input('fct_reinit_mdp_duree', trad.reinit_mdp_admin_duree, settings.fct_reinit_mdp_duree|default(60), {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min: 5, max: 1440, require: 1}) }}
-							{{ form.switch('fct_reinit_mdp_captcha', trad.captcha_utiliser, settings.fct_reinit_mdp_captcha, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{{ form.input('p_fct_reinit_mdp_duree', trad.reinit_mdp_admin_duree, settings.fct_reinit_mdp_duree|default(60), {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min: 5, max: 1440, require: 1}) }}
+							{{ form.switch('p_fct_reinit_mdp_captcha', trad.captcha_utiliser, settings.fct_reinit_mdp_captcha, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 						</div>
 					</div>
 				</div>
@@ -311,7 +311,7 @@
 			{%endif%}
 
 			// Afficher/masquer la section de création de compte
-			var $switchCreaCpt = $('input[name="fct_crea_cpt"]');
+			var $switchCreaCpt = $('input[name="p_fct_crea_cpt"]');
 			var $sectionCreaCpt = $('#aff_dyn_crea_compte');
 			$sectionCreaCpt.toggle($switchCreaCpt.is(':checked'));
 
@@ -325,7 +325,7 @@
 			});
 
 			// Afficher/masquer la section de réinitialisation du mot de passe
-			$('input[name="fct_reinit_mdp"]').on('change', function() {
+			$('input[name="p_fct_reinit_mdp"]').on('change', function() {
 				$('#aff_dyn_reinit_mdp')[$(this).is(':checked') ? 'slideDown' : 'slideUp']();
 			});
 		})

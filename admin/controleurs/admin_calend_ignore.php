@@ -22,25 +22,24 @@ $grr_script_name = "admin_calend_ignore.php";
 // Accès à la page
 SecuAccess::CheckAccess(6, $back);
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'From_year' => 'int', // année de l'affichage du calendrier
-	'p_submit' => 'int', // 1 : enregistrement des jours cochés
+	'p_From_year' => array('int', 0),          // année de l'affichage du calendrier
+	'p_submit'    => array('int', 0),          // 1 : enregistrement des jours cochés
+	'p_jours'     => array('array', array())   // cases cochées : [timestamp du jour => nom du jour]
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-
-if(empty($From_year)){
-	$From_year = date('Y');
-}
+if ($p_From_year < 1970 || $p_From_year > 2100)
+	$p_From_year = (int) date('Y');
 
 $trad['TitrePage']	= $trad['calendrier_des_jours_hors_reservation'];
-$d['liste_annees']	= genDateSelectorForm("From_", "", "", $From_year,"");
-$d['From_year']		= $From_year;
-$premier_jour_annee = mktime(0, 0, 0, 1, 1, $From_year);
-$dernier_jour_annee = mktime(0, 0, 0, 12, 31, $From_year);
+$d['liste_annees']	= genDateSelectorForm("p_From_", "", "", $p_From_year,"");
+$d['From_year']		= $p_From_year;
+$premier_jour_annee = mktime(0, 0, 0, 1, 1, $p_From_year);
+$dernier_jour_annee = mktime(0, 0, 0, 12, 31, $p_From_year);
 $begin_bookings		= Settings::get("begin_bookings");
 $end_bookings		= Settings::get("end_bookings");
 
@@ -54,7 +53,7 @@ if($end_bookings > $dernier_jour_annee){
 
 /** Actions **/
 	/* Enregistrement */
-	if (isset($submit) && $submit == 1)
+	if ($p_submit == 1)
 	{
 		// On met de côté toutes les dates
 		$day_old = array();
@@ -81,7 +80,7 @@ if($end_bookings > $dernier_jour_annee){
 			while ($day <= $daysInMonth)
 			{
 				$n = mktime(0, 0, 0, $month, $day, $year);
-				if (isset($_POST[$n]))
+				if (isset($p_jours[$n]))
 				{
 					// Le jour a été selectionné dans le calendrier
 					$starttime = mktime($morningstarts, 0, 0, $month, $day  , $year);
@@ -143,8 +142,8 @@ if($end_bookings > $dernier_jour_annee){
 		$d['Cocheferies'] = "";
 		$d['Decocheferies'] = "";
 		foreach ($feries as &$value) {
-			$d['Cocheferies'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), true, '{$value}'); ";
-			$d['Decocheferies'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), false, '{$value}'); ";
+			$d['Cocheferies'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), true, 'p_jours[{$value}]'); ";
+			$d['Decocheferies'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), false, 'p_jours[{$value}]'); ";
 		}
 		unset($feries);
 	}
@@ -160,8 +159,8 @@ if($end_bookings > $dernier_jour_annee){
 		$d['CocheVacances'] = "";
 		$d['DecocheVacances'] = "";
 		foreach ($vacances as &$value) {
-			$d['CocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), true, '{$value}'); ";
-			$d['DecocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), false, '{$value}'); ";
+			$d['CocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), true, 'p_jours[{$value}]'); ";
+			$d['DecocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaire'), false, 'p_jours[{$value}]'); ";
 		}
 		unset($vacances);
 	}
@@ -176,7 +175,7 @@ if($end_bookings > $dernier_jour_annee){
 	while ($n <= $end_bookings)
 	{
 		$d['calendrier'] .= "<div class=\"col-auto\">\n";
-		$d['calendrier'] .= cal($month, $year, 1);
+		$d['calendrier'] .= cal($month, $year, 1, 'p_jours');
 		$d['calendrier'] .= "</div>";
 		$month++;
 		$n = mktime(0,0,0,$month,1,$year);

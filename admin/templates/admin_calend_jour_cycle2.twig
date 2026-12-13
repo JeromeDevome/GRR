@@ -1,98 +1,72 @@
 {% extends 'layout.twig' %}
 
-{% block css %}
-{% endblock %}
-
 {% import 'messagesysteme.twig' as msgSyst %}
+{% import 'admin_calend_jour_cycle_macros.twig' as cycle %}
 
 {% block content %}
-	<div class="row">
-
-		<div class="col col-md-12">
-
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.titre_config_Jours_Cycles }}</h3>
-				</div>
-				<!-- /.box-header -->
-
-				<div class="box-body no-padding">
-					<div class="col col-md-4"><a href="?p=admin_calend_jour_cycle1" class="btn btn-primary btn-block">{{ trad.admin_config_calend1 }}</a></div>
-					<div class="col col-md-4"><a href="?p=admin_calend_jour_cycle2" class="btn btn-success btn-block">{{ trad.admin_config_calend2 }}</a></div>
-					<div class="col col-md-4"><a href="?p=admin_calend_jour_cycle3" class="btn btn-primary btn-block">{{ trad.admin_config_calend3 }}</a></div>
+	<form action="?p=admin_calend_jour_cycle2" method="post" id="form-cycle">
+		<input type="hidden" name="p_action" value="1">
+		<div class="card card-primary card-outline">
+			<div class="card-header">
+				{{ cycle.onglets(2, trad) }}
+			</div>
+			<div class="card-body">
+				<p class="text-muted">{{ trad.les_journees_cochees_sont_valides }}</p>
+				<p class="mb-1">{{ trad.nombre_jours_Jours_Cycles }}{{ trad.deux_points }}<strong>{{ settings.nombre_jours_Jours_Cycles }}</strong></p>
+				<p>{{ trad.debut_Jours_Cycles }}{{ trad.deux_points }}<strong>{{ settings.jour_debut_Jours_Cycles }}</strong></p>
+				<div class="callout callout-warning">
+					<p class="mb-0">{{ trad.admin_calend_jour_cycle_regeneration }}</p>
 				</div>
 
-				<hr>
-
-				<p>{{ trad.les_journees_cochees_sont_valides }}</p>
-				<p>{{ trad.nombre_jours_Jours_Cycles }} {{ trad.deux_points }} <b>{{ settings.nombre_jours_Jours_Cycles }}</b></p>
-				<p>{{ trad.debut_Jours_Cycles }} {{ trad.deux_points }} <b>{{ settings.jour_debut_Jours_Cycles }}</b></p>
-				<p>{{ trad.explication_Jours_Cycles2 }}</p>
-
-				<table>
-					{% for jour in jourssemaines  %}
-						<tr>
-							<td><span class="small"><a href="?p=admin_calend_jour_cycle2" onclick="setCheckboxesGrr(document.getElementById('formulaire'), true, '{{ jour }}'); return false;">{{ trad.check_all_the }} {{ jour }}s</a></span></td>
-							<td><span class="small"><a href="?p=admin_calend_jour_cycle2" onclick="setCheckboxesGrr(document.getElementById('formulaire'), false, '{{ jour }}' ); return false;">{{ trad.uncheck_all_the }} {{ jour }}s</a></span></td>
-						</tr>
-					{% endfor %}
-					<tr>
-						<td><span class="small"><a href="?p=admin_calend_jour_cycle2" onclick="setCheckboxesGrr(document.getElementById('formulaire'), false, 'all'); return false;">{{ trad.uncheck_all_ }}</a></span></td>
-					</tr>
-				</table>
-
-				<form action="?p=admin_calend_jour_cycle2" method="post" id="formulaire">
-
-					<input type="hidden" name="p" value="admin_calend_jour_cycle2" />
-					<input type="hidden" name="page_calend" value="2" />
-					<input type="hidden" name="record" value="yes" />
-
-					<table cellspacing="20">
-						{{ trad.dCalendrier |raw }}
+				{# Sélection rapide par jour de la semaine #}
+				<div class="table-responsive mb-3">
+					<table class="table table-sm table-borderless mb-0 w-auto">
+						<tbody>
+							{% for nom in d.joursSemaine %}
+								<tr>
+									<td class="py-0 pr-3">{{ nom|capitalize }}</td>
+									<td class="py-0"><button type="button" class="btn btn-link btn-sm p-0" data-cocher="1" data-indice="{{ loop.index0 }}">{{ trad.check_all_the }}{{ nom }}s</button></td>
+									<td class="py-0 pl-3"><button type="button" class="btn btn-link btn-sm p-0" data-cocher="0" data-indice="{{ loop.index0 }}">{{ trad.uncheck_all_the }}{{ nom }}s</button></td>
+								</tr>
+							{% endfor %}
+						</tbody>
 					</table>
+					<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-cocher="1" data-indice="tous">{{ trad.admin_calend_jour_cycle_tout_cocher }}</button>
+					<button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-cocher="0" data-indice="tous">{{ trad.uncheck_all_ }}</button>
+				</div>
 
-					<div style="text-align:center;">
-						<input class="btn btn-primary" type="submit" name="valider" value="{{ trad.save }}" />
-					</div>
-				</form>
+				<div class="row">
+					{% for m in d.mois %}
+						{{ cycle.mois(m, d.joursSemaine, 'cases', d.jours, 0, '', trad) }}
+					{% endfor %}
+				</div>
+			</div>
+			<div class="card-footer">
+				<button type="submit" class="btn btn-warning" onclick="return confirm({{ trad.admin_calend_jour_cycle_regeneration|json_encode|e('html_attr') }});"><i class="fas fa-sync"></i> {{ trad.save }}</button>
 			</div>
 		</div>
-	</div>	
-
+	</form>
 {% endblock %}
 
 {% block javascript %}
-<script>
-	function setCheckboxesGrr(elts, do_check, day)
-	{
-		for (i = 0; i < elts.length; i++)
-		{
-			type = elts.type;
-			if (type="checkbox")
-			{
-				if ((elts[i].value== day) || (day=='all'))
-				{
-					elts[i].checked = do_check;
-				}
-			}
-		}
-		return true;
-	}
+	<script>
+		$(function () {
+			// Cocher / décocher les journées d'un jour de la semaine, ou toutes
+			$('[data-cocher]').on('click', function () {
+				var indice = String($(this).data('indice'));
+				var cases = $('#form-cycle input[name="p_jours[]"]');
+				if (indice !== 'tous')
+					cases = cases.filter('[data-indice="' + indice + '"]');
+				cases.prop('checked', $(this).data('cocher') == 1);
+			});
 
-	function setCheckboxesGrrName(elts, do_check, day)
-	{
-		for (i = 0; i < elts.length; i++)
-		{
-			type = elts.type;
-			if (type="checkbox")
-			{
-				if (elts[i].name== day)
-				{
-					elts[i].checked = do_check;
-				}
-			}
-		}
-		return true;
-	}
-</script>
+			{% if d.enregistrement is defined and d.enregistrement %}
+				{% if d.enregistrement == 1 %}
+					toastr.success({{ trad.message_records|json_encode|raw }});
+				{% else %}
+					toastr.warning({{ d.enregistrement|json_encode|raw }});
+				{% endif %}
+			{% endif %}
+		});
+	</script>
 {% endblock %}

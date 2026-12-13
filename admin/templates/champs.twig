@@ -4,9 +4,9 @@
 	{% if row == 1 %}
 		<div class="form-group row {{ options.classGroup }}">
 	{% endif %}
-		<label class="{{ options.classLabel }}" for="{{ name }}">{{ label }} {% if options.require == 1 %}*{% endif %}</label>
+		<label class="{{ options.classLabel }}" for="{{ name }}">{{ label }} {% if options.require == 1 %}*{% endif %}{% if options.exposant %} <sup>{{ options.exposant }}</sup>{% endif %}{% if options.infobulle %} <i class="fas fa-info-circle text-info" data-toggle="tooltip" title="{{ options.infobulle }}"></i>{% endif %}</label>
 		<div class="{{ options.classDivInput }}">
-			<input class="form-control {{ options.classInput }}" type="{{ options.type ?: 'text' }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" 
+			<input class="form-control {{ options.classInput }}" type="{{ options.type ?: 'text' }}" id="{{ name }}" name="{{ name }}" value="{{ value|decode_saisie }}"
 			{% if options.maxlength %}maxlength="{{options.maxlength}}"{% endif %} 
 			{% if options.min is defined %}min="{{ options.min }}"{% endif %}  
 			{% if options.max is defined %}max="{{ options.max }}"{% endif %} 
@@ -24,7 +24,7 @@
 	<div class="form-group row {{ options.classGroup }}">
 		<label class="{{ options.classLabel }}" for="{{ name }}">{{ label }}</label>
 		<div class="{{ options.classDivInput }}">
-			<textarea class="form-control" id="{{ name }}" name="{{ name }}" rows="{{ options.rows ?: 4 }}">{{ value }}</textarea>
+			<textarea class="form-control" id="{{ name }}" name="{{ name }}" rows="{{ options.rows ?: 4 }}">{{ value|decode_saisie }}</textarea>
 		</div>
 	</div>
 {% endmacro %}
@@ -55,7 +55,7 @@
 			<input type="text" class="form-control" id="{{ name }}" name="{{ name }}" value="{{ value }}" oninput="updatecolorpicker('{{ name }}');">
 			<div class="input-group-append">
 
-				<input type="color" class="form-control-color input-group-text"  id="square{{ name }}" value="{{ value }}" oninput="updatecolor('{{ name }}');" title="Choose a color">
+				<input type="color" class="form-control-color input-group-text"  id="square{{ name }}" value="{{ value }}" oninput="updatecolor('{{ name }}');" title="{{ label }}">
 			</div>
 		</div>
 	</div>

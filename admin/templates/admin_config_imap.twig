@@ -3,139 +3,126 @@
 {% import 'messagesysteme.twig' as msgSyst %}
 {% import 'champs.twig' as form %}
 
-{% block content %}
-	<div class="row">
-		<div class="col col-md-12">
-
-			{% if trad.dCompatibiliteServeur %}
-				<div class="callout callout-danger">{{ trad.dCompatibiliteServeur }}</div>
-			{% else %}
-
-				<div class="box">
-					<div class="box-header">
-						<h3 class="box-title">Remarques</h3>
-					</div>
-					<!-- /.box-header -->
-
-					<div class="box-body no-padding">
-						<div class="col col-md-4">
-							* IMAP, port par défaut : 143<br />* IMAP sécurisé, port par défaut 993<br />* POP3, port par défaut 110<br />* POP3 sécurisé, port par défaut<br/>
-						</div>
-
-						<div class="col col-md-8">
-							<ul>
-								<li><b>SSL</b> : utilise Secure Socket Layer pour crypter la session</li>
-								<li><b>TLS</b> : force l'utilisation de start-TLS pour crypter la session et rejète les connexions aux serveurs qui ne le supporte pas.</li>
-								<li><b>validate-cert</b> : valide les certificats depuis le serveur TLS/SSL (c'est le comportement par défaut)</li>
-								<li><b>novalidate-cert</b> : ne pas valider les certificats depuis le serveur TLS/SSL, nécessaire si le serveur utilise des certificats auto-signés</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-
-				<div class="box">
-					<div class="box-header">
-						<h3 class="box-title">Configuration de l'authentification IMAP/POP</h3>
-					</div>
-					<!-- /.box-header -->
-					
-					<div class="box-body no-padding">
-
-						<form action="?p=admin_config_imap" method="post">
-
-							<input type="hidden" name="p" value="admin_config_imap" />
-
-							<h3>Statut par défaut des utilisateurs importés:</h3>
-							
-							<div class="form-group row col-sm-12">
-								<input type="radio" name="imap_statut" value="visiteur" id="label_1a" {% if settings.imap_statut == 'visiteur' %}checked{% endif %} /> <label for="label_1a">{{ trad.statut_visitor }}</label><br>
-								<input type="radio" name="imap_statut" value="utilisateur" id="label_1b" {% if settings.imap_statut == 'utilisateur' %}checked{% endif %} /> <label for="label_1b">{{ trad.statut_user }}</label><br>
-								<input type="radio" name="imap_statut" value="no_imap" id="label_1c" {% if settings.imap_statut == 'no_imap' %}checked{% endif %} /> <label for="label_1c">Désactiver l'authentification IMAP/POP</label><br>
-							</div>
-
-							<br><hr><br>
-
-							<h3>Configuration de l'authentification IMAP/POP :</h3>
-
-							{{ form.input('imap_domaine', 'Nom domaine IMAP/POP', settings.imap_domaine, {classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label'}) }}
-							{{ form.input('imap_adresse', 'Adresse Serveur IMAP/POP', settings.imap_adresse, {classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label'}) }}
-							{{ form.input('imap_port', 'Numero de port', settings.imap_port, {classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label'}) }}
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-6" for="imap_type">IMAP ou POP</label>
-								<div class="col col-sm-6">
-									<select class="form-control" name="imap_type">
-										<option value="/imap" {% if settings.imap_type == '/imap' %} selected {% endif %}>IMAP</option>
-										<option value="/pop3" {% if settings.imap_type == '/pop3' %} selected {% endif %}>POP</option>
-									</select>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-6" for="imap_ssl">SSL</label>
-								<div class="col col-sm-6">
-									<select class="form-control" name="imap_ssl">
-										<option value="" {% if settings.imap_ssl == '' %} selected {% endif %}>Ne pas utiliser SSL</option>
-										<option value="/ssl" {% if settings.imap_ssl == '/ssl' %} selected {% endif %}>Utiliser SSL</option>
-									</select>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-6" for="imap_cert">Certificat</label>
-								<div class="col col-sm-6">
-									<select class="form-control" name="imap_cert">
-										<option value="" {% if settings.imap_cert == '' %} selected {% endif %}>(non précisé)</option>
-										<option value="/novalidate-cert" {% if settings.imap_cert == '/novalidate-cert' %} selected {% endif %}>NO-VALIDATE-CERT</option>
-										<option value="/validate-cert" {% if settings.imap_cert == '/validate-cert' %} selected {% endif %}>VALIDATE-CERT</option>
-									</select>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-6" for="imap_tls">TLS</label>
-								<div class="col col-sm-6">
-									<select class="form-control" name="imap_tls">
-										<option value="" {% if settings.imap_tls == '' %} selected {% endif %}>(non précisé)</option>
-										<option value="/tls" {% if settings.imap_tls == '/tls' %} selected {% endif %}>TLS</option>
-										<option value="/notls" {% if settings.imap_tls == '/notls' %} selected {% endif %}>NO-TLS</option>
-									</select>
-								</div>
-							</div>
-
-							<div style="text-align:center;">
-								<input type="submit" name="Valider" value="{{ trad.save }}" class="btn btn-warning btn-md" />
-							</div>
-
-						</form>
-
-					</div>
-
-				</div>
-
-				{% if settings.imap_statut != '' and settings.imap_adresse != '' and settings.imap_port != '' %}
-					<div class="box box-info">
-						<div class="box-header">
-							<h3 class="box-title">Test de connexion</h3>
-						</div>
-						<!-- /.box-header -->
-						
-						<div class="box-body no-padding">
-							<form action="?p=admin_config_imap" method="post">
-								<input type="hidden" name="p" value="admin_config_imap" />
-								{{ form.input('imap_login', 'Identifiant', '', {classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label'}) }}
-								{{ form.input('imap_password', 'Mot de passe','', {classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'password'}) }}
-						
-								<div style="text-align:center;">
-									<input type="submit" name="Valider2" value="Test" class="btn btn-info btn-md" />
-								</div>
-							</form>
-						</div>
-					</div>
-				{% endif %}
-			{% endif %}
+{# Liste déroulante : choix = liste de [valeur, libellé] #}
+{% macro liste(nom, libelle, valeur, choix) %}
+	<div class="form-group row">
+		<label class="col-sm-5 col-form-label font-weight-normal" for="{{ nom }}">{{ libelle }}</label>
+		<div class="col-sm-7">
+			<select class="form-control" id="{{ nom }}" name="{{ nom }}">
+				{% for c in choix %}
+					<option value="{{ c[0] }}" {% if valeur == c[0] %}selected{% endif %}>{{ c[1] }}</option>
+				{% endfor %}
+			</select>
 		</div>
 	</div>
+{% endmacro %}
+
+{% block content %}
+	{% import _self as champ %}
+	{% set optionsTexte = {classLabel: 'col-sm-5 col-form-label font-weight-normal', classDivInput: 'col-sm-7'} %}
+
+	{% if not d.imapDisponible %}
+		<div class="callout callout-danger">
+			<p>{{ trad.noImapOnPhp }} {{ trad.imapImpossible }}</p>
+		</div>
+	{% else %}
+		<div class="row">
+			<div class="col-lg-7">
+
+				{# Configuration #}
+				<form action="?p=admin_config_imap" method="post">
+					<input type="hidden" name="p_action" value="1">
+					<div class="card card-primary card-outline">
+						<div class="card-header">
+							<h3 class="card-title"><i class="fas fa-envelope-open-text"></i> {{ trad.admin_config_imap_pop }}</h3>
+						</div>
+						<div class="card-body">
+							<h5>{{ trad.admin_config_imap_statut_defaut }}</h5>
+							<p class="text-muted">{{ trad.imapActiverExplain }}</p>
+							{% for c in [['visiteur', trad.statut_visitor], ['utilisateur', trad.statut_user], ['no_imap', trad.imapDesactiver]] %}
+								<div class="custom-control custom-radio">
+									<input type="radio" class="custom-control-input" name="p_imap_statut" id="p_imap_statut_{{ c[0] }}" value="{{ c[0] }}" {% if settings.imap_statut == c[0] %}checked{% endif %}>
+									<label class="custom-control-label font-weight-normal" for="p_imap_statut_{{ c[0] }}">{{ c[1] }}</label>
+								</div>
+							{% endfor %}
+							<hr>
+
+							{{ form.input('p_imap_domaine', trad.nomDomaineImap, settings.imap_domaine, optionsTexte) }}
+							{{ form.input('p_imap_adresse', trad.adresseServeurImap, settings.imap_adresse, optionsTexte) }}
+							{{ form.input('p_imap_port', trad.admin_config_imap_port, settings.imap_port, optionsTexte|merge({type: 'number', min: 1, max: 65535})) }}
+							{{ champ.liste('p_imap_type', trad.admin_config_imap_type, settings.imap_type, [['/imap', 'IMAP'], ['/pop3', 'POP3']]) }}
+							{{ champ.liste('p_imap_ssl', 'SSL', settings.imap_ssl, [['', trad.admin_config_imap_ssl_non], ['/ssl', trad.admin_config_imap_ssl_oui]]) }}
+							{{ champ.liste('p_imap_cert', trad.admin_config_imap_cert, settings.imap_cert, [['', '(' ~ trad.non_precise ~ ')'], ['/novalidate-cert', 'novalidate-cert'], ['/validate-cert', 'validate-cert']]) }}
+							{{ champ.liste('p_imap_tls', 'TLS', settings.imap_tls, [['', '(' ~ trad.non_precise ~ ')'], ['/tls', 'tls'], ['/notls', 'notls']]) }}
+						</div>
+						<div class="card-footer">
+							<button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> {{ trad.save }}</button>
+						</div>
+					</div>
+				</form>
+
+			</div>
+			<div class="col-lg-5">
+
+				{# Remarques #}
+				<div class="card card-info card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-info-circle"></i> {{ trad.admin_config_imap_remarques }}</h3>
+					</div>
+					<div class="card-body">
+						<ul class="pl-3">
+							<li>{{ trad.imapPort }}</li>
+							<li>{{ trad.imapSPort }}</li>
+							<li>{{ trad.pop3Port }}</li>
+							<li>{{ trad.admin_config_imap_pop3s_port }}</li>
+						</ul>
+						<dl class="mb-0">
+							<dt>ssl</dt><dd>{{ trad.admin_config_imap_ssl_explain }}</dd>
+							<dt>tls</dt><dd>{{ trad.admin_config_imap_tls_explain }}</dd>
+							<dt>validate-cert</dt><dd>{{ trad.admin_config_imap_validate_cert_explain }}</dd>
+							<dt>novalidate-cert</dt><dd class="mb-0">{{ trad.admin_config_imap_novalidate_cert_explain }}</dd>
+						</dl>
+					</div>
+				</div>
+
+				{# Test de connexion #}
+				{% if d.testPossible %}
+					<form action="?p=admin_config_imap" method="post">
+						<input type="hidden" name="p_action" value="2">
+						<div class="card card-secondary card-outline">
+							<div class="card-header">
+								<h3 class="card-title"><i class="fas fa-plug"></i> {{ trad.testConnAnnuaire }}</h3>
+							</div>
+							<div class="card-body">
+								{% if d.test is defined %}
+									{% if d.test.reussi %}
+										<div class="alert alert-success"><i class="fas fa-check"></i> {{ trad.admin_config_imap_connexion_reussie }}</div>
+									{% else %}
+										<div class="alert alert-danger mb-3">
+											<p class="mb-1"><i class="fas fa-times"></i> {{ trad.admin_config_imap_connexion_echouee }}</p>
+											<p class="mb-1 small">{{ trad.admin_config_imap_chaine_testee }} <code class="text-white">{{ d.test.chaine }}</code></p>
+											{% for erreur in d.test.erreurs %}
+												<p class="mb-0 small">{{ trad.admin_config_imap_erreur }} {{ loop.index }} : {{ erreur }}</p>
+											{% endfor %}
+											{% for alerte in d.test.alertes %}
+												<p class="mb-0 small">{{ trad.admin_config_imap_alerte }} {{ loop.index }} : {{ alerte }}</p>
+											{% endfor %}
+										</div>
+									{% endif %}
+								{% endif %}
+								{{ form.input('p_imap_login', trad.login, d.loginTest|default(''), optionsTexte|merge({autocomplete: 'off'})) }}
+								{{ form.input('p_imap_password', trad.pwd, '', optionsTexte|merge({type: 'password', autocomplete: 'new-password'})) }}
+							</div>
+							<div class="card-footer">
+								<button type="submit" class="btn btn-info"><i class="fas fa-plug"></i> {{ trad.admin_config_imap_tester }}</button>
+							</div>
+						</div>
+					</form>
+				{% endif %}
+
+			</div>
+		</div>
+	{% endif %}
 {% endblock %}
 
 {% block javascript %}

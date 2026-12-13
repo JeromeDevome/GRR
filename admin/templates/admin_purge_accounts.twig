@@ -7,68 +7,61 @@
 
 {% block content %}
 	<div class="row">
-		<div class="col col-md-12">
+		<div class="col-12">
 
-			{% if trad.dNettoyageLiaison  %}
-				{{ msgSyst.messageInfo('Résultat', trad.dNettoyageLiaison) }}
+			{% if d.resultat %}
+				<div class="alert alert-info">
+					<h4><i class="icon fa fa-info"></i> {{ trad.admin_purge_resultat }}</h4>
+					<ul class="mb-0">
+						{% for ligne in d.resultat %}
+							<li>{{ ligne }}</li>
+						{% endfor %}
+					</ul>
+				</div>
 			{% endif %}
 
-			{{ msgSyst.messageAlerte('Attention', trad.admin_backup_recommande) }}
-			
+			{{ msgSyst.messageAlerte(trad.attention, trad.admin_backup_recommande) }}
 
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.admin_purge_accounts }}</h3>
+			<form action="?p=admin_purge_accounts" method="post">
+				{# Nettoyage des tables de liaison #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title">{{ trad.admin_purge_tables_liaison }}</h3>
+					</div>
+					<div class="card-body">
+						<p class="mb-0">{{ trad.admin_clean_accounts_desc|raw }}</p>
+					</div>
+					<div class="card-footer text-center">
+						<button type="submit" name="p_action" value="1" class="btn btn-primary" data-confirm="{{ trad.admin_purge_tables_confirm }}">{{ trad.admin_purge_tables_liaison }}</button>
+					</div>
 				</div>
-				<!-- /.box-header -->
-				<div class="box-body no-padding">
-					<p>{{ trad.admin_clean_accounts_desc |raw }}</p>
 
-					<form id="purge_liaison" action="?p=admin_purge_accounts" method="post">
-						<input type="hidden" name="p" value="admin_purge_accounts" />
-						<input type="hidden" name="do_purge_table_liaison" value="1" />
-						<center><input type="button" value="{{ trad.admin_purge_tables_liaison }}" class="btn btn-primary btn-md" onclick="return confirmButton('purge_liaison', '{{ trad.admin_purge_tables_confirm }}')" /></center>
-					</form>
-
-					<br><hr>
-
-					<p>{{ trad.admin_purge_accounts_desc |raw }}</p>
-					
-					<form id="purge_sauf_privileges" action="?p=admin_purge_accounts" method="post">
-						<input type="hidden" name="p" value="admin_purge_accounts" />
-						<input type="hidden" name="do_purge_sauf_privileges" value="1" />
-						<center><input type="button" value="{{ trad.admin_purge_accounts_sauf_privileges }}" class="btn btn-warning btn-md" onclick="return confirmButton('purge_sauf_privileges', '{{ trad.admin_purge_accounts_confirm4 }}')" /></center>
-					</form>
-					<br>
-					<form id="purge" action="?p=admin_purge_accounts" method="post">
-						<input type="hidden" name="p" value="admin_purge_accounts" />
-						<input type="hidden" name="do_purge" value="1" />
-						<center><input type="button" value="{{ trad.admin_purge_accounts }}" class="btn btn-danger btn-md" onclick="return confirmButton('purge', '{{ trad.admin_purge_accounts_confirm }}')" /></center>
-					</form>
-					<br>
-					<form id="purge_avec_resa" action="?p=admin_purge_accounts" method="post">
-						<input type="hidden" name="p" value="admin_purge_accounts" />
-						<input type="hidden" name="do_purge_avec_resa" value="1" />
-						<center><input type="button" value="{{ trad.admin_purge_accounts_with_bookings }}" class="btn btn-danger btn-md" onclick="return confirmButton('purge_avec_resa', '{{ trad.admin_purge_accounts_confirm2 }}')" /></center>
-					</form>
-					<br>
+				{# Purge des comptes externes #}
+				<div class="card card-danger card-outline">
+					<div class="card-header">
+						<h3 class="card-title">{{ trad.admin_purge_accounts }}</h3>
+					</div>
+					<div class="card-body">
+						<p class="mb-0">{{ trad.admin_purge_accounts_desc|nl2br }}</p>
+					</div>
+					<div class="card-footer d-flex flex-wrap justify-content-center">
+						<button type="submit" name="p_action" value="2" class="btn btn-warning m-1" data-confirm="{{ trad.admin_purge_accounts_confirm4 }}">{{ trad.admin_purge_accounts_sauf_privileges }}</button>
+						<button type="submit" name="p_action" value="3" class="btn btn-danger m-1" data-confirm="{{ trad.admin_purge_accounts_confirm }}">{{ trad.admin_purge_accounts }}</button>
+						<button type="submit" name="p_action" value="4" class="btn btn-danger m-1" data-confirm="{{ trad.admin_purge_accounts_confirm2 }}">{{ trad.admin_purge_accounts_with_bookings }}</button>
+					</div>
 				</div>
-			</div>
+			</form>
+
 		</div>
 	</div>
-
 {% endblock %}
 
 {% block javascript %}
 <script>
-	function confirmButton(theform,themessage)
-	{
-		var is_confirmed = window.confirm(themessage);
-		if (is_confirmed)
-		{
-			document.forms[theform].submit();
-		}
-		return is_confirmed;
-	}
+	// Confirmation avant chaque action (irréversible)
+	$('button[data-confirm]').on('click', function (e) {
+		if (!confirm($(this).data('confirm')))
+			e.preventDefault();
+	});
 </script>
 {% endblock %}

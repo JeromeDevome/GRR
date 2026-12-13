@@ -20,43 +20,39 @@ $grr_script_name = "admin_calend_vacances.php";
 
 SecuAccess::CheckAccess(6, $back);
 
-// les variables attendues et leur type
+// les variables attendues : type et valeur par défaut
 $form_vars = array(
-    'p_submitCalend' => 'int',
-    'From_year' => 'int'
+	'p_submitCalend' => array('int', 0),
+	'p_From_year'    => array('int', 0),
+	'p_jours'        => array('array', array())   // cases cochées : [timestamp du jour => nom du jour]
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
+if ($p_From_year < 1970 || $p_From_year > 2100)
+	$p_From_year = (int) date('Y');
 
 $trad['TitrePage']	= $trad['admin_calend_vacances'];
 
-// premier test : l'affichage des vacances est-il activé ?
-if (Settings::get("show_holidays") == 1)
-{
+$annee = $p_From_year;
 
-	$annee = isset($From_year) ? $From_year : (isset($From_year) ? intval($From_year) : date('Y'));
+$d['liste_annees'] = genDateSelectorForm("p_From_", "", "", $p_From_year,"");
+$d['From_year'] = $p_From_year;
 
-	if (!isset($From_year))
-		$From_year = $annee;
+$premier_jour_annee = mktime(0, 0, 0, 1, 1, $annee);
+$dernier_jour_annee = mktime(0, 0, 0, 12, 31, $annee);
+$begin_bookings		= Settings::get("begin_bookings");
+$end_bookings		= Settings::get("end_bookings");
 
-	$d['liste_annees'] = genDateSelectorForm("From_", "", "", $From_year,"");
-	$d['From_year'] = $From_year;
-
-	$premier_jour_annee = mktime(0, 0, 0, 1, 1, $annee);
-	$dernier_jour_annee = mktime(0, 0, 0, 12, 31, $annee);
-	$begin_bookings		= Settings::get("begin_bookings");
-	$end_bookings		= Settings::get("end_bookings");
-
-	if($begin_bookings < $premier_jour_annee){
-		$begin_bookings = $premier_jour_annee;
-	}
-
-	if($end_bookings > $dernier_jour_annee){
-		$end_bookings = $dernier_jour_annee;
-	}
+if($begin_bookings < $premier_jour_annee){
+	$begin_bookings = $premier_jour_annee;
 }
+
+if($end_bookings > $dernier_jour_annee){
+	$end_bookings = $dernier_jour_annee;
+}
+
 
 /** Actions **/
 	/* Enregistrement */
@@ -87,7 +83,7 @@ if (Settings::get("show_holidays") == 1)
 			while ($day <= $daysInMonth)
 			{
 				$n = mktime(0, 0, 0, $month, $day, $year);
-				if (isset($_POST[$n]))
+				if (isset($p_jours[$n]))
 				{
 					// On enregistre la valeur dans ".TABLE_PREFIX."_calendrier_vacances
 					$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_vacances set DAY='".$n."'";
@@ -123,7 +119,7 @@ if (Settings::get("show_holidays") == 1)
 				foreach ($value->vacances as $key => $value)
 				{
 					$y = date('Y', strtotime($value['debut'])); // année de début des vacances
-					if (($y >= $year-1) && ($y <= $annee)){ // on n'étudie que les années pertinentes
+					if (($y >= $annee-1) && ($y <= $annee)){ // on n'étudie que les années pertinentes
 						$t = strtotime($value['debut'])+86400; // la date du fichier est celle de la fin des cours
 						$t_fin = strtotime($value['fin']);
 						while ($t < $t_fin){ // la date du fichier est celle de la reprise des cours
@@ -140,7 +136,7 @@ if (Settings::get("show_holidays") == 1)
 		}
 
 		foreach ($schoolHoliday as &$value) {
-			$d['cocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaireV'), true, '{$value}'); ";
+			$d['cocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaireV'), true, 'p_jours[{$value}]'); ";
 		}
 		unset($schoolHoliday);
 
@@ -148,7 +144,7 @@ if (Settings::get("show_holidays") == 1)
 		while ($n <= $end_bookings)
 		{
 			$d['calendrier'] .= "<div class=\"col-auto\">\n";
-			$d['calendrier'] .= cal($month, $annee, 3);
+			$d['calendrier'] .= cal($month, $annee, 3, 'p_jours');
 			$d['calendrier'] .= "</div>";
 			$month++;
 			$n = mktime(0,0,0,$month,1,$annee);

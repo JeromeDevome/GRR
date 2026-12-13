@@ -53,7 +53,7 @@ Font Awesome -->
     <ul class="navbar-nav ml-auto"> 
       {% if settings.disable_login == 1 %}
         <li class="nav-item">
-          <span class="nav-link text-danger">Les connexions sont désactivées</span>
+          <span class="nav-link text-danger">{{ trad.admin_layout_connexions_desactivees }}</span>
         </li>
       {% endif %}
       <li class="nav-item">
@@ -79,7 +79,7 @@ Font Awesome -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="admin.php?p=admin_accueil" class="brand-link">
-      <span class="brand-text font-weight-light">GRR - Administration</span><br>
+      <span class="brand-text font-weight-light">GRR - {{ trad.admin }}</span><br>
       <h6 class="text-muted">{{settings.company|raw}}</h6>
     </a>
     <section class="sidebar">
@@ -97,7 +97,9 @@ Font Awesome -->
 					</a>
 					<ul class="nav nav-treeview">
 						{% for lienN2 in liensMenuN2 %}
-							{% if lien.niveau1 == lienN2.niveau1 %}
+							{% if lien.niveau1 == lienN2.niveau1 and lienN2.separateur is defined %}
+								<li class="nav-item" role="separator"><hr class="my-1 mx-3" style="border-top-color: rgba(255,255,255,.15);"></li>
+							{% elseif lien.niveau1 == lienN2.niveau1 %}
 								<li class="nav-item">
 									<a href="{{lienN2.lien}}" class="nav-link {{lienN2.classLi}}">
 										<i class="far fa-circle nav-icon"></i> <p>{{lienN2.nom}}</p>
@@ -148,7 +150,7 @@ Font Awesome -->
 
   <!-- /.content-wrapper -->
   <footer class="main-footer">
-    <strong>GRR : Gestion et de Réservations de Ressources - <a href="https://devome.com/">DEVOME</a> - <b>{{ trad.grr_version }}</b> {{ d.version }}</strong>
+    <strong>GRR : {{ trad.admin_layout_grr_nom }} - <a href="https://devome.com/">DEVOME</a> - <b>{{ trad.grr_version }}</b> {{ d.version }}</strong>
   </footer>
 
   <!-- Control Sidebar -->
@@ -161,7 +163,7 @@ Font Awesome -->
     <div class="tab-content">
       <!-- Home tab content -->
       <div class="tab-pane" id="control-sidebar-home-tab">
-        <h3 class="control-sidebar-heading">Raccourcis</h3>
+        <h3 class="control-sidebar-heading">{{ trad.admin_layout_raccourcis }}</h3>
         <ul class="control-sidebar-menu">
           <li>
             <a href="?p=admin_user_modify">
@@ -177,7 +179,7 @@ Font Awesome -->
 
               <div class="menu-info">
                 <h4 class="control-sidebar-subheading">{{ trad.admin_view_connexions }}</h4>
-                <p>Logs</p>
+                <p>{{ trad.admin_layout_journaux }}</p>
               </div>
             </a>
           </li>
@@ -212,6 +214,21 @@ Font Awesome -->
 <script src="../jslib/jquery-validation/jquery.validate.min.js"></script>
 <script src="../jslib/jquery-validation/localization/messages_{{ d.langueUser|slice(0, 2) }}.min.js"></script>
 <script src="../jslib/jquery-validation/additional-methods.min.js"></script>
+
+<!-- Textes traduits des listes doubles (bootstrap-duallistbox) : à passer à chaque appel du plugin -->
+<script>
+	var grrDualListbox = {
+		filterTextClear: '{{ trad.admin_dual_tout_afficher|e('js') }}',
+		filterPlaceHolder: '{{ trad.admin_dual_filtrer|e('js') }}',
+		moveSelectedLabel: '{{ trad.admin_dual_ajouter_selection|e('js') }}',
+		moveAllLabel: '{{ trad.admin_dual_tout_ajouter|e('js') }}',
+		removeSelectedLabel: '{{ trad.admin_dual_retirer_selection|e('js') }}',
+		removeAllLabel: '{{ trad.admin_dual_tout_retirer|e('js') }}',
+		infoText: '{{ trad.admin_dual_info|e('js') }}',
+		infoTextFiltered: '<span class="badge badge-warning">{{ trad.admin_dual_filtre|e('js') }}</span> {{ trad.admin_dual_info_filtre|e('js') }}',
+		infoTextEmpty: '{{ trad.admin_dual_vide|e('js') }}'
+	};
+</script>
 
 <!-- Configuration globale Summernote Lite pour tous les éditeurs -->
 <script>

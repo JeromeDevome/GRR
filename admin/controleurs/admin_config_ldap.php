@@ -3,7 +3,7 @@
  * admin_config_ldap.php
  * Interface permettant la configuration de l'accès à un annuaire LDAP
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2023-06-07 16:25$
+ * Dernière modification : $Date: 2026-12-12 21:30$
  * @author    Laurent Delineau & JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -18,519 +18,319 @@
 
 $grr_script_name = "admin_config_ldap.php";
 
-if (SecuAccess::UserLevel(getUserName(), -1) < 6)
+if ((isset($ldap_restrictions)) && ($ldap_restrictions == true))
 {
 	showAccessDenied($back);
 	exit();
 }
+SecuAccess::CheckAccess(6, $back);
+
+$fichierConfig = "../personnalisation/config_ldap.inc.php";
 
 // Fonction de validation des filtres LDAP
 function validateLdapFilter($filter) {
-    // Vérifie la syntaxe du filtre LDAP
-    if (empty($filter)) {
-        return '';
-    }
-    // Vérifie les parenthèses
-	if (substr_count($filter, '(') !== substr_count($filter, ')')) {
- 		return '';
-	}
-    // NE PAS échapper ici - les filtres doivent être stockés bruts
-    // L'échappement se fera au moment de l'utilisation dans ldap_search()
-    return $filter;
+	if (empty($filter))
+		return '';
+	// Vérifie les parenthèses ; le filtre est stocké brut, l'échappement se fait dans ldap_search()
+	if (substr_count($filter, '(') !== substr_count($filter, ')'))
+		return '';
+	return $filter;
 }
 
-// Fonction de validation d'une adresse LDAP
+// Fonction de validation d'une adresse LDAP (ldap:// ou ldaps://)
 function validateLdapAddress($address) {
-    if (empty($address)) {
-        return '';
-    }
-    // Accepte uniquement les URLs LDAP valides (ldap:// ou ldaps://)
-    if (preg_match('/^ldaps?:\/\/[a-zA-Z0-9\.\-:]+$/', $address)) {
-        return $address;
-    }
-    return '';
+	if (empty($address))
+		return '';
+	if (preg_match('/^ldaps?:\/\/[a-zA-Z0-9\.\-:]+$/', $address))
+		return $address;
+	return '';
 }
 
-// Fonction de validation d'un DN LDAP
+// Fonction de validation d'un DN LDAP (composants clé=valeur séparés par des virgules)
+// Les DN ne sont pas échappés : ldap_escape() avec LDAP_ESCAPE_DN rendrait le DN invalide.
 function validateLdapDn($dn) {
-    if (empty($dn)) {
-        return '';
-    }
-    // Valide que le DN respecte la structure de base (composants séparés par des virgules)
-    // Chaque composant doit être au format clé=valeur
-    if (preg_match('/^([a-zA-Z0-9]+=[^,]*)(,[a-zA-Z0-9]+=[^,]*)*$/', trim($dn))) {
-        return $dn;
-    }
-    return '';
+	if (empty($dn))
+		return '';
+	if (preg_match('/^([a-zA-Z0-9]+=[^,]*)(,[a-zA-Z0-9]+=[^,]*)*$/', trim($dn)))
+		return trim($dn);
+	return '';
 }
 
+// Nom d'attribut LDAP ; plusieurs attributs peuvent être séparés par | pour la recherche
+function nettoyerAttributLdap($attribut, $plusieurs = false) {
+	return preg_replace($plusieurs ? '/[^a-zA-Z0-9_\-|]/' : '/[^a-zA-Z0-9_\-]/', '', trim((string) $attribut));
+}
 
-$valid		= isset($_POST["valid"]) ? $_POST["valid"] : 'no';
-$etape		= isset($_POST["etape"]) ? $_POST["etape"] : '0';
-$adresse	= isset($_POST["adresse"]) ? validateLdapAddress($_POST["adresse"]) : '';
-$port		= isset($_POST["port"]) ? SecuChaine::ValideNetworkPort($_POST["port"]) : '';
-$login_ldap	= isset($_POST["login_ldap"]) ? $_POST["login_ldap"] : '';
-$pwd_ldap	= isset($_POST["pwd_ldap"]) ? $_POST["pwd_ldap"] : '';
-$pwd_ldap	= SecuChaine::Unslashes($pwd_ldap);
-$use_tls	= FALSE;
-if (isset($_POST["use_tls"]) && $_POST["use_tls"] == 'y')
-	$use_tls = TRUE;
+// Lecture du fichier de configuration actuel
+function lireConfigLdap($fichier) {
+	$config = array('adresse' => '', 'port' => '', 'login' => '', 'pwd' => '', 'base' => '', 'filter' => '', 'tls' => false,
+		'group_member_attr' => '', 'group_base' => '', 'group_filter' => '', 'group_user_field' => '');
+	if (!@file_exists($fichier))
+		return null;
+	include($fichier);
+	$correspondance = array('adresse' => 'ldap_adresse', 'port' => 'ldap_port', 'login' => 'ldap_login', 'pwd' => 'ldap_pwd', 'base' => 'ldap_base', 'filter' => 'ldap_filter', 'tls' => 'use_tls',
+		'group_member_attr' => 'ldap_group_member_attr', 'group_base' => 'ldap_group_base', 'group_filter' => 'ldap_group_filter', 'group_user_field' => 'ldap_group_user_field');
+	foreach ($correspondance as $cle => $variable)
+		if (isset($$variable))
+			$config[$cle] = $$variable;
+	$config['tls'] = (bool) $config['tls'];
+	return $config;
+}
 
-// Validation des entrées
-$ldap_filter = isset($_POST["ldap_filter"]) ? validateLdapFilter($_POST["ldap_filter"]) : '';
-$ldap_group_filter = isset($_POST["ldap_group_filter"]) ? validateLdapFilter($_POST["ldap_group_filter"]) : '';
+// Message d'erreur de grr_connect_ldap() (mode « error_x »)
+function messageConnexionLdap($code) {
+	$messages = array('error_1' => 'LDAPV3impossible', 'error_2' => 'admin_config_ldap_erreur_tls', 'error_3' => 'admin_config_ldap_erreur_identification', 'error_4' => 'admin_config_ldap_erreur_connexion');
+	return get_vocab(isset($messages[$code]) ? $messages[$code] : 'admin_config_ldap_erreur_connexion');
+}
 
-// Validation des autres paramètres LDAP
-// Note: Les DN saisis ne doivent pas être échappés car ils sont déjà valides.
-// ldap_escape() avec LDAP_ESCAPE_DN échappe les séparateurs (= et ,), rendant le DN invalide.
-$base_ldap = isset($_POST["base_ldap"]) ? validateLdapDn($_POST["base_ldap"]) : '';
-$base_ldap_autre = isset($_POST["base_ldap_autre"]) ? validateLdapDn($_POST["base_ldap_autre"]) : '';
-$ldap_group_base = isset($_POST["ldap_group_base"]) ? validateLdapDn($_POST["ldap_group_base"]) : '';
+// Message d'erreur de grr_ldap_search_user() ; null si la recherche a abouti
+function messageRechercheLdap($resultat, $filtre) {
+	if ($resultat === 'error_2')
+		return get_vocab($filtre == '' ? 'admin_config_ldap_chemin_vide' : 'admin_config_ldap_chemin_filtre_vide');
+	// error_3 (plusieurs entrées) est accepté
+	if ($resultat === 'error_1' || $resultat === false || $resultat === '')
+		return get_vocab($filtre == '' ? 'admin_config_ldap_chemin_invalide' : 'admin_config_ldap_chemin_filtre_invalide');
+	return null;
+}
 
-// Validation des attributs LDAP
-$ldap_group_member_attr = isset($_POST["ldap_group_member_attr"]) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_POST["ldap_group_member_attr"]) : '';
-$ldap_group_user_field = isset($_POST["ldap_group_user_field"]) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_POST["ldap_group_user_field"]) : '';
+// les variables attendues : array(type, valeur par défaut)
+// null : paramètre absent, le réglage n'est pas modifié
+$form_vars = array(
+	'p_etape'                       => array('int', 0),  // 0 : réglages, 1 : connexion, 2 : chemin, 3 : enregistrement du fichier
+	'p_action'                      => array('int', 0),  // étape 0 : 1 statut, 2 statut et réglages
+	'p_retour'                      => array('int', 0),  // étape 1 : 1 = reprendre les valeurs saisies
+	'p_ldap_statut'                 => array('alphanumeric', null), // visiteur, utilisateur ou no_ldap
+	'p_ConvertLdapUtf8toIso'        => array('int', 0),
+	'p_ActiveModeDiagnostic'        => array('int', 0),
+	'p_ldap_champ_recherche'        => array('string', null),
+	'p_ldap_champ_nom'              => array('string', null),
+	'p_ldap_champ_prenom'           => array('string', null),
+	'p_ldap_champ_email'            => array('string', null),
+	'p_se3_liste_groupes_autorises' => array('string', null),
+	'p_adresse'                     => array('string', ''),
+	'p_port'                        => array('port', ''),
+	'p_login_ldap'                  => array('string', ''),
+	'p_pwd_ldap'                    => array('string', ''),    // brut : jamais renvoyé dans la page
+	'p_use_tls'                     => array('int', 0),
+	'p_base_ldap'                   => array('string', ''),    // chemin choisi ; vide = chemin saisi
+	'p_base_ldap_autre'             => array('string', ''),
+	'p_ldap_filter'                 => array('string', '')
+);
+foreach ($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+foreach (array('p_etape', 'p_action', 'p_retour', 'p_ConvertLdapUtf8toIso', 'p_ActiveModeDiagnostic', 'p_use_tls') as $var)
+	$$var = (int) $$var;
+if ($_SERVER['REQUEST_METHOD'] !== 'POST')
+	$p_etape = 0;
 
+$trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
+$trad['SousTitrePage'] = get_vocab('admin_titre_config_ldap');
+$d['etape'] = $p_etape;
+$d['ldapDisponible'] = function_exists('ldap_connect');
+$configActuelle = lireConfigLdap($fichierConfig);
 
-
-$trad['titre_ldap'] = "Configuration de l'authentification LDAP";
-$trad['dConfigImpossible'] = 0;
-
-// Etape 0
-get_vocab_admin('Statut_par_defaut_utilisateurs_importes');
-get_vocab_admin('statut_visitor');
-get_vocab_admin('statut_user');
-get_vocab_admin('last_name');
-get_vocab_admin('first_name');
-get_vocab_admin('mail_user');
-
-// Etape 1
-get_vocab_admin('login');
-get_vocab_admin('pwd');
-get_vocab_admin('YES');
-get_vocab_admin('NO');
-get_vocab_admin('next');
-
-// Etape 2
-get_vocab_admin('back');
-
-get_vocab_admin('save');
-
-
-if (isset($_POST['reg_ldap_statut']))
+// Étape 0 : enregistrement des réglages
+if ($p_etape == 0 && $p_action > 0 && $_SERVER['REQUEST_METHOD'] === 'POST')
 {
-	if ($_POST['ldap_statut'] == "no_ldap")
+	VerifyModeDemo();
+	$settings_results = array();
+
+	if ($p_ldap_statut === 'no_ldap')
+		Settings::delette('ldap_statut');
+	elseif (in_array($p_ldap_statut, array('visiteur', 'utilisateur'), true))
+		$settings_results[] = Settings::set2('ldap_statut', $p_ldap_statut);
+
+	if ($p_action == 2)
 	{
-		$req = grr_sql_query("delete from ".TABLE_PREFIX."_setting where NAME = 'ldap_statut'");
-		$grrSettings['ldap_statut'] = '';
+		$settings_results[] = Settings::set2('ConvertLdapUtf8toIso', $p_ConvertLdapUtf8toIso ? 1 : 0);
+		$settings_results[] = Settings::set2('ActiveModeDiagnostic', $p_ActiveModeDiagnostic ? 1 : 0);
+		// attribut vide : valeur par défaut
+		$attributs = array(
+			'ldap_champ_recherche' => array($p_ldap_champ_recherche, 'uid', true),
+			'ldap_champ_nom'       => array($p_ldap_champ_nom, 'sn', false),
+			'ldap_champ_prenom'    => array($p_ldap_champ_prenom, 'givenname', false),
+			'ldap_champ_email'     => array($p_ldap_champ_email, 'mail', false)
+		);
+		foreach ($attributs as $nom => $attribut)
+		{
+			if ($attribut[0] === null)
+				continue;
+			$valeur = nettoyerAttributLdap($attribut[0], $attribut[2]);
+			$settings_results[] = Settings::set2($nom, $valeur !== '' ? $valeur : $attribut[1]);
+		}
+		if ($p_se3_liste_groupes_autorises !== null)
+			$settings_results[] = Settings::set2('se3_liste_groupes_autorises', trim($p_se3_liste_groupes_autorises));
 	}
+	$d['settings_results'] = $settings_results;
+}
+
+$AllSettings = Settings::getAll();
+
+if ($p_etape == 3)
+{
+	// Étape 3 : écriture du fichier de configuration
+	$connexion = isset($_SESSION['grr_ldap_assistant']['connexion']) ? $_SESSION['grr_ldap_assistant']['connexion'] : null;
+	$d['erreurs'] = array();
+	$d['avertissements'] = array();
+
+	if ($connexion === null)
+		$d['erreurs'][] = get_vocab('admin_config_ldap_session_expiree');
 	else
 	{
-		if (!Settings::set("ldap_statut", $_POST['ldap_statut']))
-			echo encode_message_utf8("Erreur lors de l'enregistrement de ldap_statut !<br />");
-		$grrSettings['ldap_statut'] = $_POST['ldap_statut'];
-	}
-	if (isset($_POST['Valider1']))
-	{
+		$base = validateLdapDn($p_base_ldap);
+		if ($base === '')
+			$base = validateLdapDn($p_base_ldap_autre);
+		$filtre = validateLdapFilter(trim((string) $p_ldap_filter));
+
+		// Vérification du chemin : un avertissement n'empêche pas l'enregistrement
+		$ds = grr_connect_ldap($connexion['adresse'], $connexion['port'], $connexion['login'], $connexion['pwd'], $connexion['tls'], 'y');
+		if (is_string($ds) || !$ds)
+			$d['avertissements'][] = messageConnexionLdap($ds);
+		elseif (($message = messageRechercheLdap(grr_ldap_search_user($ds, $base, "objectClass", "*", $filtre, "y"), $filtre)) !== null)
+			$d['avertissements'][] = $message;
+
+		// Les paramètres de groupes (SE3) ne sont pas saisis ici : on conserve ceux du fichier actuel
+		$groupes = ($configActuelle !== null) ? $configActuelle : array('group_member_attr' => '', 'group_base' => '', 'group_filter' => '', 'group_user_field' => '');
+
+		$conn = "<"."?php\n";
+		$conn .= "# Fichier de configuration LDAP généré automatiquement\n";
+		$conn .= "# l'adresse de l'annuaire LDAP. Si c'est le même que celui qui heberge les scripts, mettre \"ldap://localhost\"\n";
+		$conn .= "\$ldap_adresse = ".var_export($connexion['adresse'], true).";\n";
+		$conn .= "# le port utilisé\n";
+		$conn .= "\$ldap_port = ".var_export($connexion['port'], true).";\n";
+		$conn .= "# l'identifiant et le mot de passe dans le cas d'un accès non anonyme\n";
+		$conn .= "\$ldap_login = ".var_export($connexion['login'], true).";\n";
+		$conn .= "\$ldap_pwd = ".var_export($connexion['pwd'], true).";\n";
+		$conn .= "# le chemin d'accès dans l'annuaire\n";
+		$conn .= "\$ldap_base = ".var_export($base, true).";\n";
+		$conn .= "# filtre LDAP supplémentaire (facultatif)\n";
+		$conn .= "\$ldap_filter = ".var_export($filtre, true).";\n";
+		$conn .= "# utiliser TLS\n";
+		$conn .= "\$use_tls = ".($connexion['tls'] ? 'TRUE' : 'FALSE').";\n";
+		$conn .= "# Attention : si vous configurez manuellement ce fichier (sans passer par la configuration en ligne)\n";
+		$conn .= "# vous devez tout de même activer LDAP en choisissant le \"statut par défaut des utilisateurs importés\"\n";
+		$conn .= "# sur la page : configuration -> Configuration LDAP.\n";
+		$conn .= "\n#SE3 variables\n";
+		$conn .= "\$ldap_group_member_attr = ".var_export((string) $groupes['group_member_attr'], true).";\n";
+		$conn .= "\$ldap_group_base = ".var_export((string) $groupes['group_base'], true).";\n";
+		$conn .= "\$ldap_group_filter = ".var_export((string) $groupes['group_filter'], true).";\n";
+		$conn .= "\$ldap_group_user_field = ".var_export((string) $groupes['group_user_field'], true).";\n";
+		$conn .= "?".">";
+
 		VerifyModeDemo();
-
-		if (!isset($_POST['ConvertLdapUtf8toIso']))
-			$ConvertLdapUtf8toIso = 0;
+		if (@file_exists($fichierConfig) && !@unlink($fichierConfig))
+			$d['erreurs'][] = str_replace('%s', $fichierConfig, get_vocab('admin_config_ldap_fichier_suppression'));
+		elseif (($fic = @fopen($fichierConfig, "wb")) === false)
+			$d['erreurs'][] = str_replace('%s', $fichierConfig, get_vocab('admin_config_ldap_fichier_creation'));
 		else
-			$ConvertLdapUtf8toIso = 1;
-		if (!Settings::set("ConvertLdapUtf8toIso", $ConvertLdapUtf8toIso))
-			echo "Erreur lors de l'enregistrement de ConvertLdapUtf8toIso !<br />";
-		$grrSettings['ConvertLdapUtf8toIso'] = $ConvertLdapUtf8toIso;
-		if (!isset($_POST['ActiveModeDiagnostic']))
-			$ActiveModeDiagnostic = 0;
-		else
-			$ActiveModeDiagnostic = 1;
-		if (!Settings::set("ActiveModeDiagnostic", $ActiveModeDiagnostic))
-			echo "Erreur lors de l'enregistrement de ActiveModeDiagnostic !<br />";
-		$grrSettings['ActiveModeDiagnostic'] = $ActiveModeDiagnostic;
-		if (!Settings::set("ldap_champ_recherche", $_POST['ldap_champ_recherche']))
-			echo "Erreur lors de l'enregistrement de ldap_champ_recherche !<br />";
-		$grrSettings['ldap_champ_recherche'] = $_POST['ldap_champ_recherche'];
-		if ($_POST['ldap_champ_nom'] == '')
-			$_POST['ldap_champ_nom'] = "sn";
-		if (!Settings::set("ldap_champ_nom", $_POST['ldap_champ_nom']))
-			echo "Erreur lors de l'enregistrement de ldap_champ_nom !<br />";
-		$grrSettings['ldap_champ_nom'] = $_POST['ldap_champ_nom'];
-		if ($_POST['ldap_champ_prenom'] == '')
-			$_POST['ldap_champ_prenom'] = "sn";
-		if (!Settings::set("ldap_champ_prenom", $_POST['ldap_champ_prenom']))
-			echo "Erreur lors de l'enregistrement de ldap_champ_prenom !<br />";
-		$grrSettings['ldap_champ_prenom'] = $_POST['ldap_champ_prenom'];
-		if ($_POST['ldap_champ_email'] == '')
-			$_POST['ldap_champ_email'] = "sn";
-		if (!Settings::set("ldap_champ_email", $_POST['ldap_champ_email']))
-			echo "Erreur lors de l'enregistrement de ldap_champ_email !<br />";
-		$grrSettings['ldap_champ_email'] = $_POST['ldap_champ_email'];
-		if (!Settings::set("se3_liste_groupes_autorises", $_POST['se3_liste_groupes_autorises']))
-			echo "Erreur lors de l'enregistrement de se3_liste_groupes_autorises !<br />";
-		$grrSettings['se3_liste_groupes_autorises'] = $_POST['se3_liste_groupes_autorises'];
+		{
+			$ecrit = @fwrite($fic, $conn);
+			if (!@fclose($fic) || $ecrit === false)
+				$d['erreurs'][] = str_replace('%s', $fichierConfig, get_vocab('admin_config_ldap_fichier_ecriture'));
+		}
+		if (empty($d['erreurs']))
+		{
+			$d['fichierEnregistre'] = $fichierConfig;
+			unset($_SESSION['grr_ldap_assistant']);
+		}
 	}
+	echo $twig->render('admin_config_ldap3.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 }
+elseif ($p_etape == 2)
+{
+	// Étape 2 : test de la connexion et choix du chemin
+	$adresse = validateLdapAddress(trim((string) $p_adresse));
+	$login = trim((string) $p_login_ldap);
+	$pwd = (string) $p_pwd_ldap;
+	// mot de passe laissé vide : on garde celui déjà saisi dans l'assistant, ou celui du fichier, si l'identifiant n'a pas changé
+	$precedent = isset($_SESSION['grr_ldap_assistant']['connexion']) ? $_SESSION['grr_ldap_assistant']['connexion'] : null;
+	if ($pwd === '' && $login !== '' && $precedent !== null && $login === $precedent['login'] && $precedent['pwd'] !== '')
+		$pwd = $precedent['pwd'];
+	elseif ($pwd === '' && $login !== '' && $configActuelle !== null && $login === (string) $configActuelle['login'])
+		$pwd = (string) $configActuelle['pwd'];
 
-	if ((isset($ldap_restrictions)) && ($ldap_restrictions == true))
+	$connexion = array('adresse' => $adresse, 'port' => ($p_port === null) ? '' : (string) $p_port, 'login' => $login, 'pwd' => $pwd, 'tls' => ($p_use_tls == 1));
+	$_SESSION['grr_ldap_assistant'] = array('connexion' => $connexion);
+	$d['connexion'] = array('adresse' => $connexion['adresse'], 'port' => $connexion['port'], 'login' => $connexion['login'], 'tls' => $connexion['tls']);
+
+	if ($adresse === '')
+		$d['erreurConnexion'] = get_vocab('admin_config_ldap_adresse_invalide');
+	else
 	{
-		showAccessDenied($back);
-		exit();
-	}
-	if ((SecuAccess::UserLevel(getUserName(), -1) < 6) && ($valid != 'yes'))
-	{
-		showAccessDenied($back);
-		exit();
-	}
-
-	$AllSettings = Settings::getAll();
-
-	if ($etape == 3)
-	{
-
-		if (!$base_ldap)
-			$base_ldap = $base_ldap_autre;
-		$ds = grr_connect_ldap($adresse,$port,$login_ldap,$pwd_ldap,$use_tls);
-		// On verifie le chemin fourni
-		$result = grr_ldap_search_user($ds, $base_ldap, "objectClass", "*",$ldap_filter,"y");
-		$trad['dResultat'] = "";
-
-		if ($result == "error_1")
-		{
-			if ($ldap_filter == "")
-				$trad['dResultat'] .= "<b>Problème</b> : Le chemin que vous avez choisi <b>ne semble pas valide.<br />";
-			else
-				$trad['dResultat'] .= "<b>Problème</b> : Le chemin et/ou le filtre additionnel que vous avez choisi <b>ne semblent pas valides.<br />";
-		}
-		else if ($result == "error_2")
-		{
-			if ($ldap_filter == "")
-				$trad['dResultat'] .= "<b>Problème</b> : Le chemin que vous avez choisi semble valide mais la recherche sur ce chemin ne renvoie aucun résultat.<br />";
-			else
-				$trad['dResultat'] .= "<b>Problème</b> : Le chemin et le filtre additionnel que vous avez choisi semblent valides  mais la recherche sur ce chemin ne renvoie aucun résultat.<br />";
-		}
-		// Le cas "error_3" n'est pas analusé car on accepte les  cas où il y a plusieurs entrées dans l'annuaire à l'issus de la recherche
-		$erreur = '';
-		$nom_fic = "../personnalisation/config_ldap.inc.php";
-		if (@file_exists($nom_fic))
-		{
-			unlink($nom_fic);
-			if (@file_exists($nom_fic))
-				$erreur = "Impossible de supprimer le fichier \"".$nom_fic."\" existant.<br />Vous devez modifier les permissions sur ce fichier puis recharger cette page.";
-		}
-		if ($erreur == '')
-		{
-			$f = @fopen($nom_fic, "wb");
-			if (!$f)
-			{
-				$erreur = "Impossible de créer le fichier \"".$nom_fic."\".";
-				if (@file_exists($nom_fic.".ori"))
-					$erreur .= "<br />Vous pouvez renommer manuellement le fichier \"".$nom_fic.".ori\" en \"".$nom_fic."\", et lui donner les droits suffisants.";
-				else
-					$erreur .= "<br />Vous devez modifier les droits sur le répertoire include.";
-			}
-		}
-		if ($erreur == '')
-		{
-			// On a ouvert un fichier config_ldap.inc.php
-			$conn = "<"."?php\n";
-			$conn .= "# Fichier de configuration LDAP généré automatiquement\n";
-			$conn .= "# Les quatre lignes suivantes sont à modifier selon votre configuration\n";
-			$conn .= "# ligne suivante : l'adresse de l'annuaire LDAP.\n";
-			$conn .= "# Si c'est le même que celui qui heberge les scripts, mettre \"ldap://localhost\"\n";
-			$conn .= "\$ldap_adresse = ".var_export($adresse, true).";\n";
-			$conn .= "# ligne suivante : le port utilisé\n";
-			$conn .= "\$ldap_port = ".var_export($port, true).";\n";
-			$conn .= "# ligne suivante : l'identifiant et le mot de passe dans le cas d'un accès non anonyme\n";
-			$conn .= "\$ldap_login = ".var_export($login_ldap, true).";\n";
-			$conn .= "# Remarque : des problèmes liés à un mot de passe contenant un ou plusieurs caractères accentués ont déjà été constatés.\n";
-			$conn .= "\$ldap_pwd = ".var_export($pwd_ldap, true).";\n";
-			$conn .= "# ligne suivante : le chemin d'accès dans l'annuaire\n";
-			$conn .= "\$ldap_base = ".var_export($base_ldap, true).";\n";
-			$conn .= "# ligne suivante : filtre LDAP supplémentaire (facultatif)\n";
-			$conn .= "\$ldap_filter = ".var_export($ldap_filter, true).";\n";
-			$conn .= "# ligne suivante : utiliser TLS\n";
-			if ($use_tls)
-				$conn .= "\$use_tls = TRUE;\n";
-			else
-				$conn .= "\$use_tls = FALSE;\n";
-			$conn .= "# Attention : si vous configurez manuellement ce fichier (sans passer par la configuration en ligne)\n";
-			$conn .= "# vous devez tout de même activer LDAP en choisissant le \"statut par défaut des utilisateurs importés\".\n";
-			$conn .= "# Pour cela, rendez-vous sur la page : configuration -> Configuration LDAP.\n";
-			$conn .= "\n#SE3 variables\n";
-			$conn .= "\$ldap_group_member_attr = ".var_export($ldap_group_member_attr, true).";\n";
-			$conn .= "\$ldap_group_base = ".var_export($ldap_group_base, true).";\n";
-			$conn .= "\$ldap_group_filter = ".var_export($ldap_group_filter, true).";\n";
-			$conn .= "\$ldap_group_user_field = ".var_export($ldap_group_user_field, true).";\n";
-			$conn .= "?".">";
-			@fputs($f, $conn);
-			if (!@fclose($f))
-				$erreur = "Impossible d'enregistrer le fichier \"".$nom_fic."\".";
-		}
-		if ($erreur == '')
-			$trad['dResultat'] .= "<p>".encode_message_utf8("<b>Les données concernant l'accès à l'annuaire LDAP sont maintenant enregistrées dans le fichier \"".$nom_fic."\".</b></p>");
+		$ds = grr_connect_ldap($adresse, $connexion['port'], $login, $pwd, $connexion['tls'], 'y');
+		if (is_string($ds) || !$ds)
+			$d['erreurConnexion'] = messageConnexionLdap($ds);
 		else
-			$trad['dResultat'] .= $erreur;
-/*		if ($erreur == '')
 		{
-			echo "<form action=\"admin_config_ldap.php\" method=\"post\">\n";
-			echo "<div><input type=\"hidden\" name=\"etape\" value=\"0\" />\n";
-			echo "<input type=\"hidden\" name=\"valid\" value=\"$valid\" />\n";
-			echo "<div style=\"text-align:center;\"><input type=\"submit\" name=\"Valider\" value=\"Terminer\" /></div>\n";
-			echo "</div></form>";
-		}*/
-
-		echo $twig->render('admin_config_ldap3.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
-	}
-	else if ($etape == 2)
-	{
-		$ds = grr_connect_ldap($adresse,$port,$login_ldap,$pwd_ldap,$use_tls);
-		if ($ds)
-			$connexion_ok = 'yes';
-		else
-			$connexion_ok = 'no';
-		if ($connexion_ok == 'yes')
-		{
-			$trad['dConnexionReussi'] = 1;
-
-			// On lit toutes les infos (objectclass=*) dans le dossier
-			// Retourne un identifiant de résultat ($result), ou bien FALSE en cas d'erreur.
-			$result = ldap_read($ds, "", "objectclass=*", array("namingContexts"));
-			$info = ldap_get_entries($ds, $result);
-			// Retourne un tableau associatif multi-dimensionnel ou FALSE en cas d'erreur. :
-			// $info["count"] = nombre d'entrées dans le résultat
-			// $info[0] : sous-tableau renfermant les infos de la première entrée
-			// $info[n]["dn"] : dn de la n-ième entrée du résultat
-			// $info[n]["count"] : nombre d'attributs de la n-ième entrée
-			// $info[n][m] : m-ième attribut de la n-ième entrée
-			// info[n]["attribut"]["count"] : nombre de valeur de cet attribut pour la n-ième entrée
-			// $info[n]["attribut"][m] : m-ième valeur de l'attribut pour la n-ième entrée
-			$checked = false;
-			if (is_array($info) && $info["count"] > 0)
-			{
-				$trad['dSelect_chemin_ldap'] = "<p>Sélectionnez ci-dessous le chemin d'accès dans l'annuaire :</p>";
-				$n = 0;
+			// Chemins proposés par l'annuaire (namingContexts)
+			$d['chemins'] = array();
+			$result = @ldap_read($ds, "", "objectclass=*", array("namingContexts"));
+			$info = $result ? @ldap_get_entries($ds, $result) : false;
+			if (is_array($info))
 				for ($i = 0; $i < $info["count"]; $i++)
-				{
-					$names[] = $info[$i]["dn"];
-					if (is_array($names))
-					{
-						for ($j = 0; $j < count($names); $j++)
-						{
-							$n++;
-							$trad['dSelect_chemin_ldap'] .= "<br /><input name=\"base_ldap\" value=\"".htmlspecialchars($names[$j])."\" type='radio' id='tab$n'";
-							if (!$checked)
-							{
-								$trad['dSelect_chemin_ldap'] .= " checked=\"checked\"";
-								$checked = true;
-							}
-							$trad['dSelect_chemin_ldap'] .= " />\n";
-							$trad['dSelect_chemin_ldap'] .= "<label for='tab$n'>".htmlspecialchars($names[$j])."</label>\n";
-						}
-					}
-				}
-				$trad['dSelect_chemin_ldap'] .= "<br />Ou bien \n";
-			}
-			$trad['dSelect_chemin_ldap'] .= "<br /><input name=\"base_ldap\" value=\"\" type='radio' id=\"autre\"";
-			if (!$checked)
-			{
-				$trad['dSelect_chemin_ldap'] .= " checked=\"checked\"";
-				$checked = true;
-			}
-			$trad['dSelect_chemin_ldap'] .= " />\n";
-			$trad['dSelect_chemin_ldap'] .= "<label for=\"autre\">".encode_message_utf8("Précisez le chemin : ")."</label>\n ";
-			if (isset($_POST["ldap_base"]))
-				$ldap_base_display = validateLdapDn($_POST["ldap_base"]);
-			else
-				$ldap_base_display ="";
-			if (isset($_POST["ldap_filter"]))
-				$ldap_filter_display = validateLdapFilter($_POST["ldap_filter"]);
-			else 
-				$ldap_filter_display ="";
-			$trad['dSelect_chemin_ldap'] .= "<input type=\"text\" name=\"base_ldap_autre\" value=\"".htmlspecialchars($ldap_base_display)."\" size=\"40\" />\n";
-
-			$trad['dAdresseLDAP']	= htmlspecialchars($adresse);
-			$trad['dPortLDAP']		= htmlspecialchars($port);
-			$trad['dLoginLDAP']		= htmlspecialchars($login_ldap);
-			$trad['dPwdLDAP']		= htmlspecialchars($pwd_ldap);
-			$trad['dFilterLDAP']	= htmlspecialchars($ldap_filter);
-			if ($use_tls)
-				$trad['dUseTLS']	= 'y';
-
+					$d['chemins'][] = $info[$i]["dn"];
+			if (isset($info[0]['namingcontexts']['count']))
+				for ($i = 0; $i < $info[0]['namingcontexts']['count']; $i++)
+					if (!in_array($info[0]['namingcontexts'][$i], $d['chemins'], true))
+						$d['chemins'][] = $info[0]['namingcontexts'][$i];
+			$d['chemins'] = array_values(array_filter($d['chemins'], function ($chemin) { return $chemin !== ''; }));
+			$d['cheminActuel'] = ($configActuelle !== null) ? $configActuelle['base'] : '';
+			$d['filtreActuel'] = ($configActuelle !== null) ? $configActuelle['filter'] : '';
 		}
-		else
-		{
-			$trad['dConnexionReussi'] = 0;
-			$trad['dAdresseLDAP']	= htmlspecialchars($adresse);
-			$trad['dPortLDAP']		= htmlspecialchars($port);
-			$trad['dLoginLDAP']		= htmlspecialchars($login_ldap);
-			if ($use_tls)
-				$trad['dUseTLS']	= 'y';
-		}
-
-		echo $twig->render('admin_config_ldap2.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 	}
-	else if ($etape == 1)
+	echo $twig->render('admin_config_ldap2.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
+}
+elseif ($p_etape == 1)
+{
+	// Étape 1 : informations de connexion, reprises de la saisie précédente ou du fichier actuel
+	if ($p_retour == 1 && isset($_SESSION['grr_ldap_assistant']['connexion']))
+		$source = $_SESSION['grr_ldap_assistant']['connexion'];
+	elseif ($configActuelle !== null)
+		$source = $configActuelle;
+	else
+		$source = array();
+
+	$d['connexion'] = array(
+		'adresse'    => (isset($source['adresse']) && $source['adresse'] != '') ? $source['adresse'] : 'ldap://localhost',
+		'port'       => (isset($source['port']) && $source['port'] != '') ? $source['port'] : 389,
+		'login'      => isset($source['login']) ? $source['login'] : '',
+		'tls'        => !empty($source['tls']),
+		// le mot de passe n'est jamais renvoyé : on indique seulement qu'il existe
+		'pwdExistant' => ((isset($source['pwd']) && $source['pwd'] !== '') || ($configActuelle !== null && $configActuelle['pwd'] !== ''))
+	);
+	echo $twig->render('admin_config_ldap1.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
+}
+else
+{
+	// Étape 0 : réglages, état de la configuration et test de connexion
+	unset($_SESSION['grr_ldap_assistant']);
+
+	if ($d['ldapDisponible'] && $configActuelle !== null)
 	{
-		if (isset($_POST["valider"]))
+		$d['config'] = array(
+			'adresse' => $configActuelle['adresse'],
+			'port'    => $configActuelle['port'],
+			'base'    => $configActuelle['base'],
+			'filter'  => $configActuelle['filter'],
+			'login'   => $configActuelle['login'],
+			'pwdMasque' => str_repeat('*', strlen((string) $configActuelle['pwd'])),
+			'tls'     => $configActuelle['tls']
+		);
+		$d['tests'] = array();
+		if ($configActuelle['adresse'] != '' && $configActuelle['port'] != '')
 		{
-			$ldap_adresse = $_POST["ldap_adresse"];
-			$ldap_port = $_POST["ldap_port"];
-			$ldap_login = $_POST["ldap_login"];
-		}
-		else if (@file_exists("../personnalisation/config_ldap.inc.php"))
-			include("../personnalisation/config_ldap.inc.php");
-
-		if ((!(isset($ldap_adresse))) || ($ldap_adresse == ""))
-			$ldap_adresse = 'ldap://localhost';
-		if ((!(isset($ldap_port))) || ($ldap_port == ""))
-			$ldap_port = 389;
-		if (!(isset($ldap_login)))
-			$ldap_login = "";
-		if (!(isset($ldap_pwd)))
-			$ldap_pwd = "";
-
-		$trad['dAdresseLDAP']	= $ldap_adresse;
-		$trad['dPortLDAP']		= $ldap_port;
-		$trad['dLoginLDAP']		= $ldap_login;
-		$trad['dPwdLDAP']		= $ldap_pwd;
-		$trad['dUseTLS']		= $use_tls;
-		if (isset($ldap_filter))
-			$trad['dFilterLDAP']	= $ldap_filter;
-		if (isset($ldap_base))
-			$trad['dBaseLDAP']		= $ldap_base;
-		//TODO: Ajouter les informations pour les groupes
-
-		echo $twig->render('admin_config_ldap1.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
-	}
-	else if ($etape == 0)
-	{
-		if (!(function_exists("ldap_connect")))
-		{
-			$trad['dMesgSysteme'] = "Attention : les fonctions liées à l'authentification LDAP ne sont pas activées sur votre serveur PHP. La configuration LDAP est donc actuellement impossible.";
-			$trad['dMesgTitreSysteme'] = $trad['titre_ldap'];
-			$trad['dConfigImpossible'] = 1;
-		}
-		else
-		{
-			$trad['dValid'] = $valid;
-
-			if (@file_exists("../personnalisation/config_ldap.inc.php"))
-			{
-				$test_chemin = '';
-				include("../personnalisation/config_ldap.inc.php");
-				if (($ldap_adresse != '') && ($ldap_port != ''))
-				{
-					$ok = "OK";
-					$failed = "Echec";
-
-					$ds = grr_connect_ldap($ldap_adresse,$ldap_port,$ldap_login,$ldap_pwd,$use_tls,'y');
-					if ($ds == "error_1")
-					{
-						$trad['dMesgTitreSystemeDanger'] = "Test de connexion à l'annuaire : ". $failed;
-						$trad['dMesgSystemeDanger'] = "Impossible d'utiliser la norme LDAP V3";
-					}
-					else if ($ds == "error_2")
-					{
-						$trad['dMesgTitreSystemeDanger'] = "Test de connexion à l'annuaire : ". $failed;
-						$trad['dMesgSystemeDanger'] = "Impossible d'utiliser TLS";
-					}
-					else if ($ds == "error_3")
-					{
-						$trad['dMesgTitreSystemeDanger'] = "Test de connexion à l'annuaire : ". $failed;
-						$trad['dMesgSystemeDanger'] = "Connexion établie mais l'identification auprès du serveur a échoué";
-					}
-					else if ($ds == "error_4")
-					{
-						$trad['dMesgTitreSystemeDanger'] = "Test de connexion à l'annuaire : ". $failed;
-						$trad['dMesgSystemeDanger'] = "Impossible d'établir la connexion";
-					}
-					else if (!$ds)
-						echo encode_message_utf8($failed)."</h3></div>";
-					else
-					{
-						$trad['dMesgTitreOkConnexion'] = "Test de connexion à l'annuaire : ". $ok;
-
-						$result = "";
-						$result = grr_ldap_search_user($ds, $ldap_base, "objectClass", "*",$ldap_filter,"y");
-						if ($result == "error_1")
-						{
-
-							$test_chemin = 'failed';
-							if ($ldap_filter == "")
-							{
-								$trad['dMesgTitreSystemeDanger'] = "Test de recherche sur l'annuaire avec le chemin spécifié : ". $failed;
-								$trad['dMesgSystemeDanger'] = "Le chemin que vous avez choisi ne semble pas valide";
-							}
-							else
-							{
-								$trad['dMesgTitreSystemeDanger'] = "Test de recherche sur l'annuaire avec le chemin spécifié : ". $failed;
-								$trad['dMesgSystemeDanger'] = "Le chemin et/ou le filtre additionnel que vous avez choisi ne semblent pas valides";
-							}
-						}
-						else if ($result == "error_2")
-						{
-							$test_chemin = 'failed';
-							if ($ldap_filter == "")
-							{
-								$trad['dMesgTitreSystemeDanger'] = "Test de recherche sur l'annuaire avec le chemin spécifié : ". $failed;
-								$trad['dMesgSystemeDanger'] = "Le chemin que vous avez choisi semble valide mais la recherche sur ce chemin ne renvoie aucun résultat.";
-							}
-							else
-							{
-								$trad['dMesgTitreSystemeDanger'] = "Test de recherche sur l'annuaire avec le chemin spécifié : ". $failed;
-								$trad['dMesgSystemeDanger'] = "Le chemin et le filtre additionnel que vous avez choisi semblent valides  mais la recherche sur ce chemin ne renvoie aucun résultat.";
-							}
-						}
-						else
-							$trad['dMesgTitreOkChemin'] = "Test de recherche sur l'annuaire avec le chemin spécifié : ". $ok;
-						}
-				}
-			}
-
-			if (@file_exists("../personnalisation/config_ldap.inc.php"))
-			{
-				$trad['dFichierCongLDAP'] = 1;
-				$trad['dMesgTitreConfigActuel'] = "Configuration actuelle";
-				$trad['dMesgConfActuel'] = "(Informations contenues dans le fichier \"config_ldap.inc.php\") :";
-				$trad['dMesgConfActuel'] .= "<li>Adresse de l'annuaire LDAP <b>: ".htmlspecialchars($ldap_adresse)."</b></li>";
-				$trad['dMesgConfActuel'] .= "<li>Port utilisé : <b>".htmlspecialchars($ldap_port)."</b></li>";
-				if ($test_chemin == 'failed')
-					$trad['dMesgConfActuel'] .= "<li><div class=\"alert alert-danger\" role=\"alert\">Chemin d'accès dans l'annuaire : <b> ".htmlspecialchars($ldap_base)."</b></div></li>";
-				else
-					$trad['dMesgConfActuel'] .= "<li>Chemin d'accès dans l'annuaire : <b> ".htmlspecialchars($ldap_base)."</b></li>";
-				if ($ldap_filter!="")
-					$ldap_filter_text = $ldap_filter;
-				else
-					$ldap_filter_text = "non";
-				if (($test_chemin == 'failed') && ($ldap_filter!=""))
-					$trad['dMesgConfActuel'] .= "<li><div class=\"alert alert-danger\" role=\"alert\">Filtre LDAP supplémentaire : <b> ".htmlspecialchars($ldap_filter_text)."</b></div></li>";
-				else
-					$trad['dMesgConfActuel'] .= "<li>Filtre LDAP supplémentaire : <b> ".htmlspecialchars($ldap_filter_text)."</b></li>";
-				if ($ldap_login) {
-					$trad['dMesgConfActuel'] .= "<li>Compte pour l'accès : <br />";
-					$trad['dMesgConfActuel'] .= "Identifiant : <b>".htmlspecialchars($ldap_login)."</b><br />";
-					$ldap_pwd_hide = "";
-					for ($i=0;$i<strlen($ldap_pwd);$i++)
-						$ldap_pwd_hide .= "*";
-					$trad['dMesgConfActuel'] .= "Mot de passe : <b>".$ldap_pwd_hide."</b></li>";
-				}
-				else
-					$trad['dMesgConfActuel'] .= "<li>Accès anonyme.</li>";
-				if ($use_tls)
-					$use_tls_text = "oui";
-				else
-					$use_tls_text = "non";
-				$trad['dMesgConfActuel'] .= "<li>Utiliser TLS : <b>".$use_tls_text."</b></li>";
-				$trad['dMesgConfActuel'] .= "</ul>Vous pouvez procéder à une nouvelle configuration LDAP.<br />";
-			}
+			$ds = grr_connect_ldap($configActuelle['adresse'], $configActuelle['port'], $configActuelle['login'], $configActuelle['pwd'], $configActuelle['tls'], 'y');
+			if (is_string($ds) || !$ds)
+				$d['tests'][] = array('ok' => false, 'titre' => get_vocab('admin_config_ldap_test_connexion'), 'message' => messageConnexionLdap($ds));
 			else
 			{
-				$trad['dFichierCongLDAP'] = 0;
+				$d['tests'][] = array('ok' => true, 'titre' => get_vocab('admin_config_ldap_test_connexion'), 'message' => '');
+				$message = messageRechercheLdap(grr_ldap_search_user($ds, $configActuelle['base'], "objectClass", "*", $configActuelle['filter'], "y"), $configActuelle['filter']);
+				$d['tests'][] = array('ok' => ($message === null), 'titre' => get_vocab('admin_config_ldap_test_chemin'), 'message' => (string) $message);
+				$d['config']['cheminEchec'] = ($message !== null);
 			}
 		}
-
-		echo $twig->render('admin_config_ldap0.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 	}
-
+	echo $twig->render('admin_config_ldap0.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
+}
 ?>

@@ -24,88 +24,87 @@ SecuAccess::CheckAccess(6, $back);
 include('../include/import.class.php');
 
 $trad       = $vocab;
+$trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
+$trad['SousTitrePage'] = get_vocab('admin_titre_page_connexion');
 $msg        = '';
 $dossier    = '../personnalisation/'.$gcDossierImg.'/logos/';
 
 $d['dossierLogo'] = $dossier;
 
-// les variables attendues et leur type
+// les variables attendues : array(type, valeur par défaut)
 $form_vars = array(
-    'submit' => 'int',
-    'disable_login' => 'int',
-    'ip_autorise'   => 'string',
-    'horaireconnexionde' => 'string',
-    'horaireconnexiona' => 'string',
-    'sessionMaxLength' => 'int',
-    'url_disconnect' => 'string',
-    'login_template' => 'int',
-    'title_home_page' => 'string',
-    'message_home_page' => 'string',
-    'login_logo' => 'int',
-    'login_nom' => 'int',
-    'sup_img' => 'int',
-    'fct_crea_cpt' => 'int',
-    'fct_crea_cpt_login' => 'int',
-    'fct_crea_cpt_statut' => 'int',
-    'fct_crea_cpt_captcha' => 'int',
-    'fct_reinit_mdp' => 'int',
-    'fct_reinit_mdp_captcha' => 'int',
-    'fct_reinit_mdp_duree' => 'int'
+    'p_submit'                 => array('int', 0),
+    'p_disable_login'          => array('int', 0),
+    'p_ip_autorise'            => array('string', ''),
+    'p_horaireconnexionde'     => array('string', ''),
+    'p_horaireconnexiona'      => array('string', ''),
+    'p_sessionMaxLength'       => array('int', 30),     // en minutes
+    'p_url_disconnect'         => array('string', ''),
+    'p_login_template'         => array('int', 1),
+    'p_title_home_page'        => array('string', ''),
+    'p_message_home_page'      => array('string', ''),
+    'p_login_logo'             => array('int', 0),
+    'p_login_nom'              => array('int', 0),
+    'p_sup_img'                => array('int', 0),      // 1 : suppression de l'image de connexion
+    'p_fct_crea_cpt'           => array('int', 0),
+    'p_fct_crea_cpt_login'     => array('int', 1),
+    'p_fct_crea_cpt_statut'    => array('int', 1),
+    'p_fct_crea_cpt_captcha'   => array('int', 0),
+    'p_fct_reinit_mdp'         => array('int', 0),
+    'p_fct_reinit_mdp_captcha' => array('int', 0),
+    'p_fct_reinit_mdp_duree'   => array('int', 60)      // en minutes
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
 /** Accès & Droits **/
-    if ($submit == 1) {
+    if ($p_submit == 1) {
 
         // Désactivation de la connexion
-        $settings_results[] = Settings::set2("disable_login", $disable_login);
+        $settings_results[] = Settings::set2("disable_login", $p_disable_login);
 
         // Restriction iP
         $ctrlIp = true;
-        if($ip_autorise != "")
-            $ctrlIp = SecuChaine::ValideNetworkIp($ip_autorise);
+        if($p_ip_autorise != "")
+            $ctrlIp = SecuChaine::ValideNetworkIp($p_ip_autorise);
 
         if ($ctrlIp == false)
-            $settings_results[] = array(4, "Erreur lors de l'enregistrement de ip_autorise : format incorrect !");
+            $settings_results[] = array(4, get_vocab('admin_msg_ip_autorise_format'));
         else
-            $settings_results[] = Settings::set2("ip_autorise", $ip_autorise, true);
+            $settings_results[] = Settings::set2("ip_autorise", $p_ip_autorise, true);
 
         // Heure de connexion
-        $settings_results[] = Settings::set2("horaireconnexionde", $horaireconnexionde, true);
-        $settings_results[] = Settings::set2("horaireconnexiona", $horaireconnexiona, true);
+        $settings_results[] = Settings::set2("horaireconnexionde", $p_horaireconnexionde, true);
+        $settings_results[] = Settings::set2("horaireconnexiona", $p_horaireconnexiona, true);
 
         // Durée de session
-        if (isset($_POST['sessionMaxLength']))
-        {
-            if ($sessionMaxLength < 1)
-                $sessionMaxLength = 30;
-            $settings_results[] = Settings::set2("sessionMaxLength", $sessionMaxLength, true);
-        }
+        if ($p_sessionMaxLength < 1)
+            $p_sessionMaxLength = 30;
+        $settings_results[] = Settings::set2("sessionMaxLength", $p_sessionMaxLength, true);
 
         // URL de déconnexion
-        $settings_results[] = Settings::set2("url_disconnect", $url_disconnect, true);
+        $settings_results[] = Settings::set2("url_disconnect", $p_url_disconnect, true);
 
     }
 
 /** Apparence **/
-    if ($submit == 1) {
+    if ($p_submit == 1) {
 
         // Template de connexion
-        $settings_results[] = Settings::set2("login_template", $login_template);
+        $settings_results[] = Settings::set2("login_template", $p_login_template);
 
         // Titre de la page de connexion
-        $settings_results[] = Settings::set2("title_home_page", $title_home_page);
+        $settings_results[] = Settings::set2("title_home_page", $p_title_home_page);
 
         // Message de la page de connexion
-        $settings_results[] = Settings::set2("message_home_page", $message_home_page);
+        $settings_results[] = Settings::set2("message_home_page", $p_message_home_page);
 
         // Affichage du logo sur la page de connexion
-        $settings_results[] = Settings::set2("login_logo", $login_logo);
+        $settings_results[] = Settings::set2("login_logo", $p_login_logo);
 
         // Affichage du nom de l'établissement sur la page de connexion
-        $settings_results[] = Settings::set2("login_nom", $login_nom);
+        $settings_results[] = Settings::set2("login_nom", $p_login_nom);
 
         // Enregistrement de l'image de connexion
         if (!empty($_FILES['doc_file']['tmp_name']))
@@ -115,13 +114,13 @@ foreach($form_vars as $var => $var_type)
             if($resultImport == ""){
                 $settings_results[] = Settings::set2("image_connexion", $nomImage);
             } else {
-                $settings_results[]= array(3, "L'image n'a pas pu être importée : $resultImport");
+                $settings_results[]= array(3, get_vocab('admin_msg_image_import_erreur').' '.$resultImport);
             }
         }
     }
 
     // Suppression de l'image de connexion
-    if (isset($sup_img) && Settings::get('image_connexion') != '') {
+    if ($p_sup_img == 1 && Settings::get('image_connexion') != '') {
         $ok1 = false;
         if ($f = @fopen("$dossier/.test", 'w')) {
             @fputs($f, '<'.'?php $ok1 = true; ?'.'>');
@@ -129,7 +128,7 @@ foreach($form_vars as $var => $var_type)
             include "$dossier/.test";
         }
         if (!$ok1) {
-            $settings_results[] = array(3, "L'image n'a pas pu être supprimée : problème d'écriture sur le répertoire. Veuillez signaler ce problème à l'administrateur du serveur.");
+            $settings_results[] = array(3, get_vocab('admin_msg_image_suppr_erreur'));
         } else {
             $nom_picture = $dossier.Settings::get('image_connexion');
             if (@file_exists($nom_picture)) {
@@ -140,41 +139,41 @@ foreach($form_vars as $var => $var_type)
     }
 
 /** Demande de création de compte **/
-    if ($submit == 1) {
+    if ($p_submit == 1) {
 
         // Activer lea fonction de création de compte
-        $settings_results[] = Settings::set2("fct_crea_cpt", $fct_crea_cpt);
+        $settings_results[] = Settings::set2("fct_crea_cpt", $p_fct_crea_cpt);
 
         // Identifiant par défaut
-        $settings_results[] = Settings::set2("fct_crea_cpt_login", $fct_crea_cpt_login);
+        $settings_results[] = Settings::set2("fct_crea_cpt_login", $p_fct_crea_cpt_login);
 
         // Statut par défaut
-        $settings_results[] = Settings::set2("fct_crea_cpt_statut", $fct_crea_cpt_statut);
+        $settings_results[] = Settings::set2("fct_crea_cpt_statut", $p_fct_crea_cpt_statut);
 
         // Activer le captcha pour la création de compte
-        $settings_results[] = Settings::set2("fct_crea_cpt_captcha", $fct_crea_cpt_captcha);
+        $settings_results[] = Settings::set2("fct_crea_cpt_captcha", $p_fct_crea_cpt_captcha);
     }
 
 /** Réinitialisation du mot de passe par l'utilisateur **/
-    if ($submit == 1) {
-        $settings_results[] = Settings::set2("fct_reinit_mdp", $fct_reinit_mdp);
-        $settings_results[] = Settings::set2("fct_reinit_mdp_captcha", $fct_reinit_mdp_captcha);
+    if ($p_submit == 1) {
+        $settings_results[] = Settings::set2("fct_reinit_mdp", $p_fct_reinit_mdp);
+        $settings_results[] = Settings::set2("fct_reinit_mdp_captcha", $p_fct_reinit_mdp_captcha);
 
         // Durée de validité du lien (en minutes), entre 5 minutes et 24 heures
-        if ($fct_reinit_mdp_duree >= 5 && $fct_reinit_mdp_duree <= 1440)
-            $settings_results[] = Settings::set2("fct_reinit_mdp_duree", $fct_reinit_mdp_duree);
+        if ($p_fct_reinit_mdp_duree >= 5 && $p_fct_reinit_mdp_duree <= 1440)
+            $settings_results[] = Settings::set2("fct_reinit_mdp_duree", $p_fct_reinit_mdp_duree);
         else
             $settings_results[] = array(4, $trad['reinit_mdp_admin_duree_erreur']);
     }
 
 /** Résultat de l'enregistrement **/
-if ($submit == 1){
+if ($p_submit == 1){
     $d['settings_results'] = $settings_results;
 }
 
 /** Affichage de la page **/
 if (!Settings::load()) {
-    die('Erreur chargement settings');
+    die(get_vocab('admin_msg_erreur_chargement_settings'));
 }
 $AllSettings = Settings::getAll();
 

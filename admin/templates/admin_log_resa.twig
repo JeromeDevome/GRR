@@ -12,27 +12,27 @@
 
 			<div class="card">
 				<div class="card-header">
-					<h3 class="card-title"><i class="fa fa-calendar-check"></i> Réservation n° {{resa.id}}</h3></a>
+					<h3 class="card-title"><i class="fa fa-calendar-check"></i> {{ trad.admin_log_resa_numero }} {{resa.id}}</h3></a>
 				</div>
 				<div class="card-body no-padding">
 				  <table class="table table-striped">
 					<tr>
-						<th>Brève description : {{resa.name}}</th>
-						<th>Crée par {{resa.create_by}}</th>
+						<th>{{ trad.namebooker }} : {{resa.name}}</th>
+						<th>{{ trad.createdby }} {{resa.create_by}}</th>
 					</tr>
 					<tr>
 						<td>
 							<p>{{resa.description}}</p>
 							<p>{{resa.area_name}} / {{resa.room_name}}</p>
-							<p>Début : {{resa.start_time|date('d/m/Y H:i:s')}}</p>
-							<p>Fin : {{resa.end_time|date('d/m/Y H:i:s')}}</p>
+							<p>{{ trad.start_date }} : {{resa.start_time|date('d/m/Y H:i:s')}}</p>
+							<p>{{ trad.end_date }} {{resa.end_time|date('d/m/Y H:i:s')}}</p>
 						</td>
 						<td>
-							<p>Beneficiaire : {{resa.beneficiaire}} {{resa.beneficiaire_ext}}</p>
-							{% if resa.active_cle == 'y' %}<p>Clé : {% if resa.clef == '1' %}Empruntée{% else %}Non empruntée{% endif %}</p>{% endif %}
-							<p>Courrier : {{resa.courrier}}</p>
-							{% if resa.active_ressource_empruntee == 'y' %}<p>Statut : {% if resa.statut_entry == '-' %}La ressource est restituée{% elseif resa.statut_entry == 'y' %}Ressource empruntée{% elseif resa.statut_entry == 'e' %}Ressource empruntée et retard{% endif %}</p>{% endif %}
-							<p>Participants max : {{resa.nbparticipantmax}}</p>
+							<p>{{ trad.sum_by_creator }} : {{resa.beneficiaire}} {{resa.beneficiaire_ext}}</p>
+							{% if resa.active_cle == 'y' %}<p>{{ trad.admin_log_resa_cle }} : {% if resa.clef == '1' %}{{ trad.admin_log_resa_cle_empruntee }}{% else %}{{ trad.admin_log_resa_cle_non_empruntee }}{% endif %}</p>{% endif %}
+							<p>{{ trad.courrier }} : {{resa.courrier}}</p>
+							{% if resa.active_ressource_empruntee == 'y' %}<p>{{ trad.statut }} : {% if resa.statut_entry == '-' %}{{ trad.admin_log_resa_restituee }}{% elseif resa.statut_entry == 'y' %}{{ trad.admin_log_resa_empruntee }}{% elseif resa.statut_entry == 'e' %}{{ trad.admin_log_resa_empruntee_retard }}{% endif %}</p>{% endif %}
+							<p>{{ trad.nb_participant_max }} : {{resa.nbparticipantmax}}</p>
 						</td>
 					</tr>
 				  </table>

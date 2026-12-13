@@ -17,20 +17,33 @@
  */
 
 $grr_script_name = "admin_save_mysql.php";
-if ((!isset($_GET['mdp'])) && (!isset($argv[1])) && (!isset($_GET['flag_connect'])))
+
+require_once "../include/securite.class.php";
+
+// les variables attendues : type et valeur par défaut
+$form_vars = array(
+	'p_mdp'          => array('', ''),             // mot de passe de sauvegarde automatique (brut, non nettoyé)
+	'p_flag_connect' => array('alphanumeric', '')  // sauvegarde lancée depuis l'administration
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+
+// Ligne de commande : php admin_save_mysql.php motdepasse
+if ($p_mdp === '' && isset($argv[1]))
+	$p_mdp = $argv[1];
+
+if ($p_mdp === '' && $p_flag_connect === '')
 {
 	echo "Il manque des arguments pour executer ce script. Reportez-vous a la documentation.";
 	die();
 }
 
-if ((!isset($_GET['mdp'])) && isset($argv[1]))
-	$_GET['mdp'] = $argv[1];
-if (isset($_GET['mdp']))
+if ($p_mdp !== '')
 {
 	include "../personnalisation/connect.inc.php";
 	include "../include/config.inc.php";
 	include "../include/misc.inc.php";
-	include "../include/securite.class.php";
 	include "../include/functions.inc.php";
 	include "../include/$dbsys.inc.php";
 	include("../include/settings.class.php");
@@ -38,7 +51,7 @@ if (isset($_GET['mdp']))
 		die("Erreur chargement settings");
 
 	// Comparaison en temps constant ; un mot de passe vide n'est jamais accepté
-	if ((Settings::get("motdepasse_backup") == '') || !is_string($_GET['mdp']) || !hash_equals((string)Settings::get("motdepasse_backup"), $_GET['mdp']))
+	if ((Settings::get("motdepasse_backup") == '') || !is_string($p_mdp) || !hash_equals((string)Settings::get("motdepasse_backup"), $p_mdp))
 	{
 		if (!isset($argv[1]))
 			echo begin_page("backup", $page = "no_session")."<p>";

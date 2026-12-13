@@ -3,7 +3,7 @@
  * admin_view_connexions.php
  * Interface de gestion des connexions
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-09-27 17:10$
+ * Dernière modification : $Date: 2026-12-12 22:10$
  * @author    Laurent Delineau & JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -19,8 +19,11 @@
 $grr_script_name = "admin_view_connexions.php";
 
 // Accès à la page
-SecuAccess::CheckAccess(6, $back);
-
+if ((SecuAccess::UserLevel(getUserName(), -1) < 6) && (SecuAccess::UserLevel(getUserName(), -1,'user') != 1))
+{
+	showAccessDenied($back);
+	exit();
+}
 
 // les variables attendues et leur type
 $form_vars = array(

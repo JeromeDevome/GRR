@@ -29,13 +29,13 @@
 							<div class="form-group">
 								<div class="input-group">
 									<div class="input-group-addon"><i class="fa-solid fa-user"></i></div>
-									<input class="form-control" type="text" id="nom"  size="8" name="nom" placeholder="Votre nom" value="{{d.nomConnecte}}" required />
+									<input class="form-control" type="text" id="nom"  size="8" name="nom" placeholder="Votre nom" value="{{d.nomConnecte|decode_saisie}}" required />
 								</div>
 							</div>
 							<div class="form-group">
 								<div class="input-group">
 									<div class="input-group-addon"><i class="fa-solid fa-user"></i></div>
-									<input class="form-control" type="text" size="8" id="prenom"  name="prenom" placeholder="Votre prénom" value="{{d.prenomConnecte}}" required />
+									<input class="form-control" type="text" size="8" id="prenom"  name="prenom" placeholder="Votre prénom" value="{{d.prenomConnecte|decode_saisie}}" required />
 								</div>
 							</div>
 						</div>

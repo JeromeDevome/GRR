@@ -1,85 +1,82 @@
 {% extends 'layout.twig' %}
 
-{% block css %}
-{% endblock %}
-
 {% import 'messagesysteme.twig' as msgSyst %}
+{% import 'admin_calend_jour_cycle_macros.twig' as cycle %}
 
 {% block content %}
-	<div class="row">
+	<div class="card card-primary card-outline">
+		<div class="card-header">
+			{{ cycle.onglets(3, trad) }}
+		</div>
+		<div class="card-body">
+			<p class="text-muted">{{ trad.explication_Jours_Cycles3 }}</p>
+			<p class="text-muted">{{ trad.explication_Jours_Cycles4 }}</p>
 
-		<div class="col col-md-12">
-
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.titre_config_Jours_Cycles }}</h3>
-				</div>
-				<!-- /.box-header -->
-
-				<div class="box-body no-padding">
-					<div class="col col-md-4"><a href="?p=admin_calend_jour_cycle1" class="btn btn-primary btn-block">{{ trad.admin_config_calend1 }}</a></div>
-					<div class="col col-md-4"><a href="?p=admin_calend_jour_cycle2" class="btn btn-primary btn-block">{{ trad.admin_config_calend2 }}</a></div>
-					<div class="col col-md-4"><a href="?p=admin_calend_jour_cycle3" class="btn btn-success btn-block">{{ trad.admin_config_calend3 }}</a></div>
-				</div>
-
-				<hr>
-
-				<p>{{ trad.explication_Jours_Cycles3 }}</p>
-				<p>{{ trad.explication_Jours_Cycles4 }}</p>
-
-				<form action="?p=admin_calend_jour_cycle3" method="get" onsubmit="return verifierJoursCycles(false);">
-
-					<input type="hidden" name="p" value="admin_calend_jour_cycle3" />
-					<input type="hidden" name="page_calend" value="3" />
-
-					<table cellspacing="20">
-						{{ trad.dCalendrier |raw }}
-					</table>
-
-				</form>
-
-				<hr>
-
-				{% if trad.dDate %}
-					<fieldset style="padding-top: 8px; padding-bottom: 8px; width: 80%; margin-left: auto; margin-right: auto;">
-						<legend>{{ trad.Journee_du }} {{ trad.dDateJour }}</legend>
-
-						<form id="main" method="get" action="?p=admin_calend_jour_cycle3">
-							<input type="hidden" name="p" value="admin_calend_jour_cycle3" />
-							<input type="hidden" name="page_calend" value="3" />
-							<input type="hidden" name="newdate" value="{{ trad.dDate }}" />
-
-							<input type="radio" name="selection" value="0" {% if trad.dJourCycle == -1 %}checked{% endif %} /> {{ trad.Cette_journee_ne_correspond_pas_a_un_jour_cycle }}<br>
-							<input type="radio" name="selection" value="1" {% if trad.dJourCycle > 0 %}checked{% endif %} /> {{ trad.nouveau_jour_cycle }} 
-								<select name="newDay" size="1" onclick="check(1)">
-									{% for i in 0..settings.nombre_jours_Jours_Cycles %}
-										<option value="{{ i }}" {% if trad.dJourCycle == i %}selected{% endif %}>{{ i }}</option>
+			{# Modification de la journée sélectionnée #}
+			{% if d.selection is defined %}
+				<form action="?p=admin_calend_jour_cycle3&amp;p_date={{ d.selection.date }}" method="post" id="form-journee">
+					<input type="hidden" name="p_action" value="1">
+					<input type="hidden" name="p_date" value="{{ d.selection.date }}">
+					<div class="card card-secondary mb-4">
+						<div class="card-header">
+							<h3 class="card-title"><i class="far fa-calendar-check"></i> {{ trad.Journee_du }}{{ d.selection.libelle }}</h3>
+						</div>
+						<div class="card-body">
+							<div class="custom-control custom-radio mb-2">
+								<input type="radio" class="custom-control-input" name="p_selection" id="p_selection_0" value="0" {% if d.selection.type == 0 %}checked{% endif %}>
+								<label class="custom-control-label font-weight-normal" for="p_selection_0">{{ trad.Cette_journee_ne_correspond_pas_a_un_jour_cycle }}</label>
+							</div>
+							<div class="form-inline mb-2">
+								<div class="custom-control custom-radio mr-2">
+									<input type="radio" class="custom-control-input" name="p_selection" id="p_selection_1" value="1" {% if d.selection.type == 1 %}checked{% endif %}>
+									<label class="custom-control-label font-weight-normal" for="p_selection_1">{{ trad.nouveau_jour_cycle }}</label>
+								</div>
+								<select class="form-control form-control-sm" name="p_jour" aria-label="{{ trad.nouveau_jour_cycle }}" data-choix="1">
+									{% for i in 1..max(1, settings.nombre_jours_Jours_Cycles) %}
+										<option value="{{ i }}" {% if d.selection.type == 1 and d.selection.valeur == i %}selected{% endif %}>{{ i }}</option>
 									{% endfor %}
 								</select>
-
-								<br>
-							<input type="radio" name="selection" value="2" {% if trad.dJourCycle == 0 %}checked{% endif %} /> {{ trad.Nommer_journee_par_le_titre_suivant }}
-								<input type="text" name="titre" onfocus="check(2)" value="{% if trad.dJourCycle == 0 %}{{ trad.dJourCycle }}{% endif %}">
-								<br>
-
-							<div style="text-align:center;">
-								<input class="btn btn-primary" type="submit" name="valider" value="{{ trad.save }}" />
 							</div>
-						</form>
+							<div class="form-inline">
+								<div class="custom-control custom-radio mr-2">
+									<input type="radio" class="custom-control-input" name="p_selection" id="p_selection_2" value="2" {% if d.selection.type == 2 %}checked{% endif %}>
+									<label class="custom-control-label font-weight-normal" for="p_selection_2">{{ trad.Nommer_journee_par_le_titre_suivant }}</label>
+								</div>
+								<input type="text" class="form-control form-control-sm" name="p_titre" maxlength="20" value="{{ (d.selection.type == 2 ? d.selection.valeur : '')|decode_saisie }}" aria-label="{{ trad.Nommer_journee_par_le_titre_suivant }}" data-choix="2">
+							</div>
+						</div>
+						<div class="card-footer">
+							<a href="?p=admin_calend_jour_cycle3" class="btn btn-default">{{ trad.cancel }}</a>
+							<button type="submit" class="btn btn-primary float-right"><i class="fas fa-save"></i> {{ trad.save }}</button>
+						</div>
+					</div>
+				</form>
+			{% endif %}
 
-					</fieldset>
-				{% endif %}
+			<div class="row">
+				{% for m in d.mois %}
+					{{ cycle.mois(m, d.joursSemaine, 'liens', d.jours, d.selection.date|default(0), d.initialeCycle, trad) }}
+				{% endfor %}
 			</div>
 		</div>
-	</div>	
-
+	</div>
 {% endblock %}
 
 {% block javascript %}
-	<script type="text/javascript" >
-		function check (select)
-		{
-			document.getElementById('main').selection[select].checked=true;
-		}
+	<script>
+		$(function () {
+			// choisir un numéro ou saisir un titre sélectionne l'option correspondante
+			$('#form-journee [data-choix]').on('focus change input', function () {
+				$('#p_selection_' + $(this).data('choix')).prop('checked', true);
+			});
+
+			{% if d.enregistrement is defined and d.enregistrement %}
+				{% if d.enregistrement == 1 %}
+					toastr.success({{ trad.message_records|json_encode|raw }});
+				{% else %}
+					toastr.warning({{ d.enregistrement|json_encode|raw }});
+				{% endif %}
+			{% endif %}
+		});
 	</script>
 {% endblock %}

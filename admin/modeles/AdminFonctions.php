@@ -46,31 +46,31 @@ class AdminFonctions
         $alerteTDB = array();
 
         if ($gWarningVersionTest == 1 && (stristr($version_grr, 'a') || stristr($version_grr, 'b') || stristr($version_grr, 'RC') || stristr($versionReposite, 'github') || stristr($versionReposite, 'alpha')|| stristr($versionReposite, 'beta') || stristr($versionReposite, 'RC') )){
-            $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => "Version de développement, ne pas utiliser en production !", 'NomLien' => "Trouver une autre version", 'lien' => "https://github.com/JeromeDevome/GRR/releases");
+            $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => get_vocab('admin_alerte_version_dev'), 'NomLien' => get_vocab('admin_alerte_version_dev_lien'), 'lien' => "https://github.com/JeromeDevome/GRR/releases");
 		}
 
 		if ( time() < Settings::get("begin_bookings") || time() > Settings::get("end_bookings"))
 		{
-            $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => "Les dates d'ouverture des réservations sont actuellements fermées !", 'NomLien' => "Configurer les dates", 'lien' => "?p=admin_page_reservation");
+            $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => get_vocab('admin_alerte_dates_fermees'), 'NomLien' => get_vocab('admin_alerte_dates_lien'), 'lien' => "?p=admin_page_reservation");
 		} elseif( (time() + 2592000) < Settings::get("begin_bookings") || (time() + 2592000) > Settings::get("end_bookings"))
 		{
-            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => "Les dates d'ouverture des réservations seront prochainement fermées.", 'NomLien' => "Configurer les dates", 'lien' => "?p=admin_page_reservation");
+            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_dates_bientot'), 'NomLien' => get_vocab('admin_alerte_dates_lien'), 'lien' => "?p=admin_page_reservation");
 		}
 
 		if ($gWarningBackup == 1  && (time() - 2592000) > Settings::get("backup_date") ){
-            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => "La dernière sauvegarde de la BDD date de plus d'un mois !", 'NomLien' => "Faire une sauvegarde", 'lien' => "admin_save_mysql.php?flag_connect=yes");
+            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_sauvegarde'), 'NomLien' => get_vocab('admin_alerte_sauvegarde_lien'), 'lien' => "admin_save_mysql.php?p_flag_connect=yes");
 		}
 
         if ($gWarningSSL == 1 && (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] == 'off')) {
-            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => "La connexion n'est pas sécurisée !", 'NomLien' => "Configurer le HTTPS", 'lien' => "?p=admin_config4");
+            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_https'), 'NomLien' => get_vocab('admin_alerte_https_lien'), 'lien' => "?p=admin_page_generale");
         }
 
        if($gWarningDossierInstall == 1 && file_exists('../installation/')){
-            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => "Le dossier d'installation doit être supprimé pour une installation sécurisée !", 'NomLien' => "", 'lien' => "");
+            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_installation'), 'NomLien' => "", 'lien' => "");
         }
 
        if(Settings::get("ActiveModeDemo") == 1){
-            $alerteTDB[] = array('type' =>"info", 'MessageWarning' => "Ceci est une version de démonstration ! Certaines options sont désactivées.", 'NomLien' => "", 'lien' => "");
+            $alerteTDB[] = array('type' =>"info", 'MessageWarning' => get_vocab('admin_alerte_demo'), 'NomLien' => "", 'lien' => "");
         }
 
 		return $alerteTDB;
@@ -93,10 +93,11 @@ class AdminFonctions
     }
 
     /**
-     * Fonction : ReservationsAModerer($user) 
+     * Fonction : ReservationsAModerer($user, $idSite, $idArea, $idRoom)
      * Description : si c'est un admin ou un gestionnaire de ressource qui est connecté, retourne un tableau contenant le nombre de réservations à modérer et un sous-tableau contenant, pour chaque réservation à modérer, [id,room_id,start_time,create_by,beneficiaire]
+     * $idSite, $idArea, $idRoom : site, domaine ou ressource à examiner pour un administrateur non général (0 = aucun)
     */
-    public static function ReservationsAModerer($user)
+    public static function ReservationsAModerer($user, $idSite = 0, $idArea = 0, $idRoom = 0)
     {   
         global $dformat;
         $listeModeration = array();
@@ -105,17 +106,17 @@ class AdminFonctions
         {
             $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id WHERE e.moderate = 1 AND e.supprimer = 0";
         }
-        elseif (isset($_GET['id_site']) && (SecuAccess::UserLevel($user,intval($_GET['id_site']),'site') > 4)) // admin du site
+        elseif (($idSite > 0) && (SecuAccess::UserLevel($user,$idSite,'site') > 4)) // admin du site
         {
-            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_j_site_area j ON r.area_id = j.id_area WHERE (j.id_site = ".SecuChaine::ProtectDataSql($_GET['id_site'])." AND e.moderate = 1 AND e.supprimer = 0)";
+            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_j_site_area j ON r.area_id = j.id_area WHERE (j.id_site = ".(int) $idSite." AND e.moderate = 1 AND e.supprimer = 0)";
         }
-        elseif (isset($_GET['area']) && (SecuAccess::UserLevel($user,intval($_GET['area']),'area') > 3)) // admin du domaine
+        elseif (($idArea > 0) && (SecuAccess::UserLevel($user,$idArea,'area') > 3)) // admin du domaine
         {
-            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_area a ON r.area_id = a.id WHERE (a.id = ".SecuChaine::ProtectDataSql($_GET['area'])." AND e.moderate = 1 AND e.supprimer = 0)";
+            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_area a ON r.area_id = a.id WHERE (a.id = ".(int) $idArea." AND e.moderate = 1 AND e.supprimer = 0)";
         }
-        elseif (isset($_GET['room']) && (SecuAccess::UserLevel($user,intval($_GET['room']),'room') > 2)) // gestionnaire de la ressource
+        elseif (($idRoom > 0) && (SecuAccess::UserLevel($user,$idRoom,'room') > 2)) // gestionnaire de la ressource
         {
-            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id WHERE (e.room_id = ".SecuChaine::ProtectDataSql($_GET['room'])." AND e.moderate = 1  AND e.supprimer = 0 ) ";
+            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id WHERE (e.room_id = ".(int) $idRoom." AND e.moderate = 1  AND e.supprimer = 0 ) ";
         }
         if ($sql != ""){
             $res = grr_sql_query($sql);

@@ -31,7 +31,7 @@ foreach($form_vars as $var => $params)
 $d['msgToast'] = "";
 
 if (!Settings::load())
-	die("Erreur chargement settings");
+	die(get_vocab('admin_msg_erreur_chargement_settings'));
 
 // Met à jour dans la BD le Jours/Cycles
 if (isset($jours_cycles))
@@ -42,7 +42,7 @@ if (isset($jours_cycles))
 		$activeModuleInt = 1;
 
 	if (!Settings::set("jours_cycles_actif", $activeModuleInt))
-		echo "Erreur lors de l'enregistrement de jours_cycles_actif ! <br />";
+		echo get_vocab('message_records_error')." : jours_cycles_actif<br />";
 }
 
 
@@ -223,7 +223,7 @@ foreach ($iter as $fileinfo) {
 					$modulesext[] = array('nom' => $module_nom, 'dossier' => $dossier, 'description' => $module_description, 'version' => $module_version, 'auteur' => $module_autheur, 'copyright' => $module_copyright, 'activation' => $activation, 'lienActivation' => $lienActivation, 'configurable' => ($activation == 3 && is_file('../personnalisation/modules/'.$dossier.'/admin.php')));
 
 				} else{
-					$modulesext[] = array('nom' => '', 'dossier' => $dossier, 'description' => "Impossible de lire le fichier", 'version' => "", 'auteur' => "", 'copyright' => "", 'activation' => "");
+					$modulesext[] = array('nom' => '', 'dossier' => $dossier, 'description' => get_vocab('admin_msg_module_illisible'), 'version' => "", 'auteur' => "", 'copyright' => "", 'activation' => "");
 					$activation = 4; // Impossible
 					$lienActivation = "#";
 				}

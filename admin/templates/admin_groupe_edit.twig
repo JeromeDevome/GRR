@@ -68,10 +68,10 @@
 {% block javascript %}
 	<script src="../jslib/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
 	<script>
-		$('#p_utilisateurs').bootstrapDualListbox({
+		$('#p_utilisateurs').bootstrapDualListbox($.extend({}, grrDualListbox, {
 			nonSelectedListLabel: '{{ trad.groupe_utilisateurs_disponibles|e('js') }}',
 			selectedListLabel: '{{ trad.groupe_membres|e('js') }}'
-		});
+		}));
 
 		$(function () {
 			{%if d.enregistrement == 1 %}

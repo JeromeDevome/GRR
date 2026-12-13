@@ -148,7 +148,8 @@ function isHoliday($now){
 }
 
 // $type : 0 => jours cycle; 1 => Fonction Calendrier hors réservation; 2 => Fonction Calendrier feries; 3 => calendrier vacances (scolaires par défaut)
-function cal($month, $year, $type)
+// $nomChamp : si renseigné, les cases sont nommées $nomChamp[timestamp] (lues en un seul tableau), sinon timestamp
+function cal($month, $year, $type, $nomChamp = '')
 {
 	global $weekstarts;
 
@@ -193,7 +194,7 @@ function cal($month, $year, $type)
           $day = grr_sql_query1("SELECT day FROM ".TABLE_PREFIX."_calendrier_vacances WHERE day=?","i",[$temp]);
         else
           $day = -1;
-        $s .= '<br><input type="checkbox" name="'.$temp.'" value="'.$nameday.'" ';
+        $s .= '<br><input type="checkbox" name="'.(($nomChamp != '') ? $nomChamp.'['.$temp.']' : $temp).'" value="'.$nameday.'" ';
         if (!($day < 0))
           $s .= 'checked="checked" ';
         $s .= '/>';
@@ -1242,7 +1243,7 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 				if ((SecuAccess::UserLevel($user_name, -1, 'area') >= 4) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1) || ($d['mess_resa'] != ''))
 				{
 					if ((SecuAccess::UserLevel($user_name, -1, 'area') >= 4) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1))
-                       $d['lienAdmin'] = 'admin/admin.php?p=admin_accueil&'.$paramUrlAccueil;
+                       $d['lienAdmin'] = 'admin/admin.php?p=admin_accueil&amp;p_day='.$day.'&amp;p_year='.$year.'&amp;p_month='.$month;
 					if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
 						$d['nbConnecte'] = nb_connecte();
 				}
@@ -3190,10 +3191,10 @@ function liensPerso($emplacement, $statutUser)
           if($lienPerso != "")
             $lienPerso .= " - ";
 
-          $lienPerso .= "<a href='".$row[5]."' ";
+          $lienPerso .= "<a href='".htmlspecialchars($row[5], ENT_QUOTES)."' ";
             if($row[6] == 1)
-              $lienPerso .= "target='_blank'";
-          $lienPerso .= ">".$row[1]."</a>";
+              $lienPerso .= "target='_blank' rel='noopener'";
+          $lienPerso .= ">".htmlspecialchars($row[1], ENT_QUOTES)."</a>";
         }
       }
     }
@@ -5214,7 +5215,7 @@ function affiche_nom_prenom_email($_beneficiaire, $_beneficiaire_ext, $type = "n
 		# Le code fonction est défini
  	if ($codefonction != "")
  	{
- 		$sql = grr_sql_query1("SELECT statut_grr from ".TABLE_PREFIX."_correspondance_statut where code_fonction='".$codefonction."'");
+ 		$sql = grr_sql_query1("SELECT statut_grr FROM ".TABLE_PREFIX."_correspondance_statut WHERE code_fonction = ?", "s", [$codefonction]);
  		if ($sql != -1)
  		{
 			// Si la fonction existe dans la table de correspondance, on retourne le statut_grr associé
@@ -5223,8 +5224,7 @@ function affiche_nom_prenom_email($_beneficiaire, $_beneficiaire_ext, $type = "n
  		else
  		{
 			// Le code n'existe pas dans la base, alors on l'insère en lui attribuant le statut par défaut.
- 			$libellefonction = SecuChaine::ProtectDataSql($libellefonction);
- 			grr_sql_command("INSERT INTO grr_correspondance_statut(code_fonction,libelle_fonction,statut_grr) VALUES ('$codefonction', '$libellefonction', '$_statut')");
+ 			grr_sql_command("INSERT INTO ".TABLE_PREFIX."_correspondance_statut (code_fonction, libelle_fonction, statut_grr) VALUES (?, ?, ?)", "sss", [mb_substr($codefonction, 0, 30), mb_substr($libellefonction, 0, 200), $_statut]);
  			return $_statut;
  		}
 		//Le code fonction n'est pas défini, alors on retourne le statut par défaut.

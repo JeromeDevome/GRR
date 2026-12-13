@@ -18,7 +18,7 @@
 
 function afficheLienNiveau1($lien, $image, $niveau = 1)
 {
-	global $page, $menuAdminT;
+	global $page, $menuAdminT, $libellesMenu;
 
 	if($page == $lien){
 		$classActive = " active";
@@ -26,26 +26,33 @@ function afficheLienNiveau1($lien, $image, $niveau = 1)
 		$classActive = "";
 	}
 
-	$menuAdminT[] = array('niveau' => 1, 'nom' => get_vocab($lien), 'lien' => '?p='.$lien, 'classLi' => $classActive, 'image' => $image);
+	$menuAdminT[] = array('niveau' => 1, 'nom' => get_vocab(isset($libellesMenu[$lien]) ? $libellesMenu[$lien] : $lien), 'lien' => '?p='.$lien, 'classLi' => $classActive, 'image' => $image);
 }
 
 function afficheLienNiveau2($nomSection,$image,$liste,$iN2)
 {
-	global $menuAdminT, $menuAdminTN2, $page;
+	global $menuAdminT, $menuAdminTN2, $page, $pagesRattachees, $libellesMenu;
 
 	$classLi = "";
 	$classA = "";
 
-	if (count($liste) > 0)
+	if (count(array_diff($liste, array('-'))) > 0)
 	{
-		foreach ($liste as $key){
+		// '-' = séparateur, ignoré en début, en fin ou s'il suit un autre séparateur
+		$liste = array_values($liste);
+		foreach ($liste as $i => $key){
+			if ($key === '-') {
+				if ($i > 0 && $liste[$i - 1] !== '-' && isset($liste[$i + 1]) && $liste[$i + 1] !== '-')
+					$menuAdminTN2[] = array('niveau' => 2, 'niveau1' => $iN2, 'separateur' => true);
+				continue;
+			}
 			$classALien = "";
-			if($page == $key){
+			if($page == $key || (isset($pagesRattachees[$key]) && in_array($page, $pagesRattachees[$key], true))){
 				$classLi = " menu-open";
 				$classA = " active";
 				$classALien = " active";
 			}
-			$menuAdminTN2[] = array('niveau' => 2, 'niveau1' => $iN2, 'nom' => get_vocab($key), 'lien' => '?p='.$key, 'classLi' => $classALien);
+			$menuAdminTN2[] = array('niveau' => 2, 'niveau1' => $iN2, 'nom' => get_vocab(isset($libellesMenu[$key]) ? $libellesMenu[$key] : $key), 'lien' => '?p='.$key, 'classLi' => $classALien);
 		}
 		unset($liste);
 
@@ -53,159 +60,207 @@ function afficheLienNiveau2($nomSection,$image,$liste,$iN2)
 	}
 }
 
-/*
-if (get_request_uri() != ''){
-	//$url_ = parse_url(get_request_uri());
-	//$pos = strrpos($url_['path'], "/") + 1;
-	//$chaine = substr($url_['path'], $pos);
-} else {
-	$chaine = '';
-}*/
+// Ajoute à $liste les pages déclarées par un module ($menuAdminComplNiv2... de config.inc.php / configperso.inc.php)
+function ajoutePagesModules(&$liste, $pagesModules)
+{
+	global $niveauArea;
 
-//Construction du menu
-$iN2 = 0;
-$liste = array();
-$menuAdminT = array();
-$menuAdminTN2 = array();
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	afficheLienNiveau1('admin_accueil', 'fa fa-tachometer-alt', 1);
-
-// Affichage
-$liste = array();
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_page_generale';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_page_connexion';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_page_compte';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_page_reservation';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_page_stat';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_cgu';
-foreach ($menuAdminComplNiv2Mail as list($droit, $lien, $icone)) {
-	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
-		$liste[] = $lien;
+	if (!is_array($pagesModules))
+		return;
+	foreach ($pagesModules as list($droit, $lien, $icone)) {
+		if ($niveauArea >= $droit)
+			$liste[] = $lien;
+	}
 }
 
-afficheLienNiveau2("admin_menu_page", "fa fa-pager",$liste,$iN2++);
+//Construction du menu
+$niveauArea = SecuAccess::UserLevel(getUserName(), -1, 'area');
+$gestionUser = ($niveauArea >= 6) || (SecuAccess::UserLevel(getUserName(), -1, 'user') == 1);
+$multisite = (Settings::get("module_multisite") == 1);
 
+// Pages qui ouvrent le même lien du menu que la page indiquée
+$pagesRattachees = array(
+	'admin_room'               => array('admin_edit_domaine', 'admin_edit_ressource', 'admin_room_del', 'admin_type_area'),
+	'admin_type'               => array('admin_type_modify'),
+	'admin_calend_jour_cycle1' => array('admin_calend_jour_cycle2', 'admin_calend_jour_cycle3'),
+	'admin_page_reservation'   => array('admin_change_date_bookings'),
+	'admin_user'               => array('admin_user_modify'),
+	'admin_groupe'             => array('admin_groupe_edit'),
+	'admin_log_resa_liste'     => array('admin_log_resa'),
+	'admin_module'             => array('admin_module_config'),
+	'admin_nettoyage_bdd'      => array('admin_open_mysql', 'admin_purge_accounts')
+);
+// Libellés courts dans le menu, quand le titre du groupe rend le nom complet redondant (le titre de la page garde le nom complet)
+$libellesMenu = array(
+	'admin_calend_ignore'      => 'admin_menu_calend_ignore',
+	'admin_calend_feries'      => 'admin_menu_calend_feries',
+	'admin_calend_vacances'    => 'admin_menu_calend_vacances',
+	'admin_calend_jour_cycle1' => 'admin_menu_calend_jour_cycle1',
+	'admin_reservation_bloc'   => 'admin_menu_resa_bloc',
+	'admin_delete_entry'       => 'admin_menu_resa_suppr',
+	'admin_right'              => 'admin_menu_right',
+	'admin_book_room'          => 'admin_menu_book_room',
+	'admin_page_generale'      => 'admin_menu_page_generale',
+	'admin_page_compte'        => 'admin_menu_page_compte',
+	'admin_page_reservation'   => 'admin_menu_page_reservation',
+	'admin_page_stat'          => 'admin_menu_page_stat',
+	'admin_page_connexion'     => 'admin_menu_page_connexion'
+);
+// Dans un groupe, les pages de réglages viennent en tête, séparées des autres pages par '-'
 
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	afficheLienNiveau1('admin_type', 'fa fa-tags', 1);
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	afficheLienNiveau1('admin_calend_ignore', 'fa fa-calendar-times', 1);
-if ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && (Settings::get('show_feries') == 1))
-	afficheLienNiveau1('admin_calend_feries', 'fa fa-calendar-minus', 1);
-if ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && (Settings::get('show_holidays') == 1))
-	afficheLienNiveau1('admin_calend_vacances', 'fa fa-calendar-week', 1);
-if ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && (Settings::get("jours_cycles_actif") == 1))
-	afficheLienNiveau1('admin_calend_jour_cycle1', 'fa fa-redo ', 1);
+$iN2 = 0;
+$menuAdminT = array();
+$menuAdminTN2 = array();
 
+if ($niveauArea >= 4)
+	afficheLienNiveau1('admin_accueil', 'fa fa-tachometer-alt', 1);
+if ($niveauArea >= 6)
+	afficheLienNiveau1('admin_page_generale', 'fa fa-sliders-h', 1);
 
-if ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && (Settings::get("module_multisite") == 1))
-	afficheLienNiveau1('admin_site', 'fa fa-building', 1);
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	afficheLienNiveau1('admin_room', 'fa fa-folder', 1);
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	afficheLienNiveau1('admin_overload', 'fa fa-object-group', 1);
+// Structure
+$liste = array();
+if (($niveauArea >= 6) && $multisite)
+	$liste[] = 'admin_site';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_room';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_type';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_overload';
+ajoutePagesModules($liste, $menuAdminComplNiv2Structure);
+afficheLienNiveau2("admin_menu_structure", "fa fa-sitemap", $liste, $iN2++);
 
+// Calendriers
+$liste = array();
+if ($niveauArea >= 6)
+	$liste[] = 'admin_calend_ignore';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_calend_feries';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_calend_vacances';
+if (($niveauArea >= 6) && (Settings::get("jours_cycles_actif") == 1))
+	$liste[] = 'admin_calend_jour_cycle1';
+ajoutePagesModules($liste, $menuAdminComplNiv2Calendriers);
+afficheLienNiveau2("admin_menu_calendriers", "fa fa-calendar-alt", $liste, $iN2++);
 
 // Utilisateurs
 $liste = array();
-if ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) || (SecuAccess::UserLevel(getUserName(), -1, 'user') == 1))
+if ($niveauArea >= 6)
+	$liste[] = 'admin_page_compte';
+$liste[] = '-';
+if ($gestionUser)
 	$liste[] = 'admin_user';
-if ( ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) || (SecuAccess::UserLevel(getUserName(), -1, 'user') == 1)) && (Settings::get('fct_crea_cpt') == 1))
+if ($gestionUser && (Settings::get('fct_crea_cpt') == 1))
 	$liste[] = 'admin_user_demandes';
-if ((SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) || (SecuAccess::UserLevel(getUserName(), -1, 'user') == 1))
+if ($gestionUser)
 	$liste[] = 'admin_groupe';
-if ((Settings::get("module_multisite") == 1) && (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6))
-	$liste[] = 'admin_admin_site';
-if ((Settings::get("module_multisite") == 1) && (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6))
-	$liste[] = 'admin_access_site';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_right_admin';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_access_area';
-$test = grr_sql_query1("SELECT COUNT(`who_can_book`) FROM ".TABLE_PREFIX."_room WHERE `who_can_book` = 0 ");
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_book_room';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_right';
-if ( (Settings::get("sso_ac_corr_profil_statut") == 1) && (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 5) )
-	$liste[] = 'admin_corresp_statut';
-foreach ($menuAdminComplNiv2User as list($droit, $lien, $icone)) {
-	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
-		$liste[] = $lien;
-}
-
-afficheLienNiveau2("admin_menu_user", "fa fa-users",$liste,$iN2++);
-
-// Mails
-$liste = array();
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_mail_serveur';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_email_manager';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_mails';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_view_emails';
-foreach ($menuAdminComplNiv2Mail as list($droit, $lien, $icone)) {
-	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
-		$liste[] = $lien;
-}
-
-afficheLienNiveau2("admin_menu_mail", "fa fa-envelope",$liste,$iN2++);
-
-// Divers
-$liste = array();
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
+if ($gestionUser)
+{
+	$liste[] = '-';
 	$liste[] = 'admin_view_connexions';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_log_resa_liste';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_calend';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 4)
-	$liste[] = 'admin_import';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_page';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_couleurs';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_module';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_infos';
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_nettoyage_bdd';
-foreach ($menuAdminComplNiv2Divers as list($droit, $lien, $icone)) {
-	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
-		$liste[] = $lien;
 }
 
-afficheLienNiveau2("admin_menu_various", "fa fa-database",$liste,$iN2++);
+ajoutePagesModules($liste, $menuAdminComplNiv2User);
+afficheLienNiveau2("admin_menu_user", "fa fa-users", $liste, $iN2++);
 
-// Connexion externe
+// Droits d'accès
 $liste = array();
-if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
-	$liste[] = 'admin_application_interne';
-if ( (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && ((!isset($sso_restrictions)) || ($ldap_restrictions == false)) )
-	$liste[] = 'admin_config_ldap';
-if ( (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && ((!isset($sso_restrictions)) || ($sso_restrictions == false)) )
-	$liste[] = 'admin_config_sso';
-if ( (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6) && ((!isset($sso_restrictions)) || ($imap_restrictions == false)) )
-	$liste[] = 'admin_config_imap';
-foreach ($menuAdminComplNiv2Connexions as list($droit, $lien, $icone)) {
-	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
-		$liste[] = $lien;
-}
+if (($niveauArea >= 6) && $multisite)
+	$liste[] = 'admin_admin_site';
+if (($niveauArea >= 6) && $multisite)
+	$liste[] = 'admin_access_site';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_right_admin';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_access_area';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_right';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_book_room';
+ajoutePagesModules($liste, $menuAdminComplNiv2Droits);
+afficheLienNiveau2("admin_menu_droits", "fa fa-user-lock", $liste, $iN2++);
 
-afficheLienNiveau2("admin_menu_connexion_externe", "fa fa-sign-out-alt",$liste,$iN2++);
+// Réservations
+$liste = array();
+if ($niveauArea >= 4)
+	$liste[] = 'admin_page_reservation';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_page_stat';
+$liste[] = '-';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_reservation_bloc';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_delete_entry';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_import';
+if ($niveauArea >= 6)
+{
+	$liste[] = '-';
+	$liste[] = 'admin_log_resa_liste';
+}
+ajoutePagesModules($liste, $menuAdminComplNiv2Resa);
+afficheLienNiveau2("admin_menu_resa", "fa fa-calendar-check", $liste, $iN2++);
+
+// Notifications / Emails
+$liste = array();
+if ($niveauArea >= 6)
+	$liste[] = 'admin_mail_serveur';
+if ($niveauArea >= 4)
+	$liste[] = 'admin_email_manager';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_mails';
+if ($niveauArea >= 6)
+{
+	$liste[] = '-';
+	$liste[] = 'admin_view_emails';
+}
+ajoutePagesModules($liste, $menuAdminComplNiv2Mail);
+afficheLienNiveau2("admin_menu_mail", "fa fa-envelope", $liste, $iN2++);
+
+// Apparence
+$liste = array();
+if ($niveauArea >= 6)
+	$liste[] = 'admin_couleurs';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_page';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_cgu';
+ajoutePagesModules($liste, $menuAdminComplNiv2Apparence);
+afficheLienNiveau2("admin_menu_apparence", "fa fa-palette", $liste, $iN2++);
+
+// Authentification
+$liste = array();
+if ($niveauArea >= 6)
+	$liste[] = 'admin_page_connexion';
+$liste[] = '-';
+if ( ($niveauArea >= 6) && ((!isset($sso_restrictions)) || ($ldap_restrictions == false)) )
+	$liste[] = 'admin_config_ldap';
+if ( ($niveauArea >= 6) && ((!isset($sso_restrictions)) || ($sso_restrictions == false)) )
+	$liste[] = 'admin_config_sso';
+if ( ($niveauArea >= 6) && ((!isset($sso_restrictions)) || ($imap_restrictions == false)) )
+	$liste[] = 'admin_config_imap';
+ajoutePagesModules($liste, $menuAdminComplNiv2Connexions);
+if ( (Settings::get("sso_ac_corr_profil_statut") == 1) && ($niveauArea >= 5) )
+	$liste[] = 'admin_corresp_statut';
+afficheLienNiveau2("admin_menu_connexion_externe", "fa fa-key", $liste, $iN2++);
+
+// Système
+$liste = array();
+if ($niveauArea >= 6)
+	$liste[] = 'admin_module';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_application_interne';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_infos';
+if ($niveauArea >= 6)
+	$liste[] = 'admin_nettoyage_bdd';
+ajoutePagesModules($liste, $menuAdminComplNiv2Divers);
+ajoutePagesModules($liste, $menuAdminComplNiv2Parametrage); // ancien groupe Paramétrage
+afficheLienNiveau2("admin_menu_systeme", "fa fa-server", $liste, $iN2++);
 
 // Autre lien niveau 1
 foreach ($menuAdminComplNiv1 as list($droit, $lien, $icone)) {
-	if(SecuAccess::UserLevel(getUserName(), -1, 'area') >= $droit)
+	if ($niveauArea >= $droit)
 		afficheLienNiveau1($lien, $icone, 1);
 }
 

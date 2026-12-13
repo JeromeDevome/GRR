@@ -35,7 +35,7 @@
 								<tr>
 									<td>{{type.type_letter}}</td>
 									<td>{{type.type_name}}</td>
-									<td style="background-color:{{type.couleurhexa}};color:{{type.couleurtexte}};">Texte</td>
+									<td style="background-color:{{type.couleurhexa}};color:{{type.couleurtexte}};">{{ trad.text }}</td>
 									<td>{{type.order_display}}</td>
 									<td><input type="checkbox" name="p_types[]" value="{{ type.id }}" {% if type.dispodomaine < 1 %}checked{% endif %} /></td>
 									<td><input type="radio" name="p_id_type_par_defaut" value="{{ type.id }}" {% if d.defautType == type.id %}checked{% endif %} /></td>

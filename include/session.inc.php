@@ -250,8 +250,8 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
                                 {
                                     if ($domaine[1] == Settings::get("http_sso_domain"))
                                     {
-                                        if (Settings::get("http_sso_statut_domaine") != "")
-                                            $_statut = Settings::get("http_sso_statut_domaine");
+                                        if (Settings::get("http_sso_statut_domain") != "")
+                                            $_statut = Settings::get("http_sso_statut_domain");
                                     }
                                 }
                             }

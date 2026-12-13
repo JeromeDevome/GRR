@@ -1,309 +1,280 @@
 {% extends 'layout.twig' %}
 
-{% block css %}
-{% endblock %}
-{% import 'messagesysteme.twig' as msgSyst %}
-{% import 'champs.twig' as form %}
+{% import 'admin_calend_jour_cycle_macros.twig' as cycle %}
+
+{# Champs des étapes précédentes, transmis d'une étape à l'autre #}
+{% macro transmettre(d) %}
+	<input type="hidden" name="p_type_resa" value="{{ d.typeResa }}">
+	{% for id in d.selDomaines %}
+		<input type="hidden" name="p_domaines[]" value="{{ id }}">
+	{% endfor %}
+	{% for id in d.selRessources %}
+		<input type="hidden" name="p_ressources[]" value="{{ id }}">
+	{% endfor %}
+	{% if d.typeResa == 'resa' %}
+		<input type="hidden" name="p_beneficiaire" value="{{ d.beneficiaire }}">
+		<input type="hidden" name="p_nom" value="{{ d.nom|decode_saisie }}">
+		<input type="hidden" name="p_description" value="{{ d.description }}">
+		<input type="hidden" name="p_type" value="{{ d.type }}">
+	{% endif %}
+{% endmacro %}
 
 {% block content %}
+	{% import _self as bloc %}
 	<div class="row">
-
-		<div class="col col-md-12">
-
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.admin_calendar_title }}</h3>
-					<p class="label pull-right bg-blue">{{ trad.etape_n }} {{ trad.dEtape }}/4</p>
+		<div class="col-md-12">
+			<div class="card card-primary card-outline">
+				<div class="card-header">
+					<ul class="nav nav-pills card-header-pills">
+						{% for n in 1..4 %}
+							<li class="nav-item">
+								<span class="nav-link {% if d.etape == n %}active{% elseif d.etape < n %}text-muted{% endif %}">
+									{% if d.etape > n %}<i class="fas fa-check text-success"></i>{% else %}<span class="badge {{ d.etape == n ? 'badge-light' : 'badge-secondary' }}">{{ n }}</span>{% endif %}
+									{{ trad['admin_reservation_bloc_etape' ~ n] }}
+								</span>
+							</li>
+						{% endfor %}
+					</ul>
 				</div>
-				<!-- /.box-header -->
 
-				<div class="box-body no-padding">
+				<form action="?p=admin_reservation_bloc" method="post" id="form-bloc">
+					<div class="card-body">
 
-					{% if trad.dEtape == 1 %}
+						{% if d.etape == 1 %}
+							<p>{{ trad.admin_reservation_bloc_expl }}</p>
+							<div class="callout callout-warning py-2">
+								<i class="fas fa-exclamation-triangle text-warning"></i> {{ trad.admin_reservation_bloc_avertissement }}
+							</div>
 
-						<p>{{ trad.admin_calendar_explain_1 |raw }}</p>
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label">{{ trad.admin_reservation_bloc_action }}</label>
+								<div class="col-sm-8 pt-2">
+									{% for action in ['resa', 'suppression'] %}
+										<div class="custom-control custom-radio">
+											<input type="radio" class="custom-control-input" id="p_type_resa_{{ action }}" name="p_type_resa" value="{{ action }}" {% if d.typeResa == action %}checked{% endif %}>
+											<label class="custom-control-label" for="p_type_resa_{{ action }}">{{ trad['admin_reservation_bloc_action_' ~ action] }}</label>
+										</div>
+									{% endfor %}
+								</div>
+							</div>
 
-						<form action="?p=admin_reservation_bloc" method="post">
-							<input type="hidden" name="p" value="admin_reservation_bloc" />
-							<input type="hidden" name="etape" value="2" />
+							<div class="form-group row mb-0">
+								<label class="col-sm-4 col-form-label">{{ trad.admin_reservation_bloc_domaines }}</label>
+								<div class="col-sm-8 pt-2">
+									{% if d.domaines|length > 1 %}
+										<div class="custom-control custom-checkbox mb-2">
+											<input type="checkbox" class="custom-control-input tout-cocher" id="tout_domaines" data-cible=".case-domaine">
+											<label class="custom-control-label font-italic" for="tout_domaines">{{ trad.admin_reservation_bloc_tout_cocher }}</label>
+										</div>
+									{% endif %}
+									{% for domaine in d.domaines %}
+										<div class="custom-control custom-checkbox">
+											<input type="checkbox" class="custom-control-input case-domaine" id="p_domaine_{{ domaine.id }}" name="p_domaines[]" value="{{ domaine.id }}" {% if domaine.id in d.selDomaines %}checked{% endif %}>
+											<label class="custom-control-label" for="p_domaine_{{ domaine.id }}">{{ domaine.nom }}</label>
+										</div>
+									{% endfor %}
+								</div>
+							</div>
 
-							<table border="1">
-								<tr>
-									<td>
-										<h4>{{ trad.choix_domaines }}</h4>
-										<select name="areas[]" multiple="multiple" class="form-control" required>
-											{% for domaine in domaines %}
-												<option value="{{ domaine.id }}">{{ domaine.nom }}</option>
+						{% elseif d.etape == 2 %}
+							<input type="hidden" name="p_type_resa" value="{{ d.typeResa }}">
+							{% for id in d.selDomaines %}
+								<input type="hidden" name="p_domaines[]" value="{{ id }}">
+							{% endfor %}
+							<h5 class="mb-3">{{ trad['admin_reservation_bloc_action_' ~ d.typeResa] }}</h5>
+
+							{% if d.typeResa == 'resa' %}
+								<div class="form-group row">
+									<label class="col-sm-4 col-form-label" for="p_beneficiaire">{{ trad.admin_reservation_bloc_beneficiaire }}</label>
+									<div class="col-sm-8">
+										<select class="form-control" id="p_beneficiaire" name="p_beneficiaire">
+											{% for b in d.beneficiaires %}
+												<option value="{{ b.id }}" {% if b.id == d.beneficiaire %}selected{% endif %}>{{ b.nom }} {{ b.prenom }}</option>
 											{% endfor %}
 										</select>
-										<p>{{ trad.ctrl_click }}</p>
-									</td>
-									<td>
-										<h4>{{ trad.choix_action }}</h4>
-										<input type="radio" name="type_resa" value="resa" checked /> {{ trad.reservation_en_bloc }}<br>
-										<input type="radio" name="type_resa" value="suppression" /> {{ trad.suppression_en_bloc }}<br>
-									</td>
-								</tr>
-							</table>
-
-							<br><br>
-
-							<div style="text-align:center;">
-								<input class="btn btn-primary" type="submit" name="valider" value="{{ trad.next }}" />
-							</div>
-						</form>
-
-					{% elseif trad.dEtape == 2 %}
-
-						{% if trad.dTypeResa == 'resa' %}
-							<h2>{{ trad.reservation_en_bloc }}</h2>
-						{% else %}
-							<h2>{{ trad.suppression_en_bloc }}</h2>
-						{% endif %}
-
-						<form action="?p=admin_reservation_bloc" method="post" id="main" onsubmit="return validate_and_submit();">
-							<input type="hidden" name="p" value="admin_reservation_bloc" />
-							<input type="hidden" name="etape" value="3" />
-							<input type="hidden" name="type_resa" value="{{ trad.dTypeResa }}" />
-
-							{% if trad.dTypeResa == 'resa' %}
-								<div class="form-group row col-sm-12">
-									<label class="col col-sm-4" for="beneficiaire">{{ trad.reservation_au_nom_de }}</label>
-									<div class="col col-sm-8">
-									<select name="beneficiaire" class="form-control" required>
-										{% for beneficiaire in beneficiaires %}
-											<option value="{{ beneficiaire.id }}" {% if beneficiaire.select == 1 %}selected{% endif %}>{{ beneficiaire.nom }} {{ beneficiaire.prenom }}</option>
-										{% endfor %}
-									</select>
+									</div>
 								</div>
-
-								<br><br>
-
-								{{ form.input('name', trad.namebooker, '', {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', require:1}) }}
-								{{ form.textarea('description', trad.fulldescription, '', {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-
-							{% endif %}
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-4" for="rooms">{{ trad.rooms }}</label>
-								<div class="col col-sm-8">
-								<select name="rooms[]" class="form-control" multiple required>
-									{% for ressource in ressources %}
-										<option value="{{ ressource.id }}">{{ ressource.nom }}</option>
-									{% endfor %}
-								</select>
-								<p>{{ trad.ctrl_click }}</p>
-							</div>
-
-							{% if trad.dTypeResa == 'resa' %}
-								<div class="form-group row col-sm-12">
-									<label class="col col-sm-4" for="type_">{{ trad.type }}</label>
-									<div class="col col-sm-8">
-									<select name="type_" class="form-control" required>
-										<option value="0">{{ trad.choose }}</option>
-										{% for type in types %}
-											<option value="{{ type.id }}" {% if type.select == 1 %}selected{% endif %}>{{ type.nom }}</option>
-										{% endfor %}
-									</select>
+								<div class="form-group row">
+									<label class="col-sm-4 col-form-label" for="p_nom">{{ trad.namebooker }} *</label>
+									<div class="col-sm-8">
+										<input type="text" class="form-control" id="p_nom" name="p_nom" value="{{ d.nom|decode_saisie }}" maxlength="80" required>
+									</div>
+								</div>
+								<div class="form-group row">
+									<label class="col-sm-4 col-form-label" for="p_description">{{ trad.fulldescription }}</label>
+									<div class="col-sm-8">
+										<textarea class="form-control" id="p_description" name="p_description" rows="3">{{ d.description|decode_saisie }}</textarea>
+									</div>
+								</div>
+								<div class="form-group row">
+									<label class="col-sm-4 col-form-label" for="p_type">{{ trad.type }} *</label>
+									<div class="col-sm-8">
+										<select class="form-control" id="p_type" name="p_type" required>
+											<option value="">{{ trad.choose }}</option>
+											{% for t in d.types %}
+												<option value="{{ t.id }}" {% if t.id == d.type %}selected{% endif %}>{{ t.nom }}</option>
+											{% endfor %}
+										</select>
+									</div>
 								</div>
 							{% endif %}
 
-							<br><br>
-
-							<div style="text-align:center;">
-								<input class="btn btn-primary" type="submit" name="valider" value="{{ trad.next }}" />
+							<div class="form-group row mb-0">
+								<label class="col-sm-4 col-form-label">{{ trad.rooms }} *</label>
+								<div class="col-sm-8 pt-2">
+									{% if d.ressources is empty %}
+										<p class="text-muted">{{ trad.admin_reservation_bloc_aucune_ressource }}</p>
+									{% else %}
+										{% if d.ressources|length > 1 %}
+											<div class="custom-control custom-checkbox mb-2">
+												<input type="checkbox" class="custom-control-input tout-cocher" id="tout_ressources" data-cible=".case-ressource">
+												<label class="custom-control-label font-italic" for="tout_ressources">{{ trad.admin_reservation_bloc_tout_cocher }}</label>
+											</div>
+										{% endif %}
+										{% for domaine in d.domaines|filter(dom => dom.id in d.selDomaines) %}
+											{% set liste = d.ressources|filter(r => r.domaine == domaine.id) %}
+											{% if liste is not empty %}
+												<p class="font-weight-bold mb-1 mt-2">{{ domaine.nom }}</p>
+												{% for r in liste %}
+													<div class="custom-control custom-checkbox ml-2">
+														<input type="checkbox" class="custom-control-input case-ressource" id="p_ressource_{{ r.id }}" name="p_ressources[]" value="{{ r.id }}" {% if r.id in d.selRessources %}checked{% endif %}>
+														<label class="custom-control-label" for="p_ressource_{{ r.id }}">{{ r.nom }}</label>
+													</div>
+												{% endfor %}
+											{% endif %}
+										{% endfor %}
+									{% endif %}
+								</div>
 							</div>
-						</form>
 
-					{% elseif trad.dEtape == 3 %}
-
-						{% if trad.dTypeResa == 'resa' %}
-							<h2>{{ trad.reservation_en_bloc }}</h2>
-						{% else %}
-							<h2>{{ trad.suppression_en_bloc }}</h2>
-						{% endif %}
-
-						<form action="?p=admin_reservation_bloc" method="post" id="formulaire">
+						{% elseif d.etape == 3 %}
+							{{ bloc.transmettre(d) }}
+							<h5 class="mb-3">{{ trad['admin_reservation_bloc_action_' ~ d.typeResa] }}{% if d.typeResa == 'resa' %} : <em>{{ d.nom }}</em>{% endif %}</h5>
 
 							<div class="row">
-								<div class="col col-md-8">
-									<table cellpadding="3" width="100%" border="0">
-										{% for jour in jourssemaines  %}
-											<tr>
-												<td><span class="small"><a href="?p=admin_reservation_bloc" onclick="setCheckboxesGrr(document.getElementById('formulaire'), true, '{{ jour }}'); return false;">{{ trad.check_all_the }} {{ jour }}s</a></span></td>
-												<td><span class="small"><a href="?p=admin_reservation_bloc" onclick="setCheckboxesGrr(document.getElementById('formulaire'), false, '{{ jour }}' ); return false;">{{ trad.uncheck_all_the }} {{ jour }}s</a></span></td>
-											</tr>
-										{% endfor %}
-										<tr>
-											<td><span class="small"><a href="?p=admin_calend_jour_cycle2" onclick="setCheckboxesGrr(document.getElementById('formulaire'), false, 'all'); return false;">{{ trad.uncheck_all_ }}</a></span></td>
-										</tr>
-									</table>
-								</div>
-
-								<!-- Partie selection horaire -->
-								<div class="col col-md-4">
-									<p><b>{{ trad.date }} {{ trad.deux_points }}</b></p>
-
-									{% if trad.dPeriode == 'y' %}
-
-										<p>{{ trad.period }}</p>
-										<select name="period">
-											{% for periode in periodes %}
-												<option value="{{ periode.num }}">{{ periode.val }}</option>
-											{% endfor %}
-										</select>
-
-										<p><b>{{ trad.fin_reservation }} {{ trad.deux_points }}</b></p>
-										<p>{{ trad.period }}</p>
-										<select name="end_period">
-											{% for periode in periodes %}
-												<option value="{{ periode.num }}">{{ periode.val }}</option>
-											{% endfor %}
-										</select>
-										
-
-									{% elseif trad.dPeriode == 'n' %}
-
-										<p>
-											{{ trad.time }}
-											<input name="hour" size="2" value="{{ trad.dDebutJournee }}" maxlength="2" /> h
-											<input name="minute" size="2" value="0" maxlength="2" />
-										</p>
-
-										<p><b>{{ trad.fin_reservation }} {{ trad.deux_points }}</b></p>
-										<p>
-											{{ trad.time }}
-											<input name="end_hour" size="2" maxlength="2" required /> h 
-											<input name="end_minute" size="2" value="0" maxlength="2" />
-										</p>
-
+								<div class="col-lg-6">
+									<h6>{{ trad.admin_reservation_bloc_horaire }}</h6>
+									{% if d.modeHoraire == 'n' %}
+										<div class="form-row">
+											<div class="form-group col-sm-6">
+												<label for="p_heure_debut">{{ trad.admin_reservation_bloc_debut }}</label>
+												<input type="time" class="form-control" id="p_heure_debut" name="p_heure_debut" value="{{ d.heureDebut }}" required>
+											</div>
+											<div class="form-group col-sm-6">
+												<label for="p_heure_fin">{{ trad.admin_reservation_bloc_fin }}</label>
+												<input type="time" class="form-control" id="p_heure_fin" name="p_heure_fin" value="{{ d.heureFin }}" required>
+											</div>
+										</div>
+									{% elseif d.modeHoraire == 'y' %}
+										<div class="form-row">
+											<div class="form-group col-sm-6">
+												<label for="p_periode_debut">{{ trad.admin_reservation_bloc_debut }}</label>
+												<select class="form-control" id="p_periode_debut" name="p_periode_debut">
+													{% for per in d.periodes %}
+														<option value="{{ per.num }}" {% if per.num == d.periodeDebut %}selected{% endif %}>{{ per.nom }}</option>
+													{% endfor %}
+												</select>
+											</div>
+											<div class="form-group col-sm-6">
+												<label for="p_periode_fin">{{ trad.admin_reservation_bloc_fin }}</label>
+												<select class="form-control" id="p_periode_fin" name="p_periode_fin">
+													{% for per in d.periodes %}
+														<option value="{{ per.num }}" {% if per.num == d.periodeFin or (d.periodeFin < 0 and loop.last) %}selected{% endif %}>{{ per.nom }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
 									{% else %}
-
-										<input type="hidden" name="all_day" value="y" />
-										<p>{{ trad.domaines_de_type_incompatibles }}</p>
-
+										<div class="callout callout-info py-2">{{ trad.admin_reservation_bloc_journee_entiere }}</div>
 									{% endif %}
+								</div>
 
+								{# Sélection rapide par jour de la semaine #}
+								<div class="col-lg-6">
+									<h6>{{ trad.admin_reservation_bloc_jours }}</h6>
+									<table class="table table-sm table-borderless mb-2 w-auto">
+										<tbody>
+											{% for nom in d.joursSemaine %}
+												<tr>
+													<td class="py-0 pr-3">{{ nom|capitalize }}</td>
+													<td class="py-0"><button type="button" class="btn btn-link btn-sm p-0" data-cocher="1" data-indice="{{ loop.index0 }}">{{ trad.check_all_the }}{{ nom }}s</button></td>
+													<td class="py-0 pl-3"><button type="button" class="btn btn-link btn-sm p-0" data-cocher="0" data-indice="{{ loop.index0 }}">{{ trad.uncheck_all_the }}{{ nom }}s</button></td>
+												</tr>
+											{% endfor %}
+										</tbody>
+									</table>
+									<button type="button" class="btn btn-outline-secondary btn-sm" data-cocher="1" data-indice="tous">{{ trad.admin_reservation_bloc_tout_cocher }}</button>
+									<button type="button" class="btn btn-outline-secondary btn-sm" data-cocher="0" data-indice="tous">{{ trad.uncheck_all_ }}</button>
 								</div>
 							</div>
 
-							<input type="hidden" name="p" value="admin_reservation_bloc" />
-							<input type="hidden" name="etape" value="4" />
-							<input type="hidden" name="type_resa" value="{{ trad.dTypeResa }}" />
-							<input type="hidden" name="record" value="yes" />
-							<input type="hidden" name="name" value="{{ trad.dName }}" />
-							<input type="hidden" name="description" value="{{ trad.dDescription }}" />
-							<input type="hidden" name="beneficiaire" value="{{ trad.dBeneficiaire }}" />
-							<input type="hidden" name="type_" value="{{ trad.dType }}" />
-							{% for ressource in ressources %}
-								<input type="hidden" name="id_room_{{ ressource.id }}" value="yes" />
-							{% endfor %}
-
-							<table cellspacing="20">
-								{{ trad.dCalendrier |raw }}
-							</table>
-
-
-							<div style="text-align:center;">
-								<input class="btn btn-primary" type="submit" name="valider" value="{{ trad.save }}" />
+							<div class="row mt-3">
+								{% for m in d.mois %}
+									{{ cycle.mois(m, d.joursSemaine, 'cases', d.jours, 0, '', trad) }}
+								{% endfor %}
 							</div>
 
-						</form>
-
-					{% elseif trad.dEtape == 4 %}
-
-						{% if trad.dTypeResa == 'resa' %}
-							<h3>{{ trad.reservation_en_bloc }}</h3>
-							<h2>{{ trad.reservation_en_bloc_result }}</h2>
-							{% if trad.dResult != 0 %}
-								<p>{{ trad.reservation_en_bloc_result2 }} {{ trad.dResult }}</p>
-							{% endif %}
 						{% else %}
-							<h3>{{ trad.suppression_en_bloc }}</h3>
-							<h2>{{ trad.suppression_en_bloc_result }} {{ trad.dResult }}</h2>
+							<h5 class="mb-3">{{ trad['admin_reservation_bloc_action_' ~ d.typeResa] }}</h5>
+							<ul class="list-group">
+								{% if d.typeResa == 'resa' %}
+									<li class="list-group-item d-flex justify-content-between">{{ trad.admin_reservation_bloc_resultat_creees }} <span class="badge badge-success">{{ d.nbCreees }}</span></li>
+									{% if d.nbNonCreees > 0 %}
+										<li class="list-group-item d-flex justify-content-between">{{ trad.admin_reservation_bloc_resultat_non_creees }} <span class="badge badge-warning">{{ d.nbNonCreees }}</span></li>
+									{% endif %}
+								{% endif %}
+								<li class="list-group-item d-flex justify-content-between">{{ trad.admin_reservation_bloc_resultat_supprimees }} <span class="badge {{ d.nbSupprimees > 0 ? 'badge-danger' : 'badge-secondary' }}">{{ d.nbSupprimees }}</span></li>
+							</ul>
 						{% endif %}
 
-					{% endif %}
-
-				</div>
+					</div>
+					<div class="card-footer">
+						{% if d.etape < 4 %}
+							{% if d.etape == 3 %}
+								<button type="submit" class="btn btn-danger float-right" name="p_etape" value="4" onclick="return confirm({{ trad.admin_reservation_bloc_confirmer|json_encode|e('html_attr') }});">
+									<i class="fas {{ d.typeResa == 'resa' ? 'fa-calendar-plus' : 'fa-trash-alt' }}"></i> {{ trad['admin_reservation_bloc_valider_' ~ d.typeResa] }}
+								</button>
+							{% else %}
+								<button type="submit" class="btn btn-primary float-right" name="p_etape" value="{{ d.etape + 1 }}">{{ trad.next }} <i class="fas fa-chevron-right"></i></button>
+							{% endif %}
+							{% if d.etape > 1 %}
+								<button type="submit" class="btn btn-default" name="p_etape" value="{{ d.etape - 1 }}" formnovalidate><i class="fas fa-chevron-left"></i> {{ trad.admin_reservation_bloc_precedent }}</button>
+							{% endif %}
+						{% else %}
+							<a href="?p=admin_reservation_bloc" class="btn btn-primary"><i class="fas fa-redo"></i> {{ trad.admin_reservation_bloc_nouvelle }}</a>
+						{% endif %}
+					</div>
+				</form>
 			</div>
 		</div>
-	</div>	
-
+	</div>
 {% endblock %}
 
 {% block javascript %}
-	{% if trad.dEtape == 2 %}
-		{% if trad.dTypeResa == 'resa' %}
-			<script  type="text/javascript">
-			function validate_and_submit ()
-			{
-				if (document.getElementById("main").name.value == "")
-				{
-					alert ( "{{ trad.you_have_not_entered }} \n {{ trad.brief_description }}");
-					return false;
-				}
-				else if (document.getElementById("main").elements[3].value == '')
-				{
-					alert("{{ trad.choose_a_room }}");
-					return false;
-				}
-				else if (document.getElementById("main").type_.value == '0')
-				{
-					alert("{{ trad.choose_a_type }}");
-					return false;
-				}
-				else
-					return true;
-			}
-			</script>
-		{% else %}
-			<script  type="text/javascript">
-				function validate_and_submit ()
-				{
-					if (document.getElementById("main").elements[0].value == '')
-					{
-						alert("{{ trad.choose_a_room }}");
-						return false;
-					}
-					else
-						return true;
-				}
-			</script>
-		{% endif %}
-	{% elseif trad.dEtape == 3 %}
-		<script  type="text/javascript">
-			function setCheckboxesGrr(elts, do_check, day)
-			{
-				for (i = 0; i < elts.length; i++)
-				{
-					type = elts.type;
-					if (type="checkbox")
-					{
-						if ((elts[i].value== day) || (day=='all'))
-						{
-							elts[i].checked = do_check;
-						}
-					}
-				}
-				return true;
-			}
+	<script>
+		$(function () {
+			// « Tout cocher » d'une liste de cases
+			$('.tout-cocher').each(function () {
+				var maitre = $(this), cases = $(maitre.data('cible'));
+				maitre.on('change', function () { cases.prop('checked', this.checked); });
+				cases.on('change', function () { maitre.prop('checked', cases.not(':checked').length == 0); });
+				maitre.prop('checked', cases.length > 0 && cases.not(':checked').length == 0);
+			});
 
-			function setCheckboxesGrrName(elts, do_check, day)
-			{
-				for (i = 0; i < elts.length; i++)
-				{
-					type = elts.type;
-					if (type="checkbox")
-					{
-						if (elts[i].name== day)
-						{
-							elts[i].checked = do_check;
-						}
-					}
-				}
-				return true;
-			}
-		</script>
-	{% endif %}
+			// Cocher / décocher les journées d'un jour de la semaine, ou toutes
+			$('[data-cocher]').on('click', function () {
+				var indice = String($(this).data('indice'));
+				var cases = $('#form-bloc input[name="p_jours[]"]');
+				if (indice !== 'tous')
+					cases = cases.filter('[data-indice="' + indice + '"]');
+				cases.prop('checked', $(this).data('cocher') == 1);
+			});
+
+			{% if d.erreur %}
+				toastr.error({{ d.erreur|json_encode|raw }});
+			{% elseif d.etape == 4 %}
+				toastr.success({{ trad.message_records|json_encode|raw }});
+			{% endif %}
+		});
+	</script>
 {% endblock %}

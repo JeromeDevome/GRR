@@ -10,6 +10,7 @@
 	<div class="row">
         <div class="col col-12">
 			<form action="?p=admin_cgu" id="nom_formulaire" method="post">
+				<input type="hidden" name="p_submit" value="1" />
 
 				<div class="card col-12">
 					<div class="card-header">
@@ -19,12 +20,12 @@
 					</div>
 					<div class="card-body">
 						<p>{{ trad.cgu_grr }}</p>
-						{{ form.input('titre', 'Titre', pages.cgu[0], {classGroup: 'col-sm-12', classLabel: 'col-sm-2', classDivInput: 'col-sm-10 control-label'}) }}
-						{{ form.summernote('summernote', '', pages.cgu[1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: 'CGU'}) }}
+						{{ form.input('p_titre', trad.admin_champ_titre, pages.cgu[0], {classGroup: 'col-sm-12', classLabel: 'col-sm-2', classDivInput: 'col-sm-10 control-label'}) }}
+						{{ form.summernote('summernote', '', pages.cgu[1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: 'p_CGU'}) }}
 					</div>
             	</div>
 
-				<button type="submit" name="ok" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+				<button type="submit" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
 					<i class="fas fa-save"></i> {{ trad.save }}
 				</button>
 			</form>

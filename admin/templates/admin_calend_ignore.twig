@@ -60,19 +60,19 @@
 							<input type="hidden" name="p" value="admin_calend_ignore" />
 							{{ trad.annee }} 
 							{{d.liste_annees |raw }}
-							<input class="btn-sm btn-primary" type="submit" name="{{ trad.OK }}" value="{{ trad.OK }}" />
+							<input class="btn-sm btn-primary" type="submit" value="{{ trad.OK }}" />
 						</form>
 					</div>
 					<div class="card-body p-0">
 						<form action="?p=admin_calend_ignore" method="post" id="formulaire">
 							<input type="hidden" name="p" value="admin_calend_ignore" />
-							<input type="hidden" name="From_year" value="{{ d.From_year }}" />
+							<input type="hidden" name="p_From_year" value="{{ d.From_year }}" />
 							<input type="hidden" name="p_submit" value="1" />
 							<div class="row">
 								{{ d.calendrier |raw }}
 							</div>
 							<!-- Enregistrer -->
-							<button type="submit" name="ok" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+							<button type="submit" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
 								<i class="fas fa-save"></i> {{ trad.save }}
 							</button>
 						</form>

@@ -3,267 +3,216 @@
 {% import 'messagesysteme.twig' as msgSyst %}
 {% import 'champs.twig' as form %}
 
+{# Interrupteur oui / non avec son libellé et une aide facultative #}
+{% macro interrupteur(nom, libelle, coche, aide = '', desactive = false, classe = '') %}
+	<div class="form-group">
+		<div class="custom-control custom-switch {{ classe }}">
+			<input type="checkbox" class="custom-control-input" id="{{ nom }}" name="{{ nom }}" value="1" {% if coche %}checked{% endif %} {% if desactive %}disabled{% endif %}>
+			<label class="custom-control-label font-weight-normal" for="{{ nom }}">{{ libelle }}</label>
+		</div>
+		{% if aide %}<small class="form-text text-muted">{{ aide }}</small>{% endif %}
+	</div>
+{% endmacro %}
+
+{# Liste de niveaux d'utilisateurs (visu_fiche_descriptionN) ; zeroPersonne : le niveau 0 signifie « personne » #}
+{% macro niveaux(nom, libelle, valeur, niveaux, trad, zeroPersonne = false) %}
+	<div class="form-group row">
+		<label class="col-sm-7 col-form-label font-weight-normal" for="{{ nom }}">{{ libelle }}</label>
+		<div class="col-sm-5">
+			<select class="form-control" name="{{ nom }}" id="{{ nom }}">
+				{% for niveau in niveaux %}
+					<option value="{{ niveau }}" {% if valeur == niveau %}selected{% endif %}>{{ (zeroPersonne and niveau == 0) ? trad.personne : trad['visu_fiche_description' ~ niveau] }}</option>
+				{% endfor %}
+			</select>
+		</div>
+	</div>
+{% endmacro %}
+
 {% block css %}
 {% endblock %}
 
 {% block content %}
-	<div class="row">
-        <div class="col col-xs-12">
-            <div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.dTitrePage |raw }}</h3>
-				</div>
-				
-				<div class="box-body no-padding">
-					<form enctype="multipart/form-data" class="form-horizontal" action="?p=admin_edit_room" method="post">
-						<input type="hidden" name="p" value="admin_edit_domaine" />
-						{{ trad.dHidden1 |raw }}
-						{{ trad.dHidden2 |raw }}
-						{{ trad.dHidden3 |raw }}
+	{% import _self as champ %}
+	{% set optionsNombre = {classGroup: '', classLabel: 'col-sm-7 col-form-label font-weight-normal', classDivInput: 'col-sm-5', type: 'number'} %}
 
-						<section id="renseignementdivers">
-							<h4 class="page-header">{{ trad.miscellaneous }}</h4>
-							{% if trad.dDroitsDomaine  >= 4 and trad.dDroitsRessource  >= 4 %}
-								{{ form.input('room_name', trad.name, ressource.room_name, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label'}) }}
-							{% else %}
-								<input type="hidden" name="room_name" value="{{ ressource.room_name }}" />
-								{{ ressource.room_name }}
-							{% endif %}
+	<form enctype="multipart/form-data" action="?p=admin_edit_ressource" method="post" id="main">
+		<input type="hidden" name="p_action" value="{{ d.action }}">
+		<input type="hidden" name="p_room" value="{{ d.idRessource }}">
+		<input type="hidden" name="p_retour" value="{{ d.lienRetour }}">
+		{% if not d.deplacementDomaine %}
+			<input type="hidden" name="p_id_area" value="{{ d.idDomaine }}">
+		{% endif %}
 
-							{{ form.input('description', trad.description, ressource.description, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label'}) }}
+		<div class="row">
+			<div class="col-xl-6 col-12">
 
-							{% if trad.dDroitsDomaine  >= 4 and trad.dDroitsRessource  >= 4 and trad.dEnablePeriods == 'n' %}
-								<div class="form-group row col-sm-12">
-									<label class="col col-sm-8" for="area_id">{{ trad.match_area }}</label>
-									<div class="col col-sm-4">
-										<select class="form-control" name="area_id">
-											<option value="-1">{{ trad.choose_an_area }}</option>
-											{% for domaine in domaines %}
-												<option value="{{ domaine.id }}" {% if trad.dIdDomaine == domaine.id %} selected {% endif %}>{{ domaine.nom }}</option>
-											{% endfor %}
-										</select>
-									</div>
-								</div>
-							{% else %}
-								<input type="hidden" name="area_id" value="{{ trad.dIdDomaine }}" />
-							{% endif %}
-
-							{{ form.input('area_order', trad.order_display, ressource.order_display, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-						
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="who_can_see">{{ trad.qui_peut_voir_ressource }}</label>
-								<div class="col col-sm-4">
-									<select class="form-control" name="who_can_see">
-										<option value="0" {% if ressource.who_can_see == 0 %} selected {% endif %}>{{ trad.visu_fiche_description0 }}</option>
-										<option value="1" {% if ressource.who_can_see == 1 %} selected {% endif %}>{{ trad.visu_fiche_description1 }}</option>
-										<option value="2" {% if ressource.who_can_see == 2 %} selected {% endif %}>{{ trad.visu_fiche_description2 }}</option>
-										<option value="3" {% if ressource.who_can_see == 3 %} selected {% endif %}>{{ trad.visu_fiche_description3 }}</option>
-										<option value="4" {% if ressource.who_can_see == 4 %} selected {% endif %}>{{ trad.visu_fiche_description4 }}</option>
-										{% if settings.module_multisite == 1 %}
-											<option value="5" {% if ressource.who_can_see == 5 %} selected {% endif %}>{{ trad.visu_fiche_description5 }}</option>
-										{% endif %}
-										<option value="6" {% if ressource.who_can_see == 6 %} selected {% endif %}>{{ trad.visu_fiche_description6 }}</option>
-									</select>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="statut_room">{{ trad.declarer_ressource_indisponible }} {{ trad.explain_max_booking }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="statut_room" {% if ressource.statut_room == 0 %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="confidentiel_resa">Réservation confidentielle</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="confidentiel_resa" {% if ressource.confidentiel_resa == 1 %} checked {% endif %}>
-								</div>
-							</div>
-
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="who_can_book">{{ trad.access }}. {{ trad.who_can_book_explain }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="who_can_book" {% if ressource.who_can_book == 0 %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="show_fic_room">{{ trad.montrer_fiche_presentation_ressource }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="show_fic_room" {% if ressource.show_fic_room == 'y' %} checked {% endif %}>
-									<a href="javascript:centrerpopup('../app.php?p=ressourcefiche&id_room={{d.idRessource}}',600,480,'scrollbars=yes,statusbar=no,resizable=yes')"><span class="fa fa-search"></span></a>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="doc_file">{{ trad.choisir_image_ressource }}</label>
-								<div class="col col-sm-4">
-									<input type="file" name="doc_file" />
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="sup_img">{{ trad.supprimer_image_ressource }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="sup_img" {% if trad.dLienImg is not defined %} disabled {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="show_comment">{{ trad.Afficher_description_complete_dans_titre_plannings }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="show_comment" {% if ressource.show_comment == 'y' %} checked {% endif %}>
-								</div>
-							</div>
-
-							<p>{{ trad.description_complete }} :</p>
-							{{ form.summernote('summernote', '', ressource.comment_room, {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: 'comment_room'}) }}
-
-						</section>
-
-						<hr>
-
-						<section id="rensignementdivers">
-							<h4 class="page-header">{{ trad.configuration_ressource }}</h4>
-
-							<div class="form-groupcol-sm-12">
-								<label class="col col-sm-8" for="number_periodes">{{ trad.type_affichage_reservation }}</label>
-								<div class="col col-sm-4">
-									<input type="radio" name="type_affichage_reser" value="0" id="label_1a" {% if ressource.type_affichage_reser == '0' %} checked {% endif %} /> <label for="label_1a">{{ trad.affichage_reservation_duree }}</label><br>
-									<input type="radio" name="type_affichage_reser" value="1" id="label_1b" {% if ressource.type_affichage_reser == '1' %} checked {% endif %} /> <label for="label_1b">{{ trad.affichage_reservation_date_heure }}</label><br>
-								</div>
-							</div>
-
-							{{ form.input('capacity', trad.capacity, ressource.capacity, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-
-							{% if trad.dDroitsDomaine  >= 4 and trad.dDroitsRessource  >= 4 %}
-								{{ form.input('max_booking', trad.msg_max_booking, ressource.max_booking, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-							{% else %}
-								<input type="hidden" name="max_booking" value="{{ ressource.max_booking }}" />
-								{{ ressource.max_booking }}
-							{% endif %}
-
-							{{ form.input('delais_max_resa_room', trad.delais_max_resa_room, ressource.delais_max_resa_room, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-
-							{{ form.input('delais_min_resa_room', trad.delais_min_resa_room, ressource.delais_min_resa_room, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-
-							{{ form.input('delais_option_reservation', trad.msg_option_de_reservation, ressource.delais_option_reservation, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="moderate">{{ trad.msg_moderation_reservation }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="moderate" {% if ressource.moderate == 1 %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="allow_action_in_past">{{ trad.allow_action_in_past }} {{ trad.allow_action_in_past_explain }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="allow_action_in_past" value="y" {% if ressource.allow_action_in_past == 'y' %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="dont_allow_modify">{{ trad.dont_allow_modify }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="dont_allow_modify" value="y" {% if ressource.dont_allow_modify == 'y' %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="qui_peut_reserver_pour">{{ trad.qui_peut_reserver_pour_autre_utilisateur }}</label>
-								<div class="col col-sm-4">
-									<select class="form-control" name="qui_peut_reserver_pour">
-										<option value="5" {% if ressource.qui_peut_reserver_pour == 5 %} selected {% endif %}>{{ trad.personne }}</option>
-										<option value="4" {% if ressource.qui_peut_reserver_pour == 4 %} selected {% endif %}>{{ trad.les_administrateurs_restreints }}</option>
-										<option value="3" {% if ressource.qui_peut_reserver_pour == 3 %} selected {% endif %}>{{ trad.les_gestionnaires_de_la_ressource }}</option>
-										<option value="2" {% if ressource.qui_peut_reserver_pour == 2 %} selected {% endif %}>{{ trad.tous_les_utilisateurs }}</option>
-									</select>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="active_ressource_empruntee">{{ trad.activer_fonctionalite_ressource_empruntee_restituee }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="active_ressource_empruntee" value="y" {% if ressource.active_ressource_empruntee == 'y' %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="active_cle">{{ trad.activer_fonctionalite_gestion_cle }}</label>
-								<div class="col col-sm-4">
-									<input type="checkbox" name="active_cle" value="y" {% if ressource.active_cle == 'y' %} checked {% endif %}>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="active_participant">{{ trad.activer_fonctionalite_participant }}</label>
-								<div class="col col-sm-4">
-									<select class="form-control" name="active_participant">
-										<option value="0" {% if ressource.active_participant == 0 %} selected {% endif %}>{{ trad.personne }}</option>
-										<option value="2" {% if ressource.active_participant == 2 %} selected {% endif %}>{{ trad.visu_fiche_description2 }}</option>
-										<option value="3" {% if ressource.active_participant == 3 %} selected {% endif %}>{{ trad.visu_fiche_description3 }}</option>
-										<option value="4" {% if ressource.active_participant == 4 %} selected {% endif %}>{{ trad.visu_fiche_description4 }}</option>
-										<option value="5" {% if ressource.active_participant == 5 %} selected {% endif %}>{{ trad.visu_fiche_description5 }}</option>
-										<option value="6" {% if ressource.active_participant == 6 %} selected {% endif %}>{{ trad.visu_fiche_description6 }}</option>
-									</select>
-								</div>
-							</div>
-
-							<div class="form-group row col-sm-12">
-								<label class="col col-sm-8" for="inscription_participant">Qui peut s'inscrire en tant que participant</label>
-								<div class="col col-sm-4">
-									<select class="form-control" name="inscription_participant">
-										<option value="0" {% if ressource.inscription_participant == 0 %} selected {% endif %}>{{ trad.personne }}</option>
-										<option value="2" {% if ressource.inscription_participant == 1 %} selected {% endif %}>{{ trad.visu_fiche_description1 }}</option>
-										<option value="2" {% if ressource.inscription_participant == 2 %} selected {% endif %}>{{ trad.visu_fiche_description2 }}</option>
-										<option value="3" {% if ressource.inscription_participant == 3 %} selected {% endif %}>{{ trad.visu_fiche_description3 }}</option>
-										<option value="4" {% if ressource.inscription_participant == 4 %} selected {% endif %}>{{ trad.visu_fiche_description4 }}</option>
-										<option value="5" {% if ressource.inscription_participant == 5 %} selected {% endif %}>{{ trad.visu_fiche_description5 }}</option>
-										<option value="6" {% if ressource.inscription_participant == 6 %} selected {% endif %}>{{ trad.visu_fiche_description6 }}</option>
-									</select>
-								</div>
-							</div>
-
-							{{ form.input('nb_participant_defaut', "Nombre de participant par défaut", ressource.nb_participant_defaut, {classGroup: 'col-sm-12', classLabel: 'col-sm-8', classDivInput: 'col-sm-4 control-label', type: 'number'}) }}
-
-						</section>
-					
-					{% if d.hookEditRoom1 != "" %}
-						<hr>
-						{{d.hookEditRoom1|raw}}
-					{% endif %}
-						
-
-					<hr>
-
-					<div style="text-align:center;">
-						<input class="btn btn-primary" type="submit" name="change_room" value="{{ trad.save }}" />
-						<input class="btn" type="submit" name="change_done" value="{{ trad.back }}" />
-						<input class="btn btn-success" type="submit" name="change_room_and_back" value="{{ trad.save_and_back }}" />
+				{# Renseignements divers #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-newspaper"></i> {{ trad.miscellaneous }}</h3>
 					</div>
-				</form>
+					<div class="card-body">
+						{% if d.gestionnaireDomaine %}
+							{{ form.input('p_room_name', trad.name, ressource.room_name, {classLabel: 'col-sm-4 col-form-label', classDivInput: 'col-sm-8', maxlength: 60}) }}
+						{% else %}
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label">{{ trad.name }}</label>
+								<div class="col-sm-8"><p class="form-control-plaintext">{{ ressource.room_name }}</p></div>
+							</div>
+						{% endif %}
+						{{ form.input('p_description', trad.description, ressource.description, {classLabel: 'col-sm-4 col-form-label', classDivInput: 'col-sm-8'}) }}
 
-				{% if trad.dLienImg %}
-					<img src="{{ trad.dLienImg }}" alt="Image Ressource" />
-				{% else %}
-					<p>{{ trad.Pas_image_disponible }}</p>
-				{% endif %}
+						{% if d.deplacementDomaine %}
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label" for="p_id_area">{{ trad.match_area }}</label>
+								<div class="col-sm-8">
+									<select class="form-control" name="p_id_area" id="p_id_area">
+										{% for domaine in domaines %}
+											<option value="{{ domaine.id }}" {% if d.idDomaine == domaine.id %}selected{% endif %}>{{ domaine.nom }}</option>
+										{% endfor %}
+									</select>
+								</div>
+							</div>
+						{% endif %}
+
+						{{ form.input('p_area_order', trad.order_display, ressource.order_display, {classLabel: 'col-sm-4 col-form-label', classDivInput: 'col-sm-8', type: 'number'}) }}
+						{{ champ.niveaux('p_who_can_see', trad.qui_peut_voir_ressource, ressource.who_can_see, settings.module_multisite == 1 ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 6], trad) }}
+
+						<hr>
+						{{ champ.interrupteur('p_indisponible', trad.declarer_ressource_indisponible, ressource.statut_room == 0, '', false, 'custom-switch-on-warning') }}
+						{{ champ.interrupteur('p_acces_restreint', trad.access, ressource.who_can_book == 0, trad.who_can_book_explain) }}
+						{{ champ.interrupteur('p_confidentiel_resa', trad.admin_edit_ressource_confidentiel, ressource.confidentiel_resa == 1) }}
+						<div class="d-flex align-items-start">
+							{{ champ.interrupteur('p_show_fic_room', trad.montrer_fiche_presentation_ressource, ressource.show_fic_room == 'y') }}
+							{% if d.action == 3 %}
+								<a class="ml-2" href="javascript:centrerpopup('../app.php?p=ressourcefiche&amp;id_room={{ d.idRessource }}',600,480,'scrollbars=yes,statusbar=no,resizable=yes')" title="{{ trad.admin_edit_ressource_voir_fiche }}"><span class="fa fa-search"></span></a>
+							{% endif %}
+						</div>
+						{{ champ.interrupteur('p_show_comment', trad.Afficher_description_complete_dans_titre_plannings, ressource.show_comment == 'y') }}
+
+						{{ form.summernote('p_comment_room', trad.description_complete, ressource.comment_room, {classLabel: 'col-12', classDivInput: 'col-12'}) }}
+					</div>
 				</div>
-            </div>
-		</div>
-        <!-- /.col -->
-    </div>
 
+				{# Image #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-image"></i> {{ trad.Image_de_la_ressource }}</h3>
+					</div>
+					<div class="card-body">
+						{% if d.lienImg and d.action == 3 %}
+							<p class="text-center"><img src="{{ d.lienImg }}" alt="{{ trad.Image_de_la_ressource }}" class="img-fluid" style="max-height: 200px;"></p>
+							{{ champ.interrupteur('p_sup_img', trad.supprimer_image_ressource, false) }}
+						{% else %}
+							<p class="text-muted">{{ trad.Pas_image_disponible }}</p>
+						{% endif %}
+						<div class="form-group mb-0">
+							<label for="doc_file" class="font-weight-normal">{{ trad.choisir_image_ressource }}</label>
+							<input type="file" name="doc_file" id="doc_file" class="form-control-file">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-xl-6 col-12">
+
+				{# Réservations #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-calendar-check"></i> {{ trad.admin_edit_ressource_reservations }}</h3>
+					</div>
+					<div class="card-body">
+						<div class="form-group">
+							<label class="font-weight-normal">{{ trad.type_affichage_reservation }}</label>
+							<div class="custom-control custom-radio">
+								<input type="radio" class="custom-control-input" name="p_type_affichage_reser" value="0" id="type_affichage_0" {% if ressource.type_affichage_reser == 0 %}checked{% endif %}>
+								<label class="custom-control-label font-weight-normal" for="type_affichage_0">{{ trad.affichage_reservation_duree }}</label>
+							</div>
+							<div class="custom-control custom-radio">
+								<input type="radio" class="custom-control-input" name="p_type_affichage_reser" value="1" id="type_affichage_1" {% if ressource.type_affichage_reser == 1 %}checked{% endif %}>
+								<label class="custom-control-label font-weight-normal" for="type_affichage_1">{{ trad.affichage_reservation_date_heure }}</label>
+							</div>
+						</div>
+						<hr>
+
+						{{ form.input('p_capacity', trad.capacity, ressource.capacity, optionsNombre|merge({min: 0})) }}
+						{% if d.gestionnaireDomaine %}
+							{{ form.input('p_max_booking', trad.msg_max_booking, ressource.max_booking, optionsNombre|merge({min: -1, exposant: '(1)'})) }}
+						{% else %}
+							<div class="form-group row">
+								<label class="col-sm-7 col-form-label font-weight-normal">{{ trad.msg_max_booking }} <sup>(1)</sup></label>
+								<div class="col-sm-5"><p class="form-control-plaintext">{{ ressource.max_booking }}</p></div>
+							</div>
+						{% endif %}
+						{{ form.input('p_delais_max_resa_room', trad.delais_max_resa_room, ressource.delais_max_resa_room, optionsNombre|merge({min: -1, exposant: '(1)', infobulle: trad.delais_max_resa_room_exemple})) }}
+						{{ form.input('p_delais_min_resa_room', trad.delais_min_resa_room, ressource.delais_min_resa_room, optionsNombre|merge({min: 0, exposant: '(1)', infobulle: trad.delais_min_resa_room_exemple})) }}
+						{{ form.input('p_delais_option_reservation', trad.msg_option_de_reservation, ressource.delais_option_reservation, optionsNombre|merge({min: 0})) }}
+
+						<div class="form-group row">
+							<label class="col-sm-7 col-form-label font-weight-normal" for="p_qui_peut_reserver_pour">{{ trad.qui_peut_reserver_pour_autre_utilisateur }}</label>
+							<div class="col-sm-5">
+								<select class="form-control" name="p_qui_peut_reserver_pour" id="p_qui_peut_reserver_pour">
+									<option value="5" {% if ressource.qui_peut_reserver_pour == 5 %}selected{% endif %}>{{ trad.personne }}</option>
+									<option value="4" {% if ressource.qui_peut_reserver_pour == 4 %}selected{% endif %}>{{ trad.les_administrateurs_restreints }}</option>
+									<option value="3" {% if ressource.qui_peut_reserver_pour == 3 %}selected{% endif %}>{{ trad.les_gestionnaires_de_la_ressource }}</option>
+									<option value="2" {% if ressource.qui_peut_reserver_pour == 2 %}selected{% endif %}>{{ trad.tous_les_utilisateurs }}</option>
+								</select>
+							</div>
+						</div>
+						<hr>
+
+						{{ champ.interrupteur('p_allow_action_in_past', trad.allow_action_in_past, ressource.allow_action_in_past == 'y', trad.allow_action_in_past_explain) }}
+						{{ champ.interrupteur('p_dont_allow_modify', trad.dont_allow_modify, ressource.dont_allow_modify == 'y') }}
+						<p class="text-muted small mb-0"><sup>(1)</sup> {{ trad.delais_resa_room_exception }}</p>
+					</div>
+				</div>
+
+				{# Fonctionnalités #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-cogs"></i> {{ trad.configuration_ressource }}</h3>
+					</div>
+					<div class="card-body">
+						{{ champ.interrupteur('p_moderate', trad.msg_moderation_reservation, ressource.moderate == 1) }}
+						{{ champ.interrupteur('p_active_ressource_empruntee', trad.activer_fonctionalite_ressource_empruntee_restituee, ressource.active_ressource_empruntee == 'y') }}
+						{{ champ.interrupteur('p_active_cle', trad.activer_fonctionalite_gestion_cle, ressource.active_cle == 'y') }}
+						<hr>
+						{{ champ.niveaux('p_active_participant', trad.activer_fonctionalite_participant, ressource.active_participant, [0, 2, 3, 4, 5, 6], trad, true) }}
+						{{ champ.niveaux('p_inscription_participant', trad.admin_edit_ressource_inscription_participant, ressource.inscription_participant, [0, 1, 2, 3, 4, 5, 6], trad, true) }}
+						{{ form.input('p_nb_participant_defaut', trad.admin_edit_ressource_nb_participant_defaut, ressource.nb_participant_defaut, optionsNombre|merge({min: 0})) }}
+					</div>
+				</div>
+
+				{% if d.hookEditRoom1 != "" %}
+					<div class="card card-primary card-outline">
+						<div class="card-body">{{ d.hookEditRoom1|raw }}</div>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+
+		<!-- Retour / Enregistrer -->
+		<a href="{{ d.lienRetour }}" class="btn btn-default position-fixed elevation-4" style="bottom:125px; right:20px; z-index:99;">
+			<i class="fas fa-circle-left"></i> {{ trad.back }}
+		</a>
+		<button type="submit" name="p_submit" value="1" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+			<i class="fas fa-save"></i> {{ trad.save }}
+		</button>
+	</form>
 {% endblock %}
 
 {% block javascript %}
-	<script type="text/javascript" src="../jslib/_grr/functions.min.js?v={{d.versionCache}}"></script>
+	<script type="text/javascript" src="../jslib/_grr/functions.min.js?v={{ d.versionCache }}"></script>
 	<script>
 		$(function () {
-			// Autres scripts...
-		}); 
+			$('[data-toggle="tooltip"]').tooltip();
+			{% if d.enregistrement %}
+				{% if d.enregistrement == 1 %}
+					toastr.success({{ trad.message_records|json_encode|raw }})
+				{% else %}
+					toastr.warning({{ d.enregistrement|json_encode|raw }})
+				{% endif %}
+			{% endif %}
+		});
 	</script>
 {% endblock %}

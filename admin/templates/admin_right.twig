@@ -9,15 +9,9 @@
 	</style>
 {% endblock %}
 
-{% import 'messagesysteme.twig' as msgSyst %}
-
 {% block content %}
 	<div class="row">
 		<div class="col col-md-12">
-
-			{% if trad.dMessage %}
-				{{ msgSyst.messageInfo(trad.admin_email_manager, trad.dMessage) }}
-			{% endif %}
 
 			<div class="box">
 				<div class="box-body no-padding">
@@ -124,16 +118,16 @@
 			if (destinationRessource) location.href = '?p=admin_right&p_id_area='+destinationDomaine+'&p_id_room='+destinationRessource;
 		}
 
-		$('#p_utilisateurs').bootstrapDualListbox({
-			nonSelectedListLabel: 'Utilisateurs disponibles',
-			selectedListLabel: 'Utilisateurs sélectionnés'
-		});
+		$('#p_utilisateurs').bootstrapDualListbox($.extend({}, grrDualListbox, {
+			nonSelectedListLabel: '{{ trad.admin_dual_utilisateurs_dispo|e('js') }}',
+			selectedListLabel: '{{ trad.admin_dual_utilisateurs_select|e('js') }}'
+		}));
 
-		/*$('#p_groupes').bootstrapDualListbox({
-			nonSelectedListLabel: 'Groupes disponibles',
-			selectedListLabel: 'Groupes sélectionnés'
-		});*/
+		/*$('#p_groupes').bootstrapDualListbox($.extend({}, grrDualListbox, {
+			nonSelectedListLabel: '{{ trad.admin_dual_groupes_dispo|e('js') }}',
+			selectedListLabel: '{{ trad.admin_dual_groupes_select|e('js') }}'
+		}));*/
 
-		$('.duallistbox').bootstrapDualListbox()
+		$('.duallistbox').bootstrapDualListbox(grrDualListbox)
 	</script>
 {% endblock %}

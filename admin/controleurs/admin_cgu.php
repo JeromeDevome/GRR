@@ -27,30 +27,30 @@ $msg = "";
 SecuAccess::CheckAccess(6, $back);
 
 if (!Pages::load()) {
-    die('Erreur chargement pages');
+    die(get_vocab('admin_msg_erreur_chargement_pages'));
 }
 
-// les variables attendues et leur type
+// les variables attendues : array(type, valeur par défaut)
 $form_vars = array(
-    'submit' => 'int',
-    'titre' => 'string',
-    'CGU' => ''
+    'p_submit' => array('int', 0),
+    'p_titre'  => array('string', ''),
+    'p_CGU'    => array('', '')      // HTML de l'éditeur, non filtré
 );
 // récupération des valeurs des variables passées en paramètres
-foreach($form_vars as $var => $var_type)
-    $$var = SecuChaine::GetFormVarSecure($var, $var_type);
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
 /** Enregistrement de la page **/
-if (isset($CGU)) {
+if ($p_submit == 1) {
 	VerifyModeDemo();
-    if (!Pages::set("cgu", $titre, $CGU))
-        $msg = "Erreur lors de l'enregistrement de CGU !<br />";
+    if (!Pages::set("cgu", $p_titre, $p_CGU))
+        $msg = get_vocab('message_records_error')." : CGU<br />";
 }
 /**/
 
 
 // Si pas de problème, message de confirmation
-if (isset($_POST['ok'])) {
+if ($p_submit == 1) {
     if ($msg == '') {
         $d['enregistrement'] = 1;
     } else{

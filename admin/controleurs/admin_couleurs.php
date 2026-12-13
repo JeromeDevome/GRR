@@ -31,6 +31,7 @@ $form_vars = array(
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
+$trad['TitrePage'] = get_vocab('admin_couleurs');
 
 /* initialisations */
 // Liste des couleurs paramétrées
@@ -148,7 +149,7 @@ elseif ($p_record == 1) // Enregistrement des données si enregistrement
         Settings::set("sp_time", time());
     }
     catch (Exception $e) {
-        echo 'Exception reçue : ',  $e->getMessage(), "\n";
+        echo get_vocab('admin_msg_exception').' ',  $e->getMessage(), "\n";
         die();
     }
 
@@ -199,7 +200,7 @@ elseif ($p_cssperso == 1) // Enregistrement des données si enregistrement
         }
         
         if ($is_dangerous) {
-            throw new Exception("Le contenu CSS contient du code non autorisé (JavaScript, PHP, SQL ou autres scripts)");
+            throw new Exception(get_vocab('admin_msg_css_interdit'));
         }
         
         // Sauvegarder uniquement du CSS valide
@@ -209,7 +210,7 @@ elseif ($p_cssperso == 1) // Enregistrement des données si enregistrement
         Settings::set("sp_time", time());
     }
     catch (Exception $e) {
-        echo 'Exception reçue : ',  $e->getMessage(), "\n";
+        echo get_vocab('admin_msg_exception').' ',  $e->getMessage(), "\n";
         die();
     }
 

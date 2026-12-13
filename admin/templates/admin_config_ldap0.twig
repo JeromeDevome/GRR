@@ -4,139 +4,118 @@
 {% import 'champs.twig' as form %}
 
 {% block content %}
-	<div class="row">
-		<div class="col col-md-12">
+	{% set optionsTexte = {classLabel: 'col-sm-5 col-form-label font-weight-normal', classDivInput: 'col-sm-7'} %}
 
-			{% if trad.dMesgSystemeDanger %}
-				{{ msgSyst.messageDanger(trad.dMesgTitreSystemeDanger, trad.dMesgSystemeDanger) }}
-			{% endif %}
+	{% if not d.ldapDisponible %}
+		<div class="callout callout-danger">
+			<p>{{ trad.LDAPinactive }} {{ trad.LDAPimpossible }}</p>
+		</div>
+	{% else %}
+		<div class="callout callout-info">
+			<p>{{ trad.LDAPpossible }}</p>
+		</div>
 
-			{% if trad.dMesgTitreOkConnexion %}
-				{{ msgSyst.messageSuccess(trad.dMesgTitreOkConnexion, trad.dMesgSystemeOkConnexion) }}
-			{% endif %}
+		<div class="row">
+			<div class="col-lg-7">
 
-			{% if trad.dMesgTitreOkChemin %}
-				{{ msgSyst.messageSuccess(trad.dMesgTitreOkChemin, trad.dMesgSystemeOkChemin) }}
-			{% endif %}
-
-			{% if trad.dMesgTitreConfigActuel %}
-				{{ msgSyst.messageInfo(trad.dMesgTitreConfigActuel, trad.dMesgConfActuel) }}
-			{% endif %}
-			{% if trad.dConfigImpossible == 1 %}
-				<div class="callout callout-danger">{{ trad.dMesgSysteme }}</div>
-			{% endif %}
-			{% if trad.dConfigImpossible == 0 %}
-
-				<div class="box">
-					<div class="box-header">
-						<h3 class="box-title">{{ trad.titre_ldap }}</h3>
-					</div>
-					<!-- /.box-header -->
-					
-						<div class="box-body no-padding">
-							<form action="?p=admin_config_ldap" method="post">
-							
-								<p>Si vous avez accès à un annuaire LDAP, vous pouvez configurer GRR afin que cet annuaire soit utilisé pour importer automatiquement des utilisateurs.</p>
-
-								<input type="hidden" name="p" value="admin_config_ldap" />
-								<input type="hidden" name="etape" value="0" />
-								<input type="hidden" name="valid" value="{{ trad.dValid }}" />
-								<input type="hidden" name="reg_ldap_statut" value="yes" />
-
+				{# Activation et réglages #}
+				<form action="?p=admin_config_ldap" method="post">
+					<input type="hidden" name="p_etape" value="0">
+					<input type="hidden" name="p_action" value="{{ settings.ldap_statut != '' ? 2 : 1 }}">
+					<div class="card card-primary card-outline">
+						<div class="card-header">
+							<h3 class="card-title"><i class="fas fa-sitemap"></i> {{ trad.titreLdap }}</h3>
+							<div class="card-tools">
 								{% if settings.ldap_statut != '' %}
-									<h3>L'authentification LDAP est activée.</h3>
-									<h3>{{ trad.Statut_par_defaut_utilisateurs_importes }}</h3>
-									
-									<div class="form-group row col-sm-12">
-										<p>Choisissez le statut qui sera attribué aux personnes présentes dans l'annuaire LDAP lorsqu'elles se connectent pour la première fois. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur.</p>
-										<input type="radio" name="ldap_statut" value="visiteur" id="label_1a" {% if settings.ldap_statut == 'visiteur' %}checked{% endif %} /> <label for="label_1a">{{ trad.statut_visitor }}</label><br>
-										<input type="radio" name="ldap_statut" value="utilisateur" id="label_1b" {% if settings.ldap_statut == 'utilisateur' %}checked{% endif %} /> <label for="label_1b">{{ trad.statut_user }}</label><br>
-										<input type="radio" name="ldap_statut" value="no_ldap" id="label_1c" {% if settings.ldap_statut == '' %}checked{% endif %} /> <label for="label_1c">Désactiver l'authentification LDAP</label><br>
-									</div>
-
-									<div class="form-group row col-sm-12">
-										<label class="col col-sm-8" for="ConvertLdapUtf8toIso">Les données (noms, prénom...) sont stockées en UTF-8 dans l'annuaire (configuration par défaut)</label>
-										<div class="col col-sm-4">
-											<input type="checkbox" name="ConvertLdapUtf8toIso" value="1" {% if settings.ConvertLdapUtf8toIso == 1 %} checked {% endif %}>
-										</div>
-									</div>
-								
-									<div class="form-group row col-sm-12">
-										<label class="col col-sm-8" for="ActiveModeDiagnostic">Activer le mode "diagnostic" en cas d'erreur de connexion, les messages renvoyés par GRR sont plus explicites. De cette façon, il peut être plus facile de déterminer la cause du problème.</label>
-										<div class="col col-sm-4">
-											<input type="checkbox" name="ActiveModeDiagnostic" value="0" {% if settings.ActiveModeDiagnostic == 0 %} checked {% endif %}>
-										</div>
-									</div>
-
-									{{ form.input('ldap_champ_recherche', 'Attribut utilisé pour la recherche dans l\'annuaire', settings.ldap_champ_recherche, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label', require:1}) }}
-
-									<p>La valeur à indiquer ci-dessus varie selon le type d'annuaire utilisé et selon sa configuration
-										<br /><span class="small">Exemples de champs généralement utilisés pour les annuaires ldap : "uid", "cn", "sn".
-										<br />Exemples de champs généralement utilisés pour les Active Directory : "samaccountname", "userprincipalname".
-										<br />Même si cela n'est pas conseillé, vous pouvez indiquer plusieurs attributs séparés par le caractère | (exemple : uid|sn|cn).</span>
-									</p>
-
-									<p><b>Liaisons GRR/LDAP :</b></p>
-
-									{{ form.input('ldap_champ_nom', trad.last_name, settings.ldap_champ_nom, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-									{{ form.input('ldap_champ_prenom', trad.first_name, settings.ldap_champ_prenom, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-									{{ form.input('ldap_champ_email', trad.mail_user, settings.ldap_champ_email, {classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
-
-									<p><b>Cas particulier des serveur SE3</b> : <span class="small">dans le champs ci-dessous, vous pouvez préciser la liste des groupes SE3 autorisés à accéder à GRR.
-										Si le champ est laissé vide, il n'y a pas de restrictions.
-										Dans le cas contraire, seuls les utilisateurs appartenant à au moins l'un des groupes listés seront autorisés à accéder à GRR.
-										Ecrivez les groupes en les séparant par un point-vigule, par exemple : "Profs;Administratifs".
-										Seuls les groupes de type "posixGroup" sont supportés (les groupes de type "groupOfNames" ne sont pas supportés).</span></p>
-
-									{{ form.input('se3_liste_groupes_autorises', '', settings.se3_liste_groupes_autorises, {classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
-
-									<div style="text-align:center;">
-										<input type="submit" name="Valider1" value="{{ trad.save }}" class="btn btn-success btn-md" />
-									</div>
-
-									<hr>
-								</form>
-								<form action="?p=admin_config_ldap" method="post">
-									<input type="hidden" name="p" value="admin_config_ldap" />
-									<input type="hidden" name="etape" value="1" />
-									<input type="hidden" name="valid" value="{{ trad.dValid }}" />
-
-									{% if trad.dFichierCongLDAP == 1 %}
-									
-									
-									
-									{% else %}
-										<h3>L'accès à l'annuaire LDAP n'est pas configuré</h3>
-										<b>L'authentification LDAP est donc pour le moment impossible.</b>
-									{% endif %}
-
-									<div style="text-align:center;">
-										<input type="submit" name="Valider1" value="Configurer LDAP" class="btn btn-warning btn-md" />
-									</div>
-								</form>
-							{% else %}
-								<form action="?p=admin_config_ldap" method="post">
-									<h3>L'authentification LDAP n'est pas activée</h3>
-									<p>L'authentification LDAP est donc pour le moment impossible. Activez l'authentification LDAP en choisissant le statut qui sera attribué aux personnes présentes dans l'annuaire LDAP lorsqu'elles se connectent pour la première fois. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur.</p>
-
-
-									<input type="radio" name="ldap_statut" value="visiteur" id="label_1a" /> <label for="label_1a">{{ trad.statut_visitor }}</label><br>
-									<input type="radio" name="ldap_statut" value="utilisateur" id="label_1b" /> <label for="label_1b">{{ trad.statut_user }}</label><br>
-									<input type="radio" name="ldap_statut" value="no_ldap" id="label_1c" checked /> <label for="label_1c">Ne pas activer</label><br>
-
-									<div style="text-align:center;">
-										<input type="submit" name="Valider2" value="{{ trad.save }}" class="btn btn-success btn-md" />
-									</div>
-								</form>
-							{% endif %}
-							
+									<span class="badge badge-success">{{ trad.LDAPauthActive }}</span>
+								{% else %}
+									<span class="badge badge-secondary">{{ trad.ldapAuthInactive }}</span>
+								{% endif %}
+							</div>
 						</div>
-					</form>
+						<div class="card-body">
+							<h5>{{ trad.Statut_par_defaut_utilisateurs_importes }}</h5>
+							<p class="text-muted">{{ trad.choixStatutDefaut }}</p>
+							{% for c in [['visiteur', trad.statut_visitor], ['utilisateur', trad.statut_user], ['no_ldap', trad.desactiverLDAPauth]] %}
+								<div class="custom-control custom-radio">
+									<input type="radio" class="custom-control-input" name="p_ldap_statut" id="p_ldap_statut_{{ c[0] }}" value="{{ c[0] }}" {% if settings.ldap_statut == c[0] or (c[0] == 'no_ldap' and settings.ldap_statut == '') %}checked{% endif %}>
+									<label class="custom-control-label font-weight-normal" for="p_ldap_statut_{{ c[0] }}">{{ c[1] }}</label>
+								</div>
+							{% endfor %}
+
+							{% if settings.ldap_statut != '' %}
+								<hr>
+								{{ form.switch('p_ConvertLdapUtf8toIso', trad.admin_config_ldap_utf8, settings.ConvertLdapUtf8toIso) }}
+								{{ form.switch('p_ActiveModeDiagnostic', trad.admin_config_ldap_diagnostic, settings.ActiveModeDiagnostic, {classGroup: 'custom-switch-on-warning'}) }}
+								<hr>
+
+								{{ form.input('p_ldap_champ_recherche', trad.admin_config_ldap_champ_recherche, settings.ldap_champ_recherche, optionsTexte|merge({require: 1})) }}
+								<small class="form-text text-muted mt-n2 mb-3">{{ trad.ldapFieldExpl|nl2br }}</small>
+
+								<h6>{{ trad.liaisonsGrrLdap }}</h6>
+								{{ form.input('p_ldap_champ_nom', trad.last_name, settings.ldap_champ_nom, optionsTexte) }}
+								{{ form.input('p_ldap_champ_prenom', trad.first_name, settings.ldap_champ_prenom, optionsTexte) }}
+								{{ form.input('p_ldap_champ_email', trad.mail_user, settings.ldap_champ_email, optionsTexte) }}
+								<hr>
+
+								<label for="p_se3_liste_groupes_autorises">{{ trad.admin_config_ldap_se3 }}</label>
+								<input type="text" class="form-control" id="p_se3_liste_groupes_autorises" name="p_se3_liste_groupes_autorises" value="{{ settings.se3_liste_groupes_autorises|decode_saisie }}">
+								<small class="form-text text-muted">{{ trad.ldapSE3Expl }}</small>
+							{% endif %}
+						</div>
+						<div class="card-footer">
+							<button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> {{ trad.save }}</button>
+						</div>
+					</div>
+				</form>
+
+			</div>
+			<div class="col-lg-5">
+
+				{# Accès à l'annuaire (fichier config_ldap.inc.php) #}
+				<div class="card card-secondary card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-plug"></i> {{ trad.admin_config_ldap_config_actuelle }}</h3>
+					</div>
+					<div class="card-body">
+						{% if d.config is defined %}
+							{% for test in d.tests %}
+								<div class="alert {{ test.ok ? 'alert-success' : 'alert-danger' }} py-2">
+									<i class="fas {{ test.ok ? 'fa-check' : 'fa-times' }}"></i> {{ test.titre }}{% if test.message %} : {{ test.message }}{% endif %}
+								</div>
+							{% endfor %}
+							<dl class="row mb-0">
+								<dt class="col-sm-5">{{ trad.LDAPadresse }}</dt><dd class="col-sm-7"><code>{{ d.config.adresse }}</code></dd>
+								<dt class="col-sm-5">{{ trad.admin_config_ldap_port }}</dt><dd class="col-sm-7">{{ d.config.port }}</dd>
+								<dt class="col-sm-5">{{ trad.ldapPath }}</dt><dd class="col-sm-7 {% if d.config.cheminEchec|default(false) %}text-danger{% endif %}"><code>{{ d.config.base }}</code></dd>
+								<dt class="col-sm-5">{{ trad.filtreLdapSupp }}</dt><dd class="col-sm-7">{% if d.config.filter %}<code>{{ d.config.filter }}</code>{% else %}{{ trad.admin_config_ldap_non }}{% endif %}</dd>
+								<dt class="col-sm-5">{{ trad.ldapLogin }}</dt>
+								<dd class="col-sm-7">
+									{% if d.config.login %}
+										{{ d.config.login }}<br><span class="text-muted">{{ trad.pwd }} : {{ d.config.pwdMasque }}</span>
+									{% else %}
+										{{ trad.admin_config_ldap_acces_anonyme }}
+									{% endif %}
+								</dd>
+								<dt class="col-sm-5">{{ trad.admin_config_ldap_tls }}</dt><dd class="col-sm-7 mb-0">{{ d.config.tls ? trad.admin_config_ldap_oui : trad.admin_config_ldap_non }}</dd>
+							</dl>
+						{% else %}
+							<p class="mb-1"><strong>{{ trad.accesLdapNonConfigure }}</strong></p>
+							<p class="text-muted mb-0">{{ trad.ldapAuthImpossible }}</p>
+						{% endif %}
+					</div>
+					<div class="card-footer">
+						<form action="?p=admin_config_ldap" method="post">
+							<input type="hidden" name="p_etape" value="1">
+							<button type="submit" class="btn btn-warning"><i class="fas fa-cog"></i> {{ trad.configureLdap }}</button>
+							{% if d.config is defined %}<small class="text-muted ml-2">{{ trad.newLdapConfig }}</small>{% endif %}
+						</form>
+					</div>
 				</div>
 
-			{% endif %}
+			</div>
 		</div>
-	</div>
+	{% endif %}
 {% endblock %}
 
 {% block javascript %}

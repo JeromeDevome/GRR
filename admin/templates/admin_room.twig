@@ -19,7 +19,7 @@
 							<label class="col col-md-2" for="site">{{ trad.sites }}</label>
 							<div class="col col-md-10">
 								<form id="liste_site" action="admin.php?p=admin_room">
-									<select name="id_site" class="form-control" onchange="site_go()">
+									<select name="p_id_site" class="form-control" onchange="site_go()">
 										<option value="-1">{{ trad.choose_a_site }}</option>
 										{% for site in sites %}
 											<option value="{{ site.idsite }}" {% if site.idsite == d.idSite %} selected {% endif %}>{{ site.nomsite }}</option>
@@ -34,8 +34,8 @@
 						<!-- Affichage des domaines et des ressources -->
 						<div class="mb-2 text-right">
 							<div class="btn-group btn-group-sm" role="group">
-								<button type="button" class="btn btn-default" onclick="expandAllDomaines(); return false;"><i class="fa fa-angles-down"></i> Déplier tout</button>
-								<button type="button" class="btn btn-default" onclick="collapseAllDomaines(); return false;"><i class="fa fa-angles-up"></i> Replier tout</button>
+								<button type="button" class="btn btn-default" onclick="expandAllDomaines(); return false;"><i class="fa fa-angles-down"></i> {{ trad.admin_room_deplier_tout }}</button>
+								<button type="button" class="btn btn-default" onclick="collapseAllDomaines(); return false;"><i class="fa fa-angles-up"></i> {{ trad.admin_room_replier_tout }}</button>
 								{% if d.ajoutDomaine == 1 %}
 									<a class="btn btn-success" href="?p=admin_edit_domaine&amp;p_id_site={{d.idSite}}&amp;p_action=1"><i class="fa fa-add"></i> {{trad.addarea}}</a>
 								{% else %}
@@ -58,9 +58,9 @@
 												<a class="btn btn-primary" href="?p=admin_edit_domaine&amp;p_id_site={{ d.idSite }}&amp;p_id_area={{ domaine.id }}&amp;p_action=3" title="{{ trad.edit }}"><span class="fa fa-edit"></span></a>
 												{% if domaine.droitsuser >= 5 %}
 													<a class="btn btn-success" href="?p=admin_edit_domaine&amp;p_id_area={{ domaine.id }}&amp;p_action=2" title="{{ trad.duplique_domaine }}"><span class="fa fa-copy"></span></a>
-													<a class="btn btn-danger" href="?p=admin_room_del&amp;p_id_site={{ d.idSite }}&amp;type=area&amp;p_id_area={{ domaine.id }}" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
+													<a class="btn btn-danger" href="?p=admin_room_del&amp;p_id_site={{ d.idSite }}&amp;p_type=area&amp;p_id_area={{ domaine.id }}" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
 												{% else %}
-													<a class="btn btn-secondary" href="#" title="{{ trad.copy }}"><span class="fa fa-copy"></span></a>
+													<a class="btn btn-secondary" href="#" title="{{ trad.duplique_domaine }}"><span class="fa fa-copy"></span></a>
 													<a class="btn btn-secondary" href="#" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
 												{% endif %}
 												<a class="btn btn-primary" href="?p=admin_type_area&amp;p_id_area={{ domaine.id }}" title="{{ trad.admin_type_area }}"><span class="fa fa-tags"></span></a>
@@ -82,12 +82,12 @@
 																{% if ressource.statut == 0 %}<span class="fa fa-ban" style="color:red;"></span>{% endif %}
 																{% if ressource.confidentiel_resa == 1 %}<span class="fa fa-user-secret" style="color:green;"></span>{% endif %}
 															</td>
-															<td>{{ ressource.nom }} <i>{{ ressource.description }} {% if ressource.capacite > 0 %}({{ ressource.capacite }} max.){% endif %}</i></td>
+															<td>{{ ressource.nom }} <i>{{ ressource.description }} {% if ressource.capacite > 0 %}({{ ressource.capacite }} {{ trad.admin_room_capacite_max }}){% endif %}</i></td>
 															<td class="text-right">
 																<div class="btn-group btn-group-sm" role="group">
-																	<a class="btn btn-primary btn-sm" href="?p=admin_edit_room&amp;room={{ ressource.id }}" title="{{ trad.edit }}"><span class="fa fa-edit"></span></a>
-																	<a class="btn btn-success btn-sm" href="?p=admin_edit_room&amp;room={{ ressource.id }}&amp;action=duplique_room" title="{{ trad.duplique_ressource }}"><span class="fa fa-copy"></span></a>
-																	<a class="btn btn-danger btn-sm" href="?p=admin_room_del&amp;type=room&amp;room={{ ressource.id }}&amp;id_area={{ domaine.id }}" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
+																	<a class="btn btn-primary btn-sm" href="?p=admin_edit_ressource&amp;p_room={{ ressource.id }}&amp;p_action=3" title="{{ trad.edit }}"><span class="fa fa-edit"></span></a>
+																	<a class="btn btn-success btn-sm" href="?p=admin_edit_ressource&amp;p_room={{ ressource.id }}&amp;p_action=2" title="{{ trad.duplique_ressource }}"><span class="fa fa-copy"></span></a>
+																	<a class="btn btn-danger btn-sm" href="?p=admin_room_del&amp;p_type=room&amp;p_room={{ ressource.id }}&amp;p_id_area={{ domaine.id }}&amp;p_id_site={{ d.idSite }}" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
 																	<a class="btn btn-info btn-sm" href="javascript:centrerpopup('../app.php?p=vuedroitsressource&amp;id_room={{ ressource.id }}',600,480,'scrollbars=yes,statusbar=no,resizable=yes')" title="{{ trad.privileges }}"><span class="fas fa-user-shield"></span></a>
 																	<a class="btn btn-info btn-sm" href="javascript:centrerpopup('../app.php?p=ressourcefiche&amp;id_room={{ ressource.id }}',600,480,'scrollbars=yes,statusbar=no,resizable=yes')" title="{{ trad.fiche_ressource }}"><span class="fa fa-newspaper"></span></a>
 																</div>
@@ -100,7 +100,7 @@
 												<div class="mt-2 text-muted">{{ trad.no_rooms_for_area }}</div>
 											{% endif %}
 											<div class="mt-2">
-												<a href="?p=admin_edit_room&amp;id_site={{ d.idSite }}&amp;area_id={{ domaine.id }}" class="btn btn-sm btn-success"><i class="fa fa-plus"></i> {{ trad.addroom }}</a>
+												<a href="?p=admin_edit_ressource&amp;p_id_area={{ domaine.id }}&amp;p_action=1" class="btn btn-sm btn-success"><i class="fa fa-plus"></i> {{ trad.addroom }}</a>
 											</div>
 										</div>
 									</div>
@@ -147,7 +147,7 @@
           <div class="modal-dialog">
             <div class="modal-content">
               <div class="modal-header">
-                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="{{ trad.admin_fermer }}">
                   <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">{{trad.confirm_del}}</h4>
               </div>
@@ -225,8 +225,8 @@
 
 		function site_go()
 		{
-			box = document.getElementById("liste_site").id_site;
-			destination = "?p=admin_room"+"&id_site="+box.options[box.selectedIndex].value;
+			box = document.getElementById("liste_site").p_id_site;
+			destination = "?p=admin_room"+"&p_id_site="+box.options[box.selectedIndex].value;
 			location.href = destination;
 		}
 

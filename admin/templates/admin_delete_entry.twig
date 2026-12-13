@@ -1,0 +1,165 @@
+{% extends 'layout.twig' %}
+
+{% block css %}
+	<link rel="stylesheet" href="../jslib/daterangepicker/daterangepicker.css">
+{% endblock %}
+
+{% block content %}
+	<div class="row">
+		<div class="col-md-12">
+
+			{% if d.etape == 1 %}
+				{# Étape 2 : confirmation #}
+				<div class="card card-danger card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-exclamation-triangle text-danger"></i> {{ trad.admin_delete_entry_confirmer }} : <strong>{{ d.periode }}</strong></h3>
+					</div>
+					<form action="?p=admin_delete_entry" method="post">
+						<div class="card-body p-0">
+							<table class="table table-sm table-striped mb-0">
+								<thead>
+									<tr>
+										<th class="pl-3">{{ trad.admin_delete_entry_domaine }}</th>
+										<th class="text-right pr-3">{{ trad.admin_delete_entry_nb }}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for domaine in d.domaines|filter(dom => dom.coche) %}
+										<tr>
+											<td class="pl-3">{{ domaine.nom }}</td>
+											<td class="text-right pr-3"><span class="badge {{ domaine.nb > 0 ? 'badge-danger' : 'badge-secondary' }}">{{ domaine.nb }}</span></td>
+										</tr>
+									{% endfor %}
+								</tbody>
+								<tfoot>
+									<tr>
+										<th class="pl-3">{{ trad.admin_delete_entry_total }}</th>
+										<th class="text-right pr-3"><span class="badge badge-danger">{{ d.nbTotal }}</span></th>
+									</tr>
+								</tfoot>
+							</table>
+							<input type="hidden" name="p_action" value="2">
+							<input type="hidden" name="p_mode" value="{{ d.mode }}">
+							<input type="hidden" name="p_date_debut" value="{{ d.dateDebut }}">
+							<input type="hidden" name="p_date_fin" value="{{ d.dateFin }}">
+							{% for id in d.selection %}
+								<input type="hidden" name="p_domaines[]" value="{{ id }}">
+							{% endfor %}
+						</div>
+						<div class="card-footer">
+							<a href="?p=admin_delete_entry" class="btn btn-default">{{ trad.cancel }}</a>
+							{% if d.nbTotal > 0 %}
+								<button type="submit" class="btn btn-danger float-right"><i class="fas fa-trash-alt"></i> {{ trad.admin_delete_entry_supprimer }}</button>
+							{% endif %}
+						</div>
+					</form>
+				</div>
+			{% else %}
+				{# Étape 1 : choix du mode, des dates et des domaines #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title">{{ trad.admin_delete_entry }}</h3>
+					</div>
+					<form action="?p=admin_delete_entry" method="post">
+						<div class="card-body">
+							<p>{{ trad.admin_delete_entry_expl }}</p>
+							<div class="callout callout-warning py-2">
+								<i class="fas fa-database text-warning"></i> {{ trad.admin_delete_entry_sauvegarde }}
+							</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label">{{ trad.admin_delete_entry_mode }}</label>
+								<div class="col-sm-8 pt-2">
+									{% for mode in ['avant', 'apres', 'entre'] %}
+										<div class="custom-control custom-radio">
+											<input type="radio" class="custom-control-input" id="p_mode_{{ mode }}" name="p_mode" value="{{ mode }}" {% if d.mode == mode %}checked{% endif %}>
+											<label class="custom-control-label" for="p_mode_{{ mode }}">{{ attribute(trad, 'admin_delete_entry_mode_' ~ mode) }}</label>
+										</div>
+									{% endfor %}
+								</div>
+							</div>
+
+							<div class="form-group row" id="div_date_debut">
+								<label class="col-sm-4 col-form-label" for="p_date_debut">{{ trad.admin_delete_entry_debut }}</label>
+								<div class="col-sm-4">
+									<div class="input-group">
+										<div class="input-group-prepend"><span class="input-group-text"><i class="far fa-calendar-alt"></i></span></div>
+										<input type="text" class="form-control champ-date" id="p_date_debut" name="p_date_debut" value="{{ d.dateDebut }}" autocomplete="off">
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group row" id="div_date_fin">
+								<label class="col-sm-4 col-form-label" for="p_date_fin">{{ trad.admin_delete_entry_fin }}</label>
+								<div class="col-sm-4">
+									<div class="input-group">
+										<div class="input-group-prepend"><span class="input-group-text"><i class="far fa-calendar-alt"></i></span></div>
+										<input type="text" class="form-control champ-date" id="p_date_fin" name="p_date_fin" value="{{ d.dateFin }}" autocomplete="off">
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group row mb-0">
+								<label class="col-sm-4 col-form-label">{{ trad.admin_delete_entry_domaines }}</label>
+								<div class="col-sm-8 pt-2">
+									{% if d.domaines|length > 1 %}
+										<div class="custom-control custom-checkbox mb-2">
+											<input type="checkbox" class="custom-control-input" id="tout_cocher">
+											<label class="custom-control-label font-italic" for="tout_cocher">{{ trad.admin_delete_entry_tout_cocher }}</label>
+										</div>
+									{% endif %}
+									{% for domaine in d.domaines %}
+										<div class="custom-control custom-checkbox">
+											<input type="checkbox" class="custom-control-input case-domaine" id="p_domaine_{{ domaine.id }}" name="p_domaines[]" value="{{ domaine.id }}" {% if domaine.coche %}checked{% endif %}>
+											<label class="custom-control-label" for="p_domaine_{{ domaine.id }}">{{ domaine.nom }}</label>
+										</div>
+									{% endfor %}
+								</div>
+							</div>
+							<input type="hidden" name="p_action" value="1">
+						</div>
+						<div class="card-footer">
+							<button type="submit" class="btn btn-warning float-right"><i class="fas fa-search"></i> {{ trad.admin_delete_entry_verifier }}</button>
+						</div>
+					</form>
+				</div>
+			{% endif %}
+
+		</div>
+	</div>
+{% endblock %}
+
+{% block javascript %}
+	<script src="../jslib/moment/moment-with-locales.min.js"></script>
+	<script src="../jslib/daterangepicker/daterangepicker.js"></script>
+	<script type="text/javascript">
+		$(function(){
+			moment.locale({{ d.langueUser|slice(0, 2)|json_encode|raw }});
+			$('.champ-date').daterangepicker({
+				singleDatePicker: true,
+				autoApply: true,
+				locale: { format: 'DD/MM/YYYY' }
+			});
+
+			// Champs de date utiles selon le mode
+			$('input[name="p_mode"]').on('change', function() {
+				var mode = $('input[name="p_mode"]:checked').val();
+				$('#div_date_debut').toggle(mode != 'avant');
+				$('#div_date_fin').toggle(mode != 'apres');
+			}).first().trigger('change');
+
+			$('#tout_cocher').on('change', function() {
+				$('.case-domaine').prop('checked', this.checked);
+			});
+			$('.case-domaine').on('change', function() {
+				$('#tout_cocher').prop('checked', $('.case-domaine:not(:checked)').length == 0);
+			}).first().trigger('change');
+
+			{% if d.erreur %}
+				toastr.error({{ d.erreur|json_encode|raw }});
+			{% elseif d.nbSupprimees >= 0 %}
+				toastr.success({{ trad.admin_delete_entry_resultat|replace({'%nb%': d.nbSupprimees})|json_encode|raw }});
+			{% endif %}
+		});
+	</script>
+{% endblock %}

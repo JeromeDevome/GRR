@@ -22,7 +22,7 @@
     <div class="form-group col-xs-12">
       <label class="control-label col-md-2 col-sm-3 col-xs-4" for="nom">{{ 'last_name'|trans }}*</label>
       <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="nom" type="text" name="reg_nom" value="{{ d.user_nom }}" size="30" 
+        <input class="form-control" id="nom" type="text" name="reg_nom" value="{{ d.user_nom|decode_saisie }}" size="30" 
         {% if d.modificationNom %} required {% else %} disabled {% endif %}
         />
       </div>
@@ -30,7 +30,7 @@
     <div class="form-group col-xs-12">
       <label class="control-label col-md-2 col-sm-3 col-xs-4" for="prenom">{{ 'first_name'|trans }}*</label>
       <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="prenom" type="text" name="reg_prenom" value="{{ d.user_prenom }}" size="30" 
+        <input class="form-control" id="prenom" type="text" name="reg_prenom" value="{{ d.user_prenom|decode_saisie }}" size="30" 
         {% if d.modificationNom %} required {% else %} disabled {% endif %}
         />
       </div>
@@ -38,7 +38,7 @@
     <div class="form-group col-xs-12">
       <label class="control-label col-md-2 col-sm-3 col-xs-4" for="mail">{{ 'mail_user'|trans }}{% if settings.mail_user_obligatoire == 1 %}*{%endif%}</label>
       <div class="col col-md-4 col-sm-6 col-xs-8">
-        <input class="form-control" id="mail" type="text" name="reg_email" value="{{ d.user_email }}" size="30" 
+        <input class="form-control" id="mail" type="text" name="reg_email" value="{{ d.user_email|decode_saisie }}" size="30" 
         {% if settings.mail_user_obligatoire == 1 %} required {% endif %}
         {% if not d.modificationMail %} disabled {% endif %}
         />

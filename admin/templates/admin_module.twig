@@ -24,8 +24,8 @@
 								  <th>{{trad.name}}</th>
 								  <th>{{trad.sum_by_descrip}}</th>
 								  <th>{{trad.version}}</th>
-								  <th>Auteur</th>
-								  <th>Licence</th>
+								  <th>{{ trad.auteur }}</th>
+								  <th>{{ trad.licence }}</th>
 								  <th>{{trad.action}}</th>
 								</tr>
 								{% for module in modulesext %}
@@ -37,7 +37,7 @@
 										<td>{{ module.copyright|raw }}</td>
 										<td>
 											{% if module.activation == 1 %}<!-- Lien d'installation -->
-												<a href="?p=admin_module&amp;p_activation={{ module.lienActivation }}">Installer</a>
+												<a href="?p=admin_module&amp;p_activation={{ module.lienActivation }}">{{ trad.Installer }}</a>
 											{% elseif module.activation == 2 or module.activation == 3 %} <!-- Activation / désactivation -->
 											<div class="form-group">
 												<div class="custom-control custom-switch">
@@ -47,7 +47,7 @@
 											  </div>
 											{% endif %}
 											{% if module.configurable %}
-												<a href="?p=admin_module_config&amp;m={{ module.dossier|url_encode }}">Configurer</a>
+												<a href="?p=admin_module_config&amp;m={{ module.dossier|url_encode }}">{{ trad.admin_configurer }}</a>
 											{% endif %}
 										</td>
 									</tr>
@@ -67,7 +67,7 @@
 										{{ trad.Module_Ext_Import_Description }}
 										<input type="hidden" name="p" value="admin_module" />
 										<input type="file" name="doc_file" />
-										<button class="btn btn-primary" type="submit" name="p_ok" value="1">Import</button>
+										<button class="btn btn-primary" type="submit" name="p_ok" value="1">{{ trad.admin_import }}</button>
 									</form>
 								</div>
 							</div>

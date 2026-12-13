@@ -64,7 +64,7 @@
                 	<!--Ress indispo-->{% if d.statutRessource == 0 %}<br><span class="texte_ress_tempo_indispo">{{'ressource_temporairement_indisponible'|trans}}</span>{% endif %}
                     <!--Modération-->{% if d.moderationResa != 0 %}<br><span class="texte_ress_moderee">{{'reservations_moderees'|trans}}</span>{% endif %}
                     <br>
-                    <!--Accès à la conf de la ress-->{% if d.acces_config %}<a href="./admin/admin.php?p=admin_edit_room&amp;room={{d.room}}"><i class="fa-solid fa-gear"></i></a>{% endif %}
+                    <!--Accès à la conf de la ress-->{% if d.acces_config %}<a href="./admin/admin.php?p=admin_edit_ressource&amp;p_room={{d.room}}&amp;p_action=3"><i class="fa-solid fa-gear"></i></a>{% endif %}
                     <!--Ressource emprunté-->{{d.ressourceEmpruntee|raw}}
 				{% endif %}
 			</div>

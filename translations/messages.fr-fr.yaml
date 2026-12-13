@@ -56,21 +56,91 @@ admin: Administration
 admin_access_area: 'Accès aux domaines restreints'
 admin_access_site: 'Accès aux sites restreints'
 admin_accueil: 'Tableau de bord'
+admin_accueil_actualites: 'Actualités DEVOME'
+admin_accueil_aucune_anomalie: 'Aucune anomalie'
+admin_accueil_a_moderer: 'réservation(s) à modérer'
+admin_accueil_dernieres_connexions: 'Dernières connexions'
 admin_admin_site: 'Administration des sites'
 admin_admin_site_explain: "En plus de ses droits normaux, l'administrateur d'un site a la possibilité de gérer entièrement un site : création, suppression, modification d'un domaine ou d'une ressource, ajout et suppression de gestionnaires des réservations, d'administrateurs de domaines, gestion des mails automatiques."
+admin_alerte_dates_bientot: 'Les dates d''ouverture des réservations seront prochainement fermées.'
+admin_alerte_dates_fermees: 'Les dates d''ouverture des réservations sont actuellement fermées !'
+admin_alerte_dates_lien: 'Configurer les dates'
+admin_alerte_demo: 'Ceci est une version de démonstration ! Certaines options sont désactivées.'
+admin_alerte_https: 'La connexion n''est pas sécurisée !'
+admin_alerte_https_lien: 'Configurer le HTTPS'
+admin_alerte_installation: 'Le dossier d''installation doit être supprimé pour une installation sécurisée !'
+admin_alerte_sauvegarde: 'La dernière sauvegarde de la BDD date de plus d''un mois !'
+admin_alerte_sauvegarde_lien: 'Faire une sauvegarde'
+admin_alerte_version_dev: 'Version de développement, ne pas utiliser en production !'
+admin_alerte_version_dev_lien: 'Trouver une autre version'
 admin_application_interne: 'Application interne'
+admin_appliquer: 'Appliquer'
+admin_avertissement: 'Avertissement :'
 admin_backup_recommande: 'Nous recommandons de faire une sauvegarde de la base de données au préalable'
 admin_book_room: 'Accès à la réservation des ressources restreintes'
-admin_calend: 'Réservation/Suppression en blocs'
+admin_reservation_bloc: 'Réservation/Suppression en bloc'
+admin_reservation_bloc_expl: "Cette procédure permet de réserver ou de libérer en une seule fois des créneaux sur plusieurs ressources de plusieurs domaines, selon un calendrier. Par exemple, bloquer à l'année les week-ends, les vacances ou les jours fériés."
+admin_reservation_bloc_avertissement: "Les réservations existantes en conflit seront définitivement supprimées. Les bénéficiaires ne sont prévenus que si l'envoi automatique des mails est activé."
+admin_reservation_bloc_etape1: 'Action et domaines'
+admin_reservation_bloc_etape2: Ressources
+admin_reservation_bloc_etape3: 'Dates et horaires'
+admin_reservation_bloc_etape4: Résultat
+admin_reservation_bloc_action: "Type d'action"
+admin_reservation_bloc_action_resa: 'Réserver des créneaux'
+admin_reservation_bloc_action_suppression: 'Libérer des créneaux (supprimer les réservations)'
+admin_reservation_bloc_domaines: 'Domaines concernés'
+admin_reservation_bloc_tout_cocher: 'Tout cocher'
+admin_reservation_bloc_beneficiaire: 'Réservation au nom de'
+admin_reservation_bloc_aucune_ressource: 'Aucune ressource disponible dans ces domaines'
+admin_reservation_bloc_horaire: Horaire
+admin_reservation_bloc_debut: Début
+admin_reservation_bloc_fin: Fin
+admin_reservation_bloc_journee_entiere: 'Les ressources choisies appartiennent à des domaines de types différents : les journées entières seront réservées ou libérées.'
+admin_reservation_bloc_jours: 'Sélection rapide des journées'
+admin_reservation_bloc_precedent: Précédent
+admin_reservation_bloc_valider_resa: Réserver
+admin_reservation_bloc_valider_suppression: Supprimer
+admin_reservation_bloc_confirmer: 'Les réservations existantes en conflit seront définitivement supprimées. Continuer ?'
+admin_reservation_bloc_resultat_creees: 'Réservations créées'
+admin_reservation_bloc_resultat_non_creees: 'Réservations non créées (conflit persistant)'
+admin_reservation_bloc_resultat_supprimees: 'Réservations supprimées'
+admin_reservation_bloc_nouvelle: 'Nouvelle opération'
+admin_reservation_bloc_aucun_domaine: 'Sélectionnez au moins un domaine'
+admin_reservation_bloc_aucun_jour: 'Cochez au moins une journée'
+admin_reservation_bloc_horaire_invalide: 'La fin doit être postérieure au début'
+admin_reservation_bloc_nom_trop_long: 'La brève description ne doit pas dépasser 80 caractères'
+admin_delete_entry: 'Supprimer des réservations par dates'
+admin_delete_entry_expl: "Les réservations des domaines cochés correspondant au choix ci-dessous seront définitivement supprimées, ainsi que leurs participants, leur historique de modération et les séries devenues vides. Les dates choisies sont incluses ; une réservation à cheval sur une date limite n'est pas supprimée."
+admin_delete_entry_sauvegarde: 'Il est conseillé de sauvegarder la base de données avant la suppression'
+admin_delete_entry_mode: 'Réservations à supprimer'
+admin_delete_entry_mode_avant: 'Terminées avant une date'
+admin_delete_entry_mode_apres: 'Commençant après une date'
+admin_delete_entry_mode_entre: 'Comprises entre deux dates'
+admin_delete_entry_debut: 'Commençant à partir du'
+admin_delete_entry_fin: 'Terminées au plus tard le'
+admin_delete_entry_periode_entre: 'Du %debut% au %fin%'
+admin_delete_entry_domaines: 'Domaines concernés'
+admin_delete_entry_tout_cocher: 'Tout cocher'
+admin_delete_entry_verifier: 'Vérifier avant suppression'
+admin_delete_entry_confirmer: 'Réservations qui vont être supprimées'
+admin_delete_entry_domaine: Domaine
+admin_delete_entry_nb: Réservations
+admin_delete_entry_total: Total
+admin_delete_entry_supprimer: 'Supprimer définitivement'
+admin_delete_entry_resultat: '%nb% réservation(s) supprimée(s)'
+admin_delete_entry_date_invalide: 'Date invalide'
+admin_delete_entry_plage_invalide: 'La date de fin doit être postérieure ou égale à la date de début'
+admin_delete_entry_aucun_domaine: 'Sélectionnez au moins un domaine'
+admin_delete_entry_erreur: 'Erreur lors de la suppression des réservations'
 admin_calend_feries: 'Calendrier des jours fériés'
+admin_calend_feries_activer: 'Cliquer ici pour activer l''affichage des jours fériés'
+admin_calend_feries_inactif: 'Il faut activer l''affichage des jours fériés pour continuer.'
 admin_calend_ignore: 'Calendrier hors réservation'
 admin_calend_ignore_feries: 'Cocher tous les jours fériés '
 admin_calend_ignore_vacances: 'Cocher tous les jours de vacances '
 admin_calend_jour_cycle1: 'Calendrier des "jours cycle"'
 admin_calend_vacances: 'Calendrier des vacances'
 admin_calend_vacances_feries: 'Vacances et jours fériés'
-admin_calendar_explain_1: "Cette procédure vous permet de réserver ou de libérer très rapidement des créneaux horaires simultanément sur plusieurs ressources de plusieurs domaines et selon un calendrier.\r\n\r\nExemple : Vous pouvez ainsi bloquer à l'année certains jours tels que les week-end, les vacances, les jours fériés...\r\nAttention : s'il y a conflit avec des réservations existantes, celles-ci seront automatiquement et irrémédiablement supprimées au profit de la nouvelle réservation. De plus, les personnes concernées par les suppressions ne seront pas prévenues par email.\r\n\r\nCette procédure se déroule en trois étapes :\r\nChoix du (des) domaine(s) et du type d'action\r\nChoix des ressources à réserver, nom, description et type des réservations\r\nChoix des dates et heures à réserver sur un calendrier\r\nLes modifications effectives des réservations n'interviennent qu'à l'issue de la troisième étape."
-admin_calendar_title: 'Réservation/Suppression en bloc'
 admin_cgu: CGU
 admin_cgu_accueil: "La page d'accueil"
 admin_cgu_accueil_explain: "En définissant une page d'accueil, les utilisateurs seront redirigés vers cette page lors de leur connexion ou lors d'une redirection."
@@ -90,26 +160,248 @@ admin_config4: 'Sécurité / Connexions'
 admin_config5: Modules
 admin_config6: Apparence
 admin_config7: Fonctionnalités
+admin_calend_jour_cycle_debut_invalide: 'Le numéro du premier jour doit être compris entre 1 et le nombre de jours du cycle.'
+admin_calend_jour_cycle_regeneration: 'Le calendrier des jours cycles actuel sera entièrement remplacé, y compris les modifications faites à la main.'
+admin_calend_jour_cycle_titre_invalide: 'Le titre doit commencer par une lettre et compter au plus 20 caractères (lettres, chiffres, espaces, . _ -).'
+admin_calend_jour_cycle_tout_cocher: 'Tout cocher'
+admin_calend_jour_cycle_titre: 'Calendrier des "jours cycle"'
+admin_calend_vacances_activer: 'Cliquer ici pour activer l''affichage des vacances'
+admin_calend_vacances_inactif: 'Il faut activer l''affichage des vacances pour continuer.'
+admin_champ_titre: 'Titre'
 admin_config_calend1: 'Paramétrage du calendrier'
 admin_config_calend2: 'Création/Régénération du calendrier "jours cycle"'
 admin_config_calend3: 'Modification/Visualisation du calendrier "Jours cycle"'
 admin_config_imap: 'Configuration IMAP'
 admin_config_imap_pop: "Configuration de l'authentification IMAP/POP"
+admin_config_imap_alerte: Alerte
+admin_config_imap_cert: Certificat
+admin_config_imap_chaine_testee: 'Chaîne de connexion testée :'
+admin_config_imap_connexion_echouee: 'La connexion a échoué.'
+admin_config_imap_connexion_reussie: 'La connexion a réussi.'
+admin_config_imap_erreur: Erreur
+admin_config_imap_novalidate_cert_explain: 'Ne pas valider les certificats du serveur TLS/SSL. Nécessaire si le serveur utilise des certificats auto-signés.'
+admin_config_imap_pop3s_port: 'POP3 sécurisé, port par défaut : 995'
+admin_config_imap_port: 'Numéro de port'
+admin_config_imap_port_invalide: 'Le numéro de port doit être compris entre 1 et 65535.'
+admin_config_imap_remarques: Remarques
+admin_config_imap_ssl_explain: 'Utilise Secure Socket Layer pour chiffrer la session.'
+admin_config_imap_ssl_non: 'Ne pas utiliser SSL'
+admin_config_imap_ssl_oui: 'Utiliser SSL'
+admin_config_imap_statut_defaut: 'Statut par défaut des utilisateurs importés'
+admin_config_imap_tester: Tester
+admin_config_imap_tls_explain: "Force l'utilisation de STARTTLS pour chiffrer la session et refuse les serveurs qui ne le prennent pas en charge."
+admin_config_imap_type: 'IMAP ou POP'
+admin_config_imap_validate_cert_explain: 'Valide les certificats du serveur TLS/SSL (comportement par défaut).'
 admin_config_ldap: 'Configuration LDAP'
+admin_config_ldap_acces_anonyme: 'Accès anonyme'
+admin_config_ldap_adresse_invalide: "L'adresse de l'annuaire doit commencer par ldap:// ou ldaps://."
+admin_config_ldap_autre_chemin: 'Autre chemin :'
+admin_config_ldap_champ_recherche: "Attribut utilisé pour la recherche dans l'annuaire"
+admin_config_ldap_chemin_filtre_invalide: 'Le chemin et/ou le filtre supplémentaire ne semblent pas valides.'
+admin_config_ldap_chemin_filtre_vide: 'Le chemin et le filtre supplémentaire semblent valides, mais la recherche ne renvoie aucun résultat.'
+admin_config_ldap_chemin_invalide: 'Le chemin ne semble pas valide.'
+admin_config_ldap_chemin_vide: 'Le chemin semble valide, mais la recherche ne renvoie aucun résultat.'
+admin_config_ldap_choix_chemin: "Sélectionnez le chemin d'accès dans l'annuaire :"
+admin_config_ldap_cliquer_enregistrer: 'Cliquez sur « Enregistrer la configuration » pour écrire le fichier.'
+admin_config_ldap_config_actuelle: "Accès à l'annuaire "
+admin_config_ldap_diagnostic: "Mode « diagnostic » : en cas d'erreur de connexion, les messages renvoyés par GRR sont plus explicites, pour aider à trouver la cause du problème."
+admin_config_ldap_enregistrement: 'Enregistrement de la configuration'
+admin_config_ldap_enregistrer: 'Enregistrer la configuration'
+admin_config_ldap_erreur_connexion: "Impossible d'établir la connexion."
+admin_config_ldap_erreur_identification: "Connexion établie, mais l'identification auprès du serveur a échoué."
+admin_config_ldap_erreur_tls: "Impossible d'utiliser TLS."
+admin_config_ldap_etape: Étape
+admin_config_ldap_fichier_creation: 'Impossible de créer le fichier %s. Vérifiez les droits sur le répertoire personnalisation.'
+admin_config_ldap_fichier_ecriture: "Impossible d'enregistrer le fichier %s."
+admin_config_ldap_fichier_suppression: 'Impossible de remplacer le fichier %s existant. Modifiez les permissions sur ce fichier puis recommencez.'
+admin_config_ldap_non: Non
+admin_config_ldap_oui: Oui
+admin_config_ldap_port: 'Numéro de port'
+admin_config_ldap_pwd_inchange: 'Laisser vide pour conserver le mot de passe actuel'
+admin_config_ldap_se3: 'Groupes SE3 autorisés'
+admin_config_ldap_session_expiree: 'Les informations de connexion ont expiré. Recommencez la configuration.'
+admin_config_ldap_terminer: Terminer
+admin_config_ldap_test_chemin: 'Recherche avec le chemin indiqué'
+admin_config_ldap_test_connexion: "Connexion à l'annuaire"
+admin_config_ldap_tls: 'Utiliser TLS'
+admin_config_ldap_utf8: "Les données (noms, prénoms...) sont stockées en UTF-8 dans l'annuaire (configuration par défaut)"
+admin_config_ldap_verifier: "Revenez à l'étape précédente et vérifiez les informations saisies."
 admin_config_lemon.php: 'Configuration Lemonldap (SSO)'
 admin_config_sso: 'Configuration SSO'
+admin_change_date_bookings_nb: 'réservation(s) seront supprimées définitivement.'
+admin_configurer: 'Configurer'
 admin_confirm_change_date_bookings: 'Confirmation de changement des dates de début et de fin des réservations'
+admin_connexion_demande_compte_explain: 'Permettre aux personnes non connectées de demander la création d''un compte. L''utilisateur devra renseigner une fois son nom, son prénom, son email et son mot de passe. Le gestionnaire d''utilisateurs ou l''administrateur pourra valider ou non la demande en lui attribuant un identifiant et un statut.'
+admin_connexion_demande_compte_mail: 'Il est conseillé d''activer l''envoi de mails : sinon, l''utilisateur ne pourra pas recevoir son identifiant.'
+admin_connexion_format_email: 'Email'
+admin_connexion_format_identifiant: 'Par défaut, l''identifiant est au format :'
+admin_connexion_statut_defaut: 'Statut par défaut :'
+admin_connexion_template: 'Modèle de la page de connexion :'
+admin_connexion_template_centre: 'Centré'
+admin_connexion_template_centre_explain: 'Style historique de GRR, simple et épuré.'
+admin_connexion_template_droite: 'À droite'
+admin_connexion_template_droite_explain: 'Style moderne et professionnel.'
 admin_corresp_statut: 'Correspondances SSO'
+admin_corresp_statut_existe: 'Une correspondance existe déjà pour cet identifiant de profil.'
+admin_corresp_statut_trop_long: "L'identifiant est limité à 30 caractères et le libellé à 200."
 admin_corresp_statut_desc: "Cette page permet à l'administrateur de définir les correspondances entre le profil de l'utilisateur dans l'annuaire LDAP (sa fonction), et le statut qu'il se verra attribué au sein de GRR à sa première connexion à GRR. Pour que cette fonctionnalité soit opérationnelle, vous devez également configurer votre serveur CAS et le fichier config_CAS.inc.php de GRR. Remarque : Cette action n'a aucun impact sur les utilisateurs déjà présents dans la base de GRR (Reportez-vous à la documentation)"
 admin_couleurs: 'Gestion des couleurs'
+admin_couleurs_css_avertissement: 'Attention : votre saisie n''est pas contrôlée !'
+admin_couleurs_css_perso: 'Code CSS personnalisé'
 admin_couleurs_explications: "Dans cette page, vous pouvez définir un certain nombre de couleurs qui modifieront le style perso.\r\nD'autres modifications au style peuvent être apportées par l'édition du fichier de style personnalisation/css/perso.css\r\nLes couleurs initiales reproduisent le modèle par défaut."
-admin_delete_entry_after.php: 'Supprimer les réservations après une date donnée'
-admin_delete_entry_before.php: 'Supprimer les réservations avant une date donnée'
+admin_domaine_droit_consulter_fichiers: 'Droit pour consulter les fichiers'
+admin_domaine_droit_televerser_fichiers: 'Droit pour téléverser les fichiers'
+admin_domaine_fonctionnalites_avancees: 'Fonctionnalités avancées'
+admin_domaine_restrictions: 'Restrictions'
+admin_dual_ajouter_selection: 'Ajouter la sélection'
+admin_dual_filtre: 'Filtré'
+admin_dual_filtrer: 'Filtrer'
+admin_dual_groupes_dispo: 'Groupes disponibles'
+admin_dual_groupes_select: 'Groupes sélectionnés'
+admin_dual_info: '{0} élément(s)'
+admin_dual_info_filtre: '{0} sur {1}'
+admin_dual_retirer_selection: 'Retirer la sélection'
+admin_dual_tout_afficher: 'tout afficher'
+admin_dual_tout_ajouter: 'Tout ajouter'
+admin_dual_tout_retirer: 'Tout retirer'
+admin_dual_utilisateurs_dispo: 'Utilisateurs disponibles'
+admin_dual_utilisateurs_select: 'Utilisateurs sélectionnés'
+admin_dual_vide: 'Liste vide'
+admin_edit_ressource_confidentiel: 'Réservations confidentielles'
+admin_edit_ressource_img_droits: "L'image n'a pas pu être supprimée : problème d'écriture sur le répertoire. Veuillez signaler ce problème à l'administrateur du serveur."
+admin_edit_ressource_inscription_participant: "Qui peut s'inscrire en tant que participant"
+admin_edit_ressource_nb_participant_defaut: 'Nombre de participants par défaut'
+admin_edit_ressource_reservations: Réservations
+admin_edit_ressource_voir_fiche: 'Voir la fiche de présentation'
 admin_email_manager: 'Mails automatiques'
+admin_email_manager_mail_hebdo: 'Mail hebdomadaire'
+admin_email_manager_mail_resa: 'Mail à chaque réservation'
+admin_email_manager_utilisateur_invalide: 'Cet utilisateur ne peut pas être ajouté à la liste (compte inactif, sans mail ou sans accès au domaine)'
+admin_fermer: 'Fermer'
+admin_generale_https_avertissement: 'Attention : avant d''activer la redirection HTTPS, votre serveur doit être configuré pour l''accepter.'
+admin_generale_langues_dispo: 'Langues disponibles'
 admin_groupe: Groupes
 admin_import: Importer
+admin_import_titre_etape1: Importer
+admin_import_format_csv: 'Le fichier doit respecter le format CSV'
+admin_import_sauvegarde: "Une sauvegarde de la base de données est recommandée avant l'importation."
+admin_import_quoi: 'Que voulez-vous importer ?'
+admin_import_type_groupes: Groupes
+admin_import_type_reservations: Réservations
+admin_import_type_types: 'Types de réservation'
+admin_import_type_utilisateurs: Utilisateurs
+admin_import_quel_format: "Quel format d'importation ?"
+admin_import_format_grr_standard: 'GRR standard'
+admin_import_periode_explication: "Chaque ligne de l'emploi du temps devient une réservation hebdomadaire sur cette période. Les réservations existantes en conflit sont supprimées."
+admin_import_date_debut: "Jour de début d'importation"
+admin_import_date_fin: "Jour de fin d'importation"
+admin_import_separateur: 'Séparateur de champs'
+admin_import_separateur_multiples: 'Séparateur de champs à valeurs multiples'
+admin_import_exemple: 'Exemple :'
+admin_import_ignorer_premiere_ligne: 'Ignorer la première ligne'
+admin_import_ignorer_premiere_ligne_aide: "La ligne sera affichée à la prochaine étape et ignorée lors de l'importation."
+admin_import_titre_etape2: 'Vérifier les colonnes'
+admin_import_fichier_illisible: 'Impossible de lire le fichier sélectionné.'
+admin_import_fichier_apercu: 'Fichier : %fichier%. Les 10 premières lignes sont affichées pour vérifier les colonnes.'
+admin_import_colonne: 'Colonne %n%'
+admin_import_ignorer_colonne: 'Ignorer cette colonne'
+admin_import_continuer: Continuer
+admin_import_titre_etape3: 'Contrôle avant importation'
+admin_import_aucune_ligne: 'Aucune ligne à contrôler.'
+admin_import_aucune_colonne: "Aucune colonne n'a été associée à un champ. Retournez à l'étape précédente pour associer les colonnes."
+admin_import_periode_rappel: "Période d'importation : %periode%. Chaque ligne valide deviendra une réservation hebdomadaire ; les créneaux consécutifs d'un même cours sont fusionnés et les réservations existantes en conflit seront supprimées."
+admin_import_total: 'Total : %n% ligne(s) à importer.'
+admin_import_total_hors_entete: 'Total : %n% ligne(s) à importer, hors première ligne.'
+admin_import_toutes_lignes: 'Toutes les lignes du fichier sont affichées avec les colonnes associées.'
+admin_import_action: Action
+admin_import_ligne_invalide: 'Cette ligne ne sera pas importée car elle contient une valeur invalide.'
+admin_import_modification: Modification
+admin_import_creation: Création
+admin_import_importer_valides: 'Importer les lignes valides (%n% / %total%)'
+admin_import_titre_etape4: 'Importation terminée'
+admin_import_resultat_series: '%series% série(s) hebdomadaire(s) créée(s), soit %reservations% réservation(s), à partir de %lignes% ligne(s) valide(s).'
+admin_import_resultat_supprimees: '%n% réservation(s) existante(s) en conflit supprimée(s).'
+admin_import_resultat_creneaux_echecs: '%n% créneau(x) non importé(s).'
+admin_import_resultat_importees: '%n% ligne(s) importée(s) ou mise(s) à jour sur %total% ligne(s).'
+admin_import_resultat_ignorees: '%n% ligne(s) invalide(s) ignorée(s).'
+admin_import_resultat_echecs: "%n% ligne(s) n'ont pas pu être enregistrée(s)."
+admin_import_ligne_n: 'Ligne %n%'
+admin_import_erreur_sql: 'Erreur SQL inconnue'
+admin_import_champs_disponibles: 'Champs disponibles'
+admin_import_colonnes_attendues: 'Colonnes attendues'
+admin_import_udt_colonnes_ignorees: "Les colonnes suivantes de l'export UnDeuxTemps sont ignorées"
+admin_import_udt_horaire_aide: '8h00 ou 8h00-9h30'
+admin_import_identifiant_aide: "40 caractères maximum. Il peut s'agir de n'importe quelle suite de caractères et/ou de chiffres sans espace. Le caractère _ est également autorisé."
+admin_import_note_obligatoire: 'Champs obligatoires'
+admin_import_note_unique: "Champ unique, ne peut pas être dupliqué. S'il existe déjà dans GRR, les données existantes seront remplacées par celles du fichier importé."
+admin_import_note_multiples: 'Peut contenir plusieurs valeurs séparées par le séparateur de champs à valeurs multiples.'
+admin_import_exemple_csv: 'Exemple CSV'
+admin_import_champ_udt_jour: 'Jour de la semaine'
+admin_import_champ_udt_horaire: Horaire
+admin_import_champ_udt_classe: 'Classe ou division'
+admin_import_champ_udt_discipline: Discipline
+admin_import_champ_udt_enseignant: Enseignant
+admin_import_champ_udt_salle: Salle
+admin_import_champ_resa_date_debut: 'Date de début'
+admin_import_champ_resa_heure_debut: 'Heure de début'
+admin_import_champ_resa_date_fin: 'Date de fin'
+admin_import_champ_resa_heure_fin: 'Heure de fin'
+admin_import_champ_resa_ressource: Ressource
+admin_import_champ_resa_description: Description
+admin_import_champ_resa_type: 'Type de réservation'
+admin_import_champ_user_identifiant: Identifiant
+admin_import_champ_user_nom: Nom
+admin_import_champ_user_prenom: Prénom
+admin_import_champ_user_statut: Statut
+admin_import_champ_user_email: Email
+admin_import_champ_user_mot_de_passe: 'Mot de passe'
+admin_import_champ_user_authentification: "Type d'authentification"
+admin_import_champ_user_actif: Actif
+admin_import_champ_user_changement_mdp: 'Doit changer le mot de passe'
+admin_import_champ_user_groupes: Groupe(s)
+admin_import_champ_user_desactiver_mails: 'Désactiver mails'
+admin_import_champ_user_commentaire: Commentaire
+admin_import_champ_gr_nom: Nom
+admin_import_champ_gr_description: Description
+admin_import_champ_gr_archiver: Archiver
+admin_import_champ_type_identifiant: Identifiant
+admin_import_champ_type_nom: Nom
+admin_import_champ_type_ordre: Ordre
+admin_import_champ_type_couleur_fond: 'Couleur du fond'
+admin_import_champ_type_couleur_texte: 'Couleur du texte'
+admin_import_champ_type_couleur_icones: 'Couleur des icônes'
+admin_import_champ_type_disponible: 'Disponible pour'
+admin_import_type_inconnu: "Le type d'importation sélectionné est inconnu."
+admin_import_periode_invalide: "Période d'importation invalide."
+admin_import_periode_ordre: "Le jour de fin d'importation doit être postérieur au jour de début."
+admin_import_periode_plage: "La période d'importation doit être comprise entre le %debut% et le %fin%."
+admin_import_periode_absente: "Période d'importation absente : recommencez l'importation."
+admin_import_err_obligatoire: 'Valeur obligatoire'
+admin_import_err_max: '%n% caractères maximum'
+admin_import_err_trop_long: 'Texte trop long'
+admin_import_err_valeur_attendue: 'Valeur attendue : %valeurs%'
+admin_import_err_identifiant: 'Identifiant invalide (40 caractères maximum, sans espace)'
+admin_import_err_statut: 'Statut non reconnu'
+admin_import_err_email: 'Adresse e-mail invalide ou trop longue'
+admin_import_err_mot_de_passe: 'Le mot de passe ne respecte pas les critères de complexité'
+admin_import_err_groupe: 'Groupe inexistant'
+admin_import_err_identifiant_type: 'Identifiant de type invalide'
+admin_import_err_entier: 'Nombre entier attendu'
+admin_import_err_couleur: 'Couleur attendue au format #RRGGBB'
+admin_import_err_date: 'Date invalide (format attendu : AAAA-MM-JJ)'
+admin_import_err_heure: 'Heure invalide (format attendu : HH:MM)'
+admin_import_err_ressource: 'Ressource inexistante'
+admin_import_err_type_reservation: 'Type de réservation inexistant'
+admin_import_err_jour: 'Jour invalide (attendu : lundi, mardi...)'
+admin_import_err_horaire: 'Horaire invalide (attendu : 8h00 ou 8h00-9h30)'
+admin_import_err_salle_absente: 'Salle absente'
+admin_import_err_repas: 'Repas : ligne ignorée'
+admin_import_err_plage: 'Plage horaire invalide'
+admin_import_err_occupe: 'Le créneau est déjà occupé'
+admin_import_err_groupe_introuvable: 'Groupe introuvable : %nom%'
+admin_import_err_aucune_date: 'Aucune date dans la période'
+admin_import_err_serie: 'Erreur lors de la création de la série'
 admin_import_entries_csv_direct.php: 'Importer un fichier de réservations au format CSV'
-admin_import_entries_csv_udt.php: 'Importer un fichier CSV issu de UnDeuxTemps'
 admin_import_users_csv0: 'Fichier CSV à importer : '
 admin_import_users_csv1: "Le fichier à importer comporte une première ligne d'en-tête, à ignorer"
 admin_import_users_csv10: "L'importation a échoué !"
@@ -124,30 +416,152 @@ admin_import_users_csv7: 'Les logins qui apparaissent en orange correspondent à
 admin_import_users_csv8: "\r\nATTENTION : les noms et prénoms qui apparaissent en bleu correspondent à des utilisateurs existant déjà dans la base GRR et portant les mêmes noms et prénoms.\r\n\r\n"
 admin_import_users_csv9: "Les symboles ??? signifient que le champ en question n'est pas valide. L'opération d'importation des données ne peut continuer normalement. Veuillez corriger le fichier à importer."
 admin_import_users_fichier: 'Importer un fichier utilisateurs'
-admin_import_xml_edt.php: 'Importer un fichier XML issu de EDT'
 admin_infos: 'Informations GRR et Serveur'
+admin_infos_copier: 'Copier les infos pour l''aide'
+admin_infos_date_heure_php: 'Date et heure PHP (jour-mois-année)'
+admin_infos_date_heure_sql: 'Date et heure du serveur SQL'
+admin_infos_dossiers: 'Dossiers :'
+admin_infos_dossier_absent: 'Absent'
+admin_infos_dossier_installation: 'Présence du dossier "installation"'
+admin_infos_dossier_present: 'Présent - nous recommandons de le supprimer'
+admin_infos_droits_dossier: 'Droits du dossier'
+admin_infos_ecriture: 'Écriture'
+admin_infos_fuseau: 'Fuseau horaire (date_default_timezone_set)'
+admin_infos_onglet_config: 'Fichier de configuration'
+admin_infos_onglet_grr: 'Infos GRR'
+admin_infos_onglet_php: 'Infos PHP'
+admin_infos_onglet_serveur: 'Serveur'
+admin_infos_support: 'Infos support'
+admin_infos_support_explain: '(à fournir pour toute demande d''aide)'
+admin_infos_temps: 'Heure :'
+admin_infos_time: 'Horodatage (time)'
+admin_infos_version_bdd: 'Version de la BDD'
+admin_infos_version_php: 'Version PHP'
+admin_layout_connexions_desactivees: 'Les connexions sont désactivées'
+admin_layout_grr_nom: 'Gestion et Réservation de Ressources'
+admin_layout_journaux: 'Journaux'
+admin_layout_raccourcis: 'Raccourcis'
+admin_logo: 'Logo'
+admin_log_resa_cle: 'Clé'
+admin_log_resa_cle_empruntee: 'Empruntée'
+admin_log_resa_cle_non_empruntee: 'Non empruntée'
+admin_log_resa_debut: 'Début de la réservation'
+admin_log_resa_detail: 'Détail'
+admin_log_resa_empruntee: 'Ressource empruntée'
+admin_log_resa_empruntee_retard: 'Ressource empruntée et en retard'
 admin_log_resa_liste: 'Logs réservations'
+admin_log_resa_numero: 'Réservation n°'
+admin_log_resa_restituee: 'La ressource est restituée'
 admin_mail_serveur: 'Serveurs de mails'
 admin_mails: 'Personnalisation mails'
 admin_maj: 'Version et mise à jour'
+admin_menu_apparence: 'Apparence'
 admin_menu_arearoom: 'Domaines et ressources'
 admin_menu_auth: 'Authentification et ldap'
-admin_menu_connexion_externe: 'Connexions applications'
+admin_menu_book_room: 'Ressources restreintes'
+admin_menu_calendriers: Calendriers
+admin_menu_calend_feries: 'Jours fériés'
+admin_menu_calend_ignore: 'Hors réservation'
+admin_menu_calend_jour_cycle1: 'Jours cycle'
+admin_menu_calend_vacances: Vacances
+admin_menu_connexion_externe: 'Authentification'
+admin_menu_droits: 'Droits d''accès'
 admin_menu_general: Général
-admin_menu_mail: Mails
+admin_menu_mail: 'Notifications'
 admin_menu_page: 'Paramétrage'
+admin_menu_page_compte: 'Réglages des comptes'
+admin_menu_page_connexion: 'Réglages'
+admin_menu_page_generale: 'Paramétrage général'
+admin_menu_page_reservation: 'Réglages'
+admin_menu_page_stat: 'Recherche et rapports'
 admin_menu_resa: Réservations
+admin_menu_resa_bloc: 'En bloc'
+admin_menu_resa_suppr: 'Suppression par dates'
+admin_menu_right: 'Gestionnaires de ressources'
 admin_menu_site_area_room: 'Sites, domaines et ressources'
-admin_menu_user: 'Utilisateurs et accès'
+admin_menu_structure: 'Structure'
+admin_menu_systeme: 'Système'
+admin_menu_user: 'Utilisateurs'
 admin_menu_various: Divers
 admin_module: Modules
+admin_msg_creneau_libre: 'Créneau libre'
+admin_msg_creneau_occupe: 'Créneau occupé'
+admin_msg_css_interdit: 'Le contenu CSS contient du code non autorisé (JavaScript, PHP, SQL ou autres scripts)'
+admin_msg_demande_introuvable: 'Demande introuvable !'
+admin_msg_erreur_chargement_pages: 'Erreur lors du chargement des pages'
+admin_msg_erreur_chargement_settings: 'Erreur lors du chargement des paramètres'
+admin_msg_exception: 'Exception reçue :'
+admin_msg_groupe_synchro: 'Synchronisation du groupe terminée'
+admin_msg_image_import_erreur: 'L''image n''a pas pu être importée :'
+admin_msg_image_suppr_erreur: 'L''image n''a pas pu être supprimée : problème d''écriture sur le répertoire. Veuillez signaler ce problème à l''administrateur du serveur.'
+admin_msg_ip_autorise_format: 'Adresses IP autorisées : format incorrect !'
+admin_msg_logo_import_erreur: 'Le logo n''a pas pu être importé :'
+admin_msg_mail_modele_sans_defaut: 'Aucune valeur par défaut pour le modèle'
+admin_msg_mail_reinit_erreur: 'Erreur lors de la réinitialisation de'
+admin_msg_mail_test_erreur: 'Erreur lors de l''envoi du mail de test :'
+admin_msg_mail_test_ok: 'Mail de test envoyé avec succès'
+admin_msg_maj_bdd_aucune: 'Aucune'
+admin_msg_maj_bdd_lien: 'Cliquez ici pour la mettre à jour.'
+admin_msg_module_illisible: 'Impossible de lire le fichier'
+admin_msg_sites_erreur_comptage: 'Une erreur est survenue pendant le comptage des sites.'
+admin_msg_sites_erreur_requete_comptage: 'Une erreur est survenue pendant la préparation de la requête de comptage des sites.'
+admin_msg_sites_erreur_requete_lecture: 'Une erreur est survenue pendant la préparation de la requête de lecture des sites.'
+admin_msg_suppr_ok: 'Suppression effectuée avec succès.'
+admin_msg_types_fusionnes: 'Types fusionnés avec succès.'
+admin_msg_types_fusion_erreur: 'Erreur lors de la fusion des types.'
+admin_msg_types_fusion_identiques: 'Erreur : vous devez choisir deux types différents.'
+admin_msg_types_tries: 'Types triés avec succès.'
+admin_msg_type_defaut_invalide: 'La valeur par défaut doit être un type valide pour le domaine !'
+admin_msg_type_lettre_existe: 'Enregistrement impossible : un type portant la même lettre existe déjà.'
+admin_msg_type_suppr_impossible: 'Suppression impossible : des réservations ont été enregistrées avec ce type.'
 admin_nettoyage_bdd: 'Nettoyage BDD'
+admin_nettoyage_bdd_bloc: 'Gestion de la base de données'
+admin_nettoyage_date_invalide: 'Date invalide : saisissez une date au format jj/mm/aaaa'
+admin_nettoyage_resa: Réservations
+admin_open_mysql_aucune_attente: 'Aucune restauration en attente : renvoyez le fichier de sauvegarde.'
+admin_open_mysql_avec_erreurs: '%nb% erreur(s) :'
+admin_open_mysql_bdd: 'Base de données'
+admin_open_mysql_desactive: 'La restauration de la base est désactivée ($restaureBBD dans include/config.inc.php).'
+admin_open_mysql_extension: 'Le fichier doit être au format SQL (.sql).'
+admin_open_mysql_lecture: 'Impossible de lire le fichier envoyé.'
+admin_open_mysql_pas_grr: "Il ne s'agit pas d'un fichier de sauvegarde GRR."
+admin_open_mysql_sans_erreur: 'Aucune erreur.'
+admin_open_mysql_termine: 'La restauration est terminée : %nb% requêtes exécutées.'
+admin_open_mysql_type: 'Type de fichier non autorisé.'
 admin_overload: 'Champs additionnels'
+admin_overload_ajout: 'Ajouter un champ additionnel'
+admin_overload_aucun: 'Aucun champ additionnel dans ce domaine.'
+admin_overload_options: Options
+admin_overload_introuvable: 'Champ additionnel ou domaine introuvable'
+admin_overload_nom_existe: 'Un champ additionnel porte déjà ce nom dans ce domaine'
+admin_overload_nom_obligatoire: 'Le nom du champ est obligatoire'
 admin_page: 'Pages divers'
+admin_page_champs_obligatoires: 'Le texte et le lien sont obligatoires'
+admin_page_lien_introuvable: 'Lien introuvable'
+admin_page_lien_invalide: 'Lien refusé : seuls les liens relatifs ou en http, https, mailto et tel sont acceptés'
+admin_page_login: 'Page de connexion'
+admin_page_menu: 'Menu haut droit'
+admin_page_nouvel_onglet: 'Nouvel onglet'
 admin_page_compte: 'Compte utilisateur'
 admin_page_connexion: 'Connexion'
 admin_page_generale: 'Général'
 admin_page_reservation: 'Réservation'
+admin_page_reservation_calcul_mois: 'Calcul des plages libres en vue mois'
+admin_page_reservation_calcul_mois_all: 'Calcul des plages libres en vue mois (toutes les ressources)'
+admin_page_reservation_calcul_semaine_all: 'Calcul des plages libres en vue semaine (toutes les ressources)'
+admin_page_reservation_feries: 'Afficher les jours fériés'
+admin_page_reservation_layout: 'Disposition du formulaire'
+admin_page_reservation_layout_centre: 'Formulaire centré et empilé verticalement'
+admin_page_reservation_layout_explain: "La disposition centrée offre une meilleure expérience sur mobile et rend l'interface plus actuelle."
+admin_page_reservation_layout_standard: 'Standard (2 colonnes côte à côte)'
+admin_page_reservation_performance: Performance
+admin_page_reservation_plannings_divers: 'Affichage des plannings'
+admin_page_reservation_quotas: Quotas
+admin_page_reservation_sync_affichage: "Appliquer le type d'affichage enregistré à tous les utilisateurs ?"
+admin_page_reservation_sync_defaut: 'Appliquer le site, le domaine et la ressource par défaut enregistrés à tous les utilisateurs ?'
+admin_page_reservation_sync_terminee: 'Synchronisation terminée.'
+admin_page_reservation_synchronisation: 'Appliquer à tous les utilisateurs'
+admin_page_reservation_texte_formulaire: 'Texte affiché avant le formulaire'
 admin_page_stat: 'Statistiques'
 admin_purge_accounts: 'Purge des comptes et des réservations associées'
 admin_purge_accounts_confirm: 'ATTENTION : Cette action va effacer tous les utilisateurs (sauf les administrateurs généraux), externes à GRR et leurs privilèges. Les réservations associées à ces comptes ne seront pas supprimées. Etes-vous certain de vouloir effectuer cette action ?'
@@ -156,6 +570,7 @@ admin_purge_accounts_confirm4: 'ATTENTION : Cette action va effacer tous les uti
 admin_purge_accounts_desc: "Les actions ci-dessous permettent de supprimer tous les comptes utilisateurs qui ont été ajoutés via une source externe à GRR et qui ne sont pas administrateurs généraux, ainsi que, selon l'option choisie, toutes les réservations associées.\r\nAttention, ces actions sont irréversibles, soyez bien certain de vouloir effectuer cette suppression. Faites une sauvegarde de la base de données au préalable\r\n\r\nRemarque : veillez à effectuer cette opération sans utilisateur connecté à GRR (hormis l'administrateur).\r\nRappel : vous pouvez désactiver temporairement les connexions à GRR (menu \"configuration générale\")."
 admin_purge_accounts_sauf_privileges: "Purge des comptes externes uniquement n'ayant pas de privilèges"
 admin_purge_accounts_with_bookings: 'Purge des comptes externes et des réservations associées'
+admin_purge_resultat: Résultat
 admin_purge_tables_confirm: 'Cette action va nettoyer les tables de liaison des utilisateurs. Confirmez-vous cette action ?'
 admin_purge_tables_liaison: 'Nettoyage des tables de liaisons'
 admin_right: 'Gestion des ressources'
@@ -163,13 +578,28 @@ admin_right_admin: 'Administration des domaines'
 admin_right_admin_explain: "En plus de ses droits normaux, l'administrateur d'un domaine a la possibilité de gérer entièrement un domaine : création, suppression, modification d'une ressource, ajout et suppression de gestionnaires des réservations, gestion des mails automatiques."
 admin_right_explain: "En plus de ses droits normaux, le gestionnaire d'une ressource a la possibilité de modifier ou supprimer n'importe quelle réservation de cette ressource. De plus les restrictions relatives au nombre maximum de réservations de la ressource ne s'appliquent pas."
 admin_room: 'Domaines et ressources'
+admin_room_capacite_max: 'max.'
+admin_room_deplier_tout: 'Tout déplier'
+admin_room_replier_tout: 'Tout replier'
 admin_site: Sites
 admin_site_err1: 'Une erreur est survenue pendant le comptage des sites.'
 admin_site_err2: 'Une erreur est survenue pendant la préparation de la requète de comptage des sites.'
 admin_site_err3: 'Une erreur est survenue pendant la préparation de la requête de lecture des sites.'
 admin_site_explications: "Un site correspond à la localisation géographique d'un domaine;"
+admin_synchronisation: 'Synchronisation'
+admin_titre_config_imap: 'Serveur IMAP'
+admin_titre_config_ldap: 'Annuaire LDAP'
+admin_titre_config_sso: 'Connexion unique (SSO)'
+admin_titre_corresp_statut: 'Correspondance des profils SSO et des statuts'
+admin_titre_page_connexion: 'Réglages de la connexion'
 admin_type: 'Types de réservation'
+admin_type_area: 'Types de réservation du domaine'
 admin_type_explications: "Par défaut, lors de la création d'un nouveau type de réservations, celui-ci est commun à tous les domaines. Vous pouvez ensuite spécifier, pour chaque domaine, les types valides ou non."
+admin_type_fusionner: 'Fusionner'
+admin_type_fusion_avec: 'avec l''identifiant'
+admin_type_fusion_de: 'Fusionner l''identifiant'
+admin_type_fusion_explain: 'Le premier sera supprimé et toutes ses réservations seront rattachées au second.'
+admin_type_fusion_titre: 'Fusionner des types :'
 admin_type_modify_create: "Ajout d'un nouveau type de réservation"
 admin_type_modify_modify: "Modification d'un type de réservation"
 admin_type_msg1: 'Suppression impossible : des réservations ont été enregistrées avec ce type.'
@@ -182,12 +612,26 @@ admin_type_msg7: 'Vous devriez vérifier et corriger votre table de réservation
 admin_type_msg8: 'Corriger la réservation no.'
 admin_user: Utilisateurs
 admin_user1: 'Droits généraux des utilisateurs'
+admin_user_action_groupee: 'Action groupée...'
+admin_user_commentaire: 'Commentaire (visible uniquement par les gestionnaires d''utilisateurs et les administrateurs) :'
 admin_user_demandes: Demandes
+admin_user_demandes_telephone: Téléphone
+admin_user_demandes_titre: 'Demandes de création de comptes'
+admin_user_demandes_commentaire: Commentaire
+admin_user_demandes_date: 'Date de la demande'
+admin_user_demandes_accepter: 'Accepter et créer le compte'
+admin_user_demandes_refuser: 'Refuser la demande'
+admin_user_demandes_refuser_confirm: 'Refuser cette demande de compte ? Un mail sera envoyé au demandeur.'
 admin_user_mdp_facile: 'Utilisateurs avec un mot de passe facile'
 admin_user_mdp_facile_description: "Nous considérons comme mot de passe simple: identifiant en mot de passe, azerty, vide, 123456, 12345678, 000000, 00000000... . Cependant d'autres mots de passe sont simples : à vous de sensibiliser les utilisateurs."
 admin_user_modify_create: "Ajout d'un nouvel utilisateur"
 admin_user_modify_modify: "Modification d'un utilisateur existant"
-admin_view_connexions: 'Suivi des connexions'
+admin_user_parametres_affichage: 'Paramètres d''affichage'
+admin_user_parametres_base: 'Paramètres de base'
+admin_user_rendre_actif: 'Rendre actif'
+admin_user_rendre_inactif: 'Rendre inactif'
+admin_user_tout_selectionner: 'Sélectionner tous les utilisateurs'
+admin_view_connexions: 'Logs de connexion'
 admin_view_emails: 'Suivi des mails'
 administrateur_du_domaine: 'Administrateur du domaine'
 administrateur_du_site: 'Administrateur du site'
@@ -240,6 +684,7 @@ allow_user_delete_after_beginning2: 'Un utilisateur peut modifier dans certaines
 allow_user_delete_after_beginning_msg: 'Suppression/Modification de réservations'
 Alphanumericeric: 'Valeur Alphanumericérique'
 alterseries: 'Modifier une série de réservations à laquelle des participants sont inscrits va annuler les inscriptions !'
+annee: 'Année :'
 any_area: 'Tous les domaines'
 any_day: ' jours quelconques'
 archive_not_deleted: |
@@ -352,8 +797,6 @@ cheminOuFiltreNonValide: 'Problème : Le chemin et/ou le filtre additionnel que 
 choisir_image_login: 'Choisir une image à faire apparaître dans la page de connexion (Template 2 uniquement)'
 choisir_image_logo: 'Choisir un logo à faire apparaître dans le coin gauche du bandeau supérieur (png, jpg et gif uniquement).'
 choisir_image_ressource: 'Choisir une image de la ressource pour la fiche de présentation (png, jpg et gif uniquement).'
-choix_action: "Choisissez le type d'action :"
-choix_domaines: 'Choisissez le ou les domaines sur lesquels porteront les réservations ou les suppressions de réservations :'
 choix_statut_CAS_SSO: "Activez la prise en compte du service CAS en choisissant ci-dessous le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant le service CAS. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
 choix_statut_http_SSO: "Activez la prise en compte du service d'authentification HTTP en choisissant le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant ce service. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
 choix_statut_lasso_SSO: "Activez la prise en compte du service Lasso en choisissant ci-dessous le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant le service Lasso. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
@@ -459,31 +902,16 @@ del: Effacer
 del_entry_in_conflict: 'Supprimer la (les) réservation(s) ci-dessus afin de valider la nouvelle réservation.'
 del_group_succeed: 'Le groupe a été supprimé avec succès.'
 del_user_succeed: 'Un utilisateur a été supprimé de la liste.'
-delais_max_resa_room: "Nombre maximal de jours au-delà duquel l'utilisateur ne peut pas réserver ou modifier une réservation (-1 si pas de restriction). Exemple : une valeur égale à 30 signifie qu'un utilisateur ne peut réserver une ressource que 30 jours à l'avance au maximum. Cette limitation ne touche pas les gestionnaires de la ressource ainsi que les administrateurs du domaine."
+delais_max_resa_room: "Nombre maximal de jours au-delà duquel l'utilisateur ne peut pas réserver ou modifier une réservation (-1 si pas de restriction)"
+delais_max_resa_room_exemple: "Une valeur égale à 30 signifie qu'un utilisateur ne peut réserver une ressource que 30 jours à l'avance au maximum."
 delais_max_resa_room_2: "Nombre maximal de jours au-delà duquel l'utilisateur ne peut pas réserver ou modifier une réservation :"
-delais_min_resa_room: "Temps en minutes en-deçà duquel l'utilisateur ne peut pas réserver ou modifier une réservation (0 si pas de restriction). Exemple : une valeur égale à 60 signifie qu'un utilisateur ne peut pas réserver une ressource ou modifier une réservation moins de 60 minutes avant le début de la réservation. Cette limitation ne touche pas les gestionnaires de la ressource ainsi que les administrateurs du domaine."
+delais_min_resa_room: "Temps en minutes en-deçà duquel l'utilisateur ne peut pas réserver ou modifier une réservation (0 si pas de restriction)"
+delais_min_resa_room_exemple: "Une valeur égale à 60 signifie qu'un utilisateur ne peut pas réserver une ressource ou modifier une réservation moins de 60 minutes avant le début de la réservation."
+delais_resa_room_exception: 'Cette limitation ne touche pas les gestionnaires de la ressource ainsi que les administrateurs du domaine.'
 delais_min_resa_room_2: "Temps en minutes en-deçà duquel l'utilisateur ne peut pas réserver ou modifier une réservation :"
 delarea: 'Vous devez supprimer toutes les ressources de ce domaine avant de pouvoir le supprimer.'
 delete: Supprimer
 delete_booking: ' a supprimé la réservation de '
-delete_entry_after: 'Supprimer des réservations commençant après une date donnée'
-delete_entry_after1: 'Les réservations postérieures au '
-delete_entry_after_confirm: 'Confirmez que vous voulez bien supprimer les réservations dans les domaines suivants après cette date'
-delete_entry_after_expl: "Utiliser ce script pour supprimer des réservations dans des domaines donnés après une date donnée:\r\ntoutes les réservations commençant après la date donnée à 00 heures dans les domaines cochés seront supprimées"
-delete_entry_after_report: 'Rapport de suppression des réservations après la date '
-delete_entry_areas: 'Sélectionnez les domaines concernés par la suppression'
-delete_entry_before: 'Supprimer des réservations commençant avant une date donnée'
-delete_entry_before1: 'Les réservations antérieures au '
-delete_entry_before2: ' de la ressource '
-delete_entry_before3: ' ont été supprimées.'
-delete_entry_before_confirm: 'Confirmez que vous voulez bien supprimer les réservations dans les domaines suivants avant cette date'
-delete_entry_before_expl: "Utiliser ce script pour supprimer des réservations dans des domaines donnés avant une date donnée:\r\ntoutes les réservations avant la date donnée à minuit dans les domaines cochés seront supprimées"
-delete_entry_before_report: 'Rapport de suppression des réservations avant la date '
-delete_entry_end: 'Jour de fin de la suppression (opération irréversible ! )'
-delete_entry_error: 'Erreur dans la suppression des réservations dans la salle '
-delete_entry_go: ' Supprimer les réservations ! '
-delete_entry_start: 'Jour de début de la suppression (opération irréversible ! )'
-delete_entry_warn: 'Il est conseillé de procéder à la sauvegarde de la base de données avant la suppression'
 delete_up_to: "Effacer jusqu'au"
 deleteentry: 'Effacer cette réservation'
 deletefollowing: 'Vous allez supprimer les réservations suivantes'
@@ -553,7 +981,6 @@ dlcsv2: 'Fichier CSV2'
 dlcsv2_explain: "Le format de fichier CSV2 est au format d'importation de réservations."
 dlrapportcsv: 'Fichier CSV des réservations'
 dlresumecsv: 'Fichier CSV du résumé'
-domaines_de_type_incompatibles: 'Remarque : Seule la réservation de journées entières est possible car les ressources sélectionnées appartiennent à des domaines de type différents.'
 donner_droits: 'et lui donner les droits suffisants.'
 dont_allow_modify: 'Ne pas permettre aux utilisateurs (hormis les gestionnaires et les administrateurs) de modifier ou de supprimer leurs propres réservations.'
 dontDisplay: 'Ne pas afficher'
@@ -644,7 +1071,7 @@ eveningends_minutes_area: "Nombre de minutes à ajouter à l'heure de fin de jou
 every_week: 'chaque semaine'
 exclude_type_in_views_all: 'Vous pouvez choisir ici un type de réservation existant qui sera exclu des vues par domaine (week_all, month_all, month_all2, year et year_all).'
 execution_automatique_backup: 'Exécution automatique de la sauvegarde'
-execution_automatique_backup_explications: "Une sauvegarde automatique peut être déclenchée par l'exécution du script « admin_save_mysql.php », par exemple en programmant son exécution à l'aide d'une tâche « cron ».\r\nPour activer cette fonctionnalité, vous devez définir ci-dessous un mot de passe.\r\nPar exemple, si le mot de passe est jamesbond007, l'URL du type : http://mon-site.fr/grr/admin_save_mysql.php?mdp=jamesbond007 déclenchera la sauvegarde.\r\nIl est fortement conseillé de choisir un mot de passe complexe avec lettres, chiffres et caractères spéciaux !"
+execution_automatique_backup_explications: "Une sauvegarde automatique peut être déclenchée par l'exécution du script « admin_save_mysql.php », par exemple en programmant son exécution à l'aide d'une tâche « cron ».\r\nPour activer cette fonctionnalité, vous devez définir ci-dessous un mot de passe.\r\nPar exemple, si le mot de passe est jamesbond007, l'URL du type : http://mon-site.fr/grr/admin/admin_save_mysql.php?p_mdp=jamesbond007 déclenchera la sauvegarde.\r\nIl est fortement conseillé de choisir un mot de passe complexe avec lettres, chiffres et caractères spéciaux !"
 execution_automatique_backup_mdp: "Mot de passe utilisé pour l'exécution du script « admin_save_mysql.php »"
 explain_area_list_format: "Type d'affichage des listes des domaines et des ressources"
 explain_automatic_mail: "Dans un certain nombres de cas (création d'une réservation, suppression/modification, modération, ...), GRR peut envoyer automatiquement des mails à certains utilisateurs. Consultez l'aide pour en savoir plus à ce sujet."
@@ -1007,7 +1434,7 @@ msg_login_created_error: "Un problème est survenu lors de la création d'un nou
 msg_logout1: 'Vous avez fermé votre session GRR.'
 msg_logout2: "Votre session GRR a expiré, ou bien vous avez été déconnecté, ou bien vous n'étiez pas connecté."
 msg_logout3: 'Ouvrir une session'
-msg_max_booking: 'Le nombre maximum de réservations de cette ressource par utilisateur a été fixé à'
+msg_max_booking: 'Nombre maximum de réservations de cette ressource par utilisateur'
 msg_max_booking_all: 'Le nombre maximum de réservations par utilisateur, toutes ressources et tous domaines confondus a été fixé à'
 msg_max_booking_area: 'Le nombre maximum de réservations de ce domaine par utilisateur a été fixé à'
 msg_moderation_reservation: "Modérer les réservations de cette ressource : Une réservation n'est effective qu'après validation par un administrateur du domaine ou un gestionnaire de la ressource."
@@ -1052,7 +1479,6 @@ no_user_area: "Actuellement personne, hormis les administrateurs, n'a accès à 
 no_userbook_room: 'Aucun utilisateur ne peut réserver cette ressource'
 no_validate_cert_explain: ' : ne pas valider les certificats depuis le serveur TLS/SSL, nécessaire si le serveur utilise des certificats auto-signés'
 noAdminRestrict: 'Les limitations ne touchent pas les administrateurs et gestionnaires des ressources du domaine.'
-noarea: "Sélectionnez d'abord un domaine ci-contre en cliquant sur le nom."
 noareas: 'Pas de domaine'
 nobody: (aucun)
 nobookings: 'Pas de réservation possible pour la date :'
@@ -1229,9 +1655,6 @@ reservation_a_confirmer_au_plus_tard_le: 'Réservation à confirmer au plus tard
 reservation_au_nom_de: 'Réservation au nom de '
 reservation_confirmee: 'Réservation confirmée'
 reservation_en_attente_de_moderation: 'La réservation suivante est en attente de modération pour '
-reservation_en_bloc: Réservation
-reservation_en_bloc_result: 'La procédure de réservation est terminée.'
-reservation_en_bloc_result2: 'Des réservations entrant en conflit avec les nouvelles réservations ont été supprimées au nombre de :'
 reservation_en_cours: 'Ressource empruntée.'
 reservation_impossible: 'Réservation impossible'
 reservations_et_logs: 'Réservations & logs de réservations'
@@ -1376,8 +1799,6 @@ summary_header_resa: 'Décompte des réservations'
 summary_only: 'Résumé statistique'
 suppression_automatique: 'Le délai de confirmation de réservation a été dépassé. Suppression automatique de la réservation de '
 suppression_automatique_des_reservations: "Méthode d'exécution automatique de tâches"
-suppression_en_bloc: 'Suppression de réservations'
-suppression_en_bloc_result: 'La procédure de suppression de réservations est terminée. Nombre de suppressions effectuées :'
 supprimer_avant_date: 'Supprimer avant une date'
 supprimer_image_ressource: "Supprimer l'image actuelle de la ressource"
 supprimer_logo: 'Supprimer le logo actuel'
@@ -1531,7 +1952,7 @@ valid_time_of_day: 'une heure valide.'
 validate_cert_explain: " : valide les certificats depuis le serveur TLS/SSL (c'est le comportement par défaut)"
 valide_au_moins_une_des_conditions_suivantes: 'Valide au moins une des conditions suivantes'
 valide_toutes_les_conditions_suivantes: 'Valide toutes les conditions suivantes'
-valide_toutes_moderation: 'Valider toute les réservations en attente de modération'
+valide_toutes_moderation: 'Valider toutes les réservations en attente de modération (sans notification)'
 verif_reservation_auto0: 'La tâche automatique est déclenchée une fois par jour lors de la connexion du premier utilisateur'
 verif_reservation_auto1: "La tâche automatique est déclenchée par l'exécution du script « verif_auto_grr.php ». (nécessite la possibilité de programmer l'exécution automatique et périodique du script verif_auto_grr.php)"
 verif_reservation_auto2: "Mot de passe utilisé pour l'exécution du script verif_auto_grr.php (uniquement si vous avez choisi la 2ème option)"

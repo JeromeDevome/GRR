@@ -3,7 +3,7 @@
  * admin.php
  * Interface permettant à l'administrateur la configuration de certains paramètres généraux
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2026-05-11 15:00$
+ * Dernière modification : $Date: 2026-12-13 11:00$
  * @author    JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -30,18 +30,25 @@ require '../include/twiggrr.class.php';
 require "../include/securite.class.php";
 require "../include/functions.inc.php";
 
-$page = 'admin_accueil';
-if(isset($_GET['p'])){
-	$page = SecuChaine::Alphanumeric($_GET['p']);
-}
+// les variables attendues : array(type, valeur par défaut)
+$form_vars = array(
+	'p'       => array('alphanumeric', 'admin_accueil'), // page d'administration demandée
+	'p_room'  => array('int', -1),                       // ressource dont on ouvre la configuration
+	'p_day'   => array('int', null),                     // date de retour vers le planning
+	'p_month' => array('int', null),
+	'p_year'  => array('int', null)
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
+$page = $p;
 
 include "../include/admin.inc.php";
 include "../include/hook.class.php";
 include "./modeles/AdminFonctions.php";
 
 $grr_script_name = 'admin.php';
-$room = isset($_GET['room']) ? SecuChaine::Alphanumeric($_GET['room']) : -1;
 
 $back = '';
 if (isset($_SERVER['HTTP_REFERER']))
@@ -50,8 +57,8 @@ if (isset($_SERVER['HTTP_REFERER']))
 $acces_config_ress_level = (Settings::get('acces_config'))? Settings::get('acces_config') : 3;
 if (	( (SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) &&
 		  (SecuAccess::UserLevel(getUserName(), -1, 'user') !=  1) &&
-		  ( $page <> 'admin_edit_room' ) )
-		|| ( (SecuAccess::UserLevel(getUserName(), $room) < $acces_config_ress_level) && ($room != -1) )
+		  ( $page <> 'admin_edit_ressource' ) )
+		|| ( (SecuAccess::UserLevel(getUserName(), $p_room) < $acces_config_ress_level) && ($p_room != -1) )
 	)
 {
 	showAccessDenied($back);
@@ -62,7 +69,7 @@ if (	( (SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) &&
 $pagesGestionnaireUtilisateurs = array('admin_accueil', 'admin_user', 'admin_user_modify', 'admin_user_demandes', 'admin_groupe', 'admin_groupe_edit', 'admin_import_users_csv', 'admin_import_users_elycee', 'admin_purge_accounts');
 if (	(SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) &&
 		(SecuAccess::UserLevel(getUserName(), -1, 'user') == 1) &&
-		( $page <> 'admin_edit_room' ) &&
+		( $page <> 'admin_edit_ressource' ) &&
 		!in_array($page, $pagesGestionnaireUtilisateurs, true)
 	)
 {
@@ -70,8 +77,14 @@ if (	(SecuAccess::UserLevel(getUserName(), -1, 'area') < 4) &&
 	exit();
 }
 
-// If we dont know the right date then make it up
-if (!isset($day) || !isset($month) || !isset($year) || ($day == '') || ($month == '') || ($year == ''))
+// Date absente ou invalide : on en fabrique une dans la période de réservation
+if (is_int($p_day) && is_int($p_month) && is_int($p_year) && checkdate($p_month, $p_day, $p_year))
+{
+	$day   = $p_day;
+	$month = $p_month;
+	$year  = $p_year;
+}
+else
 {
 	$date_now = time();
 	if ($date_now < Settings::get("begin_bookings"))

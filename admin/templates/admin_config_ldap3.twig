@@ -1,43 +1,33 @@
 {% extends 'layout.twig' %}
 
 {% import 'messagesysteme.twig' as msgSyst %}
-{% import 'champs.twig' as form %}
 
 {% block content %}
-	<div class="row">
-		<div class="col col-md-12">
-
-			{% if trad.dMesgSysteme %}
-				{{ msgSyst.messageAlerte(trad.dMesgTitreSysteme, trad.dMesgSysteme) }}
+	<div class="card {{ d.erreurs is empty ? 'card-success' : 'card-danger' }} card-outline">
+		<div class="card-header">
+			<h3 class="card-title"><i class="fas fa-save"></i> {{ trad.admin_config_ldap_enregistrement }}</h3>
+			<div class="card-tools"><span class="badge {{ d.erreurs is empty ? 'badge-success' : 'badge-danger' }}">{{ trad.admin_config_ldap_etape }} 3 / 3</span></div>
+		</div>
+		<div class="card-body">
+			{% for erreur in d.erreurs %}
+				<div class="alert alert-danger"><i class="fas fa-times"></i> {{ erreur }}</div>
+			{% endfor %}
+			{% for avertissement in d.avertissements %}
+				<div class="alert alert-warning"><i class="fas fa-exclamation-triangle"></i> {{ avertissement }}</div>
+			{% endfor %}
+			{% if d.fichierEnregistre is defined %}
+				<p class="mb-0"><i class="fas fa-check text-success"></i> {{ trad.ldap_record_success }} <code>{{ d.fichierEnregistre }}</code>.</p>
 			{% endif %}
-
-			<div class="box">
-				<div class="box-header">
-					<h3 class="box-title">{{ trad.titre_ldap }}</h3>
-				</div>
-				<!-- /.box-header -->
-				
-				<div class="box-body no-padding">
-
-					<form action="?p=admin_config_ldap" method="post">
-
-						<input type="hidden" name="p" value="admin_config_ldap" />
-						<input type="hidden" name="etape" value="0" />
-						<input type="hidden" name="valid" value="{{ trad.dValid }}" />
-						
-						<h3>Enregistrement de la configuration</h3>
-
-						{{ trad.dResultat |raw }}
-
-						<div style="text-align:center;">
-							<input type="submit" name="Valider" value="Terminer" class="btn btn-success btn-md" />
-						</div>
-
-					</form>
-
-				</div>
-			</div>
-
+		</div>
+		<div class="card-footer">
+			{% if d.erreurs is not empty %}
+				<form action="?p=admin_config_ldap" method="post" class="d-inline">
+					<input type="hidden" name="p_etape" value="1">
+					<input type="hidden" name="p_retour" value="1">
+					<button type="submit" class="btn btn-default"><i class="fas fa-arrow-left"></i> {{ trad.back }}</button>
+				</form>
+			{% endif %}
+			<a href="?p=admin_config_ldap" class="btn btn-success float-right">{{ trad.admin_config_ldap_terminer }}</a>
 		</div>
 	</div>
 {% endblock %}

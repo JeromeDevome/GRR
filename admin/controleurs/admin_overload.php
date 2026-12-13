@@ -2,7 +2,7 @@
 /**
  * admin_overload.php
  * Interface de création/modification des champs additionnels.
- * Dernière modification : $Date: 2026-03-30 13:53$
+ * Dernière modification : $Date: 2026-12-12 19:45$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX
  * @author    Eric Lemeur pour les champs addiionnels de type checkbox
  * @copyright Since 2003 Team DEVOME - JeromeB
@@ -20,241 +20,114 @@ $grr_script_name = "admin_overload.php";
 
 SecuAccess::CheckAccess(4, $back);
 
-if (isset($_POST["action"]))
-	$action = $_POST["action"];
-else
-	$action = "default";
-$res = grr_sql_query("SELECT id, area_name, access FROM ".TABLE_PREFIX."_area ORDER BY order_display");
+// les variables attendues et leur type
+$form_vars = array(
+	'p_action' => array('alphanumeric', ''), // add : ajout, change : modification, delete : suppression
+	'p_id_overload' => array('int', 0), // champ modifié / supprimé
+	'p_id_area' => array('int', 0), // domaine du champ ajouté
+	'p_fieldname' => array('', ''), // nom du champ (échappé à l'affichage)
+	'p_fieldtype' => array('alphanumeric', 'text'),
+	'p_fieldlist' => array('', ''), // choix d'une liste : « choix1|&choix2|choix3 » (le & doit être conservé)
+	'p_obligatoire' => array('int', 0),
+	'p_affichage' => array('int', 0),
+	'p_overload_mail' => array('int', 0),
+	'p_confidentiel' => array('int', 0),
+	'p_mail_spec' => array('', ''), // adresse(s) prévenue(s) quand le champ est renseigné
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+
+$typesChamp = array('text', 'numeric', 'checkbox', 'textarea', 'list');
+
+$trad['TitrePage'] = get_vocab('admin_overload');
+
+// Domaines gérés par l'utilisateur
+$userdomain = array();
+$res = grr_sql_query("SELECT id, area_name FROM ".TABLE_PREFIX."_area ORDER BY order_display");
 if (!$res)
 	fatal_error(0, grr_sql_error());
-$userdomain = array();
-if (grr_sql_count($res) != 0)
+while ($row = mysqli_fetch_row($res))
+	if (SecuAccess::UserLevel(getUserName(), $row[0], 'area') >= 4)
+		$userdomain[(int)$row[0]] = $row[1];
+mysqli_free_result($res);
+
+$msg = '';
+
+if (in_array($p_action, array('add', 'change', 'delete'), true))
 {
-	for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
+	VerifyModeDemo();
+
+	// Modification / suppression : le domaine est celui du champ existant
+	if ($p_action != 'add')
 	{
-		if (SecuAccess::UserLevel(getUserName(), $row[0], 'area') >= 4)
-			$userdomain[$row[0]] = $row[1];
+		$p_id_area = 0;
+		$res = grr_sql_query("SELECT id_area FROM ".TABLE_PREFIX."_overload WHERE id = ?", "i", [$p_id_overload]);
+		if ($res && ($row = mysqli_fetch_row($res)))
+			$p_id_area = (int)$row[0];
 	}
-}
 
-
-if ($action == "add")
-{
-	$arearight = false;
-	if (isset($_POST["id_area"]))
-		$id_area = $_POST["id_area"];
-	else
-		$id_area = 0;
-	settype($id_area,"integer");
-	if (isset($_POST["fieldname"]))
-		$fieldname = $_POST["fieldname"];
-	else
-		$fieldname = "";
-	if (isset($_POST["fieldtype"]))
-		$fieldtype = $_POST["fieldtype"];
-	else
-		$fieldtype = "";
-	$fieldlist = "";
-	if (isset($_POST["obligatoire"]))
-		$obligatoire = "y";
-	else
-		$obligatoire = "n";
-	if (isset($_POST["affichage"]))
-		$affichage = "y";
-	else
-		$affichage = "n";
-	if (isset($_POST["overload_mail"]))
-		$overload_mail = "y";
-	else
-		$overload_mail = "n";
-	if (isset($_POST["confidentiel"])){
-		$confidentiel = "y";
-		$affichage = "n";
-		$overload_mail = "n";
-	}
-	else
-		$confidentiel = "n";
-
-    if (isset($_POST["mail_spec"]))
-        $mail_spec = $_POST["mail_spec"];
-    else
-        $mail_spec = "";
-
-	foreach ($userdomain as $key=>$value)
+	if (!isset($userdomain[$p_id_area]))
+		$msg = get_vocab('admin_overload_introuvable');
+	elseif ($p_action == 'delete')
 	{
-		if ($key == $id_area)
-			$arearight = true;
-	}
-	if ($arearight == true)
-	{
-		$sql = "INSERT INTO ".TABLE_PREFIX."_overload (id_area, fieldname, fieldtype, obligatoire, confidentiel, fieldlist, affichage, overload_mail, mail_spec) VALUES ($id_area, '".SecuChaine::ProtectDataSql($fieldname)."', '".SecuChaine::ProtectDataSql($fieldtype)."', '".$obligatoire."', '".$confidentiel."', '".SecuChaine::ProtectDataSql($fieldlist)."', '".$affichage."', '".$overload_mail."', '".SecuChaine::ProtectDataSql($mail_spec)."');";
-		if (grr_sql_command($sql) < 0)
-			fatal_error(0, "$sql \n\n" . grr_sql_error());
-	}
-
-}
-
-
-if ($action == "delete")
-{
-	$arearight = false ;
-	if (isset($_POST["id_overload"]))
-		$id_overload = $_POST["id_overload"];
-	else
-		$id_overload = "";
-	settype($id_overload,"integer"); // comme pour l'action "change" : la requête ci-dessous n'est pas entre quotes
-	$sql = "SELECT id_area FROM ".TABLE_PREFIX."_overload WHERE id=$id_overload;";
-	$resquery = grr_sql_query($sql);
-	if (!$resquery)
-		fatal_error(0, grr_sql_error());
-	if (grr_sql_count($resquery) > 0)
-		for ($i = 0; ($row = grr_sql_row($resquery, $i)); $i++)
-		{
-			foreach ($userdomain as $key=>$value)
-			{
-				if ($key == $row[0])
-					$arearight = true;
-			}
-		}
-	if ($arearight == true)
-	{
-		grrDelOverloadFromEntries($id_overload);
-		$sql = "DELETE FROM ".TABLE_PREFIX."_overload WHERE id=$id_overload;";
-		if (grr_sql_command($sql) < 0)
-			fatal_error(0, "$sql \n\n" . grr_sql_error());
-	}
-}
-
-
-if ($action == "change")
-{
-	$arearight = false ;
-	if (isset($_POST["id_overload"]))
-		$id_overload = $_POST["id_overload"];
-	else
-		$id_overload = "";
-	settype($id_overload,"integer");
-	if (isset($_POST["fieldname"]))
-		$fieldname = $_POST["fieldname"];
-	else
-		$fieldname = "";
-	if (isset($_POST["fieldtype"]))
-		$fieldtype = $_POST["fieldtype"];
-	else
-		$fieldtype = "";
-	if (isset($_POST["fieldlist"]))
-		$fieldlist = $_POST["fieldlist"];
-	else
-		$fieldlist = "";
-	// ELM - Gestion des champs aditionnels multivalués (lignes 147 - 149)
-    if (!in_array($fieldtype, array("list","checkbox")))
-        $fieldlist = "";
-	if (isset($_POST["obligatoire"]))
-		$obligatoire = "y";
-	else
-		$obligatoire = "n";
-	if (isset($_POST["affichage"]))
-		$affichage = "y";
-	else
-		$affichage = "n";
-	if (isset($_POST["overload_mail"]))
-		$overload_mail = "y";
-	else
-		$overload_mail = "n";
-	if (isset($_POST["confidentiel"]))
-	{
-		$confidentiel = "y";
-		$affichage = "n";
-		$overload_mail = "n";
-	}
-	else
-		$confidentiel = "n";
-    if (isset($_POST["mail_spec"]))
-        $mail_spec = $_POST["mail_spec"];
-    else
-        $mail_spec = "";
-	$sql = "SELECT id_area FROM ".TABLE_PREFIX."_overload WHERE id=$id_overload;";
-	$resquery = grr_sql_query($sql);
-	if (!$resquery)
-		fatal_error(0, grr_sql_error());
-	if (grr_sql_count($resquery) > 0)
-		for ($i = 0; ($row = grr_sql_row($resquery, $i)); $i++)
-		{
-			foreach ($userdomain as $key=>$value)
-			{
-				if ($key == $row[0] )
-					$arearight = true;
-			}
-		}
-		if ($arearight == true)
-		{
-			$sql = "UPDATE ".TABLE_PREFIX."_overload SET
-			fieldname='".SecuChaine::ProtectDataSql($fieldname)."',
-			fieldtype='".SecuChaine::ProtectDataSql($fieldtype)."',
-			obligatoire='".$obligatoire."',
-			confidentiel='".$confidentiel."',
-			affichage='".$affichage."',
-			overload_mail='".$overload_mail."',
-			fieldlist='".SecuChaine::ProtectDataSql($fieldlist)."',
-			mail_spec='".SecuChaine::ProtectDataSql($mail_spec)."'
-			WHERE id=$id_overload;";
-			if (grr_sql_command($sql) < 0)
-				fatal_error(0, "$sql \n\n" . grr_sql_error());
-		}
-	}
-
-
-get_vocab_admin("admin_overload");
-get_vocab_admin("explication_champs_additionnels");
-
-get_vocab_admin("match_area");
-get_vocab_admin("fieldname");
-get_vocab_admin("fieldtype");
-get_vocab_admin("champ_obligatoire");
-get_vocab_admin("affiche_dans_les_vues");
-get_vocab_admin("affiche_dans_les_mails");
-get_vocab_admin("champ_confidentiel");
-get_vocab_admin("envoie_mail_specifique");
-get_vocab_admin("action");
-
-get_vocab_admin("type_text");
-get_vocab_admin("type_numeric");
-// ELM - Gestion des champs aditionnels multivalués (lignes 222 - 223)
-get_vocab_admin("type_checkbox");
-get_vocab_admin("type_area");
-get_vocab_admin("type_list");
-get_vocab_admin("Liste_des_champs");
-
-get_vocab_admin('add');
-get_vocab_admin('confirm_del');
-get_vocab_admin('delete');
-get_vocab_admin('cancel');
-
-get_vocab_admin("YES");
-get_vocab_admin("NO");
-
-get_vocab_admin("envois_mail_spec_exp");
-get_vocab_admin("cas_fonctionnalite_mail_actif");
-
-
-	foreach ($userdomain as $key=>$value)
-		$domaines[] = array('id' => $key, 'nom' => $userdomain[$key]);
-
-	$ind_div = 0;
-	$champsAdd = array();
-
-	foreach ($userdomain as $key=>$value)
-	{
-		$res = grr_sql_query("SELECT id, fieldname, fieldtype, obligatoire, fieldlist, affichage, overload_mail, confidentiel, mail_spec FROM ".TABLE_PREFIX."_overload WHERE id_area=$key ORDER BY fieldname;");
-		if (!$res)
+		grrDelOverloadFromEntries($p_id_overload);
+		if (grr_sql_command("DELETE FROM ".TABLE_PREFIX."_overload WHERE id = ?", "i", [$p_id_overload]) < 0)
 			fatal_error(0, grr_sql_error());
+	}
+	else
+	{
+		$p_fieldname = mb_substr(trim((string)$p_fieldname), 0, 55);
+		$p_fieldlist = trim((string)$p_fieldlist);
+		$p_mail_spec = trim((string)$p_mail_spec);
+		if (!in_array($p_fieldtype, $typesChamp, true))
+			$p_fieldtype = 'text';
+		// liste de choix : uniquement pour les types liste et case à cocher
+		if (!in_array($p_fieldtype, array('list', 'checkbox'), true))
+			$p_fieldlist = '';
+		$obligatoire = ($p_obligatoire == 1) ? 'y' : 'n';
+		$confidentiel = ($p_confidentiel == 1) ? 'y' : 'n';
+		// un champ confidentiel n'est affiché ni dans les vues, ni dans les mails
+		$affichage = ($p_affichage == 1 && $confidentiel == 'n') ? 'y' : 'n';
+		$overload_mail = ($p_overload_mail == 1 && $confidentiel == 'n') ? 'y' : 'n';
 
-		if (grr_sql_count($res) != 0)
-			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-			{	
-				$champsAdd[] = array('id' => $row[0], 'nom' => $row[1], 'domaine' => $userdomain[$key], 'type' => $row[2], 'obligatoire' => $row[3], 'affichagevue' => $row[5], 'affichagemail' => $row[6], 'confidentiel' => $row[7], 'liste' => $row[4], 'mail_spec' => $row[8]);
-			}
+		// le nom est unique dans un domaine (clé primaire id_area, fieldname)
+		$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_overload WHERE id_area = ? AND fieldname = ? AND id <> ?", "isi", [$p_id_area, $p_fieldname, $p_id_overload]);
+
+		if ($p_fieldname == '')
+			$msg = get_vocab('admin_overload_nom_obligatoire');
+		elseif ($res && mysqli_fetch_row($res))
+			$msg = get_vocab('admin_overload_nom_existe');
+		elseif ($p_action == 'add')
+		{
+			$sql = "INSERT INTO ".TABLE_PREFIX."_overload (id_area, fieldname, fieldtype, obligatoire, confidentiel, fieldlist, affichage, overload_mail, mail_spec) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+			if (grr_sql_command($sql, "issssssss", [$p_id_area, $p_fieldname, $p_fieldtype, $obligatoire, $confidentiel, $p_fieldlist, $affichage, $overload_mail, $p_mail_spec]) < 0)
+				fatal_error(0, grr_sql_error());
 		}
+		else
+		{
+			$sql = "UPDATE ".TABLE_PREFIX."_overload SET fieldname = ?, fieldtype = ?, obligatoire = ?, confidentiel = ?, affichage = ?, overload_mail = ?, fieldlist = ?, mail_spec = ? WHERE id = ?";
+			if (grr_sql_command($sql, "ssssssssi", [$p_fieldname, $p_fieldtype, $obligatoire, $confidentiel, $affichage, $overload_mail, $p_fieldlist, $p_mail_spec, $p_id_overload]) < 0)
+				fatal_error(0, grr_sql_error());
+		}
+	}
 
-	echo $twig->render('admin_overload.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'domaines' => $domaines, 'champsAdd' => $champsAdd));
+	$d['enregistrement'] = ($msg == '') ? 1 : $msg;
+}
+
+// Domaines gérés, chacun avec ses champs additionnels
+$domaines = array();
+foreach ($userdomain as $id => $nom)
+{
+	$champs = array();
+	$res = grr_sql_query("SELECT id, fieldname, fieldtype, obligatoire, fieldlist, affichage, overload_mail, confidentiel, mail_spec FROM ".TABLE_PREFIX."_overload WHERE id_area = ? ORDER BY fieldname", "i", [$id]);
+	if (!$res)
+		fatal_error(0, grr_sql_error());
+	while ($row = mysqli_fetch_row($res))
+		$champs[] = array('id' => $row[0], 'nom' => $row[1], 'type' => $row[2], 'obligatoire' => $row[3], 'affichagevue' => $row[5], 'affichagemail' => $row[6], 'confidentiel' => $row[7], 'liste' => $row[4], 'mail_spec' => $row[8]);
+	mysqli_free_result($res);
+	$domaines[] = array('id' => $id, 'nom' => $nom, 'champs' => $champs);
+}
+
+echo $twig->render('admin_overload.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'domaines' => $domaines, 'typesChamp' => $typesChamp, 'idDomaine' => $p_id_area));
 ?>

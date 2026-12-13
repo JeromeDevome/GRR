@@ -10,8 +10,8 @@
 		<div class="col col-md-12">
 
 		{% if settings.show_feries != 1 %}
-			<p>Il faut activer l'affichage des jours fériés pour continuer...</p>
-			<p><a href="?p=admin_page_reservation" >Cliquer ici pour activer l'affichage des jours fériés</a>
+			<p>{{ trad.admin_calend_feries_inactif }}</p>
+			<p><a href="?p=admin_page_reservation" >{{ trad.admin_calend_feries_activer }}</a>
 		{% else %}
 			<div class="card">
 				<div class="card-header">
@@ -21,7 +21,7 @@
 						<form action="?p=admin_calend_feries" method="POST" id="annee">
 							<input type="hidden" name="p" value="admin_calend_feries" />
 							{{d.liste_annees |raw }}
-							<input class="btn-sm btn-primary" type="submit" name="{{ trad.OK }}" value="{{ trad.OK }}" />&nbsp;
+							<input class="btn-sm btn-primary" type="submit" value="{{ trad.OK }}" />&nbsp;
 						</form>
 
 						<a href="?p=admin_calend_feries" class="btn btn-sm btn-info" onclick="{{ d.cocheFeries }} return false;">{{ trad.vacances_feries_FR }}</a>&nbsp;
@@ -32,12 +32,12 @@
 					<form action="?p=admin_calend_feries" method="post" id="formulaireF">
 						<input type="hidden" name="p" value="admin_calend_feries" />
 						<input type="hidden" name="p_submitCalend" value="1" />
-						<input type="hidden" name="From_year" value="{{ d.From_year }}" />
+						<input type="hidden" name="p_From_year" value="{{ d.From_year }}" />
 						<div class="row">
 							{{ d.calendrier |raw }}
 						</div>
 						<!-- Enregistrer -->
-						<button type="submit" name="ok" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
+						<button type="submit" class="btn btn-primary position-fixed elevation-4" style="bottom:70px; right:20px; z-index:99;">
 							<i class="fas fa-save"></i> {{ trad.save }}
 						</button>
 					</form>

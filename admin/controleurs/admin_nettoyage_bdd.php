@@ -1,9 +1,9 @@
 <?php
 /**
  * admin_nettoyage_bdd.php
- * Interface permettant à l'administrateur la configuration de certains paramètres généraux
+ * Interface permettant à l'administrateur de nettoyer la base de données
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2023-11-11 18:10$
+ * Dernière modification : $Date: 2026-12-12 19:00$
  * @author    JeromeB
  * @copyright Since 2003 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -20,226 +20,162 @@ $grr_script_name = "admin_nettoyage_bdd.php";
 
 SecuAccess::CheckAccess(6, $back);
 
+include_once("modeles/suppression.class.php");
 
-$dateMax = isset($_POST["1cleanlog"]) ? $_POST["1cleanlog"] : NULL;
-$numForm = isset($_POST["numform"]) ? intval(SecuChaine::CleanInput($_POST["numform"])) : 0;
-$numAction = isset($_POST["numaction"]) ? intval(SecuChaine::CleanInput($_POST["numaction"])) : 0;
+// les variables attendues et leur type
+$form_vars = array(
+	'p_numform' => array('int', 0), // 1 : suppression avant une date, 2 : suppression complète par élément
+	'p_numaction' => array('int', 0), // 1 : valider toutes les réservations en attente de modération
+	'p_date' => array('string', ''), // date limite (jj/mm/aaaa) du formulaire 1
+	// éléments cochés (1)
+	'p_logconnexion' => array('int', 0), // formulaires 1 et 2
+	'p_logmail' => array('int', 0), // formulaires 1 et 2
+	'p_logresa' => array('int', 0), // formulaires 1 et 2
+	'p_resa' => array('int', 0), // formulaires 1 et 2
+	'p_vacances' => array('int', 0),
+	'p_feries' => array('int', 0),
+	'p_horsreservation' => array('int', 0),
+	'p_resasup' => array('int', 0),
+	'p_uservisiteur' => array('int', 0),
+	'p_userusager' => array('int', 0),
+	'p_usergroupe' => array('int', 0),
+	'p_usergroupeid' => array('int', 0), // groupe dont les membres sont supprimés
+);
+// récupération des valeurs des variables passées en paramètres
+foreach($form_vars as $var => $params)
+    $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
 
-$logconnexion1 = isset($_POST["1logconnexion"]) ? (($_POST["1logconnexion"])) : NULL;
-$logmail1 = isset($_POST["1logmail"]) ? (($_POST["1logmail"])) : NULL;
-$logresa1 = isset($_POST["1logresa"]) ? (($_POST["1logresa"])) : NULL;
-$resa1 = isset($_POST["1resa"]) ? (($_POST["1resa"])) : NULL;
+$msg = '';
 
-$logconnexion2 = isset($_POST["2logconnexion"]) ? (($_POST["2logconnexion"])) : NULL;
-$logmail2 = isset($_POST["2logmail"]) ? (($_POST["2logmail"])) : NULL;
-$logresa2 = isset($_POST["2logresa"]) ? (($_POST["2logresa"])) : NULL;
-$vacances2 = isset($_POST["2vacances"]) ? (($_POST["2vacances"])) : NULL;
-$feries2 = isset($_POST["2feries"]) ? (($_POST["2feries"])) : NULL;
-$horsreservation2 = isset($_POST["2horsreservation"]) ? (($_POST["2horsreservation"])) : NULL;
-$resasup2 = isset($_POST["2resasup"]) ? (($_POST["2resasup"])) : NULL;
-$resa2 = isset($_POST["2resa"]) ? (($_POST["2resa"])) : NULL;
-$uservisiteur2 = isset($_POST["2uservisiteur"]) ? (($_POST["2uservisiteur"])) : NULL;
-$userusager2 = isset($_POST["2userusager"]) ? (($_POST["2userusager"])) : NULL;
-$usergroupe2 = isset($_POST["2usergroupe"]) ? (($_POST["2usergroupe"])) : NULL;
-$usergroupeid2 = isset($_POST["2usergroupeid"]) ? intval(SecuChaine::CleanInput($_POST["2usergroupeid"])) : 0;
-
-$msg = "";
-$trad = $vocab;
-
-/* Enregistrement de la page */
-
-
-// Si pas de problème, message de confirmation
-if (isset($_POST['ok'])) {
-    $_SESSION['displ_msg'] = 'yes';
-    if ($msg == '') {
-        $d['enregistrement'] = 1;
-    } else{
-        $d['enregistrement'] = $msg;
-    }
-}
-if ((isset($_GET['msg'])) && isset($_SESSION['displ_msg']) && ($_SESSION['displ_msg'] == 'yes')) {
-    $msg = $_GET['msg'];
-} else {
-    $msg = '';
-}
-
-// Form1 : Supression avant une date
-if ($numForm == 1 && SecuChaine::ValideDate($dateMax,"d/m/Y") ) {
-
-    $dateMax = str_replace('/', '-', $dateMax);
-
-    if ($logconnexion1 == "on" ) {
-        $dateMax = date( 'Y-m-d', strtotime( $dateMax ) );
-        $sql = "DELETE FROM ".TABLE_PREFIX."_log WHERE START < '".$dateMax."'";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($logmail1 == "on" ) {
-        $sql = "DELETE FROM ".TABLE_PREFIX."_log_mail WHERE date < '".strtotime($dateMax)."'";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($logresa1 == "on" ) {
-        $sql = "DELETE FROM ".TABLE_PREFIX."_log_resa WHERE date < '".strtotime($dateMax)."'";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($resa1 == "on" ) {
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry WHERE end_time < ".strtotime($dateMax));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_repeat WHERE end_date < ".strtotime($dateMax));
-		$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE end_time < ".strtotime($dateMax));
-        $del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE DAY < ".strtotime($dateMax));
-    }
-
-}
-// Form 2 : Supression complete par element
-elseif ($numForm == 2) {
-
-    if ($logconnexion2 == "on" ) {
-        $sql = "TRUNCATE TABLE ".TABLE_PREFIX."_log";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($logmail2 == "on" ) {
-        $sql = "TRUNCATE TABLE ".TABLE_PREFIX."_log_mail";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($logresa2 == "on" ) {
-        $sql = "TRUNCATE TABLE ".TABLE_PREFIX."_log_resa";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($vacances2 == "on" ) {
-        $sql = "TRUNCATE TABLE ".TABLE_PREFIX."_calendrier_vacances";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($feries2 == "on" ) {
-        $sql = "TRUNCATE TABLE ".TABLE_PREFIX."_calendrier_feries";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($horsreservation2 == "on" ) {
-        $sql = "TRUNCATE TABLE ".TABLE_PREFIX."_calendar";
-        $res = grr_sql_query($sql);
-    }
-
-    if ($resasup2 == "on" ) {
-        $sql = "SELECT id, repeat_id FROM ".TABLE_PREFIX."_entry WHERE supprimer = 1";
-        $res = grr_sql_query($sql);
-        if ($res)
-        {
-            for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-            {
-                $del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry WHERE id = ".$row[0]);
-                $del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ".$row[0]);
-                $del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE idresa = ".$row[0]);
-                if($row[1] != 0)
-                    $del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id = ".$row[1]);
-            }
-        }
-    }
-
-    if ($resa2 == "on" ) {
-		$del = grr_sql_query("TRUNCATE TABLE ".TABLE_PREFIX."_entry");
-		$del = grr_sql_query("TRUNCATE TABLE ".TABLE_PREFIX."_repeat");
-		$del = grr_sql_query("TRUNCATE TABLE ".TABLE_PREFIX."_entry_moderate");
-        $del = grr_sql_query("TRUNCATE TABLE ".TABLE_PREFIX."_log_resa");
-    }
-
-    if ($uservisiteur2 == "on" ) {   
-        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE statut = 'visiteur'";
-        $res = grr_sql_query($sql);
-        if ($res)
-        {
-            for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-            {
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$row[0]'");
-            }
-        }
-    }
-
-    if ($userusager2 == "on" ) {
-        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE statut = 'utilisateur'";
-        $res = grr_sql_query($sql);
-        if ($res)
-        {
-            for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-            {
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$row[0]'");
-            }
-        }
-    }
-
-    if ($usergroupe2 == "on" && $usergroupeid2 > 0) {
-        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE idgroupes = '".$usergroupeid2."'";
-        $res = grr_sql_query($sql);
-        if ($res)
-        {
-            for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-            {
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE login='$row[0]'");
-                grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$row[0]'");
-            }
-        }
-    }
-
-}
-
-if ($numAction == 1) {
-    grr_sql_query("UPDATE ".TABLE_PREFIX."_entry SET moderate = 2 WHERE moderate = 1");
-}
-
-$j = 0;
-$listeTables = array();
-while ($j < count($liste_tables))
+/**
+ * Supprime les comptes listés par la requête, sauf les administrateurs et l'utilisateur connecté
+ */
+function supprimer_comptes($sql, $types = NULL, $params = NULL)
 {
-    $nbEnregistrement = grr_sql_query1("SELECT count(*) AS Nb FROM ".$table_prefix.$liste_tables[$j]);
-    
-    $listeTables[] = array($table_prefix.$liste_tables[$j], $nbEnregistrement);
-    $j++;
+	$res = grr_sql_query($sql, $types, $params);
+	if (!$res)
+		return;
+	$logins = array();
+	while ($row = mysqli_fetch_row($res))
+		$logins[] = $row[0];
+	mysqli_free_result($res);
+
+	foreach ($logins as $login)
+	{
+		if (strcasecmp($login, getUserName()) === 0)
+			continue;
+		if (grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($login)."'") == 'administrateur')
+			continue;
+		Adm_Suppression::Utilisateur(SecuChaine::ProtectDataSql($login));
+	}
 }
 
+// Form 1 : suppression avant une date
+if ($p_numform == 1)
+{
+	VerifyModeDemo();
+	if (!SecuChaine::ValideDate($p_date, "d/m/Y"))
+		$msg = get_vocab('admin_nettoyage_date_invalide');
+	else
+	{
+		$dateObj = DateTime::createFromFormat('!d/m/Y', $p_date);
+		$dateMax = $dateObj->format('Y-m-d');
+		$tsMax = $dateObj->getTimestamp();
 
-// Liste les groupes de l'utilisateur
-$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE 1 ORDER BY nom";
-$res = grr_sql_query($sql);
+		if ($p_logconnexion == 1)
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log WHERE START < ?", "s", [$dateMax]);
+
+		if ($p_logmail == 1)
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log_mail WHERE date < ?", "i", [$tsMax]);
+
+		if ($p_logresa == 1)
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE date < ?", "i", [$tsMax]);
+
+		if ($p_resa == 1)
+		{
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE end_time < ?", "i", [$tsMax]);
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE end_date < ?", "i", [$tsMax]);
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE end_time < ?", "i", [$tsMax]);
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE date < ?", "i", [$tsMax]);
+		}
+	}
+	$d['enregistrement'] = ($msg == '') ? 1 : $msg;
+}
+// Form 2 : suppression complète par élément
+elseif ($p_numform == 2)
+{
+	VerifyModeDemo();
+
+	$tablesVidees = array(
+		'p_logconnexion' => array('_log'),
+		'p_logmail' => array('_log_mail'),
+		'p_logresa' => array('_log_resa'),
+		'p_vacances' => array('_calendrier_vacances'),
+		'p_feries' => array('_calendrier_feries'),
+		'p_horsreservation' => array('_calendar'),
+		'p_resa' => array('_entry', '_repeat', '_entry_moderate', '_log_resa'),
+	);
+	foreach ($tablesVidees as $var => $tables)
+		if ($$var == 1)
+			foreach ($tables as $table)
+				grr_sql_command("TRUNCATE TABLE ".TABLE_PREFIX.$table);
+
+	if ($p_resasup == 1)
+	{
+		$res = grr_sql_query("SELECT id, repeat_id FROM ".TABLE_PREFIX."_entry WHERE supprimer = 1");
+		if ($res)
+		{
+			$resas = mysqli_fetch_all($res, MYSQLI_NUM);
+			mysqli_free_result($res);
+			foreach ($resas as $row)
+			{
+				$id = (int)$row[0];
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE id = ".$id);
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ".$id);
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE idresa = ".$id);
+				if ($row[1] != 0)
+					grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id = ".(int)$row[1]);
+			}
+		}
+	}
+
+	if ($p_uservisiteur == 1)
+		supprimer_comptes("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE statut = 'visiteur'");
+
+	if ($p_userusager == 1)
+		supprimer_comptes("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE statut = 'utilisateur'");
+
+	if ($p_usergroupe == 1 && $p_usergroupeid > 0)
+		supprimer_comptes("SELECT login FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE idgroupes = ?", "i", [$p_usergroupeid]);
+
+	$d['enregistrement'] = 1;
+}
+
+// Action : valider toutes les réservations en attente de modération
+if ($p_numaction == 1)
+{
+	VerifyModeDemo();
+	grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET moderate = 2 WHERE moderate = 1");
+	$d['enregistrement'] = 1;
+}
+
+// Nombre d'enregistrements par table
+$listeTables = array();
+foreach ($liste_tables as $table)
+	$listeTables[] = array($table_prefix.$table, grr_sql_query1("SELECT count(*) AS Nb FROM ".$table_prefix.$table));
+
+// Liste des groupes
 $listeGroupes = array();
+$res = grr_sql_query("SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes ORDER BY nom");
 if ($res)
 {
-    for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-    {
-        $listeGroupes[] = array('idgroupe' => $row[0], 'nom' => $row[1]);
-    }
+	while ($row = mysqli_fetch_row($res))
+		$listeGroupes[] = array('idgroupe' => $row[0], 'nom' => $row[1]);
+	mysqli_free_result($res);
 }
 
 $d['dbSys'] = $dbsys;
 $d['restaureBBD'] = $restaureBBD;
-
-
-
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'listeTables' => $listeTables, 'listeGroupes' => $listeGroupes));
 

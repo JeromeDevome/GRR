@@ -19,7 +19,7 @@
 
 	<div class="card">
 		<div class="card-header">
-			<a class="btn pull-right btn-success"href="?p=admin_type_modify&amp;p_id=0"><i class="icon fa fa-plus"></i> {{trad.display_add_type}}</a>
+			<a class="btn pull-right btn-success"href="?p=admin_type_modify&amp;p_id_type=0"><i class="icon fa fa-plus"></i> {{trad.display_add_type}}</a>
 			<a class="btn pull-right btn-primary"href="?p=admin_type&amp;p_action=1"><i class="icon fa fa-sort-numeric-up"></i> {{trad.display_type_order_identifiant}}</a>
 			<a class="btn pull-right btn-primary"href="?p=admin_type&amp;p_action=2"><i class="icon fa fa-sort-alpha-up"></i> {{trad.display_type_order_nom}}</a>
 		</div>
@@ -38,7 +38,7 @@
 				<tr>
 					<td>{{type.type_letter}}</td>
 					<td>{{type.type_name}}</td>
-					<td style="background-color:{{type.couleurhexa}};color:{{type.couleurtexte}};">Texte</td>
+					<td style="background-color:{{type.couleurhexa}};color:{{type.couleurtexte}};">{{ trad.text }}</td>
 					<td>{{type.order_display}}</td>
 					<td>
 					{% if type.disponible == 2 %}
@@ -63,7 +63,7 @@
 
 	<div class="card">
 		<div class="card-header">
-			Fusionner des types :
+			{{ trad.admin_type_fusion_titre }}
 		</div>
 
 		<div class="card-body">
@@ -73,7 +73,7 @@
 
 				<div class="row align-items-center">
 					<div class="col-auto">
-						Fusionner l'identifiant
+						{{ trad.admin_type_fusion_de }}
 					</div>
 					<div class="col-2">
 						<select id="type1" name="p_type1" class="form-control">
@@ -83,7 +83,7 @@
 						</select>
 					</div>
 					<div class="col-auto">
-						avec l'identifiant
+						{{ trad.admin_type_fusion_avec }}
 					</div>
 					<div class="col-2">
 						<select id="type2" name="p_type2" class="form-control">
@@ -94,13 +94,13 @@
 					</div>
 					<div class="col-auto">
 						<button type="submit" class="btn btn-warning btn-md" id="fusionnerbtn">
-							<i class="icon fa fa-retweet"></i> Fusionner
+							<i class="icon fa fa-retweet"></i> {{ trad.admin_type_fusionner }}
 						</button>
 					</div>
 				</div>
 
 			</form>
-			<p><small>Ce premier sera supprimé et toutes les réservations associées seront rattachées au second.</small></p>
+			<p><small>{{ trad.admin_type_fusion_explain }}</small></p>
 		</div>
 
 	</div>
@@ -111,7 +111,7 @@
 			<div class="modal-content bg-warning">
 			  <div class="modal-header">
 				<h4 class="modal-title">{{trad.confirm_del}}</h4>
-				<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+				<button type="button" class="close" data-bs-dismiss="modal" aria-label="{{ trad.admin_fermer }}">
 				  <span aria-hidden="true">×</span>
 				</button>
 			  </div>

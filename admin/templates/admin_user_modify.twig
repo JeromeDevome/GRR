@@ -17,7 +17,7 @@
 			<!-- Paramètres de base -->
 				<div class="card col-12">
 					<div class="card-header">
-						<h3 class="card-title"><i class="fa-solid fa-gear"></i> Paramètres de bases</h3>
+						<h3 class="card-title"><i class="fa-solid fa-gear"></i> {{ trad.admin_user_parametres_base }}</h3>
 					</div>
 					<div class="card-body">
 						{% if utilisateur.reg_login !=  '' %}
@@ -120,8 +120,8 @@
 						</div>
 
 						<div class="row">
-							<label for="p_commentaire">Commentaire (visible uniquement par les gestionnaires utilisateurs et les administrateurs) :</label>
-							<textarea class="form-control" id="commentaire" name="p_commentaire" cols="30" rows="4">{{ utilisateur.commentaire }}</textarea><br/>
+							<label for="p_commentaire">{{ trad.admin_user_commentaire }}</label>
+							<textarea class="form-control" id="commentaire" name="p_commentaire" cols="30" rows="4">{{ utilisateur.commentaire|decode_saisie }}</textarea><br/>
 						</div>
 		
 					</div>
@@ -130,7 +130,7 @@
 			<!-- Préfrences d'affichage -->
 				<div class="card col-12">
 					<div class="card-header">
-						<h3 class="card-title"><i class="fa-solid fa-user-gear"></i> Paramètres d'affichage</h3>
+						<h3 class="card-title"><i class="fa-solid fa-user-gear"></i> {{ trad.admin_user_parametres_affichage }}</h3>
 					</div>
 					<div class="card-body">
 
@@ -294,7 +294,7 @@
 
 
 
-		$('.duallistbox').bootstrapDualListbox()
+		$('.duallistbox').bootstrapDualListbox(grrDualListbox)
 
 		{% if d.enregistrement %}
 			{% if d.enregistrement == 1 %}
