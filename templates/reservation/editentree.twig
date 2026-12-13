@@ -239,8 +239,8 @@
 
 			</div>
 
-			<!-- Colonne de droite : Périodicité -->
-			<div class='col-sm-6 col-xs-12'>
+			<!-- Colonne de droite : Périodicité (masquée si le domaine n'autorise pas de périodicité : durée maximale 0, sauf pour les gestionnaires) -->
+			<div class='col-sm-6 col-xs-12'{% if d.periodiciteAttache == 0 and d.dureeMaxPeriodicite == 0 and d.levelUserRessource < 3 %} style="display:none;"{% endif %}>
 				{% if d.periodiciteAttache == 0 %}
 
 					{% if settings.periodicite == 1 %}
@@ -387,6 +387,9 @@
 						<div class="F">
 							<b>{{'rep_end_date'|trans}}</b>
 							{{d.jQuery_DatePickerRepEnd|raw}}
+							{% if d.dureeMaxPeriodicite != -1 and d.levelUserRessource < 3 %}
+							<small class="text-muted">{{'duree_max_periodicite_2'|trans}} {{d.dureeMaxPeriodicite}} {{'days'|trans}}</small>
+							{% endif %}
 						</div>
 					</div>
 				{% else %}

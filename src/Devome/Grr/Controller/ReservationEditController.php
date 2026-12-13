@@ -606,6 +606,7 @@ final class ReservationEditController
             $d['resaDescription'] = $description;
             $d['moderate'] = isset($Room['moderate'])? $Room['moderate']: -1;
             $d['domaine'] = $area_id;
+            $d['dureeMaxPeriodicite'] = duree_max_periodicite($area_id);
             $d['roomid'] = $room_id;
             $d['idresa'] = (isset($id))? $id : 0;
 

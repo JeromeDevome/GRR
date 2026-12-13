@@ -999,6 +999,9 @@ duplique_domaine: 'Duplicare il dominio'
 duplique_ressource: 'Duplicare la risorsa'
 duration: Durata
 duree_heures: 'Durata in ore'
+duree_max_periodicite: 'Durata massima di una periodicità, in giorni (-1 se nessuna restrizione)'
+duree_max_periodicite_2: 'Durata massima di una periodicità in questo dominio:'
+duree_max_periodicite_exemple: "Un valore di 90 significa che una prenotazione periodica non può estendersi per più di 90 giorni tra la prima e l'ultima occorrenza, per tutte le risorse del dominio. 0 = nessuna periodicità."
 duree_max_resa_aera: 'La prenotazione richiesta è troppo lunga'
 duree_max_resa_area: 'Durata massima in minuti (un giorno = 1440 minuti) per una prenotazione (-1 se nessuna restrizione).'
 duree_max_resa_area2: 'Durata massima in giorni per una prenotazione (-1 se nessuna restrizione).'
@@ -1058,6 +1061,7 @@ error_chevauchement: 'Attenzione, prenotazione impossibile,: gli interstizi di p
 error_date_confirm_reservation: 'Devi scegliere una data di conferma anteriore alla data di inizio della prenotazione.'
 error_delais_max_resa_room: 'Non sei autorizzato a prenotare questa risorsa con così tanto anticipo.'
 error_delais_min_resa_room: 'Non sei autorizzato a prenotare questa risorsa o ad effettuare questa modifica: il tempo minimo di anticipo per la prenotazione di questa risorsa è superato.'
+error_duree_max_periodicite: 'La periodicità supera la durata massima consentita per questa risorsa.'
 error_duree_max_resa_area: "Non sei autorizzato a prenotare questa risorsa per così tanto tempo, riduci la durata della prenotazione o contatta l'amministratore.\r\n\r\nDurata massima della prenotazione:"
 error_end_date: 'Errore nella data di fine prenotazione'
 error_exist_login: 'Un utente con lo stesso login esiste già. Registrazione impossibile!'

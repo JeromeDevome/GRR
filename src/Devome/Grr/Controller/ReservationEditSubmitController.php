@@ -537,6 +537,11 @@ final class ReservationEditSubmitController
                             $d['err_type'] = 'error_chevauchement';
                             throw new Exception('erreur');
                         }
+                        if (!verif_duree_max_periodicite($user, $room_id, $start_time, $reps)){
+                            $d['err_type'] = 'error_duree_max_periodicite';
+                            $d['err_msg'] = $this->translator->trans('duree_max_periodicite_2').' '.duree_max_periodicite(grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int) $room_id])).' '.$this->translator->trans('days');
+                            throw new Exception('erreur');
+                        }
                         $i = 0;
                         while ($i < count($reps)) // s'arrête à la première erreur par les exceptions
                         {

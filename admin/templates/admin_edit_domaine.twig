@@ -262,7 +262,7 @@
 							<h5>{{ trad.admin_domaine_restrictions }}</h5>
 							<small class="text-muted">{{ trad.noAdminRestrict }}</small><br><br>
 
-							{{ form.input('p_max_booking', trad.max_booking, domaine.max_booking, {classGroup: 'col-sm-12', classLabel: 'col-sm-9', classDivInput: 'col-sm-3 control-label', type: 'number', min: '-1'}) }}
+							{{ form.input('p_max_booking', trad.max_booking, domaine.max_booking, {classGroup: 'col-sm-12', classLabel: 'col-sm-9', classDivInput: 'col-sm-3 control-label', type: 'number', min: '-1', exposant: '(1)',}) }}
 						
 							<div {% if domaine.enable_periods == 'y' %} style="display:none;" {% endif %} id="heure2">
 								{{ form.input('p_duree_max_resa_area1', trad.duree_max_resa_area, domaine.duree_max_resa_area, {classGroup: 'col-sm-12', classLabel: 'col-sm-9', classDivInput: 'col-sm-3 control-label', type: 'number', min: '-1'}) }}
@@ -270,6 +270,8 @@
 							<div {% if domaine.enable_periods == 'n' %} style="display:none;" {% endif %} id="intitule2">
 								{{ form.input('p_duree_max_resa_area2', trad.duree_max_resa_area2, d.nombreJourMax, {classGroup: 'col-sm-12', classLabel: 'col-sm-9', classDivInput: 'col-sm-3 control-label', type: 'number', min: '-1'}) }}
 							</div>
+							{{ form.input('p_duree_max_periodicite', trad.duree_max_periodicite, domaine.duree_max_periodicite ?? -1, {classGroup: 'col-sm-12', classLabel: 'col-sm-9', classDivInput: 'col-sm-3 control-label', type: 'number', min: '-1', exposant: '(1)', infobulle: trad.duree_max_periodicite_exemple}) }}
+							<p class="text-muted small mb-0"><sup>(1)</sup> {{ trad.delais_resa_room_exception }}</p>
 						</div>
 					</div>
 				</div>
@@ -289,6 +291,7 @@
 {% block javascript %}
 	<script>
 		$(function () {
+			$('[data-toggle="tooltip"]').tooltip();
 			{%if d.enregistrement %}
 				{%if d.enregistrement == 1 %}
 					toastr.success("{{trad.message_records}}")

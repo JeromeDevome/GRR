@@ -993,6 +993,9 @@ duplique_domaine: 'Duplicate the area'
 duplique_ressource: 'Duplicate the resource'
 duration: 'Duration:'
 duree_heures: 'Duration in hours'
+duree_max_periodicite: 'Maximum duration of a recurrence, in days (-1 if no restriction)'
+duree_max_periodicite_2: 'Maximum duration of a recurrence in this area:'
+duree_max_periodicite_exemple: 'A value of 90 means that a recurring booking cannot span more than 90 days between the first and the last occurrence, for all resources of the area. 0 = no recurring bookings.'
 duree_max_resa_aera: 'The requested booking is too long'
 duree_max_resa_area: 'Maximal duration in minutes (a day = 1440 minutes) for a reservation (-1 if there is no restriction).'
 duree_max_resa_area2: 'Maximal duration in days for a reservation (-1 if there is no restriction).'
@@ -1052,6 +1055,7 @@ error_chevauchement: 'Caution, this reservation is impossible: time slots and pe
 error_date_confirm_reservation: 'You have to choose a confirmation date prior to the start date of reservation.'
 error_delais_max_resa_room: "You're not allowed to reserve this resource so long in advance."
 error_delais_min_resa_room: "You're not allowed to reserve this resource or to make this modification: the minimal time of reservation of this resource is exceeded."
+error_duree_max_periodicite: 'The recurrence exceeds the maximum duration allowed for this resource.'
 error_duree_max_resa_area: "You're not allowed to reserve this resource so long, please reduce the reservation time or contact the administrator. Maximal duration of the reservation: "
 error_end_date: 'Error in the end date of reservation'
 error_exist_login: 'A user with the same login-name is already on the list. Registration is impossible!'

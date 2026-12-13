@@ -48,6 +48,7 @@ $form_vars = array(
 	'p_max_booking' => array('int', -1),
 	'p_duree_max_resa_area1' => array('int', -1),
 	'p_duree_max_resa_area2' => array('int', -1),
+	'p_duree_max_periodicite' => array('int', -1), // jours, -1 : pas de restriction
 );
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
@@ -195,7 +196,8 @@ if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 				access_file = ".$p_access_file.",
 				upload_file = ".$p_upload_file.",
 				description_breve = '".$p_description_breve."',
-				description_complete = '".$p_description_complete."'
+				description_complete = '".$p_description_complete."',
+				duree_max_periodicite = '".max(-1, $p_duree_max_periodicite)."'
 				WHERE id=$p_id_area";
 				if (grr_sql_command($sql) < 0)
 				{
@@ -227,7 +229,8 @@ if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 				access_file = ".$p_access_file.",
 				upload_file = ".$p_upload_file.",
 				description_breve = '".$p_description_breve."',
-				description_complete = '".$p_description_complete."'
+				description_complete = '".$p_description_complete."',
+				duree_max_periodicite = '".max(-1, $p_duree_max_periodicite)."'
 				";
 				if (grr_sql_command($sql) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
@@ -383,6 +386,7 @@ if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 		$domaine["enable_periods"] = 'n';
 		$domaine["display_days"] = "yyyyyyy";
 		$domaine['max_booking'] = '-1';
+		$domaine['duree_max_periodicite'] = -1;
 	}
 
 	//Les creneaux de reservation sont bases sur des intitules pre-definis.

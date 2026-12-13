@@ -1000,6 +1000,9 @@ duplique_domaine: 'Dupliquer le domaine'
 duplique_ressource: 'Dupliquer la ressource'
 duration: Durée
 duree_heures: 'Durée en heure'
+duree_max_periodicite: "Durée maximale d'une périodicité, en jours (-1 si pas de restriction)"
+duree_max_periodicite_2: "Durée maximale d'une périodicité dans ce domaine :"
+duree_max_periodicite_exemple: "Une valeur égale à 90 signifie qu'une réservation périodique ne peut pas s'étendre sur plus de 90 jours entre la première et la dernière occurrence, pour toutes les ressources du domaine. 0 = pas de périodicité."
 duree_max_resa_aera: 'La réservation demandée est trop longue'
 duree_max_resa_area: 'Durée maximale en minutes (une journée = 1440 minutes) pour une réservation (-1 si pas de restriction).'
 duree_max_resa_area2: 'Durée maximale en jours pour une réservation (-1 si pas de restriction).'
@@ -1059,6 +1062,7 @@ error_chevauchement: 'Attention, réservation impossible : les créneaux de rés
 error_date_confirm_reservation: 'Vous devez choisir une date de confirmation inférieure à la date de début de réservation.'
 error_delais_max_resa_room: "Vous n'êtes pas autorisé à réserver cette ressource aussi longtemps à l'avance."
 error_delais_min_resa_room: "Vous n'êtes pas autorisé à réserver cette ressource ou à effectuer cette modification : le délai minimal de réservation de cette ressource est dépassé."
+error_duree_max_periodicite: 'La périodicité dépasse la durée maximale autorisée pour cette ressource.'
 error_duree_max_resa_area: "Vous n'êtes pas autorisé à réserver cette ressource aussi longtemps, veuillez réduire la durée de réservation ou contacter l'administrateur.\r\n\r\nDurée maximale de la réservation : "
 error_end_date: 'Erreur dans la date de fin de réservation'
 error_exist_login: 'Un utilisateur ayant le même login existe déjà. Enregistrement impossible !'

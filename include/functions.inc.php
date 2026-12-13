@@ -3470,6 +3470,36 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
  		return false;
  	return true;
  }
+// function duree_max_periodicite($id_area)
+// Durée maximale d'une périodicité dans le domaine, en jours (-1 : pas de restriction,
+// aussi renvoyé si la colonne n'existe pas encore, mise à jour non lancée)
+function duree_max_periodicite($id_area)
+{
+	return (int) grr_sql_query1("SELECT duree_max_periodicite FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int) $id_area]);
+}
+
+// function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
+// Une périodicité ne peut pas s'étendre sur plus de duree_max_periodicite jours (de la première à la dernière occurrence),
+// limite fixée par le domaine de la ressource
+// $user : le login de l'utilisateur ; les gestionnaires de la ressource ne sont pas limités
+// $id_room : l'id de la ressource
+// $start_time : début de la première occurrence
+// $reps : débuts des occurrences de la série
+function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
+{
+	if (empty($reps) || SecuAccess::UserLevel($user, $id_room) >= 3)
+		return true;
+	$duree_max = duree_max_periodicite(grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int) $id_room]));
+	if ($duree_max < 0)
+		return true;
+	if ($duree_max == 0) // 0 : pas de périodicité
+		return false;
+	$premier = mktime(0, 0, 0, date('m', $start_time), date('d', $start_time), date('Y', $start_time));
+	$dernier = max($reps);
+	$dernier = mktime(0, 0, 0, date('m', $dernier), date('d', $dernier), date('Y', $dernier));
+	return (round(($dernier - $premier) / 86400) <= $duree_max);
+}
+
 // function verif_delais_max_resa_room($user, $id_room, $date_booking)
 // $user : le login de l'utilisateur
 // $id_room : l'id de la ressource. Si -1, il s'agit d'une nouvelle ressoure
