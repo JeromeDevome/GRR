@@ -18,6 +18,8 @@
 include('../include/import.class.php');
 include('../include/fichier.class.php');
 
+use Devome\Grr\Service\ResourcePicture;
+
 $grr_script_name = "admin_edit_ressource.php";
 
 // les variables attendues et leur type
@@ -36,7 +38,6 @@ $form_vars = array(
 	'p_confidentiel_resa' => array('int', 0),
 	'p_acces_restreint' => array('int', 0), // 1 : accès restreint (who_can_book = 0)
 	'p_show_fic_room' => array('int', 0),
-	'p_sup_img' => array('int', 0),
 	'p_show_comment' => array('int', 0),
 	'p_comment_room' => array('', ''), // HTML de l'éditeur
 	// Configuration
@@ -223,29 +224,46 @@ if ($p_submit == 1)
 	if ($valeurs['room_name'] == '')
 		grr_sql_command("UPDATE ".TABLE_PREFIX."_room SET room_name = ? WHERE id = ?", "si", [get_vocab("room")." ".$p_room, $p_room]);
 
-	// Image d'illustration
-	$cledDossier = hash('ripemd128', $p_room.Settings::get("tokenprivee"));
-	$dossier = '../personnalisation/'.$gcDossierImg.'/ressources/'.$p_room.'-'.$cledDossier.'/';
-	if ($p_sup_img == 1)
+	// Photos : toutes dans le dossier de la ressource, picture_room désigne la photo principale
+	$dossier = '../personnalisation/'.$gcDossierImg.'/'.ResourcePicture::folder($p_room);
+	$principale = (string)grr_sql_query1("SELECT picture_room FROM ".TABLE_PREFIX."_room WHERE id = ".$p_room);
+	if ($principale == '-1')
+		$principale = '';
+	$photos = ResourcePicture::filenames($dossier, $principale);
+
+	// photos cochées pour suppression (uniquement des fichiers réellement présents dans le dossier)
+	$demandees = (isset($_POST['p_sup_photos']) && is_array($_POST['p_sup_photos'])) ? array_filter($_POST['p_sup_photos'], 'is_string') : array();
+	$aSupprimer = array_intersect($photos, $demandees);
+	if (!empty($aSupprimer))
 	{
 		if (Fichier::TestDroitsDossier($dossier) != 1)
 			$msg .= get_vocab('admin_edit_ressource_img_droits').' ';
 		else
 		{
-			Fichier::SupprimeDossier($p_room.'-'.$cledDossier, 1);
-			grr_sql_command("UPDATE ".TABLE_PREFIX."_room SET picture_room = '' WHERE id = ?", "i", [$p_room]);
+			foreach ($aSupprimer as $fichier)
+				@unlink($dossier.$fichier);
+			$photos = array_values(array_diff($photos, $aSupprimer));
 		}
 	}
-	if (!empty($_FILES['doc_file']['tmp_name']))
+
+	// nouvelles photos
+	list($nouvelles, $resultImport) = Import::Images($dossier, $p_room);
+	$photos = array_merge($photos, $nouvelles);
+	if ($resultImport != '')
+		$msg .= str_replace('\\n', ' ', stripslashes($resultImport));
+
+	// photo principale : celle choisie, sinon la principale actuelle si elle existe encore, sinon la première
+	$choix = (isset($_POST['p_photo_principale']) && is_string($_POST['p_photo_principale'])) ? $_POST['p_photo_principale'] : '';
+	if (in_array($choix, $photos, true))
+		$nouvellePrincipale = $choix;
+	elseif (in_array($principale, $photos, true))
+		$nouvellePrincipale = $principale;
+	else
+		$nouvellePrincipale = isset($photos[0]) ? $photos[0] : '';
+	if ($nouvellePrincipale !== $principale)
 	{
-		list($nomImage, $resultImport) = Import::Image($dossier, $p_room);
-		if ($resultImport == "")
-		{
-			if (grr_sql_command("UPDATE ".TABLE_PREFIX."_room SET picture_room = ? WHERE id = ?", "si", [$nomImage, $p_room]) < 0)
-				fatal_error(0, get_vocab('update_room_failed').grr_sql_error());
-		}
-		else
-			$msg .= str_replace('\\n', ' ', stripslashes($resultImport));
+		if (grr_sql_command("UPDATE ".TABLE_PREFIX."_room SET picture_room = ? WHERE id = ?", "si", [$nouvellePrincipale, $p_room]) < 0)
+			fatal_error(0, get_vocab('update_room_failed').grr_sql_error());
 	}
 
 	$d['enregistrement'] = ($msg == '') ? 1 : trim($msg);
@@ -260,10 +278,10 @@ if ($p_room > 0)
 		fatal_error(0, get_vocab('error_room').$p_room.get_vocab('not_found'));
 	$areaRessource = (int)$row['area_id'];
 
-	$cledDossier = hash('ripemd128', $p_room.Settings::get("tokenprivee"));
-	$dossier = '../personnalisation/'.$gcDossierImg.'/ressources/'.$p_room.'-'.$cledDossier.'/';
-	if ($row['picture_room'] != '' && @file_exists($dossier.$row['picture_room']))
-		$d['lienImg'] = $dossier.$row['picture_room'];
+	$dossier = '../personnalisation/'.$gcDossierImg.'/'.ResourcePicture::folder($p_room);
+	$d['photos'] = array(); // la photo principale en premier
+	foreach (ResourcePicture::filenames($dossier, (string)$row['picture_room']) as $fichier)
+		$d['photos'][] = array('fichier' => $fichier, 'url' => $dossier.rawurlencode($fichier));
 }
 else
 {

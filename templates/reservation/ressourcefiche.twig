@@ -4,6 +4,21 @@
 {% import 'champs.twig' as form %}
 
 {% block css %}
+	<style>
+		/* les flèches occupent les marges latérales : elles restent en dehors de la photo */
+		.photos-ressource { max-width: 600px; padding: 0 3rem; }
+		.photos-ressource .carousel-item img { height: 350px; max-width: 100%; object-fit: contain; }
+		.photos-ressource .carousel-control-prev,
+		.photos-ressource .carousel-control-next { width: 3rem; opacity: .7; }
+		.photos-ressource .carousel-control-prev:hover,
+		.photos-ressource .carousel-control-next:hover { opacity: 1; }
+		/* miniatures sous la photo */
+		.miniatures-ressource { max-width: 600px; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .75rem; }
+		.miniatures-ressource button { padding: 0; border: 2px solid transparent; border-radius: .25rem; background: none; opacity: .6; }
+		.miniatures-ressource button:hover { opacity: 1; }
+		.miniatures-ressource button.active { border-color: var(--bs-primary); opacity: 1; }
+		.miniatures-ressource img { display: block; width: 70px; height: 50px; object-fit: cover; border-radius: .15rem; }
+	</style>
 {% endblock %}
 
 {% block content %}
@@ -47,9 +62,34 @@
 			{% endif %}
 
 			<div style="text-align:center; margin-top:30px">
-					{% if d.lienImage %}
+					{% if d.liensImages %}
 						<b>{{'Image_de_la_ressource'|trans}}{{'deux_points'|trans}}</b><br>
-						<img src="{{d.lienImage}}" alt="Image Ressource" />
+						{% if d.liensImages|length > 1 %}
+							<div id="photosRessource" class="carousel carousel-dark slide photos-ressource mx-auto mt-2" data-bs-ride="carousel" data-bs-interval="5000">
+								<div class="carousel-inner">
+									{% for lien in d.liensImages %}
+										<div class="carousel-item{% if loop.first %} active{% endif %}">
+											<a href="{{ lien }}" target="_blank" rel="noopener"><img src="{{ lien }}" class="d-block mx-auto" alt="{{'Image_de_la_ressource'|trans}} {{ loop.index }}" {% if not loop.first %}loading="lazy"{% endif %}></a>
+										</div>
+									{% endfor %}
+								</div>
+								<button class="carousel-control-prev" type="button" data-bs-target="#photosRessource" data-bs-slide="prev">
+									<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+									<span class="visually-hidden">{{'previous'|trans}}</span>
+								</button>
+								<button class="carousel-control-next" type="button" data-bs-target="#photosRessource" data-bs-slide="next">
+									<span class="carousel-control-next-icon" aria-hidden="true"></span>
+									<span class="visually-hidden">{{'next'|trans}}</span>
+								</button>
+							</div>
+							<div class="miniatures-ressource mx-auto">
+								{% for lien in d.liensImages %}
+									<button type="button" data-bs-target="#photosRessource" data-bs-slide-to="{{ loop.index0 }}" {% if loop.first %}class="active" aria-current="true"{% endif %} aria-label="{{'Image_de_la_ressource'|trans}} {{ loop.index }}"><img src="{{ lien }}" alt="" loading="lazy"></button>
+								{% endfor %}
+							</div>
+						{% else %}
+							<a href="{{ d.liensImages|first }}" target="_blank" rel="noopener"><img src="{{ d.liensImages|first }}" alt="{{'Image_de_la_ressource'|trans}}" style="max-width: 100%;" /></a>
+						{% endif %}
 					{% else %}
 						<b>{{'Pas_image_disponible'|trans}}</b>
 					{% endif %}
@@ -58,4 +98,16 @@
 {% endblock %}
 
 {% block javascript %}
+	{% if d.liensImages|length > 1 %}
+		<script src="./jslib/bootstrap/js/bootstrap.bundle.min.js"></script>
+		<script>
+			// miniatures hors du carrousel : Bootstrap ne gère pas leur état actif
+			document.getElementById('photosRessource').addEventListener('slide.bs.carousel', function (e) {
+				document.querySelectorAll('.miniatures-ressource button').forEach(function (bouton, i) {
+					bouton.classList.toggle('active', i === e.to);
+					if (i === e.to) bouton.setAttribute('aria-current', 'true'); else bouton.removeAttribute('aria-current');
+				});
+			});
+		</script>
+	{% endif %}
 {% endblock %}

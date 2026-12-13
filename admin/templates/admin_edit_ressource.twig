@@ -100,15 +100,33 @@
 						<h3 class="card-title"><i class="fas fa-image"></i> {{ trad.Image_de_la_ressource }}</h3>
 					</div>
 					<div class="card-body">
-						{% if d.lienImg and d.action == 3 %}
-							<p class="text-center"><img src="{{ d.lienImg }}" alt="{{ trad.Image_de_la_ressource }}" class="img-fluid" style="max-height: 200px;"></p>
-							{{ champ.interrupteur('p_sup_img', trad.supprimer_image_ressource, false) }}
+						{% if d.photos and d.action == 3 %}
+							<div class="row">
+								{% for photo in d.photos %}
+									<div class="col-sm-6 col-md-4 mb-3">
+										<div class="border rounded p-2 h-100 text-center">
+											<a href="{{ photo.url }}" target="_blank" rel="noopener"><img src="{{ photo.url }}" alt="{{ trad.Image_de_la_ressource }} {{ loop.index }}" class="img-fluid mb-2" style="max-height: 120px;" loading="lazy"></a>
+											<div class="custom-control custom-radio text-left">
+												<input type="radio" class="custom-control-input" id="p_photo_principale_{{ loop.index }}" name="p_photo_principale" value="{{ photo.fichier }}" {% if loop.first %}checked{% endif %}>
+												<label class="custom-control-label font-weight-normal" for="p_photo_principale_{{ loop.index }}">{{ trad.admin_edit_ressource_photo_principale }}</label>
+											</div>
+											<div class="custom-control custom-checkbox text-left">
+												<input type="checkbox" class="custom-control-input" id="p_sup_photos_{{ loop.index }}" name="p_sup_photos[]" value="{{ photo.fichier }}">
+												<label class="custom-control-label font-weight-normal" for="p_sup_photos_{{ loop.index }}">{{ trad.supprimer_image_ressource }}</label>
+											</div>
+										</div>
+									</div>
+								{% endfor %}
+							</div>
 						{% else %}
 							<p class="text-muted">{{ trad.Pas_image_disponible }}</p>
 						{% endif %}
 						<div class="form-group mb-0">
-							<label for="doc_file" class="font-weight-normal">{{ trad.choisir_image_ressource }}</label>
-							<input type="file" name="doc_file" id="doc_file" class="form-control-file">
+							<p class="mb-1">{{ trad.choisir_image_ressource }}</p>
+							<div class="custom-file">
+								<input type="file" name="doc_file[]" id="doc_file" class="custom-file-input" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" multiple>
+								<label class="custom-file-label text-truncate" for="doc_file" data-browse="{{ trad.fichier_joint_parcourir }}">{{ trad.select_fichier }}</label>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -206,6 +224,11 @@
 	<script>
 		$(function () {
 			$('[data-toggle="tooltip"]').tooltip();
+			// champ de fichiers Bootstrap : afficher les fichiers choisis dans le libellé
+			$('#doc_file').on('change', function () {
+				var noms = $.map(this.files || [], function (f) { return f.name; });
+				$(this).next('.custom-file-label').text(noms.length ? noms.join(', ') : {{ trad.select_fichier|json_encode|raw }});
+			});
 			{% if d.enregistrement %}
 				{% if d.enregistrement == 1 %}
 					toastr.success({{ trad.message_records|json_encode|raw }})

@@ -83,7 +83,8 @@ final class ResourceSheetController
             'SELECT max_booking FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId
         );
 
-        $d['lienImage'] = ResourcePicture::url($resource, $context['gcDossierImg'] ?? null);
+        $d['liensImages'] = ResourcePicture::urls($resource, $context['gcDossierImg'] ?? null);
+        $d['lienImage'] = $d['liensImages'][0] ?? null;
 
         return new Response(
             $this->twig->render('ressourcefiche.twig', [

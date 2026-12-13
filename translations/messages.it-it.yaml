@@ -268,6 +268,7 @@ admin_dual_utilisateurs_select: 'Utenti selezionati'
 admin_dual_vide: 'Elenco vuoto'
 admin_edit_ressource_confidentiel: 'Prenotazioni riservate'
 admin_edit_ressource_img_droits: "Impossibile eliminare l'immagine: problema di scrittura nella cartella. Segnalare il problema all'amministratore del server."
+admin_edit_ressource_photo_principale: 'Foto principale'
 admin_edit_ressource_inscription_participant: 'Chi può iscriversi come partecipante'
 admin_edit_ressource_nb_participant_defaut: 'Numero predefinito di partecipanti'
 admin_edit_ressource_reservations: Prenotazioni
@@ -803,7 +804,7 @@ cheminOKetResultatKO: 'Problema: il percorso selezionato sembra essere valido, m
 cheminOuFiltreNonValide: 'Problema: il percorso e/o il filtro aggiuntivo selezionati non sembrano essere validi'
 choisir_image_login: "Scegliere un'immagine da far apparire nella pagina di connessione (solo Template 2)"
 choisir_image_logo: "Scegliere un logo da far apparire nell'angolo sinistro della fascia superiore (solo png, jpg e gif)."
-choisir_image_ressource: "Scegliere un'immagine della risorsa per la scheda di presentazione (solo png, jpg e gif)."
+choisir_image_ressource: "Aggiungere una o più immagini della risorsa per la scheda di presentazione (solo png, jpg, gif e webp)."
 choix_statut_CAS_SSO: 'Attivare il supporto del servizio CAS scegliendo qui sotto lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando il servizio CAS. Sarà possibile in seguito modificare questo valore per ogni utente.'
 choix_statut_http_SSO: 'Attivare il supporto del servizio di autenticazione HTTP scegliendo lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando questo servizio. Sarà possibile in seguito modificare questo valore per ogni utente.'
 choix_statut_lasso_SSO: 'Attivare il supporto del servizio Lasso scegliendo qui sotto lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando il servizio Lasso. Sarà possibile in seguito modificare questo valore per ogni utente.'
@@ -1826,7 +1827,7 @@ summary_only: 'Riepilogo statistico'
 suppression_automatique: 'Il termine per la conferma della prenotazione è stato superato. Cancellazione automatica della prenotazione di '
 suppression_automatique_des_reservations: 'Metodo di esecuzione automatica delle attività'
 supprimer_avant_date: 'Cancellare prima di una data'
-supprimer_image_ressource: "Eliminare l'immagine attuale della risorsa"
+supprimer_image_ressource: "Eliminare questa immagine"
 supprimer_logo: 'Eliminare il logo attuale'
 supprimer_site: 'Eliminare un sito'
 supprimer_tout: 'Eliminare tutto'

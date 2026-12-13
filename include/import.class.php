@@ -17,11 +17,45 @@
 
 class Import {
 
-	public static function Image($dest, $nom)
+	/**
+	 * Importe plusieurs images envoyées par un champ <input type="file" name="doc_file[]" multiple>
+	 * Chaque image est enregistrée sous img_<id>_<suffixe unique>.<ext>
+	 * Retourne array(liste des noms enregistrés, messages d'erreur)
+	 */
+	public static function Images($dest, $id)
 	{
-		global $_FILES;
-
+		$noms = array();
 		$msg = "";
+
+		if (!isset($_FILES['doc_file']) || !is_array($_FILES['doc_file']['name']))
+			return array($noms, $msg);
+
+		foreach ($_FILES['doc_file']['name'] as $i => $nomOrigine)
+		{
+			$fichier = array();
+			foreach (array('name', 'type', 'tmp_name', 'error', 'size') as $k)
+				$fichier[$k] = isset($_FILES['doc_file'][$k][$i]) ? $_FILES['doc_file'][$k][$i] : '';
+
+			if ($fichier['error'] == 4 || $fichier['tmp_name'] == '')
+				continue; // aucun fichier dans cet emplacement
+
+			$suffixe = base_convert((string)(int)(microtime(true) * 1000), 10, 36).bin2hex(random_bytes(3));
+			list($nom, $erreur) = self::Image($dest, $id.'_'.$suffixe, $fichier);
+			if ($erreur == "" && $nom != "")
+				$noms[] = $nom;
+			else
+				$msg .= $nomOrigine.' : '.$erreur;
+		}
+
+		return array($noms, $msg);
+	}
+
+	public static function Image($dest, $nom, $doc_file = null)
+	{
+		$msg = "";
+		$picture_room = "";
+		$logoRecreated = false;
+		$extSafe = false;
 
 		$erreurDefautUpload = array(
 			0=>"",
@@ -34,7 +68,10 @@ class Import {
 			8=>"Une extension PHP a arrêté l'envoi de fichier."
 		);
 
-		$doc_file = isset($_FILES["doc_file"]) ? $_FILES["doc_file"] : NULL;
+		if ($doc_file === null)
+			$doc_file = isset($_FILES["doc_file"]) ? $_FILES["doc_file"] : NULL;
+		if (!is_array($doc_file) || is_array($doc_file['name']))
+			return array($picture_room, "Aucun fichier n'a été téléchargé.\\n");
 
 		if($doc_file['error'] > 0)
 		{
@@ -109,37 +146,21 @@ class Import {
                 }
                 else
                 {
-                    $ok1 = @copy($doc_file['tmp_name'], $dest.$doc_file['name']);
+                    // écriture directe sous le nom final : le nom d'origine ne peut écraser aucun autre fichier du dossier
+                    $targetPath = $dest."img_".$nom.".".$extSafe;
+                    if (file_exists($targetPath))
+                        @unlink($targetPath);
+                    $ok1 = @move_uploaded_file($doc_file['tmp_name'], $targetPath);
                     if (!$ok1)
-                        $ok1 = @move_uploaded_file($doc_file['tmp_name'], $dest.$doc_file['name']);
+                        $ok1 = @copy($doc_file['tmp_name'], $targetPath);
                     if (!$ok1)
                     {
                         $msg .= "L\'image n\'a pas pu etre enregistree : probleme de transfert. Le fichier n\'a pas pu etre transfere sur le repertoire IMAGES. Veuillez signaler ce probleme à l\'administrateur du serveur.\\n";
                     }
                     else
                     {
-                        $sourcePath = $dest.$doc_file['name'];
-                        $targetPath = $dest."img_".$nom.".".$extSafe;
-                        $fileReady = true;
-
-                        // The uploaded file may already have the final filename.
-                        if (realpath($sourcePath) !== realpath($targetPath))
-                        {
-                            if (file_exists($targetPath) && !@unlink($targetPath))
-                                $fileReady = false;
-                            if ($fileReady && !@rename($sourcePath, $targetPath))
-                                $fileReady = false;
-                        }
-
-                        if ($fileReady)
-                        {
-                            @chmod($targetPath, 0666);
-                            $picture_room = "img_".$nom.".".$extSafe;
-                        }
-                        else
-                        {
-                            $msg .= "L'image n'a pas pu être enregistrée : impossible de finaliser le transfert.\\n";
-                        }
+                        @chmod($targetPath, 0666);
+                        $picture_room = "img_".$nom.".".$extSafe;
                     }
                 }
             }
