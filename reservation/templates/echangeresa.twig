@@ -10,6 +10,7 @@
 
     {% if d.etape == 1 %}
         <p>{{trad.swap_entry_choose|raw}}</p>
+        <p><em>{{trad.swap_entry_explain}}</em></p>
 
         <form method="GET" action="app.php" >
             <input type="hidden" name="p" value="echangeresa" />
@@ -52,14 +53,20 @@
                 </tbody>
             </table>
 
+            {% if resaDispo is empty %}
+                <div class="alert alert-warning" role="alert">{{trad.swap_entry_none}}</div>
+            {% endif %}
 
             <p style="text-align:center;">
-                <input class="btn btn-primary" type="submit" value="{{trad.OK}}" /> 
+                {% if resaDispo is not empty %}
+                <input class="btn btn-primary" type="submit" value="{{trad.OK}}" />
+                {% endif %}
                 <input type="button" class="btn btn-danger" value="{{trad.cancel}}" onclick="window.location.href='{{d.ret_page}}'"/>
             </p>
 
         </form>
     {% elseif d.etape == 2 %}
+        <p><em>{{trad.swap_entry_explain}}</em></p>
         <p><strong>{{trad.swap_entry_confirm}}</strong></p>
 
         <table class="table table-bordered">
@@ -81,6 +88,13 @@
                     <td>{{resa1.resaRessource}}</td> 
                     <td>{{resa1.beneficiaire}}</td>
                     <td class="type{{resa1.type}}">{{resa1.resaType}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trad.swap_entry_apres}}</strong></td>
+                    <td><strong>{{resa1.apresDebut}}</strong></td>
+                    <td><strong>{{resa1.apresFin}}</strong></td>
+                    <td><strong>{{resa1.apresRessource}}</strong></td>
+                    <td colspan="2"></td>
                 </tr>
             </tbody>
         </table>
@@ -107,6 +121,13 @@
                     <td>{{resa2.beneficiaire}}</td>
                     <td class="type{{resa2.type}}">{{resa2.resaType}}</td>
                 </tr>
+                <tr>
+                    <td><strong>{{trad.swap_entry_apres}}</strong></td>
+                    <td><strong>{{resa2.apresDebut}}</strong></td>
+                    <td><strong>{{resa2.apresFin}}</strong></td>
+                    <td><strong>{{resa2.apresRessource}}</strong></td>
+                    <td colspan="2"></td>
+                </tr>
             </tbody>
         </table>
 
@@ -122,6 +143,18 @@
                 <input type="button" class="btn btn-danger" value="{{trad.cancel}}" onclick="window.location.href='{{d.ret_page}}'"/>
             </p>
             </form>
+
+    {% elseif d.etape == 4 %}
+        <div class="alert alert-danger" role="alert">{{trad.swap_entry_impossible}}</div>
+        <p style="text-align:center;">
+            <input type="button" class="btn btn-primary" value="{{trad.back}}" onclick="window.location.href='{{d.ret_page}}'"/>
+        </p>
+
+    {% elseif d.etape == 5 %}
+        <div class="alert alert-warning" role="alert">{{trad.swap_entry_passe}}</div>
+        <p style="text-align:center;">
+            <input type="button" class="btn btn-primary" value="{{trad.back}}" onclick="window.location.href='{{d.ret_page}}'"/>
+        </p>
 
     {% elseif d.etape == 3 %}
         <script type="text/javascript">

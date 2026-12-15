@@ -1453,6 +1453,13 @@ poi Convalida, o Annulla per tornare al planning.
 ";
 $vocab["swap_entry_confirm"] = " Sei sicuro di voler scambiare la prenotazione ";
 $vocab["swap_entry_confirm1"] = " con la prenotazione ";
+$vocab["swap_entry_apres"] = "Dopo lo scambio";
+$vocab["swap_entry_avant"] = "Prima dello scambio";
+$vocab["swap_entry_explain"] = "Ogni prenotazione prenderà la risorsa e l'orario di inizio dell'altra, mantenendo la propria durata.";
+$vocab["swap_entry_impossible"] = "Questo scambio non è possibile: creerebbe un conflitto con un'altra prenotazione, oppure non avete i diritti necessari su una delle risorse.";
+$vocab["swap_entry_log"] = "Scambio con la prenotazione n. ";
+$vocab["swap_entry_none"] = "Nessuna prenotazione può essere scambiata con questa: ogni scambio creerebbe un conflitto, non rispetterebbe le regole di prenotazione o riguarda una risorsa che non potete prenotare.";
+$vocab["swap_entry_passe"] = "Questa prenotazione è già iniziata o è passata: non può più essere scambiata.";
 $vocab["swapentry"] = "Scambiare due prenotazioni";
 $vocab["synchro_base_locale"] = "Aggiornamento del database locale";
 $vocab["system"] = "Sistema operativo: ";

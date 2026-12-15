@@ -1448,6 +1448,13 @@ $vocab["swap_entry_choose"] = "Dans le tableau ci-dessous, cochez la ligne corre
 puis Validez, ou Annulez pour revenir au planning.";
 $vocab["swap_entry_confirm"] = " Etes-vous sûr de vouloir échanger la réservation ";
 $vocab["swap_entry_confirm1"] = " avec la réservation ";
+$vocab["swap_entry_apres"] = "Après l'échange";
+$vocab["swap_entry_avant"] = "Avant l'échange";
+$vocab["swap_entry_explain"] = "Chaque réservation prendra la ressource et l'heure de début de l'autre, en conservant sa durée.";
+$vocab["swap_entry_impossible"] = "Cet échange n'est pas possible : il créerait un conflit avec une autre réservation, ou vous n'avez pas les droits nécessaires sur l'une des ressources.";
+$vocab["swap_entry_log"] = "Échange avec la réservation n°";
+$vocab["swap_entry_none"] = "Aucune réservation ne peut être échangée avec celle-ci : chaque échange créerait un conflit, ou ne respecterait pas les règles de réservation, ou concerne une ressource que vous ne pouvez pas réserver.";
+$vocab["swap_entry_passe"] = "Cette réservation a déjà commencé ou est passée : elle ne peut plus être échangée.";
 $vocab["swapentry"] = "Echanger deux réservations";
 $vocab["synchro_base_locale"] = "Mise à jour de la base locale";
 $vocab["system"] = "Système d'exploitation : ";
