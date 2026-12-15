@@ -2,7 +2,7 @@
 /**
  * include/functions.inc.php
  * fichier Bibliothèque de fonctions de GRR
- * Dernière modification : $Date: 2026-12-01 18:40$
+ * Dernière modification : $Date: 2026-12-14 11:08$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -1167,6 +1167,8 @@ function NettoyerTablesJointure()
       grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?","s",[$row['login']]);
     }
   }
+  // Suppression effective
+  echo "<hr />\n";
   echo "<p class='avertissement'>".get_vocab("tables_liaison").get_vocab("deux_points").$nb.get_vocab("entres_supprimees")."</p>\n";
 }
 /*
@@ -5205,6 +5207,7 @@ function supprimerReservationsUtilisateursEXT($avec_resa,$avec_privileges)
   $requete_users_ext = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE source='ext' and statut<>'administrateur'";
   $res = grr_sql_query($requete_users_ext);
   $logins = array();
+  $logins_liaison  = array();
   if ($res)
   {
     foreach($res as $row)

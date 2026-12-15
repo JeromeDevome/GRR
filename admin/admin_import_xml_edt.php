@@ -3,9 +3,9 @@
  * admin_import_xml_edt.php
  * Importe un fichier de réservations au format xml issu du logiciel EDT Index Education
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-08-27 18:18$
+ * Dernière modification : $Date: 2026-12-14 11:29$
  * @author    JeromeB & Yan Naessens & Laurent Delineau
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -432,7 +432,8 @@ else // les tests sont passés, on réserve
 }
 
 # print the page header
-start_page_w_header('', '', '', $type = 'with_session');
+start_page_w_header('', '', '', $type = 'with_session',1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include 'admin_col_gauche2.php';
 // Affichage de la colonne de droite 
@@ -506,5 +507,5 @@ else { // les tests sont passés, on réserve
 
 // fin du code de la colonne de droite
 // fermeture des balises ouvertes dans admin_col_gauche.php
-echo '</div></section></body></html>';
+echo '</div></div></section></body></html>';
 ?>

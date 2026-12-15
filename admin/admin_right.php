@@ -3,7 +3,7 @@
  * admin_right.php
  * Interface de gestion des droits de gestion des ressources par les utilisateurs sélectionnés
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 18:33$
+ * Dernière modification : $Date: 2026-12-14 11:48$
  * @author    JeromeB & Laurent Delineau & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -400,7 +400,8 @@ if($id_area != -1){
   
 // code HTML
 //print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -521,6 +522,7 @@ if (count($candidats) > 0)
 }
 echo "</table>";
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 // et de la page
 end_page();

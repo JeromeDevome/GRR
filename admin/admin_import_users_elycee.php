@@ -3,7 +3,7 @@
  * admin_import_users_elycee.php
  * script d'importation d'utilisateurs à partir d'un fichier CSV issu de l'ENT elycée Rhône-Alpes, une variante de Kd'Ecole
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:12$
+ * Dernière modification : $Date: 2026-12-14 10:26$
  * @author    JeromeB & Yan Naessens & Laurent Delineau
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -217,7 +217,8 @@ else
 }
 
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // affichage de la colonne de droite
@@ -238,7 +239,7 @@ if ($reg_data != 'yes')
 		echo '<input type="hidden" name="is_posted" value="1" />';
 		echo '<p>';
 		echo get_vocab("admin_import_users_csv1")."&nbsp;";
-		echo '<input type="checkbox" name="en_tete" value="yes" checked />';
+		echo '<input type="checkbox" class="form-check-input" name="en_tete" value="yes" checked />';
 		echo '</p>';
 		echo '<input type="submit" value="'.get_vocab("submit").'" />';
 		echo '<br /></div></form>';
@@ -265,5 +266,6 @@ else
   echo "<p>".$out_html."</p>";
 }
 echo "</div>"; // fin de la colonne droite
+echo "</div>";
 end_page();
 ?>

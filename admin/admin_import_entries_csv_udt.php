@@ -3,9 +3,9 @@
  * admin_import_entries_csv_udt.php
  * Importe un fichier de réservations au format csv 
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-08-19 16:50$
+ * Dernière modification : $Date: 2026-12-14 11:23$
  * @author    JeromeB & Yan Naessens & Denis Monasse & Laurent Delineau
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -366,13 +366,14 @@ else{// formulaire initial
 }
 // code html
 # print the page header
-start_page_w_header("","","","",$type="with_session", $page="admin");
+start_page_w_header("","","",$type="with_session", 1);
 if (isset($_GET['ok'])) {
     $msg = get_vocab("message_records");
     affiche_pop_up($msg,"admin");
 }
 //print_r($_POST);
 //echo '<br/>';
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // affichage de la colonne de droite
@@ -517,4 +518,5 @@ elseif($etape == 2){
     echo '</form>';
   }
 }
+echo "</div>";
 end_page();

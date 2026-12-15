@@ -3,7 +3,7 @@
  * admin_access_area.php
  * Interface de gestion des accès aux domaines restreints
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 11:32$
+ * Dernière modification : $Date: 2026-12-14 11:39$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -190,7 +190,8 @@ grr_sql_free($res);
 
 // code HTML
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -216,6 +217,7 @@ else
         echo "<h3>".get_vocab("no_area")."</h3>";
 }
 // fin de la colonne de droite
+echo "</div>";
 echo "</div>";
 // et de la page 
 end_page();

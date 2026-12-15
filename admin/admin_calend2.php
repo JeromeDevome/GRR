@@ -3,7 +3,7 @@
  * admin_calend2.php
  * interface permettant la réservation en bloc d'un créneau sur plusieurs Jours ou ressources
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 16:35$
+ * Dernière modification : $Date: 2026-12-14 10:42$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -202,7 +202,7 @@ elseif ($etape == 3) //sélection des jours
         <input name=\"end_hour\" size=\"2\" value=\"".$morningstarts."\" MAXLENGTH=2 />
         <input name=\"end_minute\" size=\"2\" value=\"0\" MAXLENGTH=2 />";
       }
-      $texte_debut_fin_reservation .= '<br /><br /><b><input name="all_day" type="checkbox" value="yes" />'.get_vocab("all_day").'</b>';
+      $texte_debut_fin_reservation .= '<br /><br /><b><input name="all_day" type="checkbox" class="form-check-input" value="yes" />'.get_vocab("all_day").'</b>';
     }
     else
     {
@@ -295,7 +295,8 @@ else{// (étape 1) sélection des domaines et de l'action à réaliser
   grr_sql_free($res);
 }
 // code HTML
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -519,10 +520,10 @@ else if (!$etape)
   echo "</td><td>";
   echo "<p><b>".get_vocab("choix_action")."</b></p>";
   echo "<table><tr>";
-  echo "<td><input type=\"radio\" name=\"type_resa\" value=\"resa\" checked /></td>\n";
+  echo "<td><input type=\"radio\" class=\"form-check-input\" name=\"type_resa\" value=\"resa\" checked /></td>\n";
   echo "<td>".get_vocab("reservation_en_bloc")."</td>\n";
   echo "</tr><tr>\n";
-  echo "<td><input type=\"radio\" name=\"type_resa\" value=\"suppression\" /></td>\n";
+  echo "<td><input type=\"radio\" class=\"form-check-input\" name=\"type_resa\" value=\"suppression\" /></td>\n";
   echo "<td>".get_vocab("suppression_en_bloc")."</td>\n";
   echo "</tr></table>\n";
   echo "</td></tr></table>\n";
@@ -531,6 +532,7 @@ else if (!$etape)
   echo "</div></form>\n";
 	}
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 // et de la page
 end_page();

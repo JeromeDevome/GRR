@@ -2,7 +2,7 @@
 /**
  * admin_user_mdp_facile.php
  * interface de gestion des utilisateurs de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:14$
+ * Dernière modification : $Date: 2026-12-14 10:34$
  * @author    JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -108,7 +108,8 @@ if ($res)
 }
 
 // code HTML
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -120,16 +121,16 @@ echo "<p>".get_vocab('admin_user_mdp_facile_description')."</p>";
 echo "<form action=\"admin_user_mdp_facile.php\" method=\"get\">\n";
 echo "<div class='row'>\n";
 echo "<div class='col col-xs-3'><input type=\"submit\" value=\"".get_vocab('goto').get_vocab('deux_points')."\" /></div>";
-echo "<div class='col col-xs-3'><input type=\"radio\" name=\"display\" value=\"tous\"";
+echo "<div class='col col-xs-3'><input type=\"radio\" class='form-check-input' name=\"display\" value=\"tous\"";
 if ($display == 'tous')
   echo " checked";
-echo " />".get_vocab("display_all_user.php")."</div>";
-echo '<div class="col col-xs-3"><input type="radio" name="display" value="actifs" ';
+echo " />&nbsp;".get_vocab("display_all_user.php")."</div>";
+echo '<div class="col col-xs-3"><input type="radio" class="form-check-input" name="display" value="actifs" ';
 if ($display == 'actifs') {echo " checked";}
-echo './>'.get_vocab("display_user_on.php").'</div>';
-echo '<div class="col col-xs-3"><input type="radio" name="display" value="inactifs" ';
+echo './>&nbsp;'.get_vocab("display_user_on.php").'</div>';
+echo '<div class="col col-xs-3"><input type="radio" class="form-check-input" name="display" value="inactifs" ';
 if ($display == 'inactifs') {echo " checked";}
-echo ' />'.get_vocab("display_user_off.php").'</div>';
+echo ' />&nbsp;'.get_vocab("display_user_off.php").'</div>';
 echo '</div>
 <input type="hidden" name="order_by" value="'.$order_by.'" />
 </form>';
@@ -156,6 +157,7 @@ if(count($data) != 0) // qqch à afficher ?
     echo "</table>";
 }
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 // Affichage d'un pop-up
 affiche_pop_up($msg,"admin");

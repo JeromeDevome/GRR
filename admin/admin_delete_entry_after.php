@@ -3,9 +3,9 @@
  * admin_delete_entry_after.php
  * Interface permettant à l'administrateur de supprimer des réservations après une date donnée
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2024-03-17 14:32$
+ * Dernière modification : $Date: 2026-12-14 10:46$
  * @author    JeromeB & Yan Naessens & Denis Monasse
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -74,7 +74,8 @@ elseif(isset($_POST['delete'])){// suppression effective
 
 // code html
 # print the page header
-start_page_w_header('', '', '', $type = 'with_session');
+start_page_w_header('', '', '', $type = 'with_session',1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include 'admin_col_gauche2.php';
 // Affichage de la colonne de droite 
@@ -97,7 +98,7 @@ if($etape == 0){
   if(count($All_areas) != 0) {
     echo '<p>';
     foreach($All_areas as $i => $area_name) {
-      echo '<input type="checkbox" name="area'.$i.'" value="'.$i.'"  />';
+      echo '<input type="checkbox" class="form-check-input" name="area'.$i.'" value="'.$i.'"  />';
       echo "&nbsp;".htmlspecialchars($area_name);
       echo "<br />".PHP_EOL;
     }
@@ -142,6 +143,7 @@ elseif($etape == 2){
   echo '</p>';
 }
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 // et de la page
 end_page();
