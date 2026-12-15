@@ -81,7 +81,7 @@ if( Settings::get("fct_crea_cpt") == "y" && isset($_POST["nom"])){
 	if (check_password_difficult($reg_mdp1) == false)
 	{
 		$erreur = true;
-		$d['msgErreur'] .= get_vocab('mdp_taille').$pass_leng.".<br/><br/>";
+		$d['msgErreur'] .= htmlspecialchars(get_vocab('mdp_non_conforme')." ".password_criteres_texte())."<br/><br/>";
 	}
 
 	if($erreur == false){

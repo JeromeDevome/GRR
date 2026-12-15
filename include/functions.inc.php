@@ -287,6 +287,36 @@ function check_password_difficult($pwd)
 }
 
 /**
+ * Retourne le texte décrivant les critères de mot de passe activés dans la configuration
+ * Exemple : "Le mot de passe doit contenir au minimum : 8 caractères, 1 majuscule, 2 chiffres"
+ * @return string
+ */
+function password_criteres_texte()
+{
+	$criteres = array();
+	$criteres[] = intval(Settings::get("pass_leng"))." ".get_vocab("pass_x_caracteres");
+
+	$listeCriteres = array(
+		'pass_nb_min' => 'pass_x_min',
+		'pass_nb_maj' => 'pass_x_maj',
+		'pass_nb_ch'  => 'pass_x_ch',
+		'pass_nb_sp'  => 'pass_x_sp'
+	);
+	foreach ($listeCriteres as $parametre => $cleVocab)
+	{
+		$nb = intval(Settings::get($parametre));
+		if ($nb > 0)
+			$criteres[] = $nb." ".get_vocab($nb > 1 ? $cleVocab."s" : $cleVocab);
+	}
+
+	$texte = get_vocab("mdp_criteres").implode(", ", $criteres).".";
+	if (Settings::get("pass_simple") == "1")
+		$texte .= " ".get_vocab("pass_simple_refuse");
+
+	return $texte;
+}
+
+/**
  * Fonction qui compare 2 valeurs
  * @param string $a
  * @param integer $b

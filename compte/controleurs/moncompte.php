@@ -50,10 +50,11 @@ if ($valid == 'yes')
 			$reg_password_a_c = password_verify($reg_password_a, $_SESSION['password']);
 			if ($_SESSION['password'] == $reg_password_a_c)
 			{
+				// Messages affichés dans la page : affiche_pop_up() ne les affiche pas sans $_SESSION['displ_msg']
 				if ($reg_password1 != $reg_password2)
-					$msg = get_vocab('wrong_pwd2');
+					$d['msgErreurMdp'] = get_vocab('wrong_pwd2');
 				elseif(check_password_difficult($reg_password1) == false)
-					$msg = get_vocab('mdp_taille').$pass_leng;
+					$d['msgErreurMdp'] = get_vocab('mdp_non_conforme');
 				else
 				{
 					VerifyModeDemo();
@@ -63,13 +64,13 @@ if ($valid == 'yes')
 						fatal_error(0, get_vocab('update_pwd_failed') . grr_sql_error());
 					else
 					{
-						$msg = get_vocab('update_pwd_succeed');
+						$d['msgSuccesMdp'] = get_vocab('update_pwd_succeed');
 						$_SESSION['password'] = $reg_password1;
 					}
 				}
 			}
 			else
-				$msg = get_vocab('wrong_old_pwd');
+				$d['msgErreurMdp'] = get_vocab('wrong_old_pwd');
 		}
 	}
 	$sql = "SELECT email,source,nom,prenom
@@ -252,6 +253,7 @@ $d['identifiant'] = getUserName();
 $d['modificationNom'] = SecuAccess::IsAllowedToModifyProfil();
 $d['modificationMail'] = SecuAccess::IsAllowedToModifyEmail();
 $d['modificationMDP'] = SecuAccess::IsAllowedToModifyMdp();
+$d['criteresMdp'] = password_criteres_texte();
 $d['user_nom'] = $user_nom;
 $d['user_prenom'] = $user_prenom;
 $d['user_email'] = $user_email;

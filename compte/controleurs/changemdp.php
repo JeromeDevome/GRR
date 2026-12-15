@@ -49,7 +49,7 @@ if ($valid == 'yes')
 				elseif($reg_password_a == $reg_password1)
 					$msg = get_vocab('wrong_pwd3');
 				elseif(check_password_difficult($reg_password1) == false)
-					$msg .= get_vocab('mdp_taille').$pass_leng;
+					$msg = get_vocab('mdp_non_conforme');
 				else
 				{
 					VerifyModeDemo();
@@ -59,7 +59,7 @@ if ($valid == 'yes')
 						fatal_error(0, get_vocab('update_pwd_failed') . grr_sql_error());
 					else
 					{
-						$msg = get_vocab('update_pwd_succeed');
+						$d['msgSucces'] = get_vocab('update_pwd_succeed');
 						$_SESSION['password'] = $reg_password1;
 						$_SESSION['changepwd'] = 0;
 						if($page != 'moncompte')
@@ -73,7 +73,9 @@ if ($valid == 'yes')
 	}
 }
 
-affiche_pop_up($msg,'user');
+// Le message est affiché dans la page : affiche_pop_up() ne l'affiche pas sans $_SESSION['displ_msg']
+$d['msgErreur'] = $msg;
+$d['criteresMdp'] = password_criteres_texte();
 
 if (SecuAccess::IsAllowedToModifyMdp() || $_SESSION['changepwd'] == 1)
     $d['droitChanger'] = 1;
