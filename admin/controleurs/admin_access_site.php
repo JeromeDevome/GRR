@@ -219,7 +219,7 @@ if ($id_site != -1)
 {
 
 	// Utilisateurs ayant accès au site restreint
-	$sql = "SELECT u.login, u.nom, u.prenom FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_site j WHERE (j.id_site='$id_site' and u.login=j.login)  order by u.nom, u.prenom";
+	$sql = "SELECT DISTINCT u.login, u.nom, u.prenom FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_site j WHERE (j.id_site='$id_site' and u.login=j.login)  order by u.nom, u.prenom";
 	$res = grr_sql_query($sql);
 	$nombre = grr_sql_count($res);
 

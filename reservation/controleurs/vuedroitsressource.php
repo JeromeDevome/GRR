@@ -94,7 +94,7 @@ if ($d['area_access'] == 'r')
 
 // 5: Si la ressource est restreinte, on affiche les utilisateurs ayant le droit de réserver
 if ($ressource['who_can_book'] == 0){// la ressource est à accès restreint
-    $req = "SELECT u.login, u.nom, u.prenom, u.etat FROM ".TABLE_PREFIX."_utilisateurs u left join ".TABLE_PREFIX."_j_userbook_room j on u.login=j.login WHERE j.id_room = '".$ressource['id']."' order by u.nom, u.prenom";
+    $req = "SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM ".TABLE_PREFIX."_utilisateurs u left join ".TABLE_PREFIX."_j_userbook_room j on u.login=j.login WHERE j.id_room = '".$ressource['id']."' order by u.nom, u.prenom";
     $res = grr_sql_query($req);
 
     if ($res){

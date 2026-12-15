@@ -413,9 +413,9 @@ class SecuAccess {
             if ($auth_level < $room['who_can_see'])
                 $rooms_no_book[] = $room['id'];
             elseif (!$room['who_can_book']){ // ressource restreinte
-                $sql = "SELECT login FROM ".TABLE_PREFIX."_j_userbook_room j WHERE j.login = '".$user."' AND j.id_room = '".$room['id']."'";
-                $login = grr_sql_query1($sql);
-                if ((strtoupper($login) != strtoupper($user)) && ($auth_level < 3)){ // un gestionnaire de ressource peut toujours accéder !
+                // COUNT plutôt que grr_sql_query1 sur login : un utilisateur peut être autorisé plusieurs fois (individuellement et/ou par un ou plusieurs groupes),
+                // et grr_sql_query1 renvoie -1 dès qu'il y a plusieurs lignes
+                if (!SecuAccess::UserBookingResourceRestrict($user, $room['id']) && ($auth_level < 3)){ // un gestionnaire de ressource peut toujours accéder !
                     $rooms_no_book[] = $room['id'];
                 }
             }
