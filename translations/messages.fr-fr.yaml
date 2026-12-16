@@ -1188,7 +1188,7 @@ hide_left_menu: 'Cacher le menu à gauche'
 hide_header: 'Masquer le bandeau'
 holidays: ' jours fériés'
 Holidays: 'Jours fériés'
-holidays_msg: 'Afficher les vacances scolaires et les jours fériés'
+holidays_msg: 'Afficher les vacances'
 holidays_zone_msg: 'Choix de la zone de vacances scolaires (France)'
 horaires: Horaires
 hours: heure(s)

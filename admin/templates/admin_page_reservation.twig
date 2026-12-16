@@ -233,17 +233,7 @@
 								{{ champ.afficher('p_show_holidays', trad.holidays_msg, settings.show_holidays, 1, trad) }}
 							</tbody>
 						</table>
-						<div id="div_holidays_zone" class="form-group row" {% if settings.show_holidays != 1 %}style="display:none;"{% endif %}>
-							<label class="col-sm-6 col-form-label font-weight-normal" for="p_holidays_zone">{{ trad.holidays_zone_msg }}</label>
-							<div class="col-sm-6">
-								<select class="form-control" id="p_holidays_zone" name="p_holidays_zone">
-									<option value="0">{{ trad.holidays_zone_msg }}</option>
-									{% for zone in d.zonesVacances %}
-										<option value="{{ zone }}" {% if settings.holidays_zone == zone %}selected{% endif %}>{{ zone }}</option>
-									{% endfor %}
-								</select>
-							</div>
-						</div>
+
 						<hr>
 
 						<div class="form-group row">

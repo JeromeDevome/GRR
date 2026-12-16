@@ -1181,7 +1181,7 @@ hide_left_menu: 'Hide left menu'
 hide_header: 'Hide header'
 holidays: ' public holidays'
 Holidays: Holidays
-holidays_msg: 'Display school vacations and public holidays'
+holidays_msg: 'Display holidays'
 holidays_zone_msg: 'Choice of school holiday zone (France)'
 horaires: Schedules
 hours: hour(s)

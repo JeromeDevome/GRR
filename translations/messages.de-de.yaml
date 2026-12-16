@@ -1180,7 +1180,7 @@ hide_left_menu: 'Linkes Menü ausblenden'
 hide_header: 'Kopfzeile ausblenden'
 holidays: Feiertage
 Holidays: Feiertage
-holidays_msg: 'Schulferien und Feiertage anzeigen'
+holidays_msg: 'Ferien anzeigen'
 holidays_zone_msg: 'Auswahl des Schulferiengebiets (Frankreich)'
 horaires: Öffnungszeiten
 hours: Stunde(n)

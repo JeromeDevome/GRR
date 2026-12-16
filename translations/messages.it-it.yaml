@@ -1187,7 +1187,7 @@ hide_left_menu: 'Nascondi il menu a sinistra'
 hide_header: 'Nascondi l''intestazione'
 holidays: ' giorni festivi'
 Holidays: Vacanze
-holidays_msg: 'Visualizzare le vacanze scolastiche e i giorni festivi'
+holidays_msg: 'Visualizzare le vacanze'
 holidays_zone_msg: 'Scelta della zona delle vacanze scolastiche (Francia)'
 horaires: Orari
 hours: ora(e)

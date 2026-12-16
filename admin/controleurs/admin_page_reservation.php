@@ -80,7 +80,6 @@ $reglages = array(
 	'p_pdf'                           => array('pdf', 'int', $oui_non),
 	'p_show_feries'                   => array('show_feries', 'int', $oui_non),
 	'p_show_holidays'                 => array('show_holidays', 'int', $oui_non),
-	'p_holidays_zone'                 => array('holidays_zone', 'alphanumeric', array_merge(array('0'), $zonesVacances)),
 	'p_nb_calendar'                   => array('nb_calendar', 'int', $niveaux),
 	'p_max_resa_affiche'              => array('max_resa_affiche', 'int', array('min' => 1)),
 	'p_longueur_liste_ressources_max' => array('longueur_liste_ressources_max', 'int', array('min' => 1)),
