@@ -111,14 +111,6 @@
                                     </tr>
                                 {% endfor %}
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th>{{ trad.login_name|default('Identifiant') }}</th>
-                                    <th>{{ trad.names|default('Nom Prénom') }}</th>
-                                    <th>{{ trad.send_a_mail|default('Envoyer un e-mail') }}</th>
-                                    <th>{{ trad.action|default('Action') }}</th>
-                                </tr>
-                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -163,17 +155,6 @@
                                     </tr>
                                 {% endfor %}
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th>{{ trad.login_name|default('Identifiant') }}</th>
-                                    <th>{{ trad.names|default('Nom Prénom') }}</th>
-                                    <th>{{ trad.begining_of_session|default('Début de session') }}</th>
-                                    <th>{{ trad.end_of_session|default('Fin de session') }}</th>
-                                    <th>{{ trad.ip_adress|default('Adresse IP') }}</th>
-                                    <th>{{ trad.navigator|default('Navigateur') }}</th>
-                                    <th>{{ trad.referer|default('Provenance') }}</th>
-                                </tr>
-                            </tfoot>
                         </table>
                     </div>
                 </div>
