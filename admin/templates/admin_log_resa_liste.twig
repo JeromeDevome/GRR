@@ -3,6 +3,55 @@
 {% block css %}
 	<link rel="stylesheet" href="../jslib/datatables-bs5/css/dataTables.bootstrap5.min.css">
 	<link rel="stylesheet" href="../jslib/datatables-buttons/css/buttons.bootstrap5.min.css">
+	<style>
+		#tablelog_wrapper .dataTables_length,
+		#tablelog_wrapper .dataTables_filter,
+		#tablelog_wrapper .dt-length,
+		#tablelog_wrapper .dt-search {
+			margin-bottom: .75rem;
+		}
+		#tablelog_wrapper .dataTables_filter input,
+		#tablelog_wrapper .dt-search input,
+		#tablelog_wrapper .dataTables_length select,
+		#tablelog_wrapper .dt-length select {
+			min-height: calc(1.8125rem + 2px);
+			padding: .25rem .5rem;
+			border: 1px solid #ced4da;
+			border-radius: .25rem;
+			color: #495057;
+			background-color: #fff;
+		}
+		#tablelog_wrapper .dataTables_filter input,
+		#tablelog_wrapper .dt-search input { margin-left: .4rem; }
+		#tablelog_wrapper .dataTables_length select,
+		#tablelog_wrapper .dt-length select { margin: 0 .35rem; }
+		#tablelog_wrapper .dt-buttons,
+		#tablelog_wrapper .dataTables_info { margin-bottom: .75rem; }
+		#tablelog_wrapper .dt-button,
+		#tablelog_wrapper .dt-buttons .btn { margin-right: .25rem; }
+		#tablelog { margin-bottom: 0; }
+		#tablelog thead th {
+			vertical-align: middle;
+			white-space: nowrap;
+			background-color: #f4f6f9;
+			color: #343a40;
+		}
+		#tablelog tbody td { vertical-align: middle; }
+		#tablelog tbody td:last-child { text-align: center; white-space: nowrap; }
+		#tablelog_wrapper .pagination { margin-bottom: 0; }
+		#tablelog_wrapper .page-link { color: #007bff; }
+		#tablelog_wrapper .page-item.active .page-link {
+			color: #fff;
+			background-color: #007bff;
+			border-color: #007bff;
+		}
+		@media (max-width: 767.98px) {
+			#tablelog_wrapper .dataTables_filter,
+			#tablelog_wrapper .dt-search { text-align: left; }
+			#tablelog_wrapper .dataTables_filter input,
+			#tablelog_wrapper .dt-search input { max-width: 100%; }
+		}
+	</style>
 {% endblock %}
 
 {% import 'messagesysteme.twig' as msgSyst %}
@@ -13,28 +62,30 @@
 
 			<div class="card">
 				<div class="card-body">
-				  <table id="tablelog" class="table display table-bordered table-striped">
-						<thead>
-							<tr>
-							  <th>Id</th>
-							  <th>{{ trad.admin_log_resa_debut }}</th>
-							  <th>{{ trad.fin_reservation }}</th>
-							  <th>{{ trad.name }}</th>
-							  <th>{{ trad.admin_log_resa_detail }}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{% for log in logsmail %}
+					<div class="table-responsive">
+						<table id="tablelog" class="table table-bordered table-striped table-hover table-sm w-100">
+							<thead>
 								<tr>
-									<td>{{ log.idresa }}</td>
-									<td data-order="{{log.debutts}}">{{ log.debut }}</td>
-									<td data-order="{{log.fints}}">{{ log.fin }}</td>
-									<td>{{ log.titre }} {% if log.sup == 1 %} <i class="fa fa-trash"></i>{%endif%}</td>
-									<td><a class="btn btn-block btn-info btn-xs" href="?p=admin_log_resa&amp;p_idresa={{ log.idresa }}"><i class="fa fa-search bg-aqua"></i></a></td>
+									<th>{{ trad.admin_log_resa_numero|default('N° réservation') }}</th>
+									<th>{{ trad.admin_log_resa_debut|default('Début') }}</th>
+									<th>{{ trad.fin_reservation|default('Fin') }}</th>
+									<th>{{ trad.name|default('Nom') }}</th>
+									<th>{{ trad.admin_log_resa_detail|default('Détail') }}</th>
 								</tr>
-							{% endfor %}
-						</tbody>
-				  </table>
+							</thead>
+							<tbody>
+								{% for log in logsmail %}
+									<tr>
+										<td>{{ log.idresa }}</td>
+										<td data-order="{{log.debutts}}">{{ log.debut }}</td>
+										<td data-order="{{log.fints}}">{{ log.fin }}</td>
+										<td>{{ log.titre }} {% if log.sup == 1 %} <i class="fa fa-trash"></i>{%endif%}</td>
+										<td><a class="btn btn-info btn-sm" href="?p=admin_log_resa&amp;p_idresa={{ log.idresa }}" aria-label="{{ trad.admin_log_resa_detail }}"><i class="fa fa-search bg-aqua" aria-hidden="true"></i></a></td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
 				</div>
 			</div>
 
@@ -61,26 +112,61 @@
 
 	<script>
 		$(function() {
-
-			var table = $('#tablelog').DataTable({
+			$('#tablelog').DataTable({
+				pageLength: 25,
 				lengthChange: true,
-				lengthMenu: [[10, 25, 50, 100, -1],[10, 25, 50, 100, 'All']],
-				dom:
-					"<'row mb-2'<'col-md-6 d-flex align-items-center flex-nowrap gap-2'lB><'col-md-6 d-flex justify-content-end'f>>" +
-					"<'row'<'col-12'tr>>" +
-					"<'row mt-2'<'col-md-5'i><'col-md-7 d-flex justify-content-end'p>>",
-
+				lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'Tous']],
+				order: [[1, 'desc']],
+				columnDefs: [
+					{ targets: [1, 2], type: 'num' },
+					{ targets: 4, orderable: false, searchable: false }
+				],
+				responsive: !!($.fn.dataTable.Responsive),
+				autoWidth: false,
 				pagingType: 'full_numbers',
-
+				dom: "<'row align-items-center mb-2'<'col-12 col-lg-6 d-flex flex-wrap align-items-center'<'mr-2'l>B><'col-12 col-lg-6'f>>" +
+					"<'row'<'col-12'tr>>" +
+					"<'row align-items-center mt-3'<'col-12 col-md-5'i><'col-12 col-md-7 d-flex justify-content-md-end'p>>",
+				language: {
+					decimal: ',',
+					thousands: ' ',
+					processing: 'Traitement en cours…',
+					search: 'Rechercher :',
+					searchPlaceholder: 'Filtrer les réservations…',
+					lengthMenu: 'Afficher _MENU_ réservations',
+					info: 'Affichage de _START_ à _END_ sur _TOTAL_ réservation(s)',
+					infoEmpty: 'Affichage de 0 à 0 sur 0 réservation',
+					infoFiltered: '(filtré à partir de _MAX_ réservation(s) au total)',
+					loadingRecords: 'Chargement en cours…',
+					zeroRecords: 'Aucune réservation correspondante trouvée',
+					emptyTable: 'Aucune réservation à afficher',
+					paginate: {
+						first: 'Première',
+						previous: 'Précédente',
+						next: 'Suivante',
+						last: 'Dernière'
+					},
+					aria: {
+						sortAscending: ': activer le tri croissant',
+						sortDescending: ': activer le tri décroissant'
+					},
+					buttons: {
+						copy: 'Copier',
+						copyTitle: 'Copier dans le presse-papiers',
+						copySuccess: { 1: '1 ligne copiée', _: '%d lignes copiées' },
+						print: 'Imprimer',
+						colvis: 'Colonnes',
+						export: 'Exporter'
+					}
+				},
 				buttons: [
-					'copy',
-					'excel',
-					'csv',
-					'pdfHtml5',
-					'colvis'
+					{ extend: 'copy', text: 'Copier' },
+					{ extend: 'excel', text: 'Excel' },
+					{ extend: 'csv', text: 'CSV' },
+					{ extend: 'pdfHtml5', text: 'PDF' },
+					{ extend: 'colvis', text: 'Colonnes' }
 				]
 			});
-
 		});
 	</script>
 {% endblock %}
