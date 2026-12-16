@@ -1,152 +1,291 @@
 {% extends 'layout.twig' %}
 
 {% block css %}
-	<link rel="stylesheet" href="../jslib/datatables-bs5/css/dataTables.bootstrap5.min.css">
-	<link rel="stylesheet" href="../jslib/datatables-buttons/css/buttons.bootstrap5.min.css">
+    <link rel="stylesheet" href="../jslib/datatables-bs5/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="../jslib/datatables-buttons/css/buttons.bootstrap5.min.css">
+    <style>
+        #tableuser_wrapper .dataTables_length,
+        #tableuser_wrapper .dataTables_filter,
+        #tableuser_wrapper .dt-length,
+        #tableuser_wrapper .dt-search,
+        #tablelog_wrapper .dataTables_length,
+        #tablelog_wrapper .dataTables_filter,
+        #tablelog_wrapper .dt-length,
+        #tablelog_wrapper .dt-search {
+            margin-bottom: .75rem;
+        }
+        #tableuser_wrapper .dataTables_filter input,
+        #tableuser_wrapper .dt-search input,
+        #tableuser_wrapper .dataTables_length select,
+        #tableuser_wrapper .dt-length select,
+        #tablelog_wrapper .dataTables_filter input,
+        #tablelog_wrapper .dt-search input,
+        #tablelog_wrapper .dataTables_length select,
+        #tablelog_wrapper .dt-length select {
+            min-height: calc(1.8125rem + 2px);
+            padding: .25rem .5rem;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            color: #495057;
+            background-color: #fff;
+        }
+        #tableuser_wrapper .dataTables_filter input,
+        #tableuser_wrapper .dt-search input,
+        #tablelog_wrapper .dataTables_filter input,
+        #tablelog_wrapper .dt-search input { margin-left: .4rem; }
+        #tableuser_wrapper .dataTables_length select,
+        #tableuser_wrapper .dt-length select,
+        #tablelog_wrapper .dataTables_length select,
+        #tablelog_wrapper .dt-length select { margin: 0 .35rem; }
+        #tableuser_wrapper .dt-button,
+        #tableuser_wrapper .dt-buttons .btn,
+        #tablelog_wrapper .dt-button,
+        #tablelog_wrapper .dt-buttons .btn { margin-right: .25rem; }
+        #tableuser, #tablelog { margin-bottom: 0; }
+        #tableuser thead th,
+        #tableuser tfoot th,
+        #tablelog thead th,
+        #tablelog tfoot th {
+            vertical-align: middle;
+            white-space: nowrap;
+            background-color: #f4f6f9;
+            color: #343a40;
+        }
+        #tableuser tbody td,
+        #tablelog tbody td { vertical-align: middle; }
+        #tableuser tbody td:nth-child(3),
+        #tableuser tbody td:nth-child(4) { text-align: center; white-space: nowrap; }
+        #tablelog tbody td:nth-child(6),
+        #tablelog tbody td:nth-child(7) { word-break: break-word; min-width: 180px; }
+        #tableuser_wrapper .pagination,
+        #tablelog_wrapper .pagination { margin-bottom: 0; }
+        #tableuser_wrapper .page-link,
+        #tablelog_wrapper .page-link { color: #007bff; }
+        #tableuser_wrapper .page-item.active .page-link,
+        #tablelog_wrapper .page-item.active .page-link {
+            color: #fff;
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        @media (max-width: 767.98px) {
+            #tableuser_wrapper .dataTables_filter,
+            #tableuser_wrapper .dt-search,
+            #tablelog_wrapper .dataTables_filter,
+            #tablelog_wrapper .dt-search { text-align: left; }
+        }
+    </style>
 {% endblock %}
 
 {% import 'messagesysteme.twig' as msgSyst %}
 
 {% block content %}
-	<div class="row">
-		<div class="col col-md-12">
+    <div class="row">
+        <div class="col col-md-12">
 
-			<div class="card">
-				<div class="card-header">
-					<h3 class="card-title"><i class="fa fa-person-arrow-down-to-line"></i> {{trad.users_connected}}</h3>
-				</div>
-				<div class="box-body">
-				  <table id="tableuser" class="table display table-bordered table-striped">
-						<thead>
-							<tr>
-							  <th>{{trad.login_name}}</th>
-							  <th>{{trad.names}}</th>
-							  <th>{{trad.send_a_mail}}</th>
-							  <th>{{trad.action}}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{% for utilisateurCo in utilisateursconnecte %}
-								<tr>
-									<td>{{ utilisateurCo.login }}</td>
-									<td>{{ utilisateurCo.nomprenom }}</td>
-									<td><a href="mailto:{{ utilisateurCo.email }}" class="btn btn-info btn-md"><i class="icon fa fa-envelope"></i></a></td>
-									<td>
-										{% if utilisateurCo.deconnexion == 1 %}
-											<a href="?p=admin_view_connexions&amp;p_utilisateur={{ utilisateurCo.login }} ">{{ trad.disconnect2 }}</a>
-										{% endif %}
-									</td>
-								</tr>
-							{% endfor %}
-						</tbody>
-						<thead>
-							<tr>
-							  <th>{{trad.login_name}}</th>
-							  <th>{{trad.names}}</th>
-							  <th>{{trad.send_a_mail}}</th>
-							  <th>{{trad.action}}</th>
-							</tr>
-						</thead>
-				  </table>
-				</div>
-			</div>
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fa fa-person-arrow-down-to-line"></i> {{ trad.users_connected|default('Utilisateurs connectés') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="tableuser" class="table table-bordered table-striped table-hover table-sm w-100">
+                            <thead>
+                                <tr>
+                                    <th>{{ trad.login_name|default('Identifiant') }}</th>
+                                    <th>{{ trad.names|default('Nom Prénom') }}</th>
+                                    <th>{{ trad.send_a_mail|default('Envoyer un e-mail') }}</th>
+                                    <th>{{ trad.action|default('Action') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for utilisateurCo in utilisateursconnecte %}
+                                    <tr>
+                                        <td>{{ utilisateurCo.login }}</td>
+                                        <td>{{ utilisateurCo.nomprenom }}</td>
+                                        <td><a href="mailto:{{ utilisateurCo.email }}" class="btn btn-info btn-sm" aria-label="{{ trad.send_a_mail|default('Envoyer un e-mail') }}"><i class="icon fa fa-envelope" aria-hidden="true"></i></a></td>
+                                        <td>
+                                            {% if utilisateurCo.deconnexion == 1 %}
+                                                <a href="?p=admin_view_connexions&p_utilisateur={{ utilisateurCo.login }}">{{ trad.disconnect2|default('Déconnecter') }}</a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>{{ trad.login_name|default('Identifiant') }}</th>
+                                    <th>{{ trad.names|default('Nom Prénom') }}</th>
+                                    <th>{{ trad.send_a_mail|default('Envoyer un e-mail') }}</th>
+                                    <th>{{ trad.action|default('Action') }}</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
 
-			<div class="card">
-				<div class="card-header">
-					<h3 class="card-title"><i class="fa fa-list"></i> {{d.TitreDateLog}}</h3>
-				</div>
-				<div class="card-body">
-					<p>{{ trad.msg_explain_log }}
-				  <table id="tablelog" class="table display table-bordered table-striped">
-						<thead>
-							<tr>
-							  <th>{{trad.login_name}}</th>
-							  <th>{{trad.names}}</th>
-							  <th>{{trad.begining_of_session}}</th>
-							  <th>{{trad.end_of_session}}</th>
-							  <th>{{trad.ip_adress}}</th>
-							  <th>{{trad.navigator}}</th>
-							  <th>{{trad.referer}}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{% for log in logsconnexion %}
-								<tr {% if log.clos == 0 %}class="success"{% endif %}>
-									<td>{{ log.login }}</td>
-									<td>{{ log.nomprenom }}</td>
-									<td>{{ log.debut }}</td>
-									<td>{{ log.fin }}</td>
-									{% if settings.ActiveModeDemo == 1 %}
-										<td>{{ trad.demo_info_cache }}</td>
-										<td>{{ trad.demo_info_cache }}</td>
-										<td>{{ trad.demo_info_cache }}</td>
-									{% else %}
-										<td>{{ log.ip }}</td>
-										<td>{{ log.navigateur }}</td>
-										<td>{{ log.provenance }}</td>
-									{% endif %}
-								</tr>
-							{% endfor %}
-						</tbody>
-						<tfoot>
-							<tr>
-							  <th>{{trad.login_name}}</th>
-							  <th>{{trad.names}}</th>
-							  <th>{{trad.begining_of_session}}</th>
-							  <th>{{trad.end_of_session}}</th>
-							  <th>{{trad.ip_adress}}</th>
-							  <th>{{trad.navigator}}</th>
-							  <th>{{trad.referer}}</th>
-							</tr>
-						</thead>
-				  </table>
-				</div>
-			</div>
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fa fa-list"></i> {{ d.TitreDateLog }}</h3>
+                </div>
+                <div class="card-body">
+                    <p>{{ trad.msg_explain_log }}</p>
+                    <div class="table-responsive">
+                        <table id="tablelog" class="table table-bordered table-striped table-hover table-sm w-100">
+                            <thead>
+                                <tr>
+                                    <th>{{ trad.login_name|default('Identifiant') }}</th>
+                                    <th>{{ trad.names|default('Nom Prénom') }}</th>
+                                    <th>{{ trad.begining_of_session|default('Début de session') }}</th>
+                                    <th>{{ trad.end_of_session|default('Fin de session') }}</th>
+                                    <th>{{ trad.ip_adress|default('Adresse IP') }}</th>
+                                    <th>{{ trad.navigator|default('Navigateur') }}</th>
+                                    <th>{{ trad.referer|default('Provenance') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in logsconnexion %}
+                                    <tr {% if log.clos == 0 %}class="table-success"{% endif %}>
+                                        <td>{{ log.login }}</td>
+                                        <td>{{ log.nomprenom }}</td>
+                                        <td>{{ log.debut }}</td>
+                                        <td>{{ log.fin }}</td>
+                                        {% if settings.ActiveModeDemo == 1 %}
+                                            <td>{{ trad.demo_info_cache }}</td>
+                                            <td>{{ trad.demo_info_cache }}</td>
+                                            <td>{{ trad.demo_info_cache }}</td>
+                                        {% else %}
+                                            <td>{{ log.ip }}</td>
+                                            <td>{{ log.navigateur }}</td>
+                                            <td>{{ log.provenance }}</td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>{{ trad.login_name|default('Identifiant') }}</th>
+                                    <th>{{ trad.names|default('Nom Prénom') }}</th>
+                                    <th>{{ trad.begining_of_session|default('Début de session') }}</th>
+                                    <th>{{ trad.end_of_session|default('Fin de session') }}</th>
+                                    <th>{{ trad.ip_adress|default('Adresse IP') }}</th>
+                                    <th>{{ trad.navigator|default('Navigateur') }}</th>
+                                    <th>{{ trad.referer|default('Provenance') }}</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
-		</div>
-	</div>
+        </div>
+    </div>
 {% endblock %}
 
 {% block javascript %}
-	<!-- DataTables -->
-	<script src="../jslib/datatables/dataTables.min.js"></script>
-	<script src="../jslib/datatables-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <!-- DataTables -->
+    <script src="../jslib/datatables/dataTables.min.js"></script>
+    <script src="../jslib/datatables-bs5/js/dataTables.bootstrap5.min.js"></script>
 
-	<!-- Buttons -->
-	<script src="../jslib/datatables-buttons/js/dataTables.buttons.min.js"></script>
-	<script src="../jslib/datatables-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
-	<script src="../jslib/datatables-buttons/js/buttons.html5.min.js"></script>
-	<script src="../jslib/datatables-buttons/js/buttons.print.min.js"></script>
-	<script src="../jslib/datatables-buttons/js/buttons.colVis.min.js"></script>
+    <!-- Buttons -->
+    <script src="../jslib/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="../jslib/datatables-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="../jslib/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="../jslib/datatables-buttons/js/buttons.print.min.js"></script>
+    <script src="../jslib/datatables-buttons/js/buttons.colVis.min.js"></script>
 
-	<!-- Excel / PDF -->
-	<script src="../jslib/jszip/jszip.min.js"></script>
-	<script src="../jslib/pdfmake/pdfmake.min.js"></script>
-	<script src="../jslib/pdfmake/vfs_fonts.js"></script>
+    <!-- Excel / PDF -->
+    <script src="../jslib/jszip/jszip.min.js"></script>
+    <script src="../jslib/pdfmake/pdfmake.min.js"></script>
+    <script src="../jslib/pdfmake/vfs_fonts.js"></script>
 
-	<script>
-		$(function() {
+    <script>
+        $(function() {
 
-			var table = $('#tablelog').DataTable({
-				lengthChange: true,
-				lengthMenu: [[10, 25, 50, 100, -1],[10, 25, 50, 100, 'All']],
-				dom:
-					"<'row mb-2'<'col-md-6 d-flex align-items-center flex-nowrap gap-2'lB><'col-md-6 d-flex justify-content-end'f>>" +
-					"<'row'<'col-12'tr>>" +
-					"<'row mt-2'<'col-md-5'i><'col-md-7 d-flex justify-content-end'p>>",
+            var languageFr = {
+                decimal: ',',
+                thousands: ' ',
+                processing: 'Traitement en cours…',
+                search: 'Rechercher :',
+                searchPlaceholder: 'Filtrer…',
+                lengthMenu: 'Afficher _MENU_ lignes',
+                info: 'Affichage de _START_ à _END_ sur _TOTAL_ ligne(s)',
+                infoEmpty: 'Affichage de 0 à 0 sur 0 ligne',
+                infoFiltered: '(filtré à partir de _MAX_ ligne(s) au total)',
+                loadingRecords: 'Chargement en cours…',
+                zeroRecords: 'Aucun résultat correspondant trouvé',
+                emptyTable: 'Aucune donnée à afficher',
+                paginate: {
+                    first: 'Première',
+                    previous: 'Précédente',
+                    next: 'Suivante',
+                    last: 'Dernière'
+                },
+                aria: {
+                    sortAscending: ': activer le tri croissant',
+                    sortDescending: ': activer le tri décroissant'
+                },
+                buttons: {
+                    copy: 'Copier',
+                    copyTitle: 'Copier dans le presse-papiers',
+                    copySuccess: { 1: '1 ligne copiée', _: '%d lignes copiées' },
+                    print: 'Imprimer',
+                    colvis: 'Colonnes',
+                    export: 'Exporter'
+                }
+            };
 
-				pagingType: 'full_numbers',
+            var domLayout =
+                "<'row align-items-center mb-2'<'col-12 col-lg-6 d-flex flex-wrap align-items-center'<'mr-2'l>B><'col-12 col-lg-6'f>>" +
+                "<'row'<'col-12'tr>>" +
+                "<'row align-items-center mt-3'<'col-12 col-md-5'i><'col-12 col-md-7 d-flex justify-content-md-end'p>>";
 
-				buttons: [
-					'copy',
-					'excel',
-					'csv',
-					'pdfHtml5',
-					'colvis'
-				]
-			});
+            var lengthMenuFr = [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'Tous']];
 
-		});
-	</script>
+            var buttonsFr = [
+                { extend: 'copy', text: 'Copier' },
+                { extend: 'excel', text: 'Excel' },
+                { extend: 'csv', text: 'CSV' },
+                { extend: 'pdfHtml5', text: 'PDF' },
+                { extend: 'colvis', text: 'Colonnes' }
+            ];
+
+            // Utilisateurs connectés
+            $('#tableuser').DataTable({
+                pageLength: 10,
+                lengthChange: true,
+                lengthMenu: lengthMenuFr,
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { targets: [2, 3], orderable: false, searchable: false }
+                ],
+                autoWidth: false,
+                pagingType: 'full_numbers',
+                dom: domLayout,
+                language: languageFr,
+                buttons: [
+                    { extend: 'copy', text: 'Copier', exportOptions: { columns: [0, 1] } },
+                    { extend: 'excel', text: 'Excel', exportOptions: { columns: [0, 1] } },
+                    { extend: 'csv', text: 'CSV', exportOptions: { columns: [0, 1] } },
+                    { extend: 'pdfHtml5', text: 'PDF', exportOptions: { columns: [0, 1] } },
+                    { extend: 'colvis', text: 'Colonnes' }
+                ]
+            });
+
+            // Journal des connexions
+            $('#tablelog').DataTable({
+                pageLength: 25,
+                lengthChange: true,
+                lengthMenu: lengthMenuFr,
+                order: [[2, 'desc']],
+                autoWidth: false,
+                pagingType: 'full_numbers',
+                dom: domLayout,
+                language: languageFr,
+                buttons: buttonsFr
+            });
+
+        });
+    </script>
 {% endblock %}
