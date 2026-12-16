@@ -267,6 +267,8 @@ admin_dual_tout_retirer: 'Tout retirer'
 admin_dual_utilisateurs_dispo: 'Utilisateurs disponibles'
 admin_dual_utilisateurs_select: 'Utilisateurs sélectionnés'
 admin_dual_vide: 'Liste vide'
+admin_recherche_aucun: 'Aucun résultat'
+admin_recherche_placeholder: 'Rechercher un paramètre…'
 admin_edit_ressource_confidentiel: 'Réservations confidentielles'
 admin_edit_ressource_img_droits: "L'image n'a pas pu être supprimée : problème d'écriture sur le répertoire. Veuillez signaler ce problème à l'administrateur du serveur."
 admin_edit_ressource_photo_principale: 'Photo principale'

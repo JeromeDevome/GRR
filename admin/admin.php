@@ -119,6 +119,16 @@ $d['nomAffichage']	= htmlspecialchars($_SESSION['prenom']).' '.htmlspecialchars(
 $d['lienRetour']	= "../".page_accueil('yes')."day=".$day."&year=".$year."&month=".$month;
 $d['lienCompte']	= "../app.php?p=account&pc=moncompte&day=".$day."&year=".$year."&month=".$month;
 $d['nomUtilisateur'] = getUserName();
+// Déconnexion (mêmes règles que le bandeau du planning)
+$d['lienDeconnexion']		= '';
+$d['libelleDeconnexion']	= get_vocab('disconnect');
+if (!((Settings::get("cacher_lien_deconnecter") == 1) && (isset($_SESSION['est_authentifie_sso']))))
+	$d['lienDeconnexion'] = "../deconnexion?auto=0".((Settings::get("authentification_obli") == 1) ? "" : "&redirect_page_accueil=yes");
+if ((Settings::get("Url_portail_sso") != '') && (isset($_SESSION['est_authentifie_sso'])))
+{
+	$d['lienDeconnexion']		= Settings::get("Url_portail_sso");
+	$d['libelleDeconnexion']	= get_vocab("Portail_accueil");
+}
 
 $AllSettings		= Settings::getAll();
 $settings_results	= array();

@@ -271,4 +271,62 @@ foreach ($gc_menuAdminComplNiv1 as list($droit, $lien, $icone)) {
 		afficheLienNiveau1($lien, $icone, 1);
 }
 
+// Index de la recherche de la barre de navigation : les pages du menu et les paramètres de leurs templates
+function texteRechercheAdmin($texte)
+{
+	return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $texte), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+}
+
+function indexRechercheAdmin($menuAdminT, $menuAdminTN2)
+{
+	global $vocab;
+
+	// Pages accessibles, avec leur section du menu
+	$sections = array();
+	foreach ($menuAdminT as $lien)
+		if ($lien['niveau'] == 2)
+			$sections[$lien['niveau1']] = $lien['nom'];
+	$pages = array();
+	foreach ($menuAdminT as $lien)
+		if ($lien['niveau'] == 1)
+			$pages[substr($lien['lien'], 3)] = array($lien['nom'], '');
+	foreach ($menuAdminTN2 as $lien)
+		if (empty($lien['separateur']))
+			$pages[substr($lien['lien'], 3)] = array($lien['nom'], $sections[$lien['niveau1']] ?? '');
+
+	$index = array();
+	$dossier = __DIR__.'/templates/';
+	foreach ($pages as $page => list($nomPage, $section)) {
+		$index[] = array('l' => texteRechercheAdmin($nomPage), 's' => texteRechercheAdmin($section), 'u' => '?p='.$page);
+		if (preg_match('/^[a-z0-9_]+$/D', $page) !== 1)
+			continue;
+		// Le template de la page, et ses variantes numérotées (admin_config_ldap0.twig, admin_config_ldap1.twig…)
+		$vus = array();
+		foreach (glob($dossier.$page.'*.twig') ?: array() as $fichier) {
+			if (preg_match('/^'.$page.'[0-9]?\.twig$/D', basename($fichier)) !== 1)
+				continue;
+			$source = (string) file_get_contents($fichier);
+			$trouves = array();
+			// Champs des macros de champs.twig : form.input('p_xxx', trad.cle…
+			if (preg_match_all("/form\.\w+\(\s*'([^']+)'\s*,\s*trad\.(\w+)/", $source, $m, PREG_SET_ORDER))
+				$trouves = array_merge($trouves, $m);
+			// Libellés écrits directement : <label … for="p_xxx">{{ trad.cle }}
+			if (preg_match_all('/<label[^>]*\bfor="([^"{}]+)"[^>]*>\s*\{\{\s*trad\.(\w+)/', $source, $m, PREG_SET_ORDER))
+				$trouves = array_merge($trouves, $m);
+			foreach ($trouves as list(, $champ, $cle)) {
+				if (isset($vus[$champ]) || !isset($vocab[$cle]))
+					continue;
+				$libelle = texteRechercheAdmin($vocab[$cle]);
+				if ($libelle === '')
+					continue;
+				$vus[$champ] = true;
+				$index[] = array('l' => $libelle, 's' => texteRechercheAdmin($nomPage), 'u' => '?p='.$page.'#'.$champ);
+			}
+		}
+	}
+	return $index;
+}
+
+$twig->addGlobal('rechercheAdmin', indexRechercheAdmin($menuAdminT, $menuAdminTN2));
+
 ?>

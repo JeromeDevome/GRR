@@ -266,6 +266,8 @@ admin_dual_tout_retirer: 'Rimuovi tutto'
 admin_dual_utilisateurs_dispo: 'Utenti disponibili'
 admin_dual_utilisateurs_select: 'Utenti selezionati'
 admin_dual_vide: 'Elenco vuoto'
+admin_recherche_aucun: 'Nessun risultato'
+admin_recherche_placeholder: 'Cerca un parametro…'
 admin_edit_ressource_confidentiel: 'Prenotazioni riservate'
 admin_edit_ressource_img_droits: "Impossibile eliminare l'immagine: problema di scrittura nella cartella. Segnalare il problema all'amministratore del server."
 admin_edit_ressource_photo_principale: 'Foto principale'
