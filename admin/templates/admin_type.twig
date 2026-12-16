@@ -3,6 +3,8 @@
 {% import 'messagesysteme.twig' as msgSyst %}
 
 {% block css %}
+	<link rel="stylesheet" href="../jslib/datatables-bs5/css/dataTables.bootstrap5.min.css">
+	<link rel="stylesheet" href="../jslib/datatables-buttons/css/buttons.bootstrap5.min.css">
 {% endblock %}
 
 {% block content %}
@@ -20,25 +22,27 @@
 	<div class="card">
 		<div class="card-header">
 			<a class="btn pull-right btn-success"href="?p=admin_type_modify&amp;p_id_type=0"><i class="icon fa fa-plus"></i> {{trad.display_add_type}}</a>
-			<a class="btn pull-right btn-primary"href="?p=admin_type&amp;p_action=1"><i class="icon fa fa-sort-numeric-up"></i> {{trad.display_type_order_identifiant}}</a>
-			<a class="btn pull-right btn-primary"href="?p=admin_type&amp;p_action=2"><i class="icon fa fa-sort-alpha-up"></i> {{trad.display_type_order_nom}}</a>
 		</div>
 		<!-- /.card-header -->
 		<div class="card-body p-0">
-			<table class="table table-striped">
-			<tr>
-				<th style="width: 10px">{{trad.type_num}}</th>
-				<th>{{trad.type_name}}</th>
-				<th style="width: 20px">{{trad.type_color}}</th>
-				<th>{{trad.type_order}}</th>
-				<th>{{trad.disponible_pour}}</th>
-				<th>{{trad.action}}</th>
-			</tr>
+			<div class="table-responsive">
+			<table id="tabletype" class="table table-bordered table-striped table-hover table-sm w-100">
+			<thead>
+				<tr>
+					<th style="width: 10px">{{ trad.type_num|default('N°') }}</th>
+					<th>{{ trad.type_name|default('Nom') }}</th>
+					<th style="width: 20px">{{ trad.type_color|default('Couleur') }}</th>
+					<th>{{ trad.type_order|default('Ordre') }}</th>
+					<th>{{ trad.disponible_pour|default('Disponible pour') }}</th>
+					<th>{{ trad.action|default('Actions') }}</th>
+				</tr>
+			</thead>
+			<tbody>
 			{% for type in types %}
 				<tr>
 					<td>{{type.type_letter}}</td>
 					<td>{{type.type_name}}</td>
-					<td style="background-color:{{type.couleurhexa}};color:{{type.couleurtexte}};">{{ trad.text }}</td>
+					<td data-order="{{type.couleurhexa}}" data-search="{{type.couleurhexa}}" style="background-color:{{type.couleurhexa}};"><span aria-hidden="true" style="display:inline-block; min-width:2.5rem; min-height:1.25rem; vertical-align:middle;"></span></td>
 					<td>{{type.order_display}}</td>
 					<td>
 					{% if type.disponible == 2 %}
@@ -57,7 +61,9 @@
 					</td>
 				</tr>
 			{% endfor %}
+			</tbody>
 			</table>
+			</div>
 		</div>
 	</div>
 
@@ -129,6 +135,81 @@
 {% endblock %}
 
 {% block javascript %}
+	<!-- DataTables -->
+	<script src="../jslib/datatables/dataTables.min.js"></script>
+	<script src="../jslib/datatables-bs5/js/dataTables.bootstrap5.min.js"></script>
+
+	<!-- Buttons -->
+	<script src="../jslib/datatables-buttons/js/dataTables.buttons.min.js"></script>
+	<script src="../jslib/datatables-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+	<script src="../jslib/datatables-buttons/js/buttons.html5.min.js"></script>
+	<script src="../jslib/datatables-buttons/js/buttons.print.min.js"></script>
+	<script src="../jslib/datatables-buttons/js/buttons.colVis.min.js"></script>
+
+	<!-- Excel / PDF -->
+	<script src="../jslib/jszip/jszip.min.js"></script>
+	<script src="../jslib/pdfmake/pdfmake.min.js"></script>
+	<script src="../jslib/pdfmake/vfs_fonts.js"></script>
+
+	<script>
+		$(function() {
+			$('#tabletype').DataTable({
+				pageLength: 25,
+				lengthChange: true,
+				lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'Tous']],
+				order: [[3, 'asc']],
+				columnDefs: [
+					{ targets: 5, orderable: false, searchable: false }
+				],
+				responsive: !!($.fn.dataTable.Responsive),
+				autoWidth: false,
+				pagingType: 'full_numbers',
+				dom: "<'row align-items-center mb-2'<'col-12 col-lg-6 d-flex flex-wrap align-items-center'<'mr-2'l>B><'col-12 col-lg-6'f>>" +
+					"<'row'<'col-12'tr>>" +
+					"<'row align-items-center mt-3'<'col-12 col-md-5'i><'col-12 col-md-7 d-flex justify-content-md-end'p>>",
+				language: {
+					decimal: ',',
+					thousands: ' ',
+					processing: 'Traitement en cours…',
+					search: 'Rechercher :',
+					searchPlaceholder: 'Filtrer les types…',
+					lengthMenu: 'Afficher _MENU_ types',
+					info: 'Affichage de _START_ à _END_ sur _TOTAL_ type(s)',
+					infoEmpty: 'Affichage de 0 à 0 sur 0 type',
+					infoFiltered: '(filtré à partir de _MAX_ type(s) au total)',
+					loadingRecords: 'Chargement en cours…',
+					zeroRecords: 'Aucun type correspondant trouvé',
+					emptyTable: 'Aucun type à afficher',
+					paginate: {
+						first: 'Première',
+						previous: 'Précédente',
+						next: 'Suivante',
+						last: 'Dernière'
+					},
+					aria: {
+						sortAscending: ': activer le tri croissant',
+						sortDescending: ': activer le tri décroissant'
+					},
+					buttons: {
+						copy: 'Copier',
+						copyTitle: 'Copier dans le presse-papiers',
+						copySuccess: { 1: '1 ligne copiée', _: '%d lignes copiées' },
+						print: 'Imprimer',
+						colvis: 'Colonnes',
+						export: 'Exporter'
+					}
+				},
+				buttons: [
+					{ extend: 'copy', text: 'Copier' },
+					{ extend: 'excel', text: 'Excel' },
+					{ extend: 'csv', text: 'CSV' },
+					{ extend: 'pdfHtml5', text: 'PDF' },
+					{ extend: 'colvis', text: 'Colonnes' }
+				]
+			});
+		});
+	</script>
+
 	<script>
 		$(function () {
 			{%if d.enregistrement == 1 %}
