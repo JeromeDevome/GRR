@@ -1,0 +1,109 @@
+# Dansk : textes de l'assistant d'installation (installation/install_mysql.php).
+# Toute clé absente ici est lue dans installation.fr-fr.yaml (langue de repli).
+titre: 'Installation af GRR'
+marque: 'GRR - Installation'
+etapes: Trin
+documentation: Dokumentation
+retour: Tilbage
+langue_titre: Sprog
+langue_texte: 'Vælg sproget til installationen. Det bliver foreslået som sprog for dit GRR i trin 3.'
+etape_prerequis: Forudsætninger
+etape_serveur: SQL-server
+etape_base: Database
+etape_grr: 'Dit GRR'
+etape_tables: 'Oprettelse af tabeller'
+etape_termine: Færdig
+oui: Ja
+non: Nej
+alerte_version: 'Udviklingsversion, må ikke bruges i produktion!'
+alerte_version_lien: 'Find en anden version'
+droits_titre: 'Installation af %dbsys%-databasen: problem med adgangsrettigheder'
+droits_ecriture: 'Filen “%fichier%” er ikke skrivbar.'
+droits_creation: 'Kan ikke oprette filen “%fichier%”.'
+droits_manuel: 'Du kan også udfylde filen “%fichier%” manuelt.'
+droits_renommer: 'Du kan manuelt omdøbe filen “%fichier%.ori” til “%fichier%” og give den tilstrækkelige rettigheder.'
+droits_renommer_suite: 'Når filen “%fichier%.ori” er omdøbt til “%fichier%”, kan du også udfylde filen “%fichier%” manuelt.'
+droits_ftp: 'Du kan for eksempel bruge din FTP-klient til at løse problemet eller kontakte den tekniske administrator. Når det er gjort, kan du fortsætte.'
+continuer: Fortsæt
+prerequis_titre: 'Før du starter'
+prerequis_compatibilite: 'Før du starter, skal du kontrollere, at dine PHP- og SQL-versioner er kompatible med GRR.'
+prerequis_codes: 'Du skal have forbindelsesoplysningerne til %dbsys%-serveren.'
+prerequis_licence: 'Du skal gøre dig bekendt med GRR-licensen: ved at installere denne software accepterer du den.'
+prerequis_responsabilite: 'Hverken DEVOME eller udviklerne er ansvarlige for dine data.'
+col_composant: Komponent
+col_statut: Status
+col_commentaire: Kommentar
+et: og
+controle_manuel: 'Skal kontrolleres manuelt'
+installer: 'Installér GRR'
+php_inferieur: 'Din PHP-version er lavere end krævet.'
+php_non_validee: 'Din PHP-version ser ud til at være korrekt, men er endnu ikke valideret.'
+php_incompatible: 'GRR er endnu ikke kompatibel med denne PHP-version.'
+connexion_titre: 'Forbindelse til SQL-serveren:'
+connexion_echec: 'Forbindelsen til SQL-serveren mislykkedes.'
+connexion_reussie: 'Forbindelsen til SQL-serveren lykkedes.'
+etape1_titre: 'Trin 1 - Forbindelse til MySQL-databaseserveren'
+codes_connexion: 'Du skal have forbindelsesoplysningerne til %dbsys%-serveren. Hvis du ikke har dem, så kontakt din hostingudbyder eller den tekniske administrator af den server, hvor du vil installere GRR.'
+adresse_serveur: Serveradresse
+adresse_aide: 'Denne adresse er ofte “localhost”.'
+port_serveur: Serverport
+port_aide: 'Hvis du ikke kender den, så behold standardværdien.'
+utilisateur: Bruger
+mot_de_passe: Adgangskode
+suivant: Næste
+selection_titre: 'Valg af database:'
+selection_impossible: 'Kan ikke vælge eller oprette databasen.'
+nom_invalide: 'Databasenavnet og tabelpræfikset må kun indeholde bogstaver uden accenter, tal og tegnet “_”.'
+creation_echec: 'Handlingen mislykkedes. Vælg en anden database, eller opret en ny. Kontrollér oplysningerne fra din hostingudbyder.'
+requetes_erreur: 'Forespørgsler med fejl:'
+sql_incomplete: 'Ufuldstændig forespørgsel i slutningen af tables.my.sql: %requete%'
+sql_illisible: 'Filen tables.my.sql kan ikke læses.'
+sql_reglages: 'Standardindstillinger: %erreur%'
+sql_mails: 'Standard-e-mailskabeloner: %erreur%'
+etape2_titre: 'Trin 2 - Valg af din database'
+choisir_base: 'Vælg din database:'
+plusieurs_bases: '%dbsys%-serveren indeholder flere databaser. Vælg den, du vil installere GRR i:'
+bases_illisibles: 'Installationsprogrammet kunne ikke læse navnene på de installerede databaser.'
+bases_illisibles_raison: 'Enten er der ingen tilgængelig database, eller også er funktionen til at vise databaser deaktiveret af sikkerhedshensyn.'
+base_login: 'I det andet tilfælde kan en database med dit brugernavn sandsynligvis bruges:'
+nouvelle_base: 'Opret en ny database:'
+nouvelle_base_nom: 'Navn på den nye database'
+prefixe_titre: 'Tabelpræfiks:'
+prefixe_texte: 'Du kan ændre præfikset for datatabellernes navne (nødvendigt for at installere flere GRR-websteder i samme database).'
+prefixe_regle: 'Præfikset skrives med små bogstaver uden accenter og uden mellemrum.'
+attention: 'Bemærk ved næste trin:'
+attention_fichier: 'filen “%fichier%” opdateres med de oplysninger, du har angivet;'
+attention_tables: 'GRR-tabellerne oprettes i den valgte database. Hvis den allerede indeholder GRR-tabeller, slettes disse tabeller og deres data og erstattes af en ny struktur.'
+base_valide: 'Databasen er oprettet og/eller valgt.'
+mdp_titre: 'Adgangskode:'
+mdp_erreur: 'Adgangskoden skal være på mindst 8 tegn og forskellig fra de angivne e-mailadresser, og bekræftelsen skal stemme overens.'
+etape3_titre: 'Trin 3 - Dit GRR'
+grr_titre: 'GRR:'
+grr_modifiable: 'Du kan ændre disse oplysninger i den generelle konfiguration, når installationen er færdig.'
+nom_grr: 'Navn på GRR'
+url_grr: 'URL til GRR'
+email_webmaster: 'Webmasterens e-mail'
+email_support: 'Supportens e-mail'
+langue_grr: 'Sprog for GRR'
+langue_grr_aide: 'Du kan aktivere andre sprog i den generelle konfiguration.'
+fuseau_horaire: Tidszone
+fuseau_serveur: 'Serverens tidszone (%fuseau%)'
+fuseau_horaire_aide: 'Tidszone, som reservationernes datoer og klokkeslæt angives i.'
+compte_titre: 'Din konto:'
+compte_admin: 'Brugernavn for administratorkontoen:'
+identifiant: 'Brugernavn:'
+mdp: 'Adgangskode:'
+mdp_aide: 'Mindst 8 tegn, forskellig fra de angivne e-mailadresser.'
+mdp_confirmer: 'Bekræft adgangskoden:'
+email: 'E-mail:'
+etape4_titre: 'Trin 4 - Oprettelse af tabeller'
+etape4_texte: 'Strukturen i din database er installeret.'
+etape5_erreur_titre: 'Trin 5 - Fejl'
+erreur_tables: 'Installationen kunne ikke afsluttes normalt: der mangler tabeller.'
+erreur_reglages: 'Installationen kunne ikke afsluttes normalt: tabellen %table% er tom eller findes ikke.'
+deja_installe: 'Adgang nægtet: GRR er allerede installeret.'
+etape5_titre: 'Trin 5 - Færdig'
+termine_texte: 'Du kan nu begynde at bruge systemet til administration og reservation af ressourcer.'
+termine_connexion: 'For at logge ind som administrator første gang skal du bruge brugernavnet %identifiant% og den valgte adgangskode.'
+se_connecter: 'Log ind på GRR'
+pied: 'GRR: Administration og reservation af ressourcer'

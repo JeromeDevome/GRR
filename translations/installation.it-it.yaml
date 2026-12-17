@@ -1,0 +1,109 @@
+# Italiano : textes de l'assistant d'installation (installation/install_mysql.php).
+# Toute clé absente ici est lue dans installation.fr-fr.yaml (langue de repli).
+titre: 'Installazione di GRR'
+marque: 'GRR - Installazione'
+etapes: Passaggi
+documentation: Documentazione
+retour: Indietro
+langue_titre: Lingua
+langue_texte: "Scegli la lingua dell'installazione. Verrà proposta come lingua del tuo GRR al passaggio 3."
+etape_prerequis: Prerequisiti
+etape_serveur: 'Server SQL'
+etape_base: Database
+etape_grr: 'Il tuo GRR'
+etape_tables: 'Creazione delle tabelle'
+etape_termine: Completato
+oui: Sì
+non: 'No'
+alerte_version: 'Versione di sviluppo, non usare in produzione!'
+alerte_version_lien: "Trova un'altra versione"
+droits_titre: 'Installazione del database %dbsys%: problema di permessi di accesso'
+droits_ecriture: 'Il file «%fichier%» non è scrivibile.'
+droits_creation: 'Impossibile creare il file «%fichier%».'
+droits_manuel: 'Puoi anche compilare manualmente il file «%fichier%».'
+droits_renommer: 'Puoi rinominare manualmente il file «%fichier%.ori» in «%fichier%» e assegnargli i permessi necessari.'
+droits_renommer_suite: 'Una volta rinominato il file «%fichier%.ori» in «%fichier%», puoi anche compilare manualmente il file «%fichier%».'
+droits_ftp: "Ad esempio, puoi usare il tuo client FTP per risolvere il problema oppure contattare l'amministratore tecnico. Una volta fatto, potrai continuare."
+continuer: Continua
+prerequis_titre: 'Prima di iniziare'
+prerequis_compatibilite: 'Prima di iniziare, verifica che le tue versioni di PHP e SQL siano compatibili con GRR.'
+prerequis_codes: 'Devi disporre dei dati di connessione al server %dbsys%.'
+prerequis_licence: 'Devi prendere visione della licenza di GRR: installando questo software, la accetti.'
+prerequis_responsabilite: 'Né DEVOME né gli sviluppatori sono responsabili dei tuoi dati.'
+col_composant: Componente
+col_statut: Stato
+col_commentaire: Commento
+et: e
+controle_manuel: 'Da verificare manualmente'
+installer: 'Installa GRR'
+php_inferieur: 'La tua versione di PHP è inferiore a quella richiesta.'
+php_non_validee: 'La tua versione di PHP sembra corretta ma non è ancora stata convalidata.'
+php_incompatible: 'GRR non è ancora compatibile con questa versione di PHP.'
+connexion_titre: 'Connessione al server SQL:'
+connexion_echec: 'La connessione al server SQL non è riuscita.'
+connexion_reussie: 'La connessione al server SQL è riuscita.'
+etape1_titre: 'Passaggio 1 - Connessione al server di database MySQL'
+codes_connexion: "Devi disporre dei dati di connessione al server %dbsys%. In caso contrario, contatta il tuo provider di hosting o l'amministratore tecnico del server su cui vuoi installare GRR."
+adresse_serveur: 'Indirizzo del server'
+adresse_aide: 'Spesso questo indirizzo è «localhost».'
+port_serveur: 'Porta del server'
+port_aide: 'Se non la conosci, lascia il valore predefinito.'
+utilisateur: Utente
+mot_de_passe: Password
+suivant: Avanti
+selection_titre: 'Selezione del database:'
+selection_impossible: 'Impossibile selezionare o creare il database.'
+nom_invalide: 'Il nome del database e il prefisso delle tabelle possono contenere solo lettere non accentate, cifre e il carattere «_».'
+creation_echec: "L'operazione non è riuscita. Seleziona un altro database o creane uno nuovo. Verifica le informazioni fornite dal tuo provider di hosting."
+requetes_erreur: 'Query in errore:'
+sql_incomplete: 'Query incompleta alla fine di tables.my.sql: %requete%'
+sql_illisible: 'Impossibile leggere il file tables.my.sql.'
+sql_reglages: 'Impostazioni predefinite: %erreur%'
+sql_mails: 'Modelli di e-mail predefiniti: %erreur%'
+etape2_titre: 'Passaggio 2 - Scelta del database'
+choisir_base: 'Scegli il tuo database:'
+plusieurs_bases: 'Il server %dbsys% contiene diversi database. Seleziona quello in cui vuoi installare GRR:'
+bases_illisibles: 'Il programma di installazione non è riuscito a leggere i nomi dei database installati.'
+bases_illisibles_raison: 'Oppure non è disponibile alcun database, oppure la funzione che elenca i database è stata disattivata per motivi di sicurezza.'
+base_login: 'Nel secondo caso, è probabile che si possa usare un database con il tuo nome utente:'
+nouvelle_base: 'Crea un nuovo database:'
+nouvelle_base_nom: 'Nome del nuovo database'
+prefixe_titre: 'Prefisso delle tabelle:'
+prefixe_texte: 'Puoi modificare il prefisso del nome delle tabelle di dati (indispensabile per installare più siti GRR nello stesso database).'
+prefixe_regle: 'Questo prefisso si scrive in lettere minuscole, senza accenti e senza spazi.'
+attention: 'Attenzione durante il prossimo passaggio:'
+attention_fichier: 'il file «%fichier%» verrà aggiornato con i dati che hai fornito;'
+attention_tables: 'le tabelle di GRR verranno create nel database selezionato. Se questo contiene già tabelle di GRR, queste tabelle e i dati che contengono verranno eliminati e sostituiti da una nuova struttura.'
+base_valide: 'Database creato e/o selezionato correttamente.'
+mdp_titre: 'Password:'
+mdp_erreur: 'La password deve contenere almeno 8 caratteri ed essere diversa dagli indirizzi e-mail inseriti, e la conferma deve corrispondere.'
+etape3_titre: 'Passaggio 3 - Il tuo GRR'
+grr_titre: 'GRR:'
+grr_modifiable: "Potrai modificare queste informazioni nella configurazione generale al termine dell'installazione."
+nom_grr: 'Nome del GRR'
+url_grr: 'URL del GRR'
+email_webmaster: 'E-mail del webmaster'
+email_support: 'E-mail del supporto'
+langue_grr: 'Lingua di GRR'
+langue_grr_aide: 'Potrai attivare altre lingue nella configurazione generale.'
+fuseau_horaire: 'Fuso orario'
+fuseau_serveur: 'Fuso orario del server (%fuseau%)'
+fuseau_horaire_aide: 'Fuso orario in cui sono espresse le date e gli orari delle prenotazioni.'
+compte_titre: 'Il tuo account:'
+compte_admin: "Identificativo dell'account amministratore:"
+identifiant: 'Identificativo:'
+mdp: 'Password:'
+mdp_aide: 'Almeno 8 caratteri, diversa dagli indirizzi e-mail inseriti.'
+mdp_confirmer: 'Conferma la password:'
+email: 'E-mail:'
+etape4_titre: 'Passaggio 4 - Creazione delle tabelle'
+etape4_texte: 'La struttura del tuo database è stata installata.'
+etape5_erreur_titre: 'Passaggio 5 - Errore'
+erreur_tables: "L'installazione non è stata completata correttamente: mancano alcune tabelle."
+erreur_reglages: "L'installazione non è stata completata correttamente: la tabella %table% è vuota o non esiste."
+deja_installe: 'Accesso negato: GRR è già installato.'
+etape5_titre: 'Passaggio 5 - Completato'
+termine_texte: 'Ora puoi iniziare a usare il sistema di Gestione e Prenotazione delle Risorse.'
+termine_connexion: "Per accedere la prima volta come amministratore, usa l'identificativo %identifiant% e la password scelta."
+se_connecter: 'Accedi a GRR'
+pied: 'GRR: Gestione e Prenotazione delle Risorse'

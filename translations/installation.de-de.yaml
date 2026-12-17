@@ -1,0 +1,109 @@
+# Deutsch : textes de l'assistant d'installation (installation/install_mysql.php).
+# Toute clé absente ici est lue dans installation.fr-fr.yaml (langue de repli).
+titre: 'Installation von GRR'
+marque: 'GRR - Installation'
+etapes: Schritte
+documentation: Dokumentation
+retour: Zurück
+langue_titre: Sprache
+langue_texte: 'Wählen Sie die Sprache der Installation. Sie wird in Schritt 3 als Sprache Ihres GRR vorgeschlagen.'
+etape_prerequis: Voraussetzungen
+etape_serveur: SQL-Server
+etape_base: Datenbank
+etape_grr: 'Ihr GRR'
+etape_tables: 'Erstellung der Tabellen'
+etape_termine: Abgeschlossen
+oui: Ja
+non: Nein
+alerte_version: 'Entwicklungsversion, nicht im Produktivbetrieb verwenden!'
+alerte_version_lien: 'Eine andere Version finden'
+droits_titre: 'Installation der Datenbank %dbsys%: Problem mit den Zugriffsrechten'
+droits_ecriture: 'Die Datei „%fichier%“ ist nicht beschreibbar.'
+droits_creation: 'Die Datei „%fichier%“ kann nicht erstellt werden.'
+droits_manuel: 'Sie können die Datei „%fichier%“ auch manuell ausfüllen.'
+droits_renommer: 'Sie können die Datei „%fichier%.ori“ manuell in „%fichier%“ umbenennen und ihr ausreichende Rechte geben.'
+droits_renommer_suite: 'Sobald die Datei „%fichier%.ori“ in „%fichier%“ umbenannt ist, können Sie die Datei „%fichier%“ auch manuell ausfüllen.'
+droits_ftp: 'Sie können zum Beispiel Ihren FTP-Client verwenden, um dieses Problem zu beheben, oder sich an den technischen Administrator wenden. Danach können Sie fortfahren.'
+continuer: Weiter
+prerequis_titre: 'Bevor Sie beginnen'
+prerequis_compatibilite: 'Prüfen Sie vor Beginn, ob Ihre PHP- und SQL-Versionen mit GRR kompatibel sind.'
+prerequis_codes: 'Sie müssen über die Zugangsdaten für den %dbsys%-Server verfügen.'
+prerequis_licence: 'Sie müssen die GRR-Lizenz zur Kenntnis nehmen: Mit der Installation dieser Software akzeptieren Sie sie.'
+prerequis_responsabilite: 'Weder DEVOME noch die Entwickler sind für Ihre Daten verantwortlich.'
+col_composant: Komponente
+col_statut: Status
+col_commentaire: Kommentar
+et: und
+controle_manuel: 'Manuell zu prüfen'
+installer: 'GRR installieren'
+php_inferieur: 'Ihre PHP-Version ist niedriger als erforderlich.'
+php_non_validee: 'Ihre PHP-Version scheint korrekt zu sein, wurde aber noch nicht validiert.'
+php_incompatible: 'GRR ist mit dieser PHP-Version noch nicht kompatibel.'
+connexion_titre: 'Verbindung zum SQL-Server:'
+connexion_echec: 'Die Verbindung zum SQL-Server ist fehlgeschlagen.'
+connexion_reussie: 'Die Verbindung zum SQL-Server war erfolgreich.'
+etape1_titre: 'Schritt 1 - Verbindung zum MySQL-Datenbankserver'
+codes_connexion: 'Sie müssen über die Zugangsdaten für den %dbsys%-Server verfügen. Falls nicht, wenden Sie sich an Ihren Hoster oder an den technischen Administrator des Servers, auf dem Sie GRR installieren möchten.'
+adresse_serveur: Serveradresse
+adresse_aide: 'Diese Adresse lautet oft „localhost“.'
+port_serveur: Serverport
+port_aide: 'Wenn Sie ihn nicht kennen, behalten Sie den Standardwert bei.'
+utilisateur: Benutzer
+mot_de_passe: Passwort
+suivant: Weiter
+selection_titre: 'Auswahl der Datenbank:'
+selection_impossible: 'Die Datenbank kann nicht ausgewählt oder erstellt werden.'
+nom_invalide: 'Der Datenbankname und das Tabellenpräfix dürfen nur Buchstaben ohne Akzente, Ziffern und das Zeichen „_“ enthalten.'
+creation_echec: 'Der Vorgang ist fehlgeschlagen. Wählen Sie eine andere Datenbank aus oder erstellen Sie eine neue. Prüfen Sie die Angaben Ihres Hosters.'
+requetes_erreur: 'Fehlerhafte Abfragen:'
+sql_incomplete: 'Unvollständige Abfrage am Ende von tables.my.sql: %requete%'
+sql_illisible: 'Die Datei tables.my.sql kann nicht gelesen werden.'
+sql_reglages: 'Standardeinstellungen: %erreur%'
+sql_mails: 'Standard-E-Mail-Vorlagen: %erreur%'
+etape2_titre: 'Schritt 2 - Auswahl Ihrer Datenbank'
+choisir_base: 'Wählen Sie Ihre Datenbank:'
+plusieurs_bases: 'Der %dbsys%-Server enthält mehrere Datenbanken. Wählen Sie diejenige aus, in der Sie GRR installieren möchten:'
+bases_illisibles: 'Das Installationsprogramm konnte die Namen der installierten Datenbanken nicht lesen.'
+bases_illisibles_raison: 'Entweder ist keine Datenbank verfügbar, oder die Funktion zum Auflisten der Datenbanken wurde aus Sicherheitsgründen deaktiviert.'
+base_login: 'Im zweiten Fall ist wahrscheinlich eine Datenbank mit Ihrem Benutzernamen verwendbar:'
+nouvelle_base: 'Neue Datenbank erstellen:'
+nouvelle_base_nom: 'Name der neuen Datenbank'
+prefixe_titre: 'Tabellenpräfix:'
+prefixe_texte: 'Sie können das Präfix der Datentabellennamen ändern (erforderlich, um mehrere GRR-Sites in derselben Datenbank zu installieren).'
+prefixe_regle: 'Dieses Präfix wird in Kleinbuchstaben ohne Akzente und ohne Leerzeichen geschrieben.'
+attention: 'Achtung beim nächsten Schritt:'
+attention_fichier: 'Die Datei „%fichier%“ wird mit den von Ihnen angegebenen Daten aktualisiert;'
+attention_tables: 'Die GRR-Tabellen werden in der ausgewählten Datenbank erstellt. Enthält diese bereits GRR-Tabellen, werden diese Tabellen und ihre Daten gelöscht und durch eine neue Struktur ersetzt.'
+base_valide: 'Datenbank erfolgreich erstellt und/oder ausgewählt.'
+mdp_titre: 'Passwort:'
+mdp_erreur: 'Das Passwort muss mindestens 8 Zeichen lang sein und sich von den eingegebenen E-Mail-Adressen unterscheiden, und die Bestätigung muss übereinstimmen.'
+etape3_titre: 'Schritt 3 - Ihr GRR'
+grr_titre: 'GRR:'
+grr_modifiable: 'Sie können diese Angaben nach Abschluss der Installation in der allgemeinen Konfiguration ändern.'
+nom_grr: 'Name des GRR'
+url_grr: 'URL des GRR'
+email_webmaster: 'E-Mail des Webmasters'
+email_support: 'E-Mail des Supports'
+langue_grr: 'Sprache von GRR'
+langue_grr_aide: 'Weitere Sprachen können Sie in der allgemeinen Konfiguration aktivieren.'
+fuseau_horaire: Zeitzone
+fuseau_serveur: 'Zeitzone des Servers (%fuseau%)'
+fuseau_horaire_aide: 'Zeitzone, in der Datum und Uhrzeit der Reservierungen angegeben werden.'
+compte_titre: 'Ihr Konto:'
+compte_admin: 'Benutzername des Administratorkontos:'
+identifiant: 'Benutzername:'
+mdp: 'Passwort:'
+mdp_aide: 'Mindestens 8 Zeichen, verschieden von den eingegebenen E-Mail-Adressen.'
+mdp_confirmer: 'Passwort bestätigen:'
+email: 'E-Mail:'
+etape4_titre: 'Schritt 4 - Erstellung der Tabellen'
+etape4_texte: 'Die Struktur Ihrer Datenbank wurde installiert.'
+etape5_erreur_titre: 'Schritt 5 - Fehler'
+erreur_tables: 'Die Installation konnte nicht normal abgeschlossen werden: Es fehlen Tabellen.'
+erreur_reglages: 'Die Installation konnte nicht normal abgeschlossen werden: Die Tabelle %table% ist leer oder existiert nicht.'
+deja_installe: 'Zugriff verweigert: GRR ist bereits installiert.'
+etape5_titre: 'Schritt 5 - Abgeschlossen'
+termine_texte: 'Sie können jetzt das System zur Verwaltung und Reservierung von Ressourcen verwenden.'
+termine_connexion: 'Um sich zum ersten Mal als Administrator anzumelden, verwenden Sie den Benutzernamen %identifiant% und das gewählte Passwort.'
+se_connecter: 'Bei GRR anmelden'
+pied: 'GRR: Verwaltung und Reservierung von Ressourcen'

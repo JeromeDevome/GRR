@@ -17,7 +17,11 @@
  *
  * Toute l'installation est affichée par une seule page, templates/installation.twig,
  * l'étape en cours étant donnée par $d['etape'] :
- *   'droits' (connect.inc.php non modifiable), 0 (prérequis), 1 à 4, 5 (terminé / erreur / déjà installé).
+ *   'droits' (connect.inc.php non modifiable), 0 (langue et prérequis), 1 à 4, 5 (terminé / erreur / déjà installé).
+ *
+ * La langue de l'assistant est choisie à l'étape 0 (?langue=xx-xx, mémorisée dans un cookie), sinon déduite du navigateur.
+ * Ses textes sont dans translations/installation.xx-xx.yaml (repli sur fr-fr). À l'étape 3, elle est proposée comme
+ * langue de GRR (réglage default_language et langue du compte ADMINISTRATEUR), avec le choix du fuseau horaire (fuseau_horaire).
  */
 
 require_once("../include/config.inc.php");
@@ -27,7 +31,85 @@ require_once("../include/functions.inc.php");
 
 require '../vendor/autoload.php';
 
+// ------------------------------------------------------------------------------------------
+// Langue de l'assistant
+// ------------------------------------------------------------------------------------------
+// Nom de chaque langue dans cette langue, pour le choix à l'étape 0
+$noms_langues = array(
+	'da-dk' => 'Dansk',
+	'de-de' => 'Deutsch',
+	'el-gr' => 'Ελληνικά',
+	'en-gb' => 'English',
+	'es-es' => 'Español',
+	'fi-fi' => 'Suomi',
+	'fr-be' => 'Français (Belgique)',
+	'fr-ca' => 'Français (Canada)',
+	'fr-ch' => 'Français (Suisse)',
+	'fr-fr' => 'Français',
+	'fr-lu' => 'Français (Luxembourg)',
+	'it-it' => 'Italiano',
+	'nl-nl' => 'Nederlands',
+	'pl-pl' => 'Polski',
+	'pt-pt' => 'Português',
+	'sv-se' => 'Svenska',
+);
+$langues = array();
+foreach ($gm_liste_language as $code)
+	$langues[$code] = $noms_langues[$code] ?? $code;
+
+/** Langue proposée d'après l'en-tête Accept-Language du navigateur, ou fr-fr. */
+function langue_navigateur(array $langues): string
+{
+	$demandes = array();
+	foreach (explode(',', (string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '')) as $i => $element)
+	{
+		$parties = explode(';', trim($element));
+		$tag = strtolower(str_replace('_', '-', trim($parties[0])));
+		if ($tag === '' || $tag === '*')
+			continue;
+		$q = 1.0;
+		if (isset($parties[1]) && preg_match('/q=([0-9.]+)/', $parties[1], $m))
+			$q = (float) $m[1];
+		$demandes[] = array($tag, $q, $i);
+	}
+	usort($demandes, fn($a, $b) => $b[1] <=> $a[1] ?: $a[2] <=> $b[2]);
+	foreach ($demandes as [$tag])
+	{
+		if (isset($langues[$tag]))
+			return $tag;
+		// Langue sans pays (ou pays non proposé) : variante principale xx-xx, sinon la première de même préfixe
+		$prefixe = substr($tag, 0, 2);
+		if (isset($langues[$prefixe.'-'.$prefixe]))
+			return $prefixe.'-'.$prefixe;
+		foreach (array_keys($langues) as $code)
+			if (substr($code, 0, 2) === $prefixe)
+				return $code;
+	}
+	return 'fr-fr';
+}
+
+$cookie_langue = 'grr_installation_langue';
+if (isset($_GET['langue']) && isset($langues[(string) $_GET['langue']]))
+{
+	$langue = (string) $_GET['langue'];
+	setcookie($cookie_langue, $langue, array('expires' => time() + 86400, 'httponly' => true, 'samesite' => 'Lax'));
+}
+elseif (isset($_COOKIE[$cookie_langue]) && isset($langues[(string) $_COOKIE[$cookie_langue]]))
+	$langue = (string) $_COOKIE[$cookie_langue];
+else
+	$langue = langue_navigateur($langues);
+
+$translator = new \Symfony\Component\Translation\Translator($langue);
+$translator->setFallbackLocales(array('fr-fr'));
+$translator->addLoader('yaml', new \Symfony\Component\Translation\Loader\YamlFileLoader());
+foreach (glob(__DIR__.'/../translations/installation.*.yaml') ?: array() as $fichier_traduction)
+{
+	if (preg_match('/installation\.([a-z]{2}-[a-z]{2})\.yaml$/', $fichier_traduction, $m))
+		$translator->addResource('yaml', $fichier_traduction, $m[1]);
+}
+
 $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(__DIR__ . '/templates'));
+$twig->addExtension(new \Symfony\Bridge\Twig\Extension\TranslationExtension($translator));
 
 $nom_fic	= "../personnalisation/connect.inc.php";
 // Étape demandée : null (arrivée sur l'assistant) ou 0 à 5
@@ -51,6 +133,8 @@ $d = array(
 	'table_new'		=> $table_new,
 	'table_prefix'	=> $table_prefix,
 	'version_grr'	=> $gm_version_grr,
+	'langue'		=> $langue,
+	'langues'		=> $langues,
 );
 
 if ( stristr($gm_version_grr, 'a') || stristr($gm_version_grr, 'b') || stristr($gm_version_grr, 'RC') || stristr($gm_versionReposite, 'github') || stristr($gm_versionReposite, 'alpha')|| stristr($gm_versionReposite, 'beta') || stristr($gm_versionReposite, 'RC') ){
@@ -60,6 +144,14 @@ if ( stristr($gm_version_grr, 'a') || stristr($gm_version_grr, 'b') || stristr($
 /** Affiche la page unique de l'assistant à l'étape $d['etape'], puis termine le script. */
 function afficher_installation(\Twig\Environment $twig, array $d): never
 {
+	if ($d['etape'] === 3)
+	{
+		// Fuseaux horaires regroupés par région (Europe/Paris → Europe), comme dans le paramétrage général
+		$d['fuseauxHoraires'] = array();
+		foreach (timezone_identifiers_list() as $fuseau)
+			$d['fuseauxHoraires'][strstr($fuseau, '/', true) ?: $fuseau][] = $fuseau;
+		$d['fuseauConfig'] = date_default_timezone_get();
+	}
 	echo $twig->render('installation.twig', array('d' => $d));
 	exit;
 }
@@ -168,8 +260,11 @@ if ($etape === 4)
 	$webmaster_email = isset($_POST["webmaster_email"]) ? (string) $_POST["webmaster_email"] : 'webmaster_grr@test.fr';
 	$support_email = isset($_POST["technical_support_email"]) ? (string) $_POST["technical_support_email"] : 'support_grr@test.fr';
 	$email = isset($_POST["email"]) ? (string) $_POST["email"] : 'testgrr@test.fr';
+	// Langue et fuseau horaire de GRR : valeurs inconnues remplacées par la langue de l'installation / le fuseau de config.inc.php (vide)
+	$langue_grr = isset($_POST["langue_grr"]) && isset($langues[(string) $_POST["langue_grr"]]) ? (string) $_POST["langue_grr"] : $langue;
+	$fuseau_horaire = isset($_POST["fuseau_horaire"]) && in_array((string) $_POST["fuseau_horaire"], timezone_identifiers_list(), true) ? (string) $_POST["fuseau_horaire"] : '';
 	// Réaffichées si l'étape 3 doit être corrigée
-	$d['saisie'] = array('company' => $company, 'grr_url' => $grr_url, 'webmaster_email' => $webmaster_email, 'technical_support_email' => $support_email, 'email' => $email);
+	$d['saisie'] = array('company' => $company, 'grr_url' => $grr_url, 'webmaster_email' => $webmaster_email, 'technical_support_email' => $support_email, 'email' => $email, 'langue_grr' => $langue_grr, 'fuseau_horaire' => $fuseau_horaire);
 
 	if (!(strlen($mdp1) > 7 && $mdp1 == $mdp2 && $mdp1 != $email && $mdp1 != $webmaster_email && $mdp1 != $support_email))
 	{
@@ -199,6 +294,7 @@ if ($etape === 4)
 		"VariableInstal05"			=> mysqli_real_escape_string($db, password_hash($mdp1, PASSWORD_DEFAULT)),
 		"VariableInstal06"			=> mysqli_real_escape_string($db, $email),
 		"VariableInstal07"			=> mysqli_real_escape_string($db, $gm_version_grr),
+		"VariableInstal08"			=> mysqli_real_escape_string($db, $langue_grr),	// langue du compte ADMINISTRATEUR
 	);
 
 	// Structure et données initiales : tables.my.sql, une requête pouvant tenir sur plusieurs lignes
@@ -225,11 +321,11 @@ if ($etape === 4)
 		$query = '';
 	}
 	if (trim($query) != '') // dernière requête sans « ; » final
-		$erreursSql[] = "Requête incomplète en fin de tables.my.sql : ".mb_strimwidth($query, 0, 300, '…');
+		$erreursSql[] = array('cle' => 'sql_incomplete', 'params' => array('%requete%' => mb_strimwidth($query, 0, 300, '…')));
 	if ($fd)
 		fclose($fd);
 	else
-		$erreursSql[] = "Fichier tables.my.sql illisible.";
+		$erreursSql[] = array('cle' => 'sql_illisible', 'params' => array());
 
 	// Réglages par défaut absents du script SQL
 	if (!$erreursSql)
@@ -237,6 +333,9 @@ if ($etape === 4)
 		try {
 			$existe = mysqli_prepare($db, "SELECT COUNT(*) FROM ".$table_prefix."_setting WHERE NAME = ?");
 			$ajout = mysqli_prepare($db, "INSERT INTO ".$table_prefix."_setting (NAME, VALUE) VALUES (?, ?)");
+			$gm_liste_settings['default_language'] = $langue_grr;	// choix de l'étape 3
+			$gm_liste_settings['langues_dispo'] = $langue_grr;		// seule langue disponible ; d'autres s'activent dans la configuration générale
+			$gm_liste_settings['fuseau_horaire'] = $fuseau_horaire;
 			foreach ($gm_liste_settings as $param_name => $param_value)
 			{
 				$param_name = (string) $param_name;
@@ -253,7 +352,7 @@ if ($etape === 4)
 				}
 			}
 		} catch (mysqli_sql_exception $e) {
-			$erreursSql[] = "Réglages par défaut : ".$e->getMessage();
+			$erreursSql[] = array('cle' => 'sql_reglages', 'params' => array('%erreur%' => $e->getMessage()));
 		}
 	}
 
@@ -273,7 +372,7 @@ if ($etape === 4)
 				mysqli_stmt_execute($ajoutMail);
 			}
 		} catch (mysqli_sql_exception $e) {
-			$erreursSql[] = "Modèles de mails par défaut : ".$e->getMessage();
+			$erreursSql[] = array('cle' => 'sql_mails', 'params' => array('%erreur%' => $e->getMessage()));
 		}
 	}
 
@@ -394,9 +493,9 @@ if ($etape === NULL)
 	$fichierExiste = @file_exists($nom_fic);
 	$erreur = '';
 	if ($fichierExiste && !is_writable($nom_fic))
-		$erreur = "Le fichier \"".$nom_fic."\" n'est pas accessible en écriture.";
+		$erreur = 'droits_ecriture';	// clé de traduction (installation.xx-xx.yaml)
 	elseif (!$fichierExiste && !is_writable(dirname($nom_fic)))
-		$erreur = "Impossible de créer le fichier \"".$nom_fic."\".";
+		$erreur = 'droits_creation';
 
 	if ($erreur != '')
 	{
@@ -420,18 +519,18 @@ $d['phpmaxitest'] = $gm_php_max_valide;
 
 if (version_compare(phpversion(), $gm_php_mini, '<')) { // Version inférieur
 	$d['checkPHP'] = "bg-red";
-	$d['commentairePHP'] = "Votre version PHP est inférieur au prérequis";
+	$d['commentairePHP'] = 'php_inferieur';	// clés de traduction (installation.xx-xx.yaml)
 } elseif (version_compare(phpversion(), $gm_php_max_valide, '<=')) { // Testé et validé c'est vert !
 	$d['checkPHP'] = "bg-green";
 } elseif ($gm_php_maxi == "" && version_compare(phpversion(), $gm_php_max_valide, '>')) { // On dépasse la limite mais c'est pas testé
 	$d['checkPHP'] = "bg-orange";
-	$d['commentairePHP'] = "Votre version PHP semble être correcte mais n'a pas était validé.";
+	$d['commentairePHP'] = 'php_non_validee';
 } elseif ($gm_php_maxi != "" && version_compare(phpversion(), $gm_php_maxi, '<=')) {
 	$d['checkPHP'] = "bg-orange";
-	$d['commentairePHP'] = "Votre version PHP semble être correcte mais n'a pas était validé.";
+	$d['commentairePHP'] = 'php_non_validee';
 } elseif ($gm_php_maxi != "" && version_compare(phpversion(), $gm_php_maxi, '>')) {
 	$d['checkPHP'] = "bg-red";
-	$d['commentairePHP'] = "GRR n'est pas encore compatible avec cette version de PHP.";
+	$d['commentairePHP'] = 'php_incompatible';
 }
 
 $d['mysqlmini'] = $gm_mysql_mini;

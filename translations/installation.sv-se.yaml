@@ -1,0 +1,109 @@
+# Svenska : textes de l'assistant d'installation (installation/install_mysql.php).
+# Toute clé absente ici est lue dans installation.fr-fr.yaml (langue de repli).
+titre: 'Installation av GRR'
+marque: 'GRR - Installation'
+etapes: Steg
+documentation: Dokumentation
+retour: Tillbaka
+langue_titre: Språk
+langue_texte: 'Välj språk för installationen. Det föreslås som språk för ditt GRR i steg 3.'
+etape_prerequis: Förutsättningar
+etape_serveur: SQL-server
+etape_base: Databas
+etape_grr: 'Ditt GRR'
+etape_tables: 'Skapa tabeller'
+etape_termine: Klart
+oui: Ja
+non: Nej
+alerte_version: 'Utvecklingsversion, använd inte i produktion!'
+alerte_version_lien: 'Hitta en annan version'
+droits_titre: 'Installation av %dbsys%-databasen: problem med åtkomsträttigheter'
+droits_ecriture: 'Filen ”%fichier%” är inte skrivbar.'
+droits_creation: 'Det går inte att skapa filen ”%fichier%”.'
+droits_manuel: 'Du kan också fylla i filen ”%fichier%” manuellt.'
+droits_renommer: 'Du kan manuellt byta namn på filen ”%fichier%.ori” till ”%fichier%” och ge den tillräckliga rättigheter.'
+droits_renommer_suite: 'När filen ”%fichier%.ori” har bytt namn till ”%fichier%” kan du också fylla i filen ”%fichier%” manuellt.'
+droits_ftp: 'Du kan till exempel använda din FTP-klient för att lösa problemet, eller kontakta den tekniska administratören. När det är gjort kan du fortsätta.'
+continuer: Fortsätt
+prerequis_titre: 'Innan du börjar'
+prerequis_compatibilite: 'Kontrollera innan du börjar att dina PHP- och SQL-versioner är kompatibla med GRR.'
+prerequis_codes: 'Du måste ha anslutningsuppgifterna till %dbsys%-servern.'
+prerequis_licence: 'Du måste ta del av GRR-licensen: genom att installera programvaran godkänner du den.'
+prerequis_responsabilite: 'Varken DEVOME eller utvecklarna ansvarar för dina data.'
+col_composant: Komponent
+col_statut: Status
+col_commentaire: Kommentar
+et: och
+controle_manuel: 'Kontrolleras manuellt'
+installer: 'Installera GRR'
+php_inferieur: 'Din PHP-version är lägre än vad som krävs.'
+php_non_validee: 'Din PHP-version verkar korrekt men har ännu inte validerats.'
+php_incompatible: 'GRR är ännu inte kompatibelt med den här PHP-versionen.'
+connexion_titre: 'Anslutning till SQL-servern:'
+connexion_echec: 'Anslutningen till SQL-servern misslyckades.'
+connexion_reussie: 'Anslutningen till SQL-servern lyckades.'
+etape1_titre: 'Steg 1 - Anslutning till MySQL-databasservern'
+codes_connexion: 'Du måste ha anslutningsuppgifterna till %dbsys%-servern. Om du inte har dem, kontakta din webbhotellsleverantör eller den tekniska administratören för servern där du vill installera GRR.'
+adresse_serveur: Serveradress
+adresse_aide: 'Adressen är ofta ”localhost”.'
+port_serveur: Serverport
+port_aide: 'Om du inte känner till den, behåll standardvärdet.'
+utilisateur: Användare
+mot_de_passe: Lösenord
+suivant: Nästa
+selection_titre: 'Val av databas:'
+selection_impossible: 'Det går inte att välja eller skapa databasen.'
+nom_invalide: 'Databasnamnet och tabellprefixet får bara innehålla bokstäver utan accenter, siffror och tecknet ”_”.'
+creation_echec: 'Åtgärden misslyckades. Välj en annan databas eller skapa en ny. Kontrollera uppgifterna från din webbhotellsleverantör.'
+requetes_erreur: 'Frågor med fel:'
+sql_incomplete: 'Ofullständig fråga i slutet av tables.my.sql: %requete%'
+sql_illisible: 'Filen tables.my.sql kan inte läsas.'
+sql_reglages: 'Standardinställningar: %erreur%'
+sql_mails: 'Standardmallar för e-post: %erreur%'
+etape2_titre: 'Steg 2 - Val av databas'
+choisir_base: 'Välj din databas:'
+plusieurs_bases: '%dbsys%-servern innehåller flera databaser. Välj den som du vill installera GRR i:'
+bases_illisibles: 'Installationsprogrammet kunde inte läsa namnen på de installerade databaserna.'
+bases_illisibles_raison: 'Antingen finns ingen databas tillgänglig, eller så har funktionen för att lista databaser inaktiverats av säkerhetsskäl.'
+base_login: 'I det senare fallet kan troligen en databas med ditt användarnamn användas:'
+nouvelle_base: 'Skapa en ny databas:'
+nouvelle_base_nom: 'Namn på den nya databasen'
+prefixe_titre: 'Tabellprefix:'
+prefixe_texte: 'Du kan ändra prefixet för datatabellernas namn (nödvändigt för att installera flera GRR-webbplatser i samma databas).'
+prefixe_regle: 'Prefixet skrivs med små bokstäver utan accenter och utan mellanslag.'
+attention: 'Observera i nästa steg:'
+attention_fichier: 'filen ”%fichier%” uppdateras med de uppgifter du har angett;'
+attention_tables: 'GRR-tabellerna skapas i den valda databasen. Om den redan innehåller GRR-tabeller tas dessa tabeller och deras data bort och ersätts av en ny struktur.'
+base_valide: 'Databasen har skapats och/eller valts.'
+mdp_titre: 'Lösenord:'
+mdp_erreur: 'Lösenordet måste ha minst 8 tecken och skilja sig från de angivna e-postadresserna, och bekräftelsen måste stämma.'
+etape3_titre: 'Steg 3 - Ditt GRR'
+grr_titre: 'GRR:'
+grr_modifiable: 'Du kan ändra uppgifterna i den allmänna konfigurationen när installationen är klar.'
+nom_grr: 'Namn på GRR'
+url_grr: 'URL till GRR'
+email_webmaster: 'Webbansvarigs e-post'
+email_support: 'Supportens e-post'
+langue_grr: 'Språk för GRR'
+langue_grr_aide: 'Du kan aktivera fler språk i den allmänna konfigurationen.'
+fuseau_horaire: Tidszon
+fuseau_serveur: 'Serverns tidszon (%fuseau%)'
+fuseau_horaire_aide: 'Tidszon som bokningarnas datum och tider anges i.'
+compte_titre: 'Ditt konto:'
+compte_admin: 'Användarnamn för administratörskontot:'
+identifiant: 'Användarnamn:'
+mdp: 'Lösenord:'
+mdp_aide: 'Minst 8 tecken, annat än de angivna e-postadresserna.'
+mdp_confirmer: 'Bekräfta lösenordet:'
+email: 'E-post:'
+etape4_titre: 'Steg 4 - Skapa tabeller'
+etape4_texte: 'Strukturen för din databas har installerats.'
+etape5_erreur_titre: 'Steg 5 - Fel'
+erreur_tables: 'Installationen kunde inte slutföras normalt: tabeller saknas.'
+erreur_reglages: 'Installationen kunde inte slutföras normalt: tabellen %table% är tom eller finns inte.'
+deja_installe: 'Åtkomst nekad: GRR är redan installerat.'
+etape5_titre: 'Steg 5 - Klart'
+termine_texte: 'Du kan nu börja använda systemet för hantering och bokning av resurser.'
+termine_connexion: 'Logga in som administratör första gången med användarnamnet %identifiant% och det lösenord du valde.'
+se_connecter: 'Logga in i GRR'
+pied: 'GRR: Hantering och bokning av resurser'

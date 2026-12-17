@@ -1,0 +1,109 @@
+# Suomi : textes de l'assistant d'installation (installation/install_mysql.php).
+# Toute clé absente ici est lue dans installation.fr-fr.yaml (langue de repli).
+titre: 'GRR:n asennus'
+marque: 'GRR - Asennus'
+etapes: Vaiheet
+documentation: Dokumentaatio
+retour: Takaisin
+langue_titre: Kieli
+langue_texte: 'Valitse asennuksen kieli. Sitä ehdotetaan GRR:si kieleksi vaiheessa 3.'
+etape_prerequis: Edellytykset
+etape_serveur: SQL-palvelin
+etape_base: Tietokanta
+etape_grr: 'Oma GRR'
+etape_tables: 'Taulujen luonti'
+etape_termine: Valmis
+oui: Kyllä
+non: Ei
+alerte_version: 'Kehitysversio, älä käytä tuotannossa!'
+alerte_version_lien: 'Etsi toinen versio'
+droits_titre: '%dbsys%-tietokannan asennus: käyttöoikeusongelma'
+droits_ecriture: 'Tiedostoon ”%fichier%” ei voi kirjoittaa.'
+droits_creation: 'Tiedostoa ”%fichier%” ei voi luoda.'
+droits_manuel: 'Voit myös täyttää tiedoston ”%fichier%” käsin.'
+droits_renommer: 'Voit nimetä tiedoston ”%fichier%.ori” käsin uudelleen nimelle ”%fichier%” ja antaa sille riittävät oikeudet.'
+droits_renommer_suite: 'Kun tiedosto ”%fichier%.ori” on nimetty uudelleen nimelle ”%fichier%”, voit myös täyttää tiedoston ”%fichier%” käsin.'
+droits_ftp: 'Voit esimerkiksi korjata ongelman FTP-ohjelmalla tai ottaa yhteyttä tekniseen ylläpitäjään. Sen jälkeen voit jatkaa.'
+continuer: Jatka
+prerequis_titre: 'Ennen kuin aloitat'
+prerequis_compatibilite: 'Tarkista ennen aloittamista, että PHP- ja SQL-versiosi ovat yhteensopivia GRR:n kanssa.'
+prerequis_codes: 'Tarvitset %dbsys%-palvelimen yhteystiedot.'
+prerequis_licence: 'Sinun on tutustuttava GRR:n lisenssiin: asentamalla tämän ohjelmiston hyväksyt sen.'
+prerequis_responsabilite: 'DEVOME tai kehittäjät eivät ole vastuussa tiedoistasi.'
+col_composant: Komponentti
+col_statut: Tila
+col_commentaire: Kommentti
+et: ja
+controle_manuel: 'Tarkistettava käsin'
+installer: 'Asenna GRR'
+php_inferieur: 'PHP-versiosi on vaadittua vanhempi.'
+php_non_validee: 'PHP-versiosi näyttää sopivalta, mutta sitä ei ole vielä testattu.'
+php_incompatible: 'GRR ei ole vielä yhteensopiva tämän PHP-version kanssa.'
+connexion_titre: 'Yhteys SQL-palvelimeen:'
+connexion_echec: 'Yhteys SQL-palvelimeen epäonnistui.'
+connexion_reussie: 'Yhteys SQL-palvelimeen onnistui.'
+etape1_titre: 'Vaihe 1 - Yhteys MySQL-tietokantapalvelimeen'
+codes_connexion: 'Tarvitset %dbsys%-palvelimen yhteystiedot. Jos sinulla ei ole niitä, ota yhteyttä palveluntarjoajaasi tai sen palvelimen tekniseen ylläpitäjään, jolle haluat asentaa GRR:n.'
+adresse_serveur: 'Palvelimen osoite'
+adresse_aide: 'Tämä osoite on usein ”localhost”.'
+port_serveur: 'Palvelimen portti'
+port_aide: 'Jos et tiedä sitä, jätä oletusarvo.'
+utilisateur: Käyttäjä
+mot_de_passe: Salasana
+suivant: Seuraava
+selection_titre: 'Tietokannan valinta:'
+selection_impossible: 'Tietokantaa ei voi valita tai luoda.'
+nom_invalide: 'Tietokannan nimi ja taulujen etuliite voivat sisältää vain aksentittomia kirjaimia, numeroita ja merkin ”_”.'
+creation_echec: 'Toiminto epäonnistui. Valitse toinen tietokanta tai luo uusi. Tarkista palveluntarjoajasi antamat tiedot.'
+requetes_erreur: 'Virheelliset kyselyt:'
+sql_incomplete: 'Keskeneräinen kysely tiedoston tables.my.sql lopussa: %requete%'
+sql_illisible: 'Tiedostoa tables.my.sql ei voi lukea.'
+sql_reglages: 'Oletusasetukset: %erreur%'
+sql_mails: 'Oletussähköpostipohjat: %erreur%'
+etape2_titre: 'Vaihe 2 - Tietokannan valinta'
+choisir_base: 'Valitse tietokanta:'
+plusieurs_bases: '%dbsys%-palvelimella on useita tietokantoja. Valitse se, johon haluat asentaa GRR:n:'
+bases_illisibles: 'Asennusohjelma ei pystynyt lukemaan asennettujen tietokantojen nimiä.'
+bases_illisibles_raison: 'Joko yhtään tietokantaa ei ole saatavilla, tai tietokantojen luettelointitoiminto on poistettu käytöstä tietoturvasyistä.'
+base_login: 'Jälkimmäisessä tapauksessa käyttäjätunnuksesi niminen tietokanta on todennäköisesti käytettävissä:'
+nouvelle_base: 'Luo uusi tietokanta:'
+nouvelle_base_nom: 'Uuden tietokannan nimi'
+prefixe_titre: 'Taulujen etuliite:'
+prefixe_texte: 'Voit muuttaa tietotaulujen nimien etuliitettä (välttämätöntä, jos haluat asentaa useita GRR-sivustoja samaan tietokantaan).'
+prefixe_regle: 'Etuliite kirjoitetaan pienillä kirjaimilla ilman aksentteja ja välilyöntejä.'
+attention: 'Huomio seuraavassa vaiheessa:'
+attention_fichier: 'tiedosto ”%fichier%” päivitetään antamillasi tiedoilla;'
+attention_tables: 'GRR-taulut luodaan valittuun tietokantaan. Jos siinä on jo GRR-tauluja, nämä taulut ja niiden sisältämät tiedot poistetaan ja korvataan uudella rakenteella.'
+base_valide: 'Tietokanta luotu ja/tai valittu onnistuneesti.'
+mdp_titre: 'Salasana:'
+mdp_erreur: 'Salasanassa on oltava vähintään 8 merkkiä, ja sen on oltava eri kuin annetut sähköpostiosoitteet. Vahvistuksen on vastattava salasanaa.'
+etape3_titre: 'Vaihe 3 - Oma GRR'
+grr_titre: 'GRR:'
+grr_modifiable: 'Voit muuttaa näitä tietoja yleisissä asetuksissa asennuksen jälkeen.'
+nom_grr: 'GRR:n nimi'
+url_grr: 'GRR:n URL-osoite'
+email_webmaster: 'Ylläpitäjän sähköposti'
+email_support: 'Tuen sähköposti'
+langue_grr: 'GRR:n kieli'
+langue_grr_aide: 'Voit ottaa muita kieliä käyttöön yleisissä asetuksissa.'
+fuseau_horaire: Aikavyöhyke
+fuseau_serveur: 'Palvelimen aikavyöhyke (%fuseau%)'
+fuseau_horaire_aide: 'Aikavyöhyke, jossa varausten päivämäärät ja kellonajat ilmoitetaan.'
+compte_titre: 'Oma tili:'
+compte_admin: 'Ylläpitäjätilin käyttäjätunnus:'
+identifiant: 'Käyttäjätunnus:'
+mdp: 'Salasana:'
+mdp_aide: 'Vähintään 8 merkkiä, eri kuin annetut sähköpostiosoitteet.'
+mdp_confirmer: 'Vahvista salasana:'
+email: 'Sähköposti:'
+etape4_titre: 'Vaihe 4 - Taulujen luonti'
+etape4_texte: 'Tietokannan rakenne on asennettu.'
+etape5_erreur_titre: 'Vaihe 5 - Virhe'
+erreur_tables: 'Asennus ei päättynyt normaalisti: tauluja puuttuu.'
+erreur_reglages: 'Asennus ei päättynyt normaalisti: taulu %table% on tyhjä tai sitä ei ole.'
+deja_installe: 'Pääsy estetty: GRR on jo asennettu.'
+etape5_titre: 'Vaihe 5 - Valmis'
+termine_texte: 'Voit nyt alkaa käyttää resurssien hallinta- ja varausjärjestelmää.'
+termine_connexion: 'Kun kirjaudut ensimmäistä kertaa ylläpitäjänä, käytä käyttäjätunnusta %identifiant% ja valitsemaasi salasanaa.'
+se_connecter: 'Kirjaudu GRR:ään'
+pied: 'GRR: Resurssien hallinta ja varaus'

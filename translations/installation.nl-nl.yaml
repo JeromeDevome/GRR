@@ -1,0 +1,109 @@
+# Nederlands : textes de l'assistant d'installation (installation/install_mysql.php).
+# Toute clé absente ici est lue dans installation.fr-fr.yaml (langue de repli).
+titre: 'Installatie van GRR'
+marque: 'GRR - Installatie'
+etapes: Stappen
+documentation: Documentatie
+retour: Terug
+langue_titre: Taal
+langue_texte: 'Kies de taal van de installatie. Deze wordt in stap 3 voorgesteld als taal van uw GRR.'
+etape_prerequis: Vereisten
+etape_serveur: SQL-server
+etape_base: Database
+etape_grr: 'Uw GRR'
+etape_tables: 'Tabellen aanmaken'
+etape_termine: Voltooid
+oui: Ja
+non: Nee
+alerte_version: 'Ontwikkelversie, niet in productie gebruiken!'
+alerte_version_lien: 'Een andere versie zoeken'
+droits_titre: 'Installatie van de %dbsys%-database: probleem met toegangsrechten'
+droits_ecriture: 'Het bestand “%fichier%” is niet schrijfbaar.'
+droits_creation: 'Kan het bestand “%fichier%” niet aanmaken.'
+droits_manuel: 'U kunt het bestand “%fichier%” ook handmatig invullen.'
+droits_renommer: 'U kunt het bestand “%fichier%.ori” handmatig hernoemen naar “%fichier%” en het voldoende rechten geven.'
+droits_renommer_suite: 'Zodra het bestand “%fichier%.ori” is hernoemd naar “%fichier%”, kunt u het bestand “%fichier%” ook handmatig invullen.'
+droits_ftp: 'U kunt bijvoorbeeld uw FTP-client gebruiken om dit probleem op te lossen, of contact opnemen met de technisch beheerder. Daarna kunt u verdergaan.'
+continuer: Doorgaan
+prerequis_titre: 'Voordat u begint'
+prerequis_compatibilite: 'Controleer voordat u begint of uw PHP- en SQL-versies compatibel zijn met GRR.'
+prerequis_codes: 'U moet over de verbindingsgegevens van de %dbsys%-server beschikken.'
+prerequis_licence: 'U moet kennisnemen van de GRR-licentie: door deze software te installeren, gaat u ermee akkoord.'
+prerequis_responsabilite: 'Noch DEVOME noch de ontwikkelaars zijn verantwoordelijk voor uw gegevens.'
+col_composant: Onderdeel
+col_statut: Status
+col_commentaire: Opmerking
+et: en
+controle_manuel: 'Handmatig te controleren'
+installer: 'GRR installeren'
+php_inferieur: 'Uw PHP-versie is lager dan vereist.'
+php_non_validee: 'Uw PHP-versie lijkt correct, maar is nog niet gevalideerd.'
+php_incompatible: 'GRR is nog niet compatibel met deze PHP-versie.'
+connexion_titre: 'Verbinding met de SQL-server:'
+connexion_echec: 'De verbinding met de SQL-server is mislukt.'
+connexion_reussie: 'De verbinding met de SQL-server is geslaagd.'
+etape1_titre: 'Stap 1 - Verbinding met de MySQL-databaseserver'
+codes_connexion: 'U moet over de verbindingsgegevens van de %dbsys%-server beschikken. Is dat niet het geval, neem dan contact op met uw hostingprovider of met de technisch beheerder van de server waarop u GRR wilt installeren.'
+adresse_serveur: Serveradres
+adresse_aide: 'Dit adres is vaak “localhost”.'
+port_serveur: Serverpoort
+port_aide: 'Als u deze niet kent, laat dan de standaardwaarde staan.'
+utilisateur: Gebruiker
+mot_de_passe: Wachtwoord
+suivant: Volgende
+selection_titre: 'Selectie van de database:'
+selection_impossible: 'Kan de database niet selecteren of aanmaken.'
+nom_invalide: 'De databasenaam en het tabelvoorvoegsel mogen alleen letters zonder accenten, cijfers en het teken “_” bevatten.'
+creation_echec: 'De bewerking is mislukt. Selecteer een andere database of maak een nieuwe aan. Controleer de gegevens van uw hostingprovider.'
+requetes_erreur: 'Mislukte query’s:'
+sql_incomplete: 'Onvolledige query aan het einde van tables.my.sql: %requete%'
+sql_illisible: 'Het bestand tables.my.sql kan niet worden gelezen.'
+sql_reglages: 'Standaardinstellingen: %erreur%'
+sql_mails: 'Standaard e-mailsjablonen: %erreur%'
+etape2_titre: 'Stap 2 - Keuze van uw database'
+choisir_base: 'Kies uw database:'
+plusieurs_bases: 'De %dbsys%-server bevat meerdere databases. Selecteer de database waarin u GRR wilt installeren:'
+bases_illisibles: 'Het installatieprogramma kon de namen van de geïnstalleerde databases niet lezen.'
+bases_illisibles_raison: 'Ofwel is er geen database beschikbaar, ofwel is de functie om databases op te sommen om veiligheidsredenen uitgeschakeld.'
+base_login: 'In het tweede geval kan waarschijnlijk een database met uw gebruikersnaam worden gebruikt:'
+nouvelle_base: 'Een nieuwe database aanmaken:'
+nouvelle_base_nom: 'Naam van de nieuwe database'
+prefixe_titre: 'Tabelvoorvoegsel:'
+prefixe_texte: 'U kunt het voorvoegsel van de namen van de gegevenstabellen wijzigen (noodzakelijk om meerdere GRR-sites in dezelfde database te installeren).'
+prefixe_regle: 'Dit voorvoegsel wordt geschreven in kleine letters, zonder accenten en zonder spaties.'
+attention: 'Let op bij de volgende stap:'
+attention_fichier: 'het bestand “%fichier%” wordt bijgewerkt met de gegevens die u hebt opgegeven;'
+attention_tables: 'de GRR-tabellen worden aangemaakt in de geselecteerde database. Als deze al GRR-tabellen bevat, worden die tabellen en de gegevens erin verwijderd en vervangen door een nieuwe structuur.'
+base_valide: 'Database met succes aangemaakt en/of geselecteerd.'
+mdp_titre: 'Wachtwoord:'
+mdp_erreur: 'Het wachtwoord moet minstens 8 tekens lang zijn en verschillen van de opgegeven e-mailadressen, en de bevestiging moet overeenkomen.'
+etape3_titre: 'Stap 3 - Uw GRR'
+grr_titre: 'GRR:'
+grr_modifiable: 'U kunt deze gegevens na afloop van de installatie wijzigen in de algemene configuratie.'
+nom_grr: 'Naam van de GRR'
+url_grr: 'URL van de GRR'
+email_webmaster: 'E-mail van de webmaster'
+email_support: 'E-mail van de ondersteuning'
+langue_grr: 'Taal van GRR'
+langue_grr_aide: 'U kunt andere talen inschakelen in de algemene configuratie.'
+fuseau_horaire: Tijdzone
+fuseau_serveur: 'Tijdzone van de server (%fuseau%)'
+fuseau_horaire_aide: 'Tijdzone waarin de datums en tijden van reserveringen worden weergegeven.'
+compte_titre: 'Uw account:'
+compte_admin: 'Gebruikersnaam van het beheerdersaccount:'
+identifiant: 'Gebruikersnaam:'
+mdp: 'Wachtwoord:'
+mdp_aide: 'Minstens 8 tekens, verschillend van de opgegeven e-mailadressen.'
+mdp_confirmer: 'Wachtwoord bevestigen:'
+email: 'E-mail:'
+etape4_titre: 'Stap 4 - Tabellen aanmaken'
+etape4_texte: 'De structuur van uw database is geïnstalleerd.'
+etape5_erreur_titre: 'Stap 5 - Fout'
+erreur_tables: 'De installatie kon niet normaal worden voltooid: er ontbreken tabellen.'
+erreur_reglages: 'De installatie kon niet normaal worden voltooid: de tabel %table% is leeg of bestaat niet.'
+deja_installe: 'Toegang geweigerd: GRR is al geïnstalleerd.'
+etape5_titre: 'Stap 5 - Voltooid'
+termine_texte: 'U kunt nu het systeem voor het beheer en de reservering van middelen gaan gebruiken.'
+termine_connexion: 'Gebruik om u de eerste keer als beheerder aan te melden de gebruikersnaam %identifiant% en het gekozen wachtwoord.'
+se_connecter: 'Aanmelden bij GRR'
+pied: 'GRR: Beheer en reservering van middelen'

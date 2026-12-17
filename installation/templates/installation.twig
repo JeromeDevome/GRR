@@ -2,9 +2,11 @@
  # Assistant d'installation de GRR : page unique.
  # Toute l'installation (prérequis, étapes 1 à 5, erreurs) est rendue par ce seul fichier ;
  # l'étape affichée dépend de d.etape :
- #   'droits' : connect.inc.php non modifiable      0 : prérequis
+ #   'droits' : connect.inc.php non modifiable      0 : langue et prérequis
  #   1 : serveur SQL      2 : choix de la base      3 : votre GRR
  #   4 : tables créées    5 : terminé / erreur / déjà installé
+ # Les textes sont traduits par |trans (translations/installation.xx-xx.yaml, repli sur fr-fr) ;
+ # la langue est d.langue, choisie à l'étape 0.
  #}
 
 {# ---- Macros : champ de formulaire et messages ---- #}
@@ -37,28 +39,30 @@
 {% endmacro %}
 
 {% macro statut(ok) %}
-	<span class="badge {{ ok ? 'bg-green' : 'bg-red' }}">{{ ok ? 'Oui' : 'Non' }}</span>
+	<span class="badge {{ ok ? 'bg-green' : 'bg-red' }}">{{ ok ? 'oui'|trans : 'non'|trans }}</span>
 {% endmacro %}
 
 {% import _self as ui %}
 
 {% set etapes = [
-	{id: 0, nom: 'Prérequis'},
-	{id: 1, nom: 'Serveur SQL'},
-	{id: 2, nom: 'Base de données'},
-	{id: 3, nom: 'Votre GRR'},
-	{id: 4, nom: 'Création des tables'},
-	{id: 5, nom: 'Terminé'},
+	{id: 0, nom: 'etape_prerequis'|trans},
+	{id: 1, nom: 'etape_serveur'|trans},
+	{id: 2, nom: 'etape_base'|trans},
+	{id: 3, nom: 'etape_grr'|trans},
+	{id: 4, nom: 'etape_tables'|trans},
+	{id: 5, nom: 'etape_termine'|trans},
 ] %}
 {% set etapeCourante = d.etape == 'droits' ? -1 : d.etape %}
+{% set dbsys = {'%dbsys%': d.dbsys} %}
+{% set fichier = {'%fichier%': d.nom_fic} %}
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ d.langue|slice(0, 2) }}">
 <head>
 	<meta charset="utf-8">
 	<meta name="robots" content="noindex">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Installation de GRR</title>
+	<title>{{ 'titre'|trans }}</title>
 	<link rel="stylesheet" href="../jslib/fontawesome-free/css/all.min.css">
 	<link rel="stylesheet" href="../themes/adminlte/adminlte.min.css">
 </head>
@@ -69,19 +73,24 @@
 	<nav class="main-header navbar navbar-expand navbar-white navbar-light">
 		<ul class="navbar-nav">
 			<li class="nav-item">
-				<a class="nav-link" data-widget="pushmenu" href="#" role="button" title="Étapes"><i class="fas fa-bars"></i></a>
+				<a class="nav-link" data-widget="pushmenu" href="#" role="button" title="{{ 'etapes'|trans }}"><i class="fas fa-bars"></i></a>
 			</li>
 		</ul>
 		<ul class="navbar-nav ml-auto">
-			<li class="nav-item"><a class="nav-link" href="https://grr.devome.com/DOC/" target="_blank" rel="noopener">Documentation</a></li>
-			<li class="nav-item"><a class="nav-link" href="../index.php">Retour</a></li>
+			<li class="nav-item">
+				<span class="nav-link" title="{{ 'langue_titre'|trans }}">
+					<img src="../img_grr/{{ d.langue }}_dp.png" alt="" width="20" height="13"> {{ d.langues[d.langue]|default(d.langue) }}
+				</span>
+			</li>
+			<li class="nav-item"><a class="nav-link" href="https://grr.devome.com/DOC/" target="_blank" rel="noopener">{{ 'documentation'|trans }}</a></li>
+			<li class="nav-item"><a class="nav-link" href="../index.php">{{ 'retour'|trans }}</a></li>
 		</ul>
 	</nav>
 
 	{# ---- Étapes ---- #}
 	<aside class="main-sidebar sidebar-dark-primary elevation-4">
 		<a href="install_mysql.php" class="brand-link">
-			<span class="brand-text font-weight-light">GRR - Installation</span>
+			<span class="brand-text font-weight-light">{{ 'marque'|trans }}</span>
 		</a>
 		<div class="sidebar">
 			<nav class="mt-2">
@@ -108,7 +117,7 @@
 	<div class="content-wrapper">
 		<div class="content-header">
 			<div class="container-fluid">
-				<h1 class="m-0">Installation de GRR</h1>
+				<h1 class="m-0">{{ 'titre'|trans }}</h1>
 			</div>
 		</div>
 
@@ -117,7 +126,7 @@
 
 			{% if d.alerteVersion|default(false) %}
 				<div class="alert alert-danger" role="alert">
-					Version de développement, ne pas utiliser en production ! <a href="https://github.com/JeromeDevome/GRR/releases">Trouver une autre version</a>
+					{{ 'alerte_version'|trans }} <a href="https://github.com/JeromeDevome/GRR/releases">{{ 'alerte_version_lien'|trans }}</a>
 				</div>
 			{% endif %}
 
@@ -125,48 +134,66 @@
 			{% if d.etape == 'droits' %}
 
 				<div class="card card-danger">
-					<div class="card-header"><h3 class="card-title">Installation de la base {{ d.dbsys }} : problème de droits d'accès</h3></div>
+					<div class="card-header"><h3 class="card-title">{{ 'droits_titre'|trans(dbsys) }}</h3></div>
 					<div class="card-body">
-						<p>{{ d.erreurDroits }}</p>
+						<p>{{ d.erreurDroits|trans(fichier) }}</p>
 						{% if d.fichierExiste %}
-							<p>Vous pouvez également renseigner manuellement le fichier "{{ d.nom_fic }}".</p>
+							<p>{{ 'droits_manuel'|trans(fichier) }}</p>
 						{% elseif d.fichierOriExiste %}
-							<p>Vous pouvez renommer manuellement le fichier "{{ d.nom_fic }}.ori" en "{{ d.nom_fic }}", et lui donner les droits suffisants.</p>
-							<p>Une fois le fichier "{{ d.nom_fic }}.ori" renommé en "{{ d.nom_fic }}", vous pouvez également renseigner manuellement le fichier "{{ d.nom_fic }}".</p>
+							<p>{{ 'droits_renommer'|trans(fichier) }}</p>
+							<p>{{ 'droits_renommer_suite'|trans(fichier) }}</p>
 						{% endif %}
-						<p>Vous pouvez par exemple utiliser votre client FTP afin de régler ce problème ou bien contacter l'administrateur technique. Une fois cette manipulation effectuée, vous pourrez continuer.</p>
+						<p>{{ 'droits_ftp'|trans }}</p>
 					</div>
 					<div class="card-footer text-right">
-						<a href="install_mysql.php" class="btn btn-primary">Continuer</a>
+						<a href="install_mysql.php" class="btn btn-primary">{{ 'continuer'|trans }}</a>
 					</div>
 				</div>
 
-			{# ================= Prérequis ================= #}
+			{# ================= Langue et prérequis ================= #}
 			{% elseif d.etape == 0 %}
 
+				<div class="card card-primary">
+					<div class="card-header"><h3 class="card-title"><i class="fas fa-language"></i> {{ 'langue_titre'|trans }} / Language</h3></div>
+					<form action="install_mysql.php" method="get">
+						<div class="card-body">
+							<p>{{ 'langue_texte'|trans }}</p>
+							<div class="row">
+								{% for code, nom in d.langues %}
+									<div class="col-6 col-md-4 col-lg-3 mb-2">
+										<button type="submit" name="langue" value="{{ code }}" class="btn btn-block text-left {{ code == d.langue ? 'btn-primary' : 'btn-outline-secondary' }}"{% if code == d.langue %} aria-pressed="true"{% endif %} lang="{{ code|slice(0, 2) }}">
+											<img src="../img_grr/{{ code }}_dp.png" alt="" width="20" height="13" class="mr-1"> {{ nom }}
+										</button>
+									</div>
+								{% endfor %}
+							</div>
+						</div>
+					</form>
+				</div>
+
 				<div class="card card-info">
-					<div class="card-header"><h3 class="card-title">Avant de commencer</h3></div>
+					<div class="card-header"><h3 class="card-title">{{ 'prerequis_titre'|trans }}</h3></div>
 					<div class="card-body">
-						<p>Avant de commencer vérifier la compatibilié de votre version PHP et SQL avec GRR.</p>
-						<p>Vous devez avoir en votre possession les codes de connexion au serveur {{ d.dbsys }}.</p>
-						<p>Vous devez prendre connaissance de la licence GRR et en installant ce logiciel vous l'acceptez.</p>
-						<p>Ni DEVOME ni les développeurs ne sont responsables de vos données.</p>
+						<p>{{ 'prerequis_compatibilite'|trans }}</p>
+						<p>{{ 'prerequis_codes'|trans(dbsys) }}</p>
+						<p>{{ 'prerequis_licence'|trans }}</p>
+						<p>{{ 'prerequis_responsabilite'|trans }}</p>
 					</div>
 					<div class="card-body table-responsive p-0">
 						<table class="table table-striped mb-0">
 							<thead>
-								<tr><th>Librairie</th><th>Statut</th><th>Commentaire</th></tr>
+								<tr><th>{{ 'col_composant'|trans }}</th><th>{{ 'col_statut'|trans }}</th><th>{{ 'col_commentaire'|trans }}</th></tr>
 							</thead>
 							<tbody>
 								<tr>
-									<td>PHP >= {{ d.phpmini }}{% if d.phpmaxi %} et <= {{ d.phpmaxi }}{% endif %}</td>
+									<td>PHP >= {{ d.phpmini }}{% if d.phpmaxi %} {{ 'et'|trans }} <= {{ d.phpmaxi }}{% endif %}</td>
 									<td><span class="badge {{ d.checkPHP }}">{{ d.phpserveur }}</span></td>
-									<td>{{ d.commentairePHP|default('') }}</td>
+									<td>{{ d.commentairePHP|default('') ? d.commentairePHP|trans : '' }}</td>
 								</tr>
 								<tr>
-									<td>MySQL >= {{ d.mysqlmini }}{% if d.mysqlmaxi %} et <= {{ d.mysqlmaxi }}{% endif %}</td>
+									<td>MySQL >= {{ d.mysqlmini }}{% if d.mysqlmaxi %} {{ 'et'|trans }} <= {{ d.mysqlmaxi }}{% endif %}</td>
 									<td>-</td>
-									<td>A contrôler manuellement</td>
+									<td>{{ 'controle_manuel'|trans }}</td>
 								</tr>
 								{% for extension, presente in d.extensions %}
 									<tr>
@@ -179,7 +206,7 @@
 						</table>
 					</div>
 					<div class="card-footer text-center">
-						<a href="?etape=1" class="btn btn-success">Installer GRR</a>
+						<a href="?etape=1" class="btn btn-success">{{ 'installer'|trans }}</a>
 					</div>
 				</div>
 
@@ -187,21 +214,21 @@
 			{% elseif d.etape == 1 %}
 
 				{% if d.connexionEchoue|default(false) %}
-					{{ ui.message('danger', 'Connexion au serveur SQL :', 'La connexion au serveur SQL a échoué.') }}
+					{{ ui.message('danger', 'connexion_titre'|trans, 'connexion_echec'|trans) }}
 				{% endif %}
 
 				<div class="card card-primary">
-					<div class="card-header"><h3 class="card-title">Etape 1 - La connexion au serveur de base de données MySQL</h3></div>
+					<div class="card-header"><h3 class="card-title">{{ 'etape1_titre'|trans }}</h3></div>
 					<form action="install_mysql.php?etape=2" method="post">
 						<div class="card-body">
-							<p>Vous devez avoir en votre possession les codes de connexion au serveur {{ d.dbsys }}. Si ce n'est pas le cas, contactez votre hébergeur ou bien l'administrateur technique du serveur sur lequel vous voulez implanter GRR.</p>
-							{{ ui.champ('adresse_db', 'Adresse du serveur', d.adresse_db ?: 'localhost', {aide: 'Souvent cette adresse est « localhost ».'}) }}
-							{{ ui.champ('port_db', 'Port du serveur', d.port_db ?: '3306', {type: 'number', aide: 'Si vous ne le connaissez pas, laissez la valeur par défaut.'}) }}
-							{{ ui.champ('login_db', 'Utilisateur', d.login_db, {autocomplete: 'off'}) }}
-							{{ ui.champ('pass_db', 'Mot de passe', '', {type: 'password', autocomplete: 'off'}) }}
+							<p>{{ 'codes_connexion'|trans(dbsys) }}</p>
+							{{ ui.champ('adresse_db', 'adresse_serveur'|trans, d.adresse_db ?: 'localhost', {aide: 'adresse_aide'|trans}) }}
+							{{ ui.champ('port_db', 'port_serveur'|trans, d.port_db ?: '3306', {type: 'number', aide: 'port_aide'|trans}) }}
+							{{ ui.champ('login_db', 'utilisateur'|trans, d.login_db, {autocomplete: 'off'}) }}
+							{{ ui.champ('pass_db', 'mot_de_passe'|trans, '', {type: 'password', autocomplete: 'off'}) }}
 						</div>
 						<div class="card-footer text-right">
-							<button class="btn btn-primary" type="submit">Suivant</button>
+							<button class="btn btn-primary" type="submit">{{ 'suivant'|trans }}</button>
 						</div>
 					</form>
 				</div>
@@ -210,34 +237,34 @@
 			{% elseif d.etape == 2 %}
 
 				{% if d.connexionReussi|default(false) %}
-					{{ ui.message('success', 'Connexion au serveur SQL :', 'La connexion au serveur SQL a réussi.') }}
+					{{ ui.message('success', 'connexion_titre'|trans, 'connexion_reussie'|trans) }}
 				{% endif %}
 				{% if d.erreurSelectBase|default(false) %}
-					{{ ui.message('danger', 'Selection de la base :', 'Impossible de sélectionner ou de créer la base de données.') }}
+					{{ ui.message('danger', 'selection_titre'|trans, 'selection_impossible'|trans) }}
 				{% endif %}
 				{% if d.erreurNom|default(false) %}
-					{{ ui.message('danger', 'Selection de la base :', 'Le nom de la base et le préfixe des tables ne peuvent contenir que des lettres non accentuées, des chiffres et le caractère « _ ».') }}
+					{{ ui.message('danger', 'selection_titre'|trans, 'nom_invalide'|trans) }}
 				{% endif %}
 				{% if d.erreurCreationBase|default(false) %}
-					{{ ui.message('danger', 'Selection de la base :', 'L\'opération a échoué. Sélectionnez une autre base ou créez-en une nouvelle. Vérifiez les informations fournies par votre hébergeur.') }}
+					{{ ui.message('danger', 'selection_titre'|trans, 'creation_echec'|trans) }}
 					{% if d.erreursSql|default([]) %}
 						<div class="alert alert-light border" role="alert">
-							<p class="mb-1"><b>Requêtes en erreur :</b></p>
+							<p class="mb-1"><b>{{ 'requetes_erreur'|trans }}</b></p>
 							<ul class="mb-0 small">
-								{% for erreur in d.erreursSql %}<li><code>{{ erreur }}</code></li>{% endfor %}
+								{% for erreur in d.erreursSql %}<li><code>{{ erreur.cle is defined ? erreur.cle|trans(erreur.params) : erreur }}</code></li>{% endfor %}
 							</ul>
 						</div>
 					{% endif %}
 				{% endif %}
 
 				<div class="card card-primary">
-					<div class="card-header"><h3 class="card-title">Etape 2 - Choix de votre base</h3></div>
+					<div class="card-header"><h3 class="card-title">{{ 'etape2_titre'|trans }}</h3></div>
 					<form action="install_mysql.php?etape=3" method="post">
 						{{ ui.reports(d, ['adresse_db', 'port_db', 'login_db', 'pass_db']) }}
 						<div class="card-body">
-							<h4>Choisissez votre base :</h4>
-							<p><b>Le serveur {{ d.dbsys }} contient plusieurs bases de données. Sélectionnez celle dans laquelle vous voulez implanter GRR :</b></p>
-							<p>Vous devez avoir en votre possession les codes de connexion au serveur {{ d.dbsys }}. Si ce n'est pas le cas, contactez votre hébergeur ou bien l'administrateur technique du serveur sur lequel vous voulez implanter GRR.</p>
+							<h4>{{ 'choisir_base'|trans }}</h4>
+							<p><b>{{ 'plusieurs_bases'|trans(dbsys) }}</b></p>
+							<p>{{ 'codes_connexion'|trans(dbsys) }}</p>
 
 							{% if d.bases|default([]) %}
 								{% for base in d.bases %}
@@ -247,8 +274,8 @@
 									</div>
 								{% endfor %}
 							{% else %}
-								<p><b>Le programme d'installation n'a pas pu lire les noms des bases de données installées.</b> Soit aucune base n'est disponible, soit la fonction permettant de lister les bases a été désactivée pour des raisons de sécurité.</p>
-								<p>Dans la seconde alternative, il est probable qu'une base portant votre nom de login soit utilisable :</p>
+								<p><b>{{ 'bases_illisibles'|trans }}</b> {{ 'bases_illisibles_raison'|trans }}</p>
+								<p>{{ 'base_login'|trans }}</p>
 								<div class="form-check">
 									<input class="form-check-input" name="choix_db" value="{{ d.login_db }}" type="radio" id="baseLogin">
 									<label class="form-check-label" for="baseLogin">{{ d.login_db }}</label>
@@ -258,22 +285,22 @@
 							{% set nouvelleBase = not d.choix_db or d.choix_db == 'new_grr' or d.choix_db not in d.bases|default([]) %}
 							<div class="form-check mt-2">
 								<input class="form-check-input" name="choix_db" value="new_grr" type="radio" id="baseNouvelle"{% if nouvelleBase %} checked{% endif %}>
-								<label class="form-check-label" for="baseNouvelle">Créer une nouvelle base de données :</label>
-								<input type="text" name="table_new" class="form-control form-control-sm d-inline-block w-auto ml-2" value="{{ d.table_new ?: 'grr' }}" size="20" pattern="[A-Za-z0-9_]+" aria-label="Nom de la nouvelle base">
+								<label class="form-check-label" for="baseNouvelle">{{ 'nouvelle_base'|trans }}</label>
+								<input type="text" name="table_new" class="form-control form-control-sm d-inline-block w-auto ml-2" value="{{ d.table_new ?: 'grr' }}" size="20" pattern="[A-Za-z0-9_]+" aria-label="{{ 'nouvelle_base_nom'|trans }}">
 							</div>
 
-							<h4 class="mt-4">Préfixe des tables :</h4>
-							<p>Vous pouvez modifier le préfixe du nom des tables de données (ceci est indispensable lorsque l'on souhaite installer plusieurs sites GRR dans la même base de données). Ce préfixe s'écrit en <b>lettres minuscules, non accentuées, et sans espace</b>.</p>
-							{{ ui.champ('table_prefix', 'Préfixe des tables :', d.table_prefix ?: 'grr', {require: true, pattern: '[a-z0-9_]+'}) }}
+							<h4 class="mt-4">{{ 'prefixe_titre'|trans }}</h4>
+							<p>{{ 'prefixe_texte'|trans }} <b>{{ 'prefixe_regle'|trans }}</b></p>
+							{{ ui.champ('table_prefix', 'prefixe_titre'|trans, d.table_prefix ?: 'grr', {require: true, pattern: '[a-z0-9_]+'}) }}
 
-							<h4 class="text-danger mt-4"><b>Attention</b> lors de la prochaine étape :</h4>
+							<h4 class="text-danger mt-4"><b>{{ 'attention'|trans }}</b></h4>
 							<ul>
-								<li>Le fichier "{{ d.nom_fic }}" sera actualisé avec les données que vous avez fourni,</li>
-								<li>Les tables GRR seront créées dans la base sélectionnée. Si celle-ci contient déjà des tables GRR, ces tables, ainsi que les données qu'elles contiennent, seront supprimées et remplacées par une nouvelle structure.</li>
+								<li>{{ 'attention_fichier'|trans(fichier) }}</li>
+								<li>{{ 'attention_tables'|trans }}</li>
 							</ul>
 						</div>
 						<div class="card-footer text-right">
-							<button class="btn btn-primary" type="submit">Suivant</button>
+							<button class="btn btn-primary" type="submit">{{ 'suivant'|trans }}</button>
 						</div>
 					</form>
 				</div>
@@ -282,33 +309,64 @@
 			{% elseif d.etape == 3 %}
 
 				{% if d.SelectBase|default(false) %}
-					{{ ui.message('success', 'Selection de la base :', 'Création et/ou sélection de la base valide.') }}
+					{{ ui.message('success', 'selection_titre'|trans, 'base_valide'|trans) }}
 				{% endif %}
 				{% if d.erreurMDP|default(false) %}
-					{{ ui.message('danger', 'Mot de passe :', 'Doit comporter au moins 8 caractères, le mot de passe de confirmation doit correspondre au premier.') }}
+					{{ ui.message('danger', 'mdp_titre'|trans, 'mdp_erreur'|trans) }}
 				{% endif %}
 
 				<div class="card card-primary">
-					<div class="card-header"><h3 class="card-title">Etape 3 - Votre GRR</h3></div>
+					<div class="card-header"><h3 class="card-title">{{ 'etape3_titre'|trans }}</h3></div>
 					<form action="install_mysql.php?etape=4" method="post">
 						{{ ui.reports(d, ['adresse_db', 'port_db', 'login_db', 'pass_db', 'choix_db', 'table_prefix']) }}
 						<div class="card-body">
-							<h4>GRR :</h4>
-							<p>Vous pourrez modifier les informations dans la configuration générale après avoir terminé l'installation.</p>
-							{{ ui.champ('company', 'Nom du GRR', d.saisie.company|default('')) }}
-							{{ ui.champ('grr_url', 'URL du GRR', d.saisie.grr_url|default(d.adresseServeur|default(''))) }}
-							{{ ui.champ('webmaster_email', 'E-mail webmater', d.saisie.webmaster_email|default(''), {type: 'email'}) }}
-							{{ ui.champ('technical_support_email', 'E-mail support', d.saisie.technical_support_email|default(''), {type: 'email'}) }}
+							<h4>{{ 'grr_titre'|trans }}</h4>
+							<p>{{ 'grr_modifiable'|trans }}</p>
+							{{ ui.champ('company', 'nom_grr'|trans, d.saisie.company|default('')) }}
+							{{ ui.champ('grr_url', 'url_grr'|trans, d.saisie.grr_url|default(d.adresseServeur|default(''))) }}
+							{{ ui.champ('webmaster_email', 'email_webmaster'|trans, d.saisie.webmaster_email|default(''), {type: 'email'}) }}
+							{{ ui.champ('technical_support_email', 'email_support'|trans, d.saisie.technical_support_email|default(''), {type: 'email'}) }}
 
-							<h4 class="mt-4">Votre compte :</h4>
-							<p>Identifiant du compte Administrateur :</p>
-							{{ ui.champ('identifiant', 'Identifiant :', 'ADMINISTRATEUR', {disabled: true}) }}
-							{{ ui.champ('mdp1', 'Mot de passe :', '', {type: 'password', require: true, autocomplete: 'new-password', aide: 'Au moins 8 caractères, différent des adresses e-mail saisies.'}) }}
-							{{ ui.champ('mdp2', 'Confirmer le mot de passe :', '', {type: 'password', require: true, autocomplete: 'new-password'}) }}
-							{{ ui.champ('email', 'E-mail :', d.saisie.email|default(''), {type: 'email'}) }}
+							{% set langueGrr = d.saisie.langue_grr|default(d.langue) %}
+							<div class="form-group row">
+								<label class="col-sm-5 col-form-label" for="langue_grr">{{ 'langue_grr'|trans }}</label>
+								<div class="col-sm-7">
+									<select class="form-control" id="langue_grr" name="langue_grr">
+										{% for code, nom in d.langues %}
+											<option value="{{ code }}" lang="{{ code|slice(0, 2) }}"{% if code == langueGrr %} selected{% endif %}>{{ nom }}</option>
+										{% endfor %}
+									</select>
+									<small class="form-text text-muted">{{ 'langue_grr_aide'|trans }}</small>
+								</div>
+							</div>
+
+							{% set fuseauChoisi = d.saisie.fuseau_horaire|default('') %}
+							<div class="form-group row">
+								<label class="col-sm-5 col-form-label" for="fuseau_horaire">{{ 'fuseau_horaire'|trans }}</label>
+								<div class="col-sm-7">
+									<select class="form-control" id="fuseau_horaire" name="fuseau_horaire"{% if d.saisie is not defined %} data-fuseau-navigateur="1"{% endif %}>
+										<option value="">{{ 'fuseau_serveur'|trans({'%fuseau%': d.fuseauConfig|default('')}) }}</option>
+										{% for region, fuseaux in d.fuseauxHoraires|default({}) %}
+											<optgroup label="{{ region }}">
+												{% for fuseau in fuseaux %}
+													<option value="{{ fuseau }}"{% if fuseau == fuseauChoisi %} selected{% endif %}>{{ fuseau }}</option>
+												{% endfor %}
+											</optgroup>
+										{% endfor %}
+									</select>
+									<small class="form-text text-muted">{{ 'fuseau_horaire_aide'|trans }}</small>
+								</div>
+							</div>
+
+							<h4 class="mt-4">{{ 'compte_titre'|trans }}</h4>
+							<p>{{ 'compte_admin'|trans }}</p>
+							{{ ui.champ('identifiant', 'identifiant'|trans, 'ADMINISTRATEUR', {disabled: true}) }}
+							{{ ui.champ('mdp1', 'mdp'|trans, '', {type: 'password', require: true, autocomplete: 'new-password', aide: 'mdp_aide'|trans}) }}
+							{{ ui.champ('mdp2', 'mdp_confirmer'|trans, '', {type: 'password', require: true, autocomplete: 'new-password'}) }}
+							{{ ui.champ('email', 'email'|trans, d.saisie.email|default(''), {type: 'email'}) }}
 						</div>
 						<div class="card-footer text-right">
-							<button class="btn btn-primary" type="submit">Suivant</button>
+							<button class="btn btn-primary" type="submit">{{ 'suivant'|trans }}</button>
 						</div>
 					</form>
 				</div>
@@ -317,12 +375,12 @@
 			{% elseif d.etape == 4 %}
 
 				<div class="card card-primary">
-					<div class="card-header"><h3 class="card-title">Etape 4 - Création des tables</h3></div>
+					<div class="card-header"><h3 class="card-title">{{ 'etape4_titre'|trans }}</h3></div>
 					<div class="card-body">
-						<p>La structure de votre base de données est installée.</p>
+						<p>{{ 'etape4_texte'|trans }}</p>
 					</div>
 					<div class="card-footer text-right">
-						<a href="install_mysql.php?etape=5" class="btn btn-primary">Suivant</a>
+						<a href="install_mysql.php?etape=5" class="btn btn-primary">{{ 'suivant'|trans }}</a>
 					</div>
 				</div>
 
@@ -331,29 +389,29 @@
 
 				{% if d.erreurE5|default(0) %}
 					<div class="card card-danger">
-						<div class="card-header"><h3 class="card-title">Etape 5 - Erreur</h3></div>
+						<div class="card-header"><h3 class="card-title">{{ 'etape5_erreur_titre'|trans }}</h3></div>
 						<div class="card-body">
 							{% if d.erreurE5 == 1 %}
-								<p>L'installation n'a pas pu se terminer normalement : des tables sont manquantes. {{ d.tableManquantes }}</p>
+								<p>{{ 'erreur_tables'|trans }} {{ d.tableManquantes }}</p>
 							{% elseif d.erreurE5 == 2 %}
-								<p>L'installation n'a pas pu se terminer normalement : la table {{ d.table_prefix }}_setting est vide ou bien n'existe pas.</p>
+								<p>{{ 'erreur_reglages'|trans({'%table%': d.table_prefix ~ '_setting'}) }}</p>
 							{% elseif d.erreurE5 == 3 %}
-								<p>Espace interdit - GRR est déjà installé.</p>
+								<p>{{ 'deja_installe'|trans }}</p>
 							{% endif %}
 						</div>
 						<div class="card-footer text-right">
-							<a href="../index.php" class="btn btn-danger">Retour</a>
+							<a href="../index.php" class="btn btn-danger">{{ 'retour'|trans }}</a>
 						</div>
 					</div>
 				{% else %}
 					<div class="card card-success">
-						<div class="card-header"><h3 class="card-title">Etape 5 - Terminé</h3></div>
+						<div class="card-header"><h3 class="card-title">{{ 'etape5_titre'|trans }}</h3></div>
 						<div class="card-body">
-							<p>Vous pouvez maintenant commencer à utiliser le système de Gestion et Réservation de Ressources.</p>
-							<p>Pour vous connecter la première fois en tant qu'administrateur, utilisez l'identifiant "<b>ADMINISTRATEUR</b>" et le mot de passe choisi.</p>
+							<p>{{ 'termine_texte'|trans }}</p>
+							<p>{{ 'termine_connexion'|trans|e|replace({'%identifiant%': '<b>ADMINISTRATEUR</b>'})|raw }}</p>
 						</div>
 						<div class="card-footer text-center">
-							<a href="../login" class="btn btn-success">Se connecter à GRR</a>
+							<a href="../login" class="btn btn-success">{{ 'se_connecter'|trans }}</a>
 						</div>
 					</div>
 				{% endif %}
@@ -365,12 +423,25 @@
 	</div>
 
 	<footer class="main-footer">
-		<strong>GRR : Gestion et de Réservations de Ressources - <a href="https://devome.com/">DEVOME</a> - {{ d.version_grr }}</strong>
+		<strong>{{ 'pied'|trans }} - <a href="https://devome.com/">DEVOME</a> - {{ d.version_grr }}</strong>
 	</footer>
 </div>
 
 <script src="../jslib/jquery/jquery.min.js"></script>
 <script src="../jslib/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="../jslib/_grr/adminlte.min.js"></script>
+{% if d.etape == 3 %}
+<script>
+	// Première arrivée à l'étape 3 : présélectionne le fuseau horaire du navigateur s'il figure dans la liste
+	(function () {
+		var liste = document.querySelector('select[data-fuseau-navigateur]');
+		if (!liste || !window.Intl || !Intl.DateTimeFormat) return;
+		var fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		for (var i = 0; i < liste.options.length; i++) {
+			if (liste.options[i].value === fuseau) { liste.selectedIndex = i; break; }
+		}
+	})();
+</script>
+{% endif %}
 </body>
 </html>
