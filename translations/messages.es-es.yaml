@@ -1251,17 +1251,22 @@ javascript_info_disabled_save_err: 'Error al guardar javascript_info_disabled !'
 jour_cycle: 'día ciclo'
 Journee_du: 'Jornada del'
 justifier_decision_moderation: 'Indique al lado el motivo de la decisión (facultativo)'
+langue_da-dk: Danés
 langue_de-de: Alemán
 langue_el-gr: Griego
 langue_en-gb: Inglés
 langue_es-es: Español
+langue_fi-fi: Finés
 langue_fr-be: 'Francés (Bélgica)'
 langue_fr-ca: 'Francés (Canadá)'
 langue_fr-ch: 'Francés (Suiza)'
 langue_fr-fr: Francés
 langue_fr-lu: 'Francés (Luxemburgo)'
 langue_it-it: Italiano
+langue_nl-nl: Neerlandés
+langue_pl-pl: Polaco
 langue_pt-pt: Portugués
+langue_sv-se: Sueco
 lasso_already_federated: 'Ya está federado'
 lasso_defederate_this_account: 'Desunir esta cuenta de Lasso'
 lasso_defederated: 'Ya no está federado'

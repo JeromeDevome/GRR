@@ -1254,17 +1254,22 @@ javascript_info_disabled_save_err: "Erreur lors de l'enregistrement de javascrip
 jour_cycle: 'jour cycle'
 Journee_du: 'Journée du '
 justifier_decision_moderation: 'Indiquez ci-contre le motif de la décision (facultatif)'
+langue_da-dk: Danois
 langue_de-de: Allemand
 langue_el-gr: Grec
 langue_en-gb: Anglais
 langue_es-es: Espagnol
+langue_fi-fi: Finnois
 langue_fr-be: 'Français (Belgique)'
 langue_fr-ca: 'Français (Canada)'
 langue_fr-ch: 'Français (Suisse)'
 langue_fr-fr: Français
 langue_fr-lu: 'Français (Luxembourg)'
 langue_it-it: Italien
+langue_nl-nl: Néerlandais
+langue_pl-pl: Polonais
 langue_pt-pt: Portugais
+langue_sv-se: Suédois
 lasso_already_federated: 'Vous êtes déjà fédéré.'
 lasso_defederate_this_account: 'Défédérer ce compte de Lasso'
 lasso_defederated: 'Vous êtes défédéré.'

@@ -1247,17 +1247,22 @@ javascript_info_disabled_save_err: 'Σφάλμα κατά την αποθήκε�
 jour_cycle: 'ημέρα κύκλου'
 Journee_du: Ημέρα
 justifier_decision_moderation: 'Αναφέρετε δίπλα την αιτιολογία της απόφασης (προαιρετικό)'
+langue_da-dk: Δανικά
 langue_de-de: Γερμανικά
 langue_el-gr: Ελληνικά
 langue_en-gb: Αγγλικά
 langue_es-es: Ισπανικά
+langue_fi-fi: Φινλανδικά
 langue_fr-be: 'Γαλλικά (Βέλγιο)'
 langue_fr-ca: 'Γαλλικά (Καναδάς)'
 langue_fr-ch: 'Γαλλικά (Ελβετία)'
 langue_fr-fr: Γαλλικά
 langue_fr-lu: 'Γαλλικά (Λουξεμβούργο)'
 langue_it-it: Ιταλικά
+langue_nl-nl: Ολλανδικά
+langue_pl-pl: Πολωνικά
 langue_pt-pt: Πορτογαλικά
+langue_sv-se: Σουηδικά
 lasso_already_federated: 'Είστε ήδη ομοσπονδοποιημένος.'
 lasso_defederate_this_account: 'Κατάργηση ομοσπονδοποίησης αυτού του λογαριασμού από το Lasso'
 lasso_defederated: 'Η ομοσπονδοποίησή σας έχει καταργηθεί.'

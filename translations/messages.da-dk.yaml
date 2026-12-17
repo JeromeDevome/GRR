@@ -1,0 +1,2219 @@
+# Dansk (Danmark) : traduction complète de messages.fr-fr.yaml.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+a_acces_au_domaine: 'Denne bruger har adgang til dette begrænsede område.'
+a_acces_au_site: 'Denne bruger har adgang til dette begrænsede websted.'
+accepter_resa: 'Godkend reservationen'
+accepter_resa_serie: 'Godkend reservationen og alle tilknyttede gentagne reservationer, som endnu ikke er modereret.'
+acces_config_msg: 'Hvem har adgang til redigeringssiden for en ressource?'
+acces_fiche_reservation_msg: 'Hvem har adgang til den detaljerede reservationsside for en ressource?'
+accesAnonyme: 'Anonym adgang.'
+accesLdapNonConfigure: 'Adgangen til LDAP-kataloget er ikke konfigureret.'
+access: 'Begrænset adgang'
+accessdenied: 'Adgang nægtet'
+accessdeniedtoomanybooking: 'Adgang nægtet: Din reservationsanmodning er afvist, da den ville overskride det maksimalt tilladte antal reservationer!'
+action: Handling
+activ_no_activ: Tilstand
+activ_user: Aktiv
+activation: Aktivering
+active_btn_primary_: 'Aktive primære knapper'
+active_lcs: "Aktivér brug af LCS' SSO-tjeneste"
+Activer: Aktivér
+Activer_export_plus_xml: 'Aktivér funktionen "XML-eksport +"'
+Activer_export_xml: 'Aktivér funktionen "XML-eksport"'
+activer_fonctionalite_gestion_cle: 'Aktivér funktionen "nøglehåndtering"'
+activer_fonctionalite_participant: 'Hvem kan bruge funktionen "deltager" ved oprettelse af en reservation'
+activer_fonctionalite_ressource_empruntee_restituee: 'Aktivér funktionen "ressource udlånt/returneret"'
+Activer_log_email: 'Aktivér log over e-mails'
+Activer_module_jours_cycles: Cyklusdage
+Activer_module_multisite: 'Flere websteder'
+adapter_fichiers_langue: 'Tilpas sprogfilerne'
+adapter_fichiers_langue_explain: 'GRR bruger sprogfiler til visningen. Du kan erstatte de officielle tekster med dine egne. Se hjælpen for at få flere oplysninger.'
+add: Tilføj
+add_multi_user_succeed: 'Brugerne er tilføjet til listen.'
+add_multiple_user_to_list: 'Tilføj flere brugere til listen'
+add_user_succeed: 'En bruger er tilføjet til listen.'
+add_user_to_list: 'Tilføj en bruger til listen:'
+addarea: 'Tilføj et område'
+addentry: 'Tilføj en reservation'
+addroom: 'Tilføj en ressource'
+addsite: 'Tilføj et websted'
+adm_cfg5_err1: 'Fejl 1 - Modulet kunne ikke importeres: den eneste tilladte filtype er zip.'
+adm_cfg5_err2: 'Fejl 2 - Modulet kunne ikke importeres: den eneste tilladte filtype er zip.'
+adm_cfg5_err3d: 'Fejl 3 - Modulet kunne ikke importeres: overførselsproblem. Filen '
+adm_cfg5_err3f: |4
+     kunne ikke overføres til mappen "temp". Rapportér venligst dette problem til serveradministratoren.
+adm_cfg5_err5: |
+    Fejl 5 - Modulet kunne ikke gemmes: problem med at skrive i mappen "temp". Rapportér venligst dette problem til serveradministratoren.
+adm_cfg5_err6: |
+    Fejl 6 - Modulet kunne ikke gemmes: den valgte fil er ugyldig!
+adm_cfg5_err7: |
+    Fejl 7 - Modulet kunne ikke gemmes!
+adm_cfg5_err8: |
+    Fejl 8 - Modulet kunne ikke installeres
+adm_cfg5_err9: |
+    Fejl 9 - Installationen lykkedes, men arkivet blev ikke slettet. Denne fejl kan ignoreres.
+adm_cfg5_msg0: 'Installations- eller infofilen blev ikke fundet!'
+admin: Administration
+admin_access_area: 'Adgang til begrænsede områder'
+admin_access_site: 'Adgang til begrænsede websteder'
+admin_accueil: Kontrolpanel
+admin_accueil_actualites: 'Nyheder fra DEVOME'
+admin_accueil_aucune_anomalie: 'Ingen uregelmæssigheder'
+admin_accueil_a_moderer: 'reservation(er) til moderering'
+admin_accueil_dernieres_connexions: 'Seneste logins'
+admin_admin_site: 'Administration af websteder'
+admin_admin_site_explain: 'Ud over sine normale rettigheder kan en webstedsadministrator administrere et websted fuldstændigt: oprette, slette og ændre områder eller ressourcer, tilføje og fjerne reservationsansvarlige og områdeadministratorer samt administrere automatiske e-mails.'
+admin_alerte_dates_bientot: 'Åbningsdatoerne for reservationer lukker snart.'
+admin_alerte_dates_fermees: 'Åbningsdatoerne for reservationer er i øjeblikket lukket!'
+admin_alerte_dates_lien: 'Konfigurér datoerne'
+admin_alerte_demo: 'Dette er en demonstrationsversion! Visse indstillinger er deaktiveret.'
+admin_alerte_https: 'Forbindelsen er ikke sikker!'
+admin_alerte_https_lien: 'Konfigurér HTTPS'
+admin_alerte_installation: 'Installationsmappen skal slettes for at sikre installationen!'
+admin_alerte_sauvegarde: 'Den seneste sikkerhedskopi af databasen er mere end en måned gammel!'
+admin_alerte_sauvegarde_lien: 'Tag en sikkerhedskopi'
+admin_alerte_version_dev: 'Udviklingsversion, må ikke bruges i produktion!'
+admin_alerte_version_dev_lien: 'Find en anden version'
+admin_application_interne: 'Intern applikation'
+admin_appliquer: Anvend
+admin_avertissement: 'Advarsel:'
+admin_backup_recommande: 'Vi anbefaler at tage en sikkerhedskopi af databasen først'
+admin_book_room: 'Adgang til reservation af begrænsede ressourcer'
+admin_reservation_bloc: 'Reservation/sletning i blokke'
+admin_reservation_bloc_expl: 'Denne procedure gør det muligt på én gang at reservere eller frigive tidsrum på flere ressourcer i flere områder ud fra en kalender. F.eks. at blokere weekender, ferier eller helligdage for hele året.'
+admin_reservation_bloc_avertissement: 'Eksisterende reservationer i konflikt slettes endeligt. Modtagerne får kun besked, hvis automatisk afsendelse af e-mails er aktiveret.'
+admin_reservation_bloc_etape1: 'Handling og områder'
+admin_reservation_bloc_etape2: Ressourcer
+admin_reservation_bloc_etape3: 'Datoer og tidspunkter'
+admin_reservation_bloc_etape4: Resultat
+admin_reservation_bloc_action: Handlingstype
+admin_reservation_bloc_action_resa: 'Reservér tidsrum'
+admin_reservation_bloc_action_suppression: 'Frigiv tidsrum (slet reservationerne)'
+admin_reservation_bloc_domaines: 'Berørte områder'
+admin_reservation_bloc_tout_cocher: 'Markér alle'
+admin_reservation_bloc_beneficiaire: 'Reservation i navnet på'
+admin_reservation_bloc_aucune_ressource: 'Ingen tilgængelige ressourcer i disse områder'
+admin_reservation_bloc_horaire: Tidspunkt
+admin_reservation_bloc_debut: Start
+admin_reservation_bloc_fin: Slut
+admin_reservation_bloc_journee_entiere: 'De valgte ressourcer tilhører områder af forskellig type: hele dage bliver reserveret eller frigivet.'
+admin_reservation_bloc_jours: 'Hurtigt valg af dage'
+admin_reservation_bloc_precedent: Forrige
+admin_reservation_bloc_valider_resa: Reservér
+admin_reservation_bloc_valider_suppression: Slet
+admin_reservation_bloc_confirmer: 'Eksisterende reservationer i konflikt slettes endeligt. Fortsæt?'
+admin_reservation_bloc_resultat_creees: 'Oprettede reservationer'
+admin_reservation_bloc_resultat_non_creees: 'Ikke oprettede reservationer (vedvarende konflikt)'
+admin_reservation_bloc_resultat_supprimees: 'Slettede reservationer'
+admin_reservation_bloc_nouvelle: 'Ny handling'
+admin_reservation_bloc_aucun_domaine: 'Vælg mindst ét område'
+admin_reservation_bloc_aucun_jour: 'Markér mindst én dag'
+admin_reservation_bloc_horaire_invalide: 'Slutningen skal ligge efter starten'
+admin_reservation_bloc_nom_trop_long: 'Den korte beskrivelse må ikke overstige 80 tegn'
+admin_delete_entry: 'Slet reservationer efter dato'
+admin_delete_entry_expl: 'Reservationerne i de markerede områder, der svarer til valget nedenfor, slettes endeligt sammen med deres deltagere, deres modereringshistorik og serier, der bliver tomme. De valgte datoer er inkluderet; en reservation, der går hen over en grænsedato, slettes ikke.'
+admin_delete_entry_sauvegarde: 'Det anbefales at tage en sikkerhedskopi af databasen før sletningen'
+admin_delete_entry_mode: 'Reservationer, der skal slettes'
+admin_delete_entry_mode_avant: 'Afsluttet før en dato'
+admin_delete_entry_mode_apres: 'Starter efter en dato'
+admin_delete_entry_mode_entre: 'Mellem to datoer'
+admin_delete_entry_debut: 'Starter fra og med'
+admin_delete_entry_fin: 'Afsluttet senest'
+admin_delete_entry_periode_entre: 'Fra %debut% til %fin%'
+admin_delete_entry_domaines: 'Berørte områder'
+admin_delete_entry_tout_cocher: 'Markér alle'
+admin_delete_entry_verifier: 'Kontrollér før sletning'
+admin_delete_entry_confirmer: 'Reservationer, der vil blive slettet'
+admin_delete_entry_domaine: Område
+admin_delete_entry_nb: Reservationer
+admin_delete_entry_total: 'I alt'
+admin_delete_entry_supprimer: 'Slet endeligt'
+admin_delete_entry_resultat: '%nb% reservation(er) slettet'
+admin_delete_entry_date_invalide: 'Ugyldig dato'
+admin_delete_entry_plage_invalide: 'Slutdatoen skal være senere end eller lig med startdatoen'
+admin_delete_entry_aucun_domaine: 'Vælg mindst ét område'
+admin_delete_entry_erreur: 'Fejl ved sletning af reservationerne'
+admin_calend_feries: 'Kalender over helligdage'
+admin_calend_feries_activer: 'Klik her for at aktivere visning af helligdage'
+admin_calend_feries_inactif: 'Visning af helligdage skal være aktiveret for at fortsætte.'
+admin_calend_ignore: 'Kalender uden reservationer'
+admin_calend_ignore_feries: 'Markér alle helligdage '
+admin_calend_ignore_vacances: 'Markér alle feriedage '
+admin_calend_jour_cycle1: 'Kalender over "cyklusdage"'
+admin_calend_vacances: Feriekalender
+admin_calend_vacances_feries: 'Ferier og helligdage'
+admin_cgu: Vilkår
+admin_cgu_accueil: Startsiden
+admin_cgu_accueil_explain: 'Når der er defineret en startside, bliver brugerne omdirigeret til denne side, når de logger ind, eller ved en omdirigering.'
+admin_cgu_cgu: 'Siden med vilkår'
+admin_cgu_choix: 'Vælg den side, der skal redigeres'
+admin_cgu_h2: 'Administration af vilkårssiden og startsiden'
+admin_cgu_h3_accueil: 'Redigering af startsiden'
+admin_cgu_record_error: 'Fejl ved lagring af siden'
+admin_clean_accounts_desc: "Handlingen nedenfor rydder op i alle relationstabeller for brugerkonti. Det er en vedligeholdelsesopgave, som normalt er unødvendig og uden betydning for GRR's funktion. Tag for en sikkerheds skyld en sikkerhedskopi af databasen først"
+admin_config: 'Generel konfiguration'
+admin_config1: Indhold
+admin_config11.php: Startside
+admin_config12.php: Visning
+admin_config2: 'Adgang og rettigheder'
+admin_config3: Interaktivitet
+admin_config4: 'Sikkerhed / Forbindelser'
+admin_config5: Moduler
+admin_config6: Udseende
+admin_config7: Funktioner
+admin_calend_jour_cycle_debut_invalide: 'Nummeret på den første dag skal ligge mellem 1 og antallet af dage i cyklussen.'
+admin_calend_jour_cycle_regeneration: 'Den aktuelle kalender over cyklusdage erstattes fuldstændigt, inklusive manuelle ændringer.'
+admin_calend_jour_cycle_titre_invalide: 'Titlen skal begynde med et bogstav og må højst have 20 tegn (bogstaver, tal, mellemrum, . _ -).'
+admin_calend_jour_cycle_tout_cocher: 'Markér alle'
+admin_calend_jour_cycle_titre: 'Kalender over "cyklusdage"'
+admin_calend_vacances_activer: 'Klik her for at aktivere visning af ferier'
+admin_calend_vacances_inactif: 'Visning af ferier skal være aktiveret for at fortsætte.'
+admin_champ_titre: Titel
+admin_config_calend1: Kalenderindstillinger
+admin_config_calend2: 'Oprettelse/gendannelse af kalenderen "cyklusdage"'
+admin_config_calend3: 'Ændring/visning af kalenderen "cyklusdage"'
+admin_config_imap: IMAP-konfiguration
+admin_config_imap_pop: 'Konfiguration af IMAP/POP-godkendelse'
+admin_config_imap_alerte: Advarsel
+admin_config_imap_cert: Certifikat
+admin_config_imap_chaine_testee: 'Testet forbindelsesstreng:'
+admin_config_imap_connexion_echouee: 'Forbindelsen mislykkedes.'
+admin_config_imap_connexion_reussie: 'Forbindelsen lykkedes.'
+admin_config_imap_erreur: Fejl
+admin_config_imap_novalidate_cert_explain: 'Validér ikke TLS/SSL-serverens certifikater. Nødvendigt, hvis serveren bruger selvsignerede certifikater.'
+admin_config_imap_pop3s_port: 'Sikker POP3, standardport: 995'
+admin_config_imap_port: Portnummer
+admin_config_imap_port_invalide: 'Portnummeret skal ligge mellem 1 og 65535.'
+admin_config_imap_remarques: Bemærkninger
+admin_config_imap_ssl_explain: 'Bruger Secure Socket Layer til at kryptere sessionen.'
+admin_config_imap_ssl_non: 'Brug ikke SSL'
+admin_config_imap_ssl_oui: 'Brug SSL'
+admin_config_imap_statut_defaut: 'Standardstatus for importerede brugere'
+admin_config_imap_tester: Test
+admin_config_imap_tls_explain: 'Gennemtvinger brug af STARTTLS til at kryptere sessionen og afviser servere, der ikke understøtter det.'
+admin_config_imap_type: 'IMAP eller POP'
+admin_config_imap_validate_cert_explain: 'Validerer TLS/SSL-serverens certifikater (standardadfærd).'
+admin_config_ldap: LDAP-konfiguration
+admin_config_ldap_acces_anonyme: 'Anonym adgang'
+admin_config_ldap_adresse_invalide: 'Katalogets adresse skal begynde med ldap:// eller ldaps://.'
+admin_config_ldap_autre_chemin: 'Anden sti:'
+admin_config_ldap_champ_recherche: 'Attribut, der bruges til søgning i kataloget'
+admin_config_ldap_chemin_filtre_invalide: 'Stien og/eller det ekstra filter ser ikke ud til at være gyldige.'
+admin_config_ldap_chemin_filtre_vide: 'Stien og det ekstra filter ser ud til at være gyldige, men søgningen giver ingen resultater.'
+admin_config_ldap_chemin_invalide: 'Stien ser ikke ud til at være gyldig.'
+admin_config_ldap_chemin_vide: 'Stien ser ud til at være gyldig, men søgningen giver ingen resultater.'
+admin_config_ldap_choix_chemin: 'Vælg stien i kataloget:'
+admin_config_ldap_cliquer_enregistrer: 'Klik på « Gem konfigurationen » for at skrive filen.'
+admin_config_ldap_config_actuelle: 'Adgang til kataloget '
+admin_config_ldap_diagnostic: "« Diagnose »-tilstand: ved en forbindelsesfejl er GRR's meddelelser mere detaljerede for at hjælpe med at finde årsagen til problemet."
+admin_config_ldap_enregistrement: 'Lagring af konfigurationen'
+admin_config_ldap_enregistrer: 'Gem konfigurationen'
+admin_config_ldap_erreur_connexion: 'Der kan ikke oprettes forbindelse.'
+admin_config_ldap_erreur_identification: 'Forbindelsen er oprettet, men identifikationen over for serveren mislykkedes.'
+admin_config_ldap_erreur_tls: 'TLS kan ikke bruges.'
+admin_config_ldap_etape: Trin
+admin_config_ldap_fichier_creation: 'Filen %s kan ikke oprettes. Kontrollér rettighederne til mappen personnalisation.'
+admin_config_ldap_fichier_ecriture: 'Filen %s kan ikke gemmes.'
+admin_config_ldap_fichier_suppression: 'Den eksisterende fil %s kan ikke erstattes. Ændr rettighederne til filen, og prøv igen.'
+admin_config_ldap_non: Nej
+admin_config_ldap_oui: Ja
+admin_config_ldap_port: Portnummer
+admin_config_ldap_pwd_inchange: 'Lad feltet være tomt for at beholde den aktuelle adgangskode'
+admin_config_ldap_se3: 'Tilladte SE3-grupper'
+admin_config_ldap_session_expiree: 'Forbindelsesoplysningerne er udløbet. Start konfigurationen forfra.'
+admin_config_ldap_terminer: Afslut
+admin_config_ldap_test_chemin: 'Søgning med den angivne sti'
+admin_config_ldap_test_connexion: 'Forbindelse til kataloget'
+admin_config_ldap_tls: 'Brug TLS'
+admin_config_ldap_utf8: 'Dataene (efternavne, fornavne...) er gemt i UTF-8 i kataloget (standardkonfiguration)'
+admin_config_ldap_verifier: 'Gå tilbage til det forrige trin, og kontrollér de indtastede oplysninger.'
+admin_config_lemon.php: 'Lemonldap-konfiguration (SSO)'
+admin_config_sso: SSO-konfiguration
+admin_change_date_bookings_nb: 'reservation(er) bliver slettet endeligt.'
+admin_configurer: Konfigurér
+admin_confirm_change_date_bookings: 'Bekræftelse af ændring af start- og slutdatoer for reservationerne'
+admin_connexion_demande_compte_explain: 'Giv personer, der ikke er logget ind, mulighed for at anmode om oprettelse af en konto. Brugeren skal én gang angive efternavn, fornavn, e-mail og adgangskode. Brugeradministratoren eller administratoren kan godkende eller afvise anmodningen ved at tildele et brugernavn og en status.'
+admin_connexion_demande_compte_mail: 'Det anbefales at aktivere afsendelse af e-mails: ellers kan brugeren ikke modtage sit brugernavn.'
+admin_connexion_format_email: E-mail
+admin_connexion_format_identifiant: 'Som standard har brugernavnet formatet:'
+admin_connexion_statut_defaut: 'Standardstatus:'
+admin_connexion_template: 'Skabelon for login-siden:'
+admin_connexion_template_centre: Centreret
+admin_connexion_template_centre_explain: "GRR's klassiske stil, enkel og ren."
+admin_connexion_template_droite: 'Til højre'
+admin_connexion_template_droite_explain: 'Moderne og professionel stil.'
+admin_corresp_statut: SSO-tilknytninger
+admin_corresp_statut_existe: 'Der findes allerede en tilknytning for denne profilidentifikator.'
+admin_corresp_statut_trop_long: 'Identifikatoren er begrænset til 30 tegn og betegnelsen til 200.'
+admin_corresp_statut_desc: "På denne side kan administratoren definere tilknytningerne mellem brugerens profil i LDAP-kataloget (vedkommendes funktion) og den status, brugeren får i GRR ved første login. For at denne funktion virker, skal du også konfigurere din CAS-server og GRR's fil config_CAS.inc.php. Bemærk: Denne handling påvirker ikke brugere, der allerede findes i GRR-databasen (se dokumentationen)"
+admin_couleurs: Farveadministration
+admin_couleurs_css_avertissement: 'Bemærk: din indtastning kontrolleres ikke!'
+admin_couleurs_css_perso: 'Brugerdefineret CSS-kode'
+admin_couleurs_explications: |-
+    På denne side kan du definere en række farver, som ændrer den brugerdefinerede stil.
+    Andre stilændringer kan foretages ved at redigere stilfilen personnalisation/css/perso.css
+    Startfarverne svarer til standardskabelonen.
+admin_domaine_droit_consulter_fichiers: 'Ret til at se filerne'
+admin_domaine_droit_televerser_fichiers: 'Ret til at uploade filerne'
+admin_domaine_fonctionnalites_avancees: 'Avancerede funktioner'
+admin_domaine_restrictions: Begrænsninger
+admin_dual_ajouter_selection: 'Tilføj det valgte'
+admin_dual_filtre: Filtreret
+admin_dual_filtrer: Filtrér
+admin_dual_groupes_dispo: 'Tilgængelige grupper'
+admin_dual_groupes_select: 'Valgte grupper'
+admin_dual_info: '{0} element(er)'
+admin_dual_info_filtre: '{0} af {1}'
+admin_dual_retirer_selection: 'Fjern det valgte'
+admin_dual_tout_afficher: 'vis alle'
+admin_dual_tout_ajouter: 'Tilføj alle'
+admin_dual_tout_retirer: 'Fjern alle'
+admin_dual_utilisateurs_dispo: 'Tilgængelige brugere'
+admin_dual_utilisateurs_select: 'Valgte brugere'
+admin_dual_vide: 'Tom liste'
+admin_recherche_aucun: 'Ingen resultater'
+admin_recherche_placeholder: 'Søg efter en indstilling…'
+admin_edit_ressource_confidentiel: 'Fortrolige reservationer'
+admin_edit_ressource_img_droits: 'Billedet kunne ikke slettes: skriveproblem i mappen. Rapportér problemet til serveradministratoren.'
+admin_edit_ressource_photo_principale: Hovedfoto
+admin_edit_ressource_inscription_participant: 'Hvem kan tilmelde sig som deltager'
+admin_edit_ressource_nb_participant_defaut: 'Standardantal deltagere'
+admin_edit_ressource_reservations: Reservationer
+admin_edit_ressource_voir_fiche: 'Se præsentationsarket'
+admin_email_manager: 'Automatiske e-mails'
+admin_email_manager_mail_hebdo: 'Ugentlig e-mail'
+admin_email_manager_mail_resa: 'E-mail ved hver reservation'
+admin_email_manager_utilisateur_invalide: 'Denne bruger kan ikke føjes til listen (inaktiv konto, ingen e-mail eller ingen adgang til området)'
+admin_fermer: Luk
+admin_generale_https_avertissement: 'Bemærk: før du aktiverer HTTPS-omdirigering, skal din server være konfigureret til at acceptere den.'
+admin_generale_langues_dispo: 'Tilgængelige sprog'
+admin_groupe: Grupper
+admin_import: Importér
+admin_import_titre_etape1: Importér
+admin_import_format_csv: 'Filen skal overholde CSV-formatet'
+admin_import_sauvegarde: 'Det anbefales at tage en sikkerhedskopi af databasen før importen.'
+admin_import_quoi: 'Hvad vil du importere?'
+admin_import_type_groupes: Grupper
+admin_import_type_reservations: Reservationer
+admin_import_type_types: Reservationstyper
+admin_import_type_utilisateurs: Brugere
+admin_import_quel_format: 'Hvilket importformat?'
+admin_import_format_grr_standard: GRR-standard
+admin_import_periode_explication: 'Hver linje i skemaet bliver til en ugentlig reservation i denne periode. Eksisterende reservationer i konflikt slettes.'
+admin_import_date_debut: 'Startdag for importen'
+admin_import_date_fin: 'Slutdag for importen'
+admin_import_separateur: Feltseparator
+admin_import_separateur_multiples: 'Separator for felter med flere værdier'
+admin_import_exemple: 'Eksempel:'
+admin_import_ignorer_premiere_ligne: 'Ignorér første linje'
+admin_import_ignorer_premiere_ligne_aide: 'Linjen vises i næste trin og ignoreres under importen.'
+admin_import_titre_etape2: 'Kontrollér kolonnerne'
+admin_import_fichier_illisible: 'Den valgte fil kan ikke læses.'
+admin_import_fichier_apercu: 'Fil: %fichier%. De første 10 linjer vises, så kolonnerne kan kontrolleres.'
+admin_import_colonne: 'Kolonne %n%'
+admin_import_ignorer_colonne: 'Ignorér denne kolonne'
+admin_import_continuer: Fortsæt
+admin_import_titre_etape3: 'Kontrol før import'
+admin_import_aucune_ligne: 'Ingen linjer at kontrollere.'
+admin_import_aucune_colonne: 'Ingen kolonne er knyttet til et felt. Gå tilbage til forrige trin for at knytte kolonnerne.'
+admin_import_periode_rappel: 'Importperiode: %periode%. Hver gyldig linje bliver til en ugentlig reservation; på hinanden følgende tidsrum for samme undervisning slås sammen, og eksisterende reservationer i konflikt slettes.'
+admin_import_total: 'I alt: %n% linje(r) til import.'
+admin_import_total_hors_entete: 'I alt: %n% linje(r) til import, ekskl. første linje.'
+admin_import_toutes_lignes: 'Alle filens linjer vises med de tilknyttede kolonner.'
+admin_import_action: Handling
+admin_import_ligne_invalide: 'Denne linje importeres ikke, fordi den indeholder en ugyldig værdi.'
+admin_import_modification: Ændring
+admin_import_creation: Oprettelse
+admin_import_importer_valides: 'Importér de gyldige linjer (%n% / %total%)'
+admin_import_titre_etape4: 'Import afsluttet'
+admin_import_resultat_series: '%series% ugentlig(e) serie(r) oprettet, dvs. %reservations% reservation(er), ud fra %lignes% gyldig(e) linje(r).'
+admin_import_resultat_supprimees: '%n% eksisterende reservation(er) i konflikt slettet.'
+admin_import_resultat_creneaux_echecs: '%n% tidsrum ikke importeret.'
+admin_import_resultat_importees: '%n% linje(r) importeret eller opdateret ud af %total% linje(r).'
+admin_import_resultat_ignorees: '%n% ugyldig(e) linje(r) ignoreret.'
+admin_import_resultat_echecs: '%n% linje(r) kunne ikke gemmes.'
+admin_import_ligne_n: 'Linje %n%'
+admin_import_erreur_sql: 'Ukendt SQL-fejl'
+admin_import_champs_disponibles: 'Tilgængelige felter'
+admin_import_colonnes_attendues: 'Forventede kolonner'
+admin_import_udt_colonnes_ignorees: 'Følgende kolonner fra UnDeuxTemps-eksporten ignoreres'
+admin_import_udt_horaire_aide: '8h00 eller 8h00-9h30'
+admin_import_identifiant_aide: 'Højst 40 tegn. Det kan være en vilkårlig række bogstaver og/eller tal uden mellemrum. Tegnet _ er også tilladt.'
+admin_import_note_obligatoire: 'Obligatoriske felter'
+admin_import_note_unique: 'Unikt felt, må ikke forekomme flere gange. Hvis det allerede findes i GRR, erstattes de eksisterende data med dataene fra den importerede fil.'
+admin_import_note_multiples: 'Kan indeholde flere værdier adskilt af separatoren for felter med flere værdier.'
+admin_import_exemple_csv: CSV-eksempel
+admin_import_champ_udt_jour: Ugedag
+admin_import_champ_udt_horaire: Tidspunkt
+admin_import_champ_udt_classe: 'Klasse eller afdeling'
+admin_import_champ_udt_discipline: Fag
+admin_import_champ_udt_enseignant: Lærer
+admin_import_champ_udt_salle: Lokale
+admin_import_champ_resa_date_debut: Startdato
+admin_import_champ_resa_heure_debut: Starttidspunkt
+admin_import_champ_resa_date_fin: Slutdato
+admin_import_champ_resa_heure_fin: Sluttidspunkt
+admin_import_champ_resa_ressource: Ressource
+admin_import_champ_resa_description: Beskrivelse
+admin_import_champ_resa_type: Reservationstype
+admin_import_champ_user_identifiant: Brugernavn
+admin_import_champ_user_nom: Efternavn
+admin_import_champ_user_prenom: Fornavn
+admin_import_champ_user_statut: Status
+admin_import_champ_user_email: E-mail
+admin_import_champ_user_mot_de_passe: Adgangskode
+admin_import_champ_user_authentification: Godkendelsestype
+admin_import_champ_user_actif: Aktiv
+admin_import_champ_user_changement_mdp: 'Skal ændre adgangskode'
+admin_import_champ_user_groupes: Gruppe(r)
+admin_import_champ_user_desactiver_mails: 'Deaktivér e-mails'
+admin_import_champ_user_commentaire: Kommentar
+admin_import_champ_gr_nom: Navn
+admin_import_champ_gr_description: Beskrivelse
+admin_import_champ_gr_archiver: Arkivér
+admin_import_champ_type_identifiant: Identifikator
+admin_import_champ_type_nom: Navn
+admin_import_champ_type_ordre: Rækkefølge
+admin_import_champ_type_couleur_fond: Baggrundsfarve
+admin_import_champ_type_couleur_texte: Tekstfarve
+admin_import_champ_type_couleur_icones: Ikonfarve
+admin_import_champ_type_disponible: 'Tilgængelig for'
+admin_import_type_inconnu: 'Den valgte importtype er ukendt.'
+admin_import_periode_invalide: 'Ugyldig importperiode.'
+admin_import_periode_ordre: 'Importens slutdag skal ligge efter startdagen.'
+admin_import_periode_plage: 'Importperioden skal ligge mellem %debut% og %fin%.'
+admin_import_periode_absente: 'Importperiode mangler: start importen forfra.'
+admin_import_err_obligatoire: 'Obligatorisk værdi'
+admin_import_err_max: 'Højst %n% tegn'
+admin_import_err_trop_long: 'Teksten er for lang'
+admin_import_err_valeur_attendue: 'Forventet værdi: %valeurs%'
+admin_import_err_identifiant: 'Ugyldigt brugernavn (højst 40 tegn, uden mellemrum)'
+admin_import_err_statut: 'Ukendt status'
+admin_import_err_email: 'Ugyldig eller for lang e-mailadresse'
+admin_import_err_mot_de_passe: 'Adgangskoden opfylder ikke kompleksitetskravene'
+admin_import_err_groupe: 'Gruppen findes ikke'
+admin_import_err_identifiant_type: 'Ugyldig typeidentifikator'
+admin_import_err_entier: 'Heltal forventet'
+admin_import_err_couleur: 'Farve forventet i formatet #RRGGBB'
+admin_import_err_date: 'Ugyldig dato (forventet format: ÅÅÅÅ-MM-DD)'
+admin_import_err_heure: 'Ugyldigt klokkeslæt (forventet format: TT:MM)'
+admin_import_err_ressource: 'Ressourcen findes ikke'
+admin_import_err_type_reservation: 'Reservationstypen findes ikke'
+admin_import_err_jour: 'Ugyldig dag (forventet: lundi, mardi...)'
+admin_import_err_horaire: 'Ugyldigt tidspunkt (forventet: 8h00 eller 8h00-9h30)'
+admin_import_err_salle_absente: 'Lokale mangler'
+admin_import_err_repas: 'Måltid: linje ignoreret'
+admin_import_err_plage: 'Ugyldigt tidsinterval'
+admin_import_err_occupe: 'Tidsrummet er allerede optaget'
+admin_import_err_groupe_introuvable: 'Gruppe ikke fundet: %nom%'
+admin_import_err_aucune_date: 'Ingen dato i perioden'
+admin_import_err_serie: 'Fejl ved oprettelse af serien'
+admin_import_entries_csv_direct.php: 'Importér en reservationsfil i CSV-format'
+admin_import_users_csv0: 'CSV-fil, der skal importeres: '
+admin_import_users_csv1: 'Filen, der skal importeres, har en første overskriftslinje, som skal ignoreres'
+admin_import_users_csv10: 'Importen mislykkedes!'
+admin_import_users_csv11: 'Der er ikke valgt nogen fil!'
+admin_import_users_csv12: 'Brugeren er oprettet!'
+admin_import_users_csv2: |
+
+    Importfilen skal være i csv-format (separator: semikolon, tegnsæt: UTF-8)<br>
+    Filen skal indeholde følgende felter:<br>
+    --> Brugernavn: brugerens brugernavn<br>
+    --> Efternavn<br>
+    --> Fornavn<br>
+    --> Adgangskode<br>
+    --> E-mailadresse<br>
+    --> Brugertype: tre tilladte værdier: "visiteur", "utilisateur", "administrateur"<br>
+    --> Status: to tilladte værdier: "actif" eller "inactif"<br>
+    --> Godkendelsestype: to tilladte værdier: "local" eller "ext"<br>
+    --> Ændring af adgangskode ved næste login: to tilladte værdier: "0" = nej eller "1" = ja<br>
+admin_import_users_csv3: |+
+
+    NOGLE PRÆCISERINGER:<br>
+    <br>
+    Brugernavn<br>
+    Højst 40 tegn. Det kan være en vilkårlig række bogstaver og/eller tal uden mellemrum. Tegnet _ er også tilladt. Hvis formatet ikke overholdes, vises tegnfølgen ??? i stedet for brugernavnet. Brugernavne, der vises med rødt, svarer til brugernavne, der allerede findes i GRR-databasen. De eksisterende data overskrives da med dataene fra den importerede fil!<br>
+    <br>
+    Efternavn<br>
+    Brugerens efternavn. Højst 30 tegn. Det kan være en vilkårlig række bogstaver og/eller tal, eventuelt med mellemrum og apostroffer.<br>
+    <br>
+    Fornavn<br>
+    Brugerens fornavn. Samme bemærkning som for efternavnet. Efternavne og fornavne, der vises med blåt, svarer til brugere i GRR-databasen med samme efternavn og fornavn.<br>
+    <br>
+    Adgangskode<br>
+    Lad feltet være tomt, hvis godkendelsestypen er "ext". Ellers mindst %pass_leng% og højst 30 tegn.<br>
+    <br>
+    E-mailadresse<br>
+    Højst 100 tegn. Angiv symbolet "-", hvis der ikke er nogen e-mailadresse<br>
+    <br>
+    Godkendelsestype<br>
+    Angiv "local" i almindelighed og "ext" for en bruger, der logger ind via et LDAP-katalog eller et godkendelsessystem (CAS, LemonLdap, ...)
+
+admin_import_users_csv4: 'CSV-filen kan ikke åbnes'
+admin_import_users_csv5: 'Første fase af importen: '
+admin_import_users_csv6: 'poster fundet!'
+admin_import_users_csv7: 'Logins, der vises med orange, findes allerede i GRR-databasen. De eksisterende data bliver derfor overskrevet af dataene i den fil, der skal importeres!'
+admin_import_users_csv8: |+
+
+    BEMÆRK: Navne og fornavne, der vises med blåt, svarer til brugere, der allerede findes i GRR-databasen med samme navn og fornavn.
+
+admin_import_users_csv9: 'Symbolerne ??? betyder, at det pågældende felt er ugyldigt. Importen af data kan ikke fortsætte normalt. Ret venligst den fil, der skal importeres.'
+admin_import_users_fichier: 'Importér en brugerfil'
+admin_infos: 'Oplysninger om GRR og serveren'
+admin_infos_copier: 'Kopiér oplysningerne til support'
+admin_infos_date_heure_php: 'PHP-dato og -klokkeslæt (dag-måned-år)'
+admin_infos_date_heure_sql: 'SQL-serverens dato og klokkeslæt'
+admin_infos_dossiers: 'Mapper:'
+admin_infos_dossier_absent: Fraværende
+admin_infos_dossier_installation: 'Tilstedeværelse af mappen "installation"'
+admin_infos_dossier_present: 'Til stede - vi anbefaler at slette den'
+admin_infos_droits_dossier: 'Rettigheder til mappen'
+admin_infos_ecriture: Skrivning
+admin_infos_fuseau: 'Tidszone (date_default_timezone_set)'
+admin_infos_onglet_config: Konfigurationsfil
+admin_infos_onglet_grr: GRR-info
+admin_infos_onglet_php: PHP-info
+admin_infos_onglet_serveur: Server
+admin_infos_support: Supportinfo
+admin_infos_support_explain: '(skal vedlægges enhver anmodning om hjælp)'
+admin_infos_temps: 'Klokkeslæt:'
+admin_infos_time: 'Tidsstempel (time)'
+admin_infos_version_bdd: Databaseversion
+admin_infos_version_php: PHP-version
+admin_layout_connexions_desactivees: 'Login er deaktiveret'
+admin_layout_grr_nom: 'Administration og reservation af ressourcer'
+admin_layout_journaux: Logfiler
+admin_layout_raccourcis: Genveje
+admin_logo: Logo
+admin_log_resa_cle: Nøgle
+admin_log_resa_cle_empruntee: Udlånt
+admin_log_resa_cle_non_empruntee: 'Ikke udlånt'
+admin_log_resa_debut: 'Reservationens start'
+admin_log_resa_detail: Detaljer
+admin_log_resa_empruntee: 'Ressource udlånt'
+admin_log_resa_empruntee_retard: 'Ressource udlånt og forsinket'
+admin_log_resa_liste: Reservationslog
+admin_log_resa_numero: 'Reservation nr.'
+admin_log_resa_restituee: 'Ressourcen er returneret'
+admin_mail_serveur: Mailservere
+admin_mails: 'Tilpasning af e-mails'
+admin_maj: 'Version og opdatering'
+admin_menu_apparence: Udseende
+admin_menu_arearoom: 'Områder og ressourcer'
+admin_menu_auth: 'Godkendelse og LDAP'
+admin_menu_book_room: 'Begrænsede ressourcer'
+admin_menu_calendriers: Kalendere
+admin_menu_calend_feries: Helligdage
+admin_menu_calend_ignore: 'Uden for reservation'
+admin_menu_calend_jour_cycle1: Cyklusdage
+admin_menu_calend_vacances: Ferier
+admin_menu_connexion_externe: Godkendelse
+admin_menu_droits: Adgangsrettigheder
+admin_menu_general: Generelt
+admin_menu_mail: Notifikationer
+admin_menu_page: Indstillinger
+admin_menu_page_compte: Kontoindstillinger
+admin_menu_page_connexion: Indstillinger
+admin_menu_page_generale: 'Generelle indstillinger'
+admin_menu_page_reservation: Indstillinger
+admin_menu_page_stat: 'Søgning og rapporter'
+admin_menu_resa: Reservationer
+admin_menu_resa_bloc: 'I blokke'
+admin_menu_resa_suppr: 'Sletning efter dato'
+admin_menu_right: Ressourceadministratorer
+admin_menu_site_area_room: 'Websteder, områder og ressourcer'
+admin_menu_structure: Struktur
+admin_menu_systeme: System
+admin_menu_user: Brugere
+admin_menu_various: Diverse
+admin_module: Moduler
+admin_msg_creneau_libre: 'Ledigt tidsrum'
+admin_msg_creneau_occupe: 'Optaget tidsrum'
+admin_msg_css_interdit: 'CSS-indholdet indeholder ikke-tilladt kode (JavaScript, PHP, SQL eller andre scripts)'
+admin_msg_demande_introuvable: 'Anmodningen blev ikke fundet!'
+admin_msg_erreur_chargement_pages: 'Fejl ved indlæsning af siderne'
+admin_msg_erreur_chargement_settings: 'Fejl ved indlæsning af indstillingerne'
+admin_msg_exception: 'Undtagelse modtaget:'
+admin_msg_groupe_synchro: 'Synkronisering af gruppen er afsluttet'
+admin_msg_image_import_erreur: 'Billedet kunne ikke importeres:'
+admin_msg_image_suppr_erreur: 'Billedet kunne ikke slettes: skriveproblem i mappen. Rapportér problemet til serveradministratoren.'
+admin_msg_ip_autorise_format: 'Tilladte IP-adresser: forkert format!'
+admin_msg_logo_import_erreur: 'Logoet kunne ikke importeres:'
+admin_msg_mail_modele_sans_defaut: 'Ingen standardværdi for skabelonen'
+admin_msg_mail_reinit_erreur: 'Fejl ved nulstilling af'
+admin_msg_mail_test_erreur: 'Fejl ved afsendelse af test-e-mailen:'
+admin_msg_mail_test_ok: 'Test-e-mail sendt'
+admin_msg_maj_bdd_aucune: Ingen
+admin_msg_maj_bdd_lien: 'Klik her for at opdatere den.'
+admin_msg_module_illisible: 'Filen kan ikke læses'
+admin_msg_sites_erreur_comptage: 'Der opstod en fejl under optællingen af websteder.'
+admin_msg_sites_erreur_requete_comptage: 'Der opstod en fejl under forberedelsen af forespørgslen til optælling af websteder.'
+admin_msg_sites_erreur_requete_lecture: 'Der opstod en fejl under forberedelsen af forespørgslen til læsning af websteder.'
+admin_msg_suppr_ok: 'Sletningen er gennemført.'
+admin_msg_types_fusionnes: 'Typerne er flettet.'
+admin_msg_types_fusion_erreur: 'Fejl ved fletning af typerne.'
+admin_msg_types_fusion_identiques: 'Fejl: du skal vælge to forskellige typer.'
+admin_msg_types_tries: 'Typerne er sorteret.'
+admin_msg_type_defaut_invalide: 'Standardværdien skal være en gyldig type for området!'
+admin_msg_type_lettre_existe: 'Kan ikke gemmes: der findes allerede en type med samme bogstav.'
+admin_msg_type_suppr_impossible: 'Kan ikke slettes: der er registreret reservationer med denne type.'
+admin_nettoyage_bdd: 'Oprydning i databasen'
+admin_nettoyage_bdd_bloc: 'Administration af databasen'
+admin_nettoyage_date_invalide: 'Ugyldig dato: indtast en dato i formatet dd/mm/åååå'
+admin_nettoyage_resa: Reservationer
+admin_open_mysql_aucune_attente: 'Ingen ventende gendannelse: send sikkerhedskopifilen igen.'
+admin_open_mysql_avec_erreurs: '%nb% fejl:'
+admin_open_mysql_bdd: Database
+admin_open_mysql_desactive: 'Gendannelse af databasen er deaktiveret ($restaureBBD i include/config.inc.php).'
+admin_open_mysql_extension: 'Filen skal være i SQL-format (.sql).'
+admin_open_mysql_lecture: 'Den sendte fil kan ikke læses.'
+admin_open_mysql_pas_grr: 'Dette er ikke en GRR-sikkerhedskopifil.'
+admin_open_mysql_sans_erreur: 'Ingen fejl.'
+admin_open_mysql_termine: 'Gendannelsen er afsluttet: %nb% forespørgsler udført.'
+admin_open_mysql_type: 'Filtypen er ikke tilladt.'
+admin_overload: 'Ekstra felter'
+admin_overload_ajout: 'Tilføj et ekstra felt'
+admin_overload_aucun: 'Ingen ekstra felter i dette område.'
+admin_overload_options: Indstillinger
+admin_overload_introuvable: 'Ekstra felt eller område ikke fundet'
+admin_overload_nom_existe: 'Der findes allerede et ekstra felt med dette navn i området'
+admin_overload_nom_obligatoire: 'Feltets navn er obligatorisk'
+admin_page: 'Diverse sider'
+admin_page_champs_obligatoires: 'Tekst og link er obligatoriske'
+admin_page_lien_introuvable: 'Linket blev ikke fundet'
+admin_page_lien_invalide: 'Link afvist: kun relative links eller links med http, https, mailto og tel accepteres'
+admin_page_login: Login-side
+admin_page_menu: 'Menu øverst til højre'
+admin_page_nouvel_onglet: 'Ny fane'
+admin_page_compte: Brugerkonto
+admin_page_connexion: Login
+admin_page_generale: Generelt
+admin_page_reservation: Reservation
+admin_page_reservation_calcul_mois: 'Beregning af ledige tidsrum i månedsvisning'
+admin_page_reservation_calcul_mois_all: 'Beregning af ledige tidsrum i månedsvisning (alle ressourcer)'
+admin_page_reservation_calcul_semaine_all: 'Beregning af ledige tidsrum i ugevisning (alle ressourcer)'
+admin_page_reservation_feries: 'Vis helligdage'
+admin_page_reservation_layout: 'Formularens layout'
+admin_page_reservation_layout_centre: 'Centreret formular stablet lodret'
+admin_page_reservation_layout_explain: 'Det centrerede layout giver en bedre oplevelse på mobil og gør brugerfladen mere moderne.'
+admin_page_reservation_layout_standard: 'Standard (2 kolonner side om side)'
+admin_page_reservation_performance: Ydeevne
+admin_page_reservation_plannings_divers: 'Visning af planerne'
+admin_page_reservation_quotas: Kvoter
+admin_page_reservation_sync_affichage: 'Anvend den gemte visningstype på alle brugere?'
+admin_page_reservation_sync_defaut: 'Anvend det gemte standardwebsted, standardområde og standardressource på alle brugere?'
+admin_page_reservation_sync_terminee: 'Synkroniseringen er afsluttet.'
+admin_page_reservation_synchronisation: 'Anvend på alle brugere'
+admin_page_reservation_texte_formulaire: 'Tekst vist før formularen'
+admin_page_stat: Statistik
+admin_purge_accounts: 'Sletning af konti og tilknyttede reservationer'
+admin_purge_accounts_confirm: 'BEMÆRK: Denne handling sletter alle brugere, der er eksterne i forhold til GRR (undtagen hovedadministratorer), og deres rettigheder. Reservationer knyttet til disse konti slettes ikke. Er du sikker på, at du vil udføre denne handling?'
+admin_purge_accounts_confirm2: 'BEMÆRK: Denne handling sletter alle brugere, der er eksterne i forhold til GRR (undtagen hovedadministratorer), og deres rettigheder samt alle tilknyttede reservationer (tidligere og kommende). Er du sikker på, at du vil udføre denne handling?'
+admin_purge_accounts_confirm4: 'BEMÆRK: Denne handling sletter alle brugere, der er eksterne i forhold til GRR, undtagen hovedadministratorer og brugere med rettigheder. Reservationer knyttet til disse konti slettes ikke. Er du sikker på, at du vil udføre denne handling?'
+admin_purge_accounts_desc: |-
+    Med handlingerne nedenfor kan du slette alle brugerkonti, der er tilføjet via en kilde uden for GRR, og som ikke er hovedadministratorer, samt, afhængigt af den valgte indstilling, alle tilknyttede reservationer.
+    Bemærk, at disse handlinger ikke kan fortrydes. Vær sikker på, at du vil udføre denne sletning. Tag en sikkerhedskopi af databasen først
+
+    Bemærk: Udfør denne handling, når ingen brugere er logget ind i GRR (bortset fra administratoren).
+    Påmindelse: Du kan midlertidigt deaktivere login til GRR (menuen "generel konfiguration").
+admin_purge_accounts_sauf_privileges: 'Slet kun eksterne konti uden rettigheder'
+admin_purge_accounts_with_bookings: 'Slet eksterne konti og tilknyttede reservationer'
+admin_purge_resultat: Resultat
+admin_purge_tables_confirm: 'Denne handling rydder op i brugernes relationstabeller. Bekræfter du denne handling?'
+admin_purge_tables_liaison: 'Oprydning i relationstabeller'
+admin_right: 'Administration af ressourcer'
+admin_right_admin: 'Administration af områder'
+admin_right_admin_explain: 'Ud over sine normale rettigheder kan en områdeadministrator administrere et område fuldstændigt: oprette, slette og ændre ressourcer, tilføje og fjerne reservationsansvarlige samt administrere automatiske e-mails.'
+admin_right_explain: 'Ud over sine normale rettigheder kan den ansvarlige for en ressource ændre eller slette enhver reservation af denne ressource. Desuden gælder begrænsningerne for det maksimale antal reservationer af ressourcen ikke.'
+admin_room: 'Områder og ressourcer'
+admin_room_capacite_max: maks.
+admin_room_deplier_tout: 'Fold alle ud'
+admin_room_replier_tout: 'Fold alle sammen'
+admin_site: Websteder
+admin_site_err1: 'Der opstod en fejl under optællingen af websteder.'
+admin_site_err2: 'Der opstod en fejl under forberedelsen af forespørgslen til optælling af websteder.'
+admin_site_err3: 'Der opstod en fejl under forberedelsen af forespørgslen til læsning af websteder.'
+admin_site_explications: 'Et websted svarer til et områdes geografiske placering;'
+admin_synchronisation: Synkronisering
+admin_titre_config_imap: IMAP-server
+admin_titre_config_ldap: LDAP-katalog
+admin_titre_config_sso: 'Single sign-on (SSO)'
+admin_titre_corresp_statut: 'Tilknytning af SSO-profiler og statusser'
+admin_titre_page_connexion: 'Indstillinger for login'
+admin_type: Reservationstyper
+admin_type_area: 'Områdets reservationstyper'
+admin_type_explications: 'Når en ny reservationstype oprettes, er den som standard fælles for alle områder. Du kan derefter angive for hvert område, hvilke typer der er gyldige.'
+admin_type_fusionner: Flet
+admin_type_fusion_avec: 'med identifikatoren'
+admin_type_fusion_de: 'Flet identifikatoren'
+admin_type_fusion_explain: 'Den første slettes, og alle dens reservationer knyttes til den anden.'
+admin_type_fusion_titre: 'Flet typer:'
+admin_type_modify_create: 'Tilføjelse af en ny reservationstype'
+admin_type_modify_modify: 'Ændring af en reservationstype'
+admin_type_msg1: 'Sletning ikke mulig: der er registreret reservationer med denne type.'
+admin_type_msg2: 'BEMÆRK: Din tabel over reservationstyper er ikke opdateret!'
+admin_type_msg3: 'En eller flere typer bruges i øjeblikket i reservationer, men findes ikke i tabellen over typer. Det kan give fejlmeddelelser. '
+admin_type_msg4: 'Det drejer sig om følgende type(r): '
+admin_type_msg5: 'Du skal derfor definere den eller de manglende typer ovenfor.'
+admin_type_msg6: 'Mindst én reservation har ingen type angivet.'
+admin_type_msg7: 'Du bør kontrollere og rette din reservationstabel.'
+admin_type_msg8: 'Ret reservation nr.'
+admin_user: Brugere
+admin_user1: 'Brugernes generelle rettigheder'
+admin_user_action_groupee: Gruppehandling...
+admin_user_commentaire: 'Kommentar (kun synlig for brugeradministratorer og administratorer):'
+admin_user_demandes: Anmodninger
+admin_user_demandes_telephone: Telefon
+admin_user_demandes_titre: 'Anmodninger om oprettelse af konti'
+admin_user_demandes_commentaire: Kommentar
+admin_user_demandes_date: 'Dato for anmodningen'
+admin_user_demandes_accepter: 'Godkend og opret kontoen'
+admin_user_demandes_refuser: 'Afvis anmodningen'
+admin_user_demandes_refuser_confirm: 'Afvis denne kontoanmodning? Der sendes en e-mail til ansøgeren.'
+admin_user_envoi_mail_creation: 'Send brugeren en e-mail om oprettelse af kontoen'
+admin_user_mail_creation_envoye: 'E-mail om oprettelse af konto sendt til'
+admin_user_mail_creation_erreur: 'E-mailen om oprettelse af kontoen kunne ikke sendes'
+admin_user_mail_creation_sans_email: 'Ingen e-mailadresse: e-mailen om oprettelse af kontoen er ikke sendt.'
+admin_user_mdp_caracteres: 'tegn minimum'
+admin_user_mdp_conditions: 'Krav til adgangskoden'
+admin_user_mdp_courant: 'Må ikke være blandt de mest almindelige adgangskoder (kontrolleres ved lagring)'
+admin_user_mdp_facile: 'Brugere med en nem adgangskode'
+admin_user_mdp_facile_description: 'Vi betragter følgende som en simpel adgangskode: brugernavn som adgangskode, azerty, tom, 123456, 12345678, 000000, 00000000... . Andre adgangskoder kan dog også være simple: det er op til dig at gøre brugerne opmærksomme på det.'
+admin_user_mdp_identiques: 'De to adgangskoder er ens'
+admin_user_modify_create: 'Tilføjelse af en ny bruger'
+admin_user_modify_modify: 'Ændring af en eksisterende bruger'
+admin_user_parametres_affichage: Visningsindstillinger
+admin_user_parametres_base: 'Grundlæggende indstillinger'
+admin_user_rendre_actif: 'Gør aktiv'
+admin_user_rendre_inactif: 'Gør inaktiv'
+admin_user_tout_selectionner: 'Vælg alle brugere'
+admin_view_connexions: Login-log
+admin_view_emails: 'Overvågning af e-mails'
+administrateur_du_domaine: Områdeadministrator
+administrateur_du_site: Webstedsadministrator
+administrateur_general: Hovedadministrator
+administration1: 'Administration af ressourcen:'
+administration2: 'Administration af følgende ressourcer:'
+administration_domaine: 'Administration af området:'
+administration_site: 'Administration af webstedet'
+administrator_contact: 'Kontakt administratoren'
+adresseServeurImap: IMAP/POP-serveradresse
+advanced_search: 'Avanceret søgning'
+affichage_calendriers: 'Visning af kalendere'
+affichage_calendriers_msg: 'Antal kalendere, der skal vises på hver plan'
+affichage_pdf: 'Visning af knappen "Generér pdf"'
+affichage_reservation_date_heure: 'reservationens slutdato/-tidspunkt'
+affichage_reservation_duree: ' reservationens varighed'
+affichage_type: 'Visning af reservationstypen i dags-, uge- og månedsvisningerne.'
+affichages_divers: 'Diverse visninger'
+affichages_divers_explain: 'Markér for at aktivere indstillingerne'
+affiche_dans_les_mails: 'Vis indholdet i de automatiske e-mails'
+affiche_dans_les_vues: 'Vis indholdet i dags-, uge- og månedsvisningerne'
+Afficher_description_complete_dans_titre_plannings: 'Vis den fulde beskrivelse i planernes titel.'
+afficher_non: 'Vis ikke'
+afficher_oui: Vis
+afficher_popup: Værktøjstip
+ajout_correspondance_profil_statut: 'Tilføj en tilknytning Profil / Status'
+ajout_fichier_joint: 'Konfiguration af funktionen "Vedhæftet fil"'
+ajout_fichier_joint_explain: |-
+    Funktionen "Vedhæftet fil" giver autoriserede brugere mulighed for at uploade filer knyttet til en reservation og autoriserede brugere mulighed for at se de vedhæftede filer i henhold til de rettigheder, der er defineret nedenfor.
+    Upload og visning sker fra visningssiden for en reservation.
+all: Alle
+all_areas: 'Alle reservationer'
+all_but_visitors: 'Alle (undtagen besøgende)'
+all_day: 'Hele dagen'
+all_day2: '=========='
+all_entries_in_conflict: 'Alle anmodninger er i konflikt: ingen reservation er mulig'
+all_rooms: 'Alle ressourcer'
+all_rooms_of_area: 'For alle områdets ressourcer'
+allday: Dag
+allow_action_in_past: 'Tillad reservationer i fortiden samt ændring/sletning af tidligere reservationer.'
+allow_action_in_past_explain: 'Hvis feltet ikke er markeret, kan en bruger (heller ikke en ansvarlig eller en begrænset administrator) foretage en reservation i fortiden eller ændre eller slette en tidligere reservation. Kun hovedadministratoren har denne mulighed.'
+allow_gestionnaire_modify_del0: 'En ressourceansvarlig kan ikke slette eller ændre reservationer foretaget på ressourcen, bortset fra dem, vedkommende selv er forfatter til.'
+allow_gestionnaire_modify_del1: 'En ressourceansvarlig kan slette eller ændre enhver reservation foretaget på ressourcen'
+allow_search_level0: 'Alle, der besøger webstedet, har adgang til søgeværktøjet, også uden at være logget ind'
+allow_search_level1: 'Man skal være logget ind for at få adgang til søgeværktøjet'
+allow_search_level2: 'Man skal være logget ind og have status "bruger" for at få adgang til søgeværktøjet'
+allow_search_level5: 'Man skal være logget ind og være hovedadministrator for at få adgang til søgeværktøjet.'
+allow_search_level_msg: 'Adgang til søge- og statistikværktøjet '
+allow_user_delete_after_beginning0: 'En bruger kan ikke slette eller ændre en igangværende reservation eller oprette en reservation i et "påbegyndt" tidsrum.'
+allow_user_delete_after_beginning1: 'En bruger kan under visse betingelser slette eller ændre en igangværende reservation (som vedkommende er modtager af) og oprette en reservation i et "påbegyndt" tidsrum'
+allow_user_delete_after_beginning2: 'En bruger kan under visse betingelser ændre en igangværende reservation (som vedkommende er modtager af), men kan ikke oprette eller slette en reservation i et "påbegyndt" tidsrum'
+allow_user_delete_after_beginning_msg: 'Sletning/ændring af reservationer'
+Alphanumericeric: 'Alfanumerisk værdi'
+alterseries: 'Ændring af en serie af reservationer, som deltagere er tilmeldt, annullerer tilmeldingerne!'
+annee: 'År:'
+any_area: 'Alle områder'
+any_day: ' vilkårlige dage'
+archive_not_deleted: |
+    Installationen lykkedes, men arkivet blev ikke slettet. Denne fejl kan ignoreres.
+archiver: Arkivér
+areas: 'Områder:'
+attention: Bemærk
+attention_mail_automatique_desactive: 'BEMÆRK: Afsendelse af automatiske e-mails er i øjeblikket deaktiveret. Gå til panelet for generel konfiguration for at aktivere det.'
+attention_mail_desactive: 'BEMÆRK: Mailserveren til afsendelse er i øjeblikket deaktiveret. Konfigurér'
+aucun_utilisateur: 'Ingen brugere har rettigheder'
+aucun_utilisateur_reservant: 'Ingen brugere uden rettigheder kan reservere.'
+aucune_correspondance: 'Der er i øjeblikket ikke registreret nogen tilknytning profil / GRR-status'
+aucune_periodicite_associe: 'Der er ingen gentagelse knyttet til denne reservation.'
+auteur: Forfatter
+authentification: Godkendelse
+authentification_base_externe: 'Ekstern (SSO, LDAP, ...)'
+authentification_base_locale: 'Lokal (GRR-database)'
+authentification_CAS: 'Log ind via CAS SSO'
+authentification_http: 'Log ind via HTTP på serveren'
+authentification_lasso: 'Log ind hos identitetsudbyderen Lasso'
+authentification_lcs: 'Log direkte ind på dit personlige LCS-område'
+authentification_lemon: 'Log ind hos godkendelsestjenesten LemonLdap'
+authentification_locale: 'Eller log ind i GRR nedenfor med en lokal konto'
+authentification_obli0: 'Selv om det ikke er nødvendigt at logge ind for at se reservationerne, er login stadig påkrævet for at reservere eller ændre.'
+authentification_obli1: 'Det er obligatorisk at logge ind for at få adgang til webstedet'
+authentification_obli_msg: 'Adgang til GRR'
+automatic_mail_save_err: 'Fejl ved lagring af automatic_mail!'
+autor_contact: 'Kontakt forfatteren'
+autres_parametres_sso: 'Diverse indstillinger'
+avertissement_actions_irreverssibles: 'BEMÆRK: Handlinger udført på denne side kan ikke fortrydes!'
+avertissement_change_type: 'BEMÆRK: De to typer konfiguration af tidsrum er indbyrdes uforenelige: en ændring af typen af tidsrum medfører derfor, efter bekræftelse, sletning af alle reservationer i dette område.'
+avertissement_effacement: 'Er du sikker på, at du vil oprette eller gendanne kalenderen? Alle manuelle ændringer, du eventuelt har foretaget, bliver slettet.'
+avertissement_reservation_a_confirmer: '(ubekræftede reservationer slettes automatisk)'
+avertissement_suppression_champ_additionnel: 'Sletning af et ekstra felt er endelig og medfører sletning af de tilsvarende data i allerede foretagne reservationer.'
+back: Tilbage
+backup_pwd_save_err: 'Fejl ved lagring af motdepasse_backup!'
+bdd_informations: 'Oplysninger om databasen'
+bdd_nom_table: Tabelnavn
+bdd_nombre_enregistrement: 'Antal poster'
+begin_bookings: 'Startdato for reservationer: '
+begin_bookings_explain: 'Det er ikke muligt at reservere uden for disse datoer. Desuden slettes allerede foretagne reservationer uden for disse datoer fra databasen.'
+begining_of_session: 'Sessionens start'
+bgcolor: Baggrund
+booking_in_past: 'Reservation før dags dato'
+booking_in_past_explain: 'Startdatoen for den nye reservation er overskredet. Vælg en startdato for reservationen efter dags dato:'
+booking_in_past_explain_with_periodicity: |-
+    En eller flere reservationer giver problemer, fordi de ligger i fortiden.
+    Vælg slutdatoer for reservationerne efter dags dato:
+booking_range: 'Rækkevidde (i dage) for begrænsningen af maks. antal reservationer pr. bruger'
+booking_room_out: 'Reservation ikke mulig'
+bookingsfor: 'Reservation for'
+bordcolor: Kant
+brief_description: 'den korte beskrivelse.'
+btn_primary_: 'Primære knapper'
+cacher_page_login: |-
+    Nedenfor kan du angive et link (http://...) for at forhindre adgang til login-siden ved at sende ikke-godkendte brugere til den angivne adresse.
+    Bemærk: Det vil altid være muligt at få adgang til login-siden via en adresse af typen http://.../grr/login.php?local :
+cal_cell: 'Celle (kalender)'
+cal_cellhover: 'Celle (hover)'
+cal_current_day_: 'Aktuel dag (kalender)'
+cal_jours: 'Dage (kalender)'
+cal_sem: 'Uger (kalender)'
+cal_semhovercolor: 'Uge (hover)'
+cal_titre: Kalendertitel
+cal_week: 'Valgt uge (kalender)'
+calendrier_des_jours_hors_reservation: 'Kalender over dage uden reservationer'
+calendrier_feries: 'Kalender over helligdage'
+calendrier_jours/cycles: 'Kalender "cyklusdage"'
+calendrier_vacances: Feriekalender
+calendriers: Kalendere
+cancel: Annullér
+cant_create: 'Filen kan ikke oprettes'
+cant_record: 'Filen kan ikke gemmes'
+cantDeleteFile: 'Den eksisterende fil kan ikke slettes'
+cantDeleteFileComm: |-
+    .
+    Du skal ændre rettighederne til denne fil og derefter genindlæse siden.
+capacity: 'Maksimalt tilladt antal personer i lokalet (0, hvis det ikke er et lokale)'
+capacity_2: 'Kapacitet: '
+captcha_incorrect: 'Forkert captcha!'
+captcha_utiliser: 'Brug captcha'
+cas_code_fonction: Funktionskode
+cas_fonctionnalite_mail_actif: 'Hvis mail/smtp-funktionen er aktiveret.'
+cas_language: Sprog
+cas_libelle_fonction: Funktionsbetegnelse
+cas_logout: 'Hvis du har aktiveret brug af CAS-tjenesten og angiver en omdirigeringsadresse nedenfor, logger udlogning af GRR også ud af CAS-portalen (Single-Sign-Out).'
+cas_logout2: 'Omdirigeringsadresse efter Single-Sign-Out-udlogning:'
+cas_port: Port
+cas_proxy_explain: 'Hvis serveren, der hoster GRR, står bag en proxy, kan det være nødvendigt at udfylde følgende værdier: '
+cas_proxy_port: Port
+cas_proxy_server: 'Proxyserverens IP-adresse'
+cas_racine: Rod
+cas_serveur: CAS-server
+CAS_SSO_explain: "Hvis du har et CAS-miljø (Central Authentification Service), kan du nedenfor aktivere GRR's brug af denne tjeneste. Se GRR's dokumentation for at få flere oplysninger."
+cas_version: CAS-protokolversion
+causes_possibles: 'Mulige årsager:'
+Cette_journee_ne_correspond_pas_a_un_jour_cycle: 'Denne dag svarer ikke til en cyklusdag'
+cgu: Vilkår
+cgu_grr: 'Du kan ændre siden med vilkår. Du er ansvarlig for indholdet. Juridiske oplysninger om GRR: Hverken GRR eller udviklerne er ansvarlige for indholdet. GRR er Open Source-software under GPL-licensen. Udgiveren henter ingen data fra din GRR. Brugernes adgangskoder er krypterede. Brugernes personoplysninger er begrænset til efternavn, fornavn og e-mailadresse, som kan ses på siden "Administrer min konto"'
+cgu_titre: 'Vilkår: Generelle betingelser for brug'
+champ_confidentiel: 'Fortroligt felt'
+champ_obligatoire: 'Obligatorisk felt'
+champ_vide_mot_de_passe_inchange: 'Hvis du lader felterne nedenfor være tomme, ændres adgangskoden ikke.'
+champNonVide: 'Feltet nedenfor må ikke være tomt.'
+champs_non_remplis: 'Ikke alle felter er udfyldt.'
+change: Rediger
+change_pwd: 'Skift adgangskode'
+change_view: 'Skift visningstilstand'
+changer_statut_lorsque_ressource_restituee: 'Når ressourcen er returneret, skal du gå til følgende adresse for at ændre reservationens status'
+check_all_the: 'Markér alle '
+check_right: 'Du vil kontrollere rettighederne for brugernavnet:'
+cheminFiltreOKetResultatKO: 'Problem: Den valgte sti og det ekstra filter ser ud til at være gyldige, men søgningen på denne sti giver ingen resultater.'
+cheminNonValide: 'Problem: Den valgte sti ser ikke ud til at være gyldig'
+cheminOKetResultatKO: 'Problem: Den valgte sti ser ud til at være gyldig, men søgningen på denne sti giver ingen resultater.'
+cheminOuFiltreNonValide: 'Problem: Den valgte sti og/eller det ekstra filter ser ikke ud til at være gyldige'
+choisir_image_login: 'Vælg et billede, der skal vises på login-siden (kun skabelon 2)'
+choisir_image_logo: 'Vælg et logo, der skal vises i venstre hjørne af den øverste bjælke (kun png, jpg og gif).'
+choisir_image_ressource: 'Tilføj et eller flere billeder af ressourcen til præsentationsarket (kun png, jpg, gif og webp).'
+choix_statut_CAS_SSO: 'Aktivér brug af CAS-tjenesten ved nedenfor at vælge den status, der tildeles personer, når de logger ind i GRR for første gang via CAS-tjenesten. Du kan senere ændre denne værdi for hver bruger.'
+choix_statut_http_SSO: 'Aktivér brug af HTTP-godkendelsestjenesten ved at vælge den status, der tildeles personer, når de logger ind i GRR for første gang via denne tjeneste. Du kan senere ændre denne værdi for hver bruger.'
+choix_statut_lasso_SSO: 'Aktivér brug af Lasso-tjenesten ved nedenfor at vælge den status, der tildeles personer, når de logger ind i GRR for første gang via Lasso-tjenesten. Du kan senere ændre denne værdi for hver bruger.'
+choix_statut_lcs_SSO: "Aktivér brug af LCS' SSO-tjeneste, og vælg nedenfor den status, der tildeles personer, når de logger ind i GRR for første gang via CAS-tjenesten. Du kan senere ændre denne værdi for hver bruger."
+choix_statut_lemon_SSO: 'Aktivér brug af Lemonldap-tjenesten ved at vælge den status, der tildeles personer, når de logger ind i GRR for første gang via lemonldap-tjenesten. Du kan senere ændre denne værdi for hver bruger.'
+choixStatutDefaut: 'Vælg den status, der tildeles personer fra LDAP-kataloget, når de logger ind for første gang. Du kan senere ændre denne værdi for hver bruger.'
+choose: (vælg)
+Choose: Vælg
+choose_a_day: 'Vælg mindst én ugedag.'
+choose_a_room: 'Du skal vælge mindst én ressource.'
+choose_a_site: '(Vælg et websted)'
+choose_a_type: 'Du skal vælge en reservationstype.'
+choose_an_area: '(Vælg et område)'
+choose_css: 'Vælg på listen ved siden af: '
+choose_date: 'Vælg dato'
+choose_language: 'Valg af standardsprog'
+choose_room: 'Vælg en ressource, eller klik på dette '
+cleaning_log: 'Oprydning i loggen'
+clef: 'Nøgle udlånt'
+click_here_for_series_close: 'Klik her for at lukke indstillingerne for gentagelse'
+click_here_for_series_open: 'Klik her for at åbne indstillingerne for gentagelse'
+click_here_to_hide_connexions: 'Klik her for at skjule loginhistorikken'
+click_here_to_modify_pwd: '>>>Klik her for at ændre din adgangskode<<<'
+click_here_to_see_connexions: 'Klik her for at se din loginhistorik'
+clickToSave: 'Klik på knappen for at gemme oplysningerne'
+cliquez_pour_effectuer_une_reservation: 'Klik for at foretage en reservation'
+cocher_jours_a_afficher: |-
+    Markér de dage, der skal vises på de forskellige planer.
+    Bemærk: Det er ikke muligt at reservere på dage, der ikke er markeret.
+code_fonction: 'LDAP-profilens identifikator'
+company: 'Institutionens navn'
+compte_ancien_mdp_requis: 'Indtast din nuværende adgangskode for at ændre den'
+compte_choix_admin: 'Administratorens valg'
+compte_coordonnees: Kontaktoplysninger
+compte_identite: Identitet
+compte_langue: Sprog
+compte_preferences: Visningspræferencer
+compte_theme: Tema
+config_cas_attributs: 'CAS-attributter, der skal hentes og knyttes til felterne i GRR-databasen (for at CAS-tjenesten kan fungere, skal du også konfigurere din CAS-server):'
+config_cas_title: 'Brug af et CAS-miljø (SSO)'
+config_http_title: 'Brug af HTTP-godkendelse'
+config_lasso_title: 'Brug af et Lasso-miljø (SSO)'
+config_lcs_title: 'Brug af et SSO-miljø fra en LCS-server'
+config_lemon_title: 'Brug af et Lemonldap-miljø (SSO)'
+configuration_liens_adresses: 'Konfiguration af e-maillinks'
+configuration_plages_horaires: 'Konfiguration af visningen af planerne for ressourcerne i dette område'
+configuration_ressource: 'Konfiguration af funktioner'
+configurationActuelle: 'Aktuel konfiguration'
+configureImap: 'Konfigurér IMAP/POP'
+configureLdap: 'Konfigurér LDAP'
+'Configurer la ressource': 'Konfigurér ressourcen'
+configurerLdap: 'Konfiguration af adgang til LDAP'
+confirm_del: 'Bekræft sletningen'
+confirm_pwd: 'Adgangskode (bekræft)'
+confirmdel: 'Er du sikker på, at du vil udføre følgende handling?'
+confirmer: Bekræft
+confirmer_reservation: 'Markér feltet for at bekræfte reservationen'
+conflict: 'Den nye reservation er i konflikt med følgende reservation(er):'
+conn: 'Mine logins'
+connect: 'Log ind'
+connect_local: 'Log ind lokalt'
+connexion_a_grr_ip: 'IP-adressen er ikke tilladt.'
+connexion_a_grr_non_autorisee: 'Du har ikke tilladelse til at bruge dette program.'
+connexionTest: 'Forbindelsestest:'
+connKO: 'Der kan ikke oprettes forbindelse'
+connOK_idKO: 'Forbindelsen er oprettet, men identifikationen over for serveren mislykkedes'
+contient: indeholder
+copie_cachee: 'Sæt modtagerne som skjult kopi (bcc), når en meddelelse sendes til flere personer.'
+copy_clipboard: 'Kopiér til udklipsholderen'
+copyentry: 'Kopiér denne reservation'
+courrier: Post
+courrier_msg: 'Vis administration af lokaler via post'
+crea_compte_inscrivez: 'Tilmeld dig'
+created_by: 'Reservation foretaget af '
+created_by_you: ', som du havde foretaget.'
+createdby: 'Oprettet af:'
+creation_booking: ' har reserveret '
+creation_booking_for_you: ' har reserveret til dig '
+Creneau_initial: 'Oprindeligt tidsrum'
+creneaux_de_reservation_pre_definis: 'Reservationstidsrummene er baseret på foruddefinerede betegnelser.'
+creneaux_de_reservation_temps: 'Reservationstidsrummene er baseret på tid.'
+ctrl_click: 'CTRL + museklik for at vælge mere end én ressource'
+ctrl_click_area: 'CTRL + museklik for at vælge mere end ét område'
+cycle_cplt: 'Vælg alle cyklussens dage'
+'dans les champs suivants :': 'I følgende felter: '
+database: 'Database: '
+date: 'Reservationens start'
+Date: ' Dato'
+date2: Dato
+date_invalide: 'Ugyldig dato'
+datefin: 'Reservationens slutning'
+dayafter: 'Se næste dag '
+daybefore: ' Se forrige dag'
+days: dag(e)
+debut_Jours_Cycles: 'Nummeret på den dag, der starter den første dagscyklus'
+declarer_ressource_indisponible: 'Markér denne ressource som midlertidigt utilgængelig. Reservationer er så ikke mulige.'
+deconnect_changing_pwd: 'Log ud ved skift af adgangskode'
+def_type_non_valide: 'Du skal definere mindst én gyldig type!'
+default: Standardværdier
+default_area: 'Standardområde: '
+default_parameter_values_title: 'Valg af standardindstillinger for visning'
+default_report_days_explain: 'Standardværdi for tidsintervallet mellem søgningens start- og slutdato (i antal dage)'
+default_report_days_msg: 'Indstilling af værktøjet "Søgning & statistik"'
+default_room: 'Viste ressource(r): '
+default_room_all: "Alle ressourcer ('dags'-visning)"
+default_room_month_all: "Alle ressourcer ('måneds'-visning)"
+default_room_month_all_bis: "Alle ressourcer ('måneds'-visning bis)"
+default_room_week_all: "Alle ressourcer ('uge'-visning)"
+default_site: Standardwebsted
+Definir: Definér
+definir_par_defaut: 'Angiv som standard'
+del: Slet
+del_entry_in_conflict: 'Slet ovenstående reservation(er) for at godkende den nye reservation.'
+del_group_succeed: 'Gruppen er slettet.'
+del_user_succeed: 'En bruger er fjernet fra listen.'
+delais_max_resa_room: 'Maksimalt antal dage, ud over hvilket brugeren ikke kan reservere eller ændre en reservation (-1, hvis ingen begrænsning)'
+delais_max_resa_room_exemple: 'En værdi på 30 betyder, at en bruger højst kan reservere en ressource 30 dage i forvejen.'
+delais_max_resa_room_2: 'Maksimalt antal dage, ud over hvilket brugeren ikke kan reservere eller ændre en reservation:'
+delais_min_resa_room: 'Tid i minutter, under hvilken brugeren ikke kan reservere eller ændre en reservation (0, hvis ingen begrænsning)'
+delais_min_resa_room_exemple: 'En værdi på 60 betyder, at en bruger ikke kan reservere en ressource eller ændre en reservation mindre end 60 minutter før reservationens start.'
+delais_resa_room_exception: 'Denne begrænsning gælder ikke for ressourcens administratorer og områdets administratorer.'
+delais_min_resa_room_2: 'Tid i minutter, inden for hvilken brugeren ikke kan reservere eller ændre en reservation:'
+delarea: 'Du skal slette alle ressourcer i dette område, før du kan slette det.'
+delete: Slet
+delete_booking: ' har slettet reservationen af '
+delete_up_to: 'Slet indtil'
+deleteentry: 'Slet denne reservation'
+deletefollowing: 'Du er ved at slette følgende reservationer'
+deleteseries: 'Slet gentagelsen (og alle tilknyttede reservationer)'
+deleteseriesafter: 'Slet gentagelsen efter '
+deleteseriesposterieure: 'Slet alle tilknyttede reservationer efter denne dato'
+demo_info_cache: '**DEMO**'
+depot_grr_officiel: 'Officielt GRR-repository på Github'
+derniere_version_publiee: 'Senest udgivne version'
+desactiverLDAPauth: 'Deaktivér LDAP-godkendelse'
+description: Beskrivelse
+description_complete: 'Fuld beskrivelse (vises på præsentationssiden)'
+description_complete2: ' Du kan bruge HTML-tags'
+deux_points: ': '
+dirURI: 'Katalogets URI'
+dirURIexpl: |-
+    Behold «ldap://localhost», hvis kataloget er installeret på samme maskine som GRR. Ellers angiv serverens adresse.
+    Brug protokollen ldaps://, hvis det er relevant for dig.
+dirURIPort: 'Katalogets portnummer'
+dirURIPortExpl: |-
+    Behold standardværdien i tvivlstilfælde: 389
+    (3268 for AD global catalog-server, 636 for ldaps (LDAP over SSH)
+disable_login_off: 'Aktivér logins'
+disable_login_on: 'Deaktivér logins'
+disable_login_save_err: 'Fejl ved lagring af disable_login!'
+disconnect: 'Log ud'
+disconnect2: 'Log ud'
+Display: Vis
+display_add_site: 'Tilføj et websted'
+display_add_type: 'Tilføj en reservationstype'
+display_add_user: 'Tilføj en bruger'
+display_add_user_list_csv: 'Importér en brugerfil i GRR (CSV-format)'
+display_all_user.php: 'alle brugere'
+display_file: 'Tillad afsendelse af filer '
+display_file1: 'Tillad at knytte filer til reservationer '
+display_file2: 'Afsendelse af filer er tilladt '
+display_file3: 'Afsendelse af filer er ikke tilladt '
+display_full_description0: 'den fulde beskrivelse vises ikke'
+display_full_description1: 'den fulde beskrivelse vises'
+display_full_description_msg: 'Visning af reservationens fulde beskrivelse i dags-, uge- og månedsvisningerne.'
+display_info_bulle_msg: 'Visning og indhold af "værktøjstip" ved hover over planernes celler'
+display_level_email_msg1: 'Visning af e-maillinks på de detaljerede reservationssider'
+display_level_email_msg2: |-
+    På de detaljerede reservationssider gør "e-maillinks" det muligt at kontakte reservationens forfattere via e-mail.
+    Angiv nedenfor, hvem der har adgang til denne funktion.
+display_level_view_entry: 'Visning af reservationsoplysninger i en popup.'
+display_level_view_entry_0: 'Visning som popup.'
+display_level_view_entry_1: 'Visning som side.'
+display_mail_destinataire: 'Modtagerens e-mailadresse:'
+display_mail_etat_destinataire: 'Kontaktformular til reservation'
+display_mail_etat_destinataire_1: 'Vælg, om kontaktformularen til reservationsanmodninger er tilgængelig for besøgende.'
+display_mail_etat_destinataire_2: 'Kontaktformularen til reservation er deaktiveret'
+display_mail_etat_destinataire_3: 'Kontaktformularen til reservation er aktiveret for personer, der ikke er logget ind, og for status besøgende'
+display_mail_etat_destinataire_4: 'Kontaktformularen til reservation er aktiveret for status besøgende (logget ind)'
+display_mail_etat_destinataire_5: 'Kontaktformularen til reservation er aktiveret og tilgængelig fra login-siden'
+display_menu: 'Visning af menuen'
+display_menu_1: 'Visning af menuen (kalender, områder og ressourcer)'
+display_menu_2: 'Menuen vises ikke'
+display_menu_3: 'Menuen vises til venstre '
+display_menu_4: 'Menuen vises øverst'
+display_planning_resa: 'Visning af oplysninger om reservationerne i dags-, uge- og månedsvisningerne'
+display_planning_resa_msg: 'Hvis der ikke er valgt nogen oplysninger, vises reservationsnummeret.'
+display_short_description0: 'den korte beskrivelse vises ikke'
+display_short_description1: 'den korte beskrivelse vises'
+display_short_description_msg: 'Visning af reservationens korte beskrivelse i dags-, uge- og månedsvisningerne.'
+display_type_order_identifiant: 'Sortér efter identifikator'
+display_type_order_nom: 'Sortér efter navn'
+display_user_off.php: 'de inaktive brugere'
+display_user_on.php: 'de aktive brugere'
+display_week: "('uge'-visning)"
+disponible_pour: 'Tilgængelig for'
+dlcsv2: CSV2-fil
+dlcsv2_explain: 'CSV2-filformatet svarer til importformatet for reservationer.'
+dlrapportcsv: 'CSV-fil med reservationerne'
+dlresumecsv: 'CSV-fil med oversigten'
+donner_droits: 'og give vedkommende tilstrækkelige rettigheder.'
+dont_allow_modify: 'Tillad ikke brugere (bortset fra ansvarlige og administratorer) at ændre eller slette deres egne reservationer.'
+dontDisplay: 'Vis ikke'
+drag_drop: 'Træk og slip reservationer'
+droits_insuffisants_pour_voir_ressources: 'Du har ikke tilstrækkelige rettigheder til at få adgang til ressourcerne i dette område.'
+duplicate_field: 'Der findes allerede et ekstra felt med samme navn i området'
+duplicate_sitecode_name: 'Webstedets kode og navn skal være unikke'
+duplique_domaine: 'Duplikér området'
+duplique_ressource: 'Duplikér ressourcen'
+duration: Varighed
+duree_heures: 'Varighed i timer'
+duree_max_periodicite: 'Maksimal varighed af en gentagelse i dage (-1, hvis ingen begrænsning)'
+duree_max_periodicite_2: 'Maksimal varighed af en gentagelse i dette område:'
+duree_max_periodicite_exemple: 'En værdi på 90 betyder, at en gentaget reservation ikke kan strække sig over mere end 90 dage mellem første og sidste forekomst for alle områdets ressourcer. 0 = ingen gentagelse.'
+duree_max_resa_aera: 'Den ønskede reservation er for lang'
+duree_max_resa_area: 'Maksimal varighed i minutter (en dag = 1440 minutter) for en reservation (-1, hvis ingen begrænsning).'
+duree_max_resa_area2: 'Maksimal varighed i dage for en reservation (-1, hvis ingen begrænsning).'
+duree_par_defaut_reservation_area: 'Standardvarighed for en reservation i sekunder (skal være et multiplum af den foregående værdi)'
+Désactiver: Deaktivér
+'E-mail pour la reponse': 'E-mail til svar'
+Echec: Mislykkedes
+echec_authentification_cas: 'CAS-godkendelse mislykkedes.'
+echec_authentification_horaire: 'Login er tilladt mellem'
+echec_authentification_imap: 'IMAP-godkendelse mislykkedes'
+echec_authentification_ip: 'Godkendelse mislykkedes, IP-adressen er ikke tilladt'
+echec_authentification_ldap: 'LDAP-godkendelse mislykkedes'
+echec_connexion_GRR: 'Login i GRR mislykkedes.'
+edit: Rediger
+editarea: 'Rediger området'
+editentry: 'Rediger denne reservation'
+editroom: 'Rediger ressourcen'
+editseries: 'Rediger gentagelsen (og alle tilknyttede reservationer)'
+edittype: Reservationstyper
+email: 'Brugerens e-mail'
+email_beneficiaire: 'Modtagerens e-mail'
+Email_expediteur_messages_automatiques: 'Afsenderadresse for automatiske e-mails'
+Email_pour_la_reponse: 'Din e-mailadresse'
+en: i
+en_attente_moderation: 'Afventer godkendelse'
+end_bookings: 'Slutdato for reservationer: '
+end_bookings_explain: 'Det er ikke muligt at reservere efter denne dato. Desuden slettes allerede foretagne reservationer efter denne dato fra databasen.'
+end_date: 'Slutdato:'
+end_of_session: 'Sessionens afslutning'
+end_time: Sluttidspunkt
+enregistrerConfig: 'Lagring af konfigurationen.'
+entres_supprimees: ' post(er) slettet'
+entries_found: 'reservationer fundet'
+entry: Reservation
+entry_found: 'reservation fundet'
+entryid: 'Reservation nr. '
+Envoi_d_un_courriel: 'Afsendelse af en e-mail'
+envoie_mail_spec_exp: 'Hvis feltet er udfyldt eller forskelligt fra nul, sendes en e-mail til den angivne modtager.'
+envoie_mail_specifique: 'Sender en specifik e-mail'
+'envoyer maintenant mail retard': 'Send straks en e-mail med besked om forsinkelse (ikke returneret til tiden)'
+Envoyer_demande: 'Send reservationsanmodningen'
+envoyer_email_avec_formulaire_non: 'Brug "mailto"-tags: I så fald åbner et klik på et "e-maillink" standardmailprogrammet på klientens computer og forbereder en ny meddelelse med modtagerfeltet udfyldt automatisk (bemærk, at selvom e-mailadresserne vises i klartekst i GRR, forhindrer en kodningsmekanisme, at de opsamles af spamrobotter).'
+envoyer_email_avec_formulaire_oui: 'Brug formularen til afsendelse af e-mails: I så fald viser et klik på et "e-maillink" en formular, som gør det muligt at sende en e-mail til modtageren/modtagerne uden at afsløre deres e-mailadresse.'
+envoyer_email_avec_formulaire_save_err: 'Fejl ved lagring af envoyer_email_avec_formulaire!'
+envoyer_maintenant_mail_retard: 'Send straks en e-mail med besked om forsinkelse (ikke returneret til tiden)'
+erase_log: 'Logposter fra før nedenstående dato bliver slettet.'
+errCorruptedFile: 'Billedet kunne ikke gemmes: filen er beskadiget.'
+erreur_caract_login: 'Brugernavnet må kun indeholde følgende tegn: A-Z a-z 0-9 _ @ . - (mellemrum ikke tilladt)'
+erreur_choix_statut: 'Du har ikke tilstrækkelige rettigheder til at ændre eller oprette en bruger med status som administrator eller brugeradministrator.'
+Erreur_lecture: Læsefejl
+errImgTransfer: 'Billedet kunne ikke gemmes: overførselsproblem. Filen kunne ikke overføres til mappen IMAGES. Rapportér problemet til serveradministratoren.'
+errInvalidFile: 'Billedet kunne ikke gemmes: den valgte billedfil er ugyldig!'
+error: Fejl
+error_area: 'Fejl: område '
+error_begin_end_date: 'Fejl i reservationens start- eller slutdato'
+error_chevauchement: 'Bemærk, reservation ikke mulig: reservationstidsrummene og gentagelsen er sådan, at nogle tidsrum overlapper hinanden.'
+error_date_confirm_reservation: 'Du skal vælge en bekræftelsesdato, der ligger før reservationens startdato.'
+error_delais_max_resa_room: 'Du har ikke tilladelse til at reservere denne ressource så lang tid i forvejen.'
+error_delais_min_resa_room: 'Du har ikke tilladelse til at reservere denne ressource eller foretage denne ændring: den minimale reservationsfrist for denne ressource er overskredet.'
+error_duree_max_periodicite: 'Gentagelsen overskrider den maksimale varighed, der er tilladt for denne ressource.'
+error_duree_max_resa_area: |-
+    Du har ikke tilladelse til at reservere denne ressource så længe. Forkort reservationens varighed, eller kontakt administratoren.
+
+    Reservationens maksimale varighed: 
+error_end_date: 'Fejl i reservationens slutdato'
+error_exist_login: 'Der findes allerede en bruger med samme brugernavn. Kan ikke gemmes!'
+error_heure_debut_fin: 'Bemærk, reservation ikke mulig: reservationens start- eller sluttidspunkt ligger uden for de tilladte tidsrum.'
+error_qui_peut_reserver_pour: 'Bemærk, reservation ikke mulig: Du forsøger at reservere en ressource i en anden persons navn, selvom du ikke har tilstrækkelige rettigheder.'
+error_room: 'Fejl: ressource '
+error_settings_load: 'Fejl ved indlæsning af indstillinger'
+errRecLogo: 'Fejl ved lagring af logoet!'
+errRecMimeLogo: 'Billedet kunne ikke gemmes: inkompatibel MIME-type.'
+errSuppLogo: 'Billedet kunne ikke slettes: skriveproblem i mappen. Rapportér problemet til serveradministratoren.'
+errTempLogo: 'Fejl ved lagring af logoet! (sletning af den midlertidige fil)'
+errTypeLogo: 'Billedet kunne ikke gemmes: de eneste tilladte filtyper er gif, png og jpg.'
+est_prevenu_par_mail: 'Denne bruger får automatisk besked via e-mail for følgende ressource(r).'
+et: og
+etape_n: 'Trin nr. '
+eveningends_area: 'Dagens sluttidspunkt (senere end dagens starttidspunkt)'
+eveningends_minutes_area: 'Antal minutter, der skal lægges til dagens sluttidspunkt for at få dagens reelle afslutning.'
+every_week: 'hver uge'
+exclude_type_in_views_all: 'Her kan du vælge en eksisterende reservationstype, som udelukkes fra visningerne pr. område (week_all, month_all, month_all2, year og year_all).'
+execution_automatique_backup: 'Automatisk udførelse af sikkerhedskopien'
+execution_automatique_backup_explications: |-
+    En automatisk sikkerhedskopi kan udløses ved at køre scriptet « admin_save_mysql.php », for eksempel ved at planlægge kørslen med et « cron »-job.
+    For at aktivere denne funktion skal du angive en adgangskode nedenfor.
+    Hvis adgangskoden f.eks. er jamesbond007, udløser en URL som: http://mon-site.fr/grr/admin/admin_save_mysql.php?p_mdp=jamesbond007 sikkerhedskopien.
+    Det anbefales kraftigt at vælge en kompleks adgangskode med bogstaver, tal og specialtegn!
+execution_automatique_backup_mdp: 'Adgangskode, der bruges til at køre scriptet « admin_save_mysql.php »'
+explain_area_list_format: 'Visningstype for listerne over områder og ressourcer'
+explain_automatic_mail: 'I en række tilfælde (oprettelse af en reservation, sletning/ændring, moderering, ...) kan GRR automatisk sende e-mails til visse brugere. Se hjælpen for at få flere oplysninger om dette.'
+explain_automatic_mail1: 'Når en bruger reserverer en ressource eller ændrer eller sletter en reservation for sig selv (som vedkommende er modtager af), skal du markere feltet ved siden af, for at der altid sendes en bekræftelse via e-mail.'
+explain_automatic_mail2: 'Når en bruger reserverer en ressource eller ændrer eller sletter en reservation, kan visse brugere desuden få besked via e-mail. For hver ressource kan du udpege en eller flere brugere, der skal have besked:'
+explain_automatic_mail3: 'Når en bruger reserverer en ressource eller ændrer eller sletter en reservation i en anden brugers navn, får sidstnævnte (hvis e-mailfeltet er udfyldt) automatisk besked via e-mail.'
+explain_backup: 'Oprettelse af en komplet sikkerhedskopifil af GRR-databasen. Ved problemer med GRR-databasen skal du bruge funktionen "Gendan sikkerhedskopien".'
+explain_champs_recherche: |-
+    Ved HTTP-godkendelse kan man forsøge at hente brugernes efternavne, fornavne og e-mailadresser ud fra oplysningerne i arrayet $_SERVER, som overføres af godkendelsessystemet.
+
+    Hvis $_SERVER["sn"] f.eks. indeholder brugerens efternavn, skal du angive "sn" i det første felt nedenfor. Angiv på samme måde "givenName" på anden linje, hvis $_SERVER["givenName"] indeholder fornavnet, og angiv "mail" på tredje linje, hvis $_SERVER["mail"] indeholder e-mailadressen.
+explain_css: 'Valg af stil/tema'
+explain_default_area_and_room: 'Standardområde og -ressource'
+explain_default_area_and_room_and_site: 'Standardwebsted, -område og -ressource'
+explain_default_parameter: 'Vælg i dette afsnit startsidens standardvisning. Det er de indstillinger, der gælder, hvis brugeren ikke selv har valgt standardindstillinger for visning.'
+explain_disable_login: 'Ved at deaktivere logins gør du det umuligt for brugere, bortset fra administratorer, at logge ind på webstedet. Desuden logges brugere, der aktuelt er logget ind, automatisk ud. Hvis login ikke er påkrævet for at se webstedet, er denne adgang dog stadig mulig.'
+explain_horaire_autorise: 'Du kan begrænse login i GRR til bestemte tidspunkter. Lad feltet være tomt for ikke at begrænse login til tidspunkter, eller indtast det tilladte tidsrum (format TT:MM). Administratorer er ikke omfattet af denne begrænsning.'
+explain_ip_autorise: 'Begrænser brugernes login til bestemte IP-adresser (undtagen administratorer). Hvis GRR er hostet eksternt, skal du angive en offentlig IP-adresse, ellers de interne IP-adresser. Adskil IP-adresserne med semikolon.'
+explain_max_booking: 'Begrænsningen gælder ikke for ressourcens ansvarlige.'
+explain_multisite: 'Gør det muligt at administrere et ekstra niveau. Områderne er knyttet til websteder.'
+explain_restore: 'Ved datatab eller problemer med GRR-databasen giver denne funktion dig mulighed for at gendanne den tidligere tilstand fra en sikkerhedskopi. Du skal vælge en fil, der er oprettet med funktionen "Start en sikkerhedskopiering".'
+explain_session_max_length: 'Denne varighed angiver den maksimale inaktivitetstid, hvorefter en bruger automatisk logges ud.'
+explication_champs_additionnels: 'På denne side kan du for hvert område definere ekstra felter efter eget valg, som vises i formularerne til indtastning af reservationer som yderligere felter.'
+explication_debut_Jours_Cycles: 'Ved oprettelse af kalenderen "cyklusdage": nummeret på den første dag for den første gyldige dato.'
+explication_Jours_Cycles1: 'Følgende indstillinger bruges ved oprettelse eller gendannelse af kalenderen over "cyklusdage". Hvis du ændrer indstillinger på denne side, træder de derfor først i kraft, når du opretter eller gendanner kalenderen "cyklusdage".'
+explication_Jours_Cycles2: 'Når kalenderen er genereret, kan du manuelt ændre tildelingen af cyklusdage for hver dato i kalenderen'
+explication_Jours_Cycles3: 'I kalenderen nedenfor står nummeret på den tilsvarende "cyklusdag" under hver dato. Ved at klikke på linket kan du slette eller ændre tildelingen af en "cyklusdag". Du kan også tildele en tekst i stedet for et nummer.'
+explication_Jours_Cycles4: 'Under den foregående fane kan du også hurtigt oprette eller gendanne en kalender over "cyklusdage" og derefter manuelt ændre de genererede "cyklusdage".'
+explications_active_type: 'Bemærk: Når en type ikke er markeret, tilbydes den ikke længere til brugere, der opretter eller ændrer en reservation, men allerede foretagne reservationer vises fortsat på planerne med denne type, selvom den er deaktiveret.'
+Explications_des_Parametres_configuration_envoi_automatique_mails: |-
+    GRR bruger PHPMailer til at sende e-mails. Med PHPMailer er der to metoder til at sende e-mails:
+    1) Metoden "smtp", som opretter forbindelse til en ekstern mailserver;
+    2) Metoden "mail", når mailserveren er lokal.
+    Metoden "smtp" kan også bruges med en lokal server, men det er bedst at vælge metoden "mail" med en lokal server, da den er hurtigere.
+Explications_methode_mail_1: Mailserver
+Explications_methode_smtp_1: SMTP-server
+Explications_methode_smtp_2: 'Hvis metoden "smtp" er valgt, og serveren kræver godkendelse, skal du angive brugernavn og adgangskode.'
+explications_signaler_reservation_en_cours: 'Det er muligt at angive, at en ressource er udlånt. Ved at markere 2. eller 3. indstilling angiver den ansvarlige, at ressourcen er udlånt og derfor ikke returneret.'
+Explications_suppression_automatique_des_reservations: |-
+    Aktivering af visse funktioner i GRR kræver mulighed for automatisk udførelse af opgaver.
+    F.eks. automatisk sletning af visse reservationer i tilfælde af « foreløbige reservationer » eller afsendelse af en besked om forsinkelse, hvis en ressource ikke returneres.
+    Der er to mulige konfigurationer til udførelse af disse automatiske sletteopgaver, hver med sine fordele og ulemper. Se hjælpen for flere detaljer.
+failed_connect_db: 'Alvorlig fejl: Forbindelsen til databasen mislykkedes'
+failed_to_acquire: 'Fejl, kan ikke få eksklusiv adgang til databasen'
+familyName: 'Efternavn: '
+fermer: Luk
+fiche_ressource: 'Ressourcens præsentationsside'
+fichier_joint: 'Vedhæftet fil'
+fichier_joint_aide: 'Vælg den fil, du vil tilføje til denne reservation.'
+fichier_joint_nom: Filnavn
+fichier_joint_parcourir: Gennemse…
+fieldname: 'Feltets betegnelse'
+fieldtype: Felttype
+filtreLdapSupp: 'Ekstra LDAP-filter'
+fin_reservation: 'Reservationens slutning'
+first_name: Fornavn
+firstofmonth: '1.'
+fiveofmonth: '5.'
+focus_btn_primary_: 'Primære knapper (hover)'
+following_year: 'Næste år'
+format_identifiant_incorrect: 'Brugernavnet indeholder tegn, der ikke er tilladt.'
+formulaire_reservation: Reservationsformular
+fouthofmonth: '4.'
+from: fra
+From_: 'Fra '
+fulldescription: 'Fuld beskrivelse'
+fuseau_horaire: Tidszone
+fuseau_horaire_aide: "GRR's aktuelle klokkeslæt:"
+fuseau_horaire_config: 'Den fra config.inc.php'
+fuseau_horaire_invalide: 'Ugyldig tidszone'
+Generer_pdf: 'Generér en PDF'
+'Gestion lien aide bandeau superieur': 'Administration af hjælpelinket i den øverste bjælke'
+gestionnaire_des_ressources_suivantes: 'Ansvarlig for følgende ressource(r):'
+gestionnaires_et_administrateurs: 'De ansvarlige og administratorerne'
+goBackVerify: 'Gå tilbage til den forrige side, og kontrollér de angivne oplysninger.'
+goto: ' Vis'
+gototoday: 'I dag'
+groupe_add: 'Tilføj en gruppe'
+groupe_exist: 'Der findes allerede en gruppe med dette navn!'
+groupe_membre_inactif: inaktiv
+groupe_membres: 'Gruppens medlemmer'
+groupe_membres_explain: 'Vælg de brugere, der er medlemmer af denne gruppe. Når der gemmes, opdateres gruppens rettigheder (websteder, områder, ressourcer) for medlemmerne.'
+groupe_modifier: 'Rediger en gruppe'
+groupe_utilisateurs_disponibles: 'Tilgængelige brugere'
+groupes: Grupper
+grr_mail_Bcc_save_err: 'Fejl ved lagring af grr_mail_Bcc!'
+grr_mail_from_save_err: 'Fejl ved lagring af grr_mail_from!'
+grr_mail_fromname_save_err: 'Fejl ved lagring af grr_mail_fromname!'
+grr_mail_method_save_err: 'Fejl ved lagring af grr_mail_method!'
+grr_mail_Password_save_err: 'Fejl ved lagring af grr_mail_Password!'
+grr_mail_sender: 'Send altid e-mails fra SMTP-kontoen'
+grr_mail_sender_explain: 'Visse mailservere nægter at videresende meddelelser, hvis afsender er ukendt. I så fald skal du markere feltet nedenfor, så e-mailen sendes fra den SMTP-konto, der er angivet ovenfor.'
+grr_mail_smtp_save_err: 'Fejl ved lagring af grr_mail_smtp!'
+grr_mail_Username_save_err: 'Fejl ved lagring af grr_mail_Username!'
+grr_url: "GRR's nøjagtige adresse (URL)"
+grr_url_explain: 'Brug ovenstående adresse til visse links, især links til "udskriftsvenligt format". Hvis du ikke markerer feltet, eller hvis feltet ovenfor er tomt, forsøger GRR selv at bestemme webstedets adresse.'
+grr_version: 'Version '
+help: Hjælp
+heure_invalide: 'Klokkeslættet skal ligge mellem 00:00 og 23:59.'
+hide_left_menu: 'Skjul menuen til venstre'
+hide_header: 'Skjul banneret'
+holidays: ' helligdage'
+Holidays: Helligdage
+holidays_msg: 'Vis ferier'
+holidays_zone_msg: 'Valg af skoleferiezone (Frankrig)'
+horaires: Tidspunkter
+hours: time(r)
+hover_text: Hover
+http_domaine_particulier: Domænenavn
+http_explain_statut_domaine: 'Hvis du har udfyldt feltet "Email" ovenfor, kan du nedenfor angive et domænenavn (f.eks. "mit-domaene.dk") og en status. Nye brugere, hvis e-mailadresse tilhører domænet nedenfor (f.eks. "j.jensen@mit-domaene.dk"), får den status, der er angivet nedenfor.'
+http_SSO_explain: "Hvis du godkender dine brugere via HTTP, kan du nedenfor aktivere GRR's brug af godkendelsessystemet. Se GRR's dokumentation for at få flere oplysninger."
+icons_color: Ikonfarve
+identification: Identifikation
+Image_de_la_ressource: 'Billede af ressourcen '
+imap_record_success: 'Dataene om adgang til IMAP/POP-kataloget er nu gemt i filen '
+imapActive: 'IMAP/POP-godkendelse er aktiveret.'
+imapActiverExplain: 'Aktivér IMAP/POP-godkendelse ved at vælge den status, der tildeles personer fra IMAP/POP-kataloget, når de logger ind for første gang. Du kan senere ændre denne værdi for hver bruger.'
+imapDesactiver: 'Deaktivér IMAP/POP-godkendelse'
+imapImpossible: 'IMAP/POP-konfiguration er derfor i øjeblikket ikke mulig.'
+imapInactive: 'IMAP/POP-godkendelse er ikke aktiveret.'
+imapNonConfigure: 'Adgangen til IMAP/POP-kataloget er ikke konfigureret.'
+imapPort: 'IMAP, standardport: 143'
+imapSPort: 'Sikker IMAP, standardport 993'
+importation_impossible: 'Identifikationen er korrekt, men profilen kan ikke importeres. Rapportér venligst dette problem til GRR-administratoren'
+Impossible: 'Ikke muligt'
+imprimante_msg: 'Visning af printeren'
+in: 'fra:'
+include: 'Præsentation af resultaterne'
+incomplete_date: 'Ufuldstændig dato'
+incomplete_end_date: 'Ufuldstændig slutdato'
+index_msg1: 'Forbindelsen til serveren %dbsys% er oprettet, men nogle tabeller mangler i databasen %dbDb%.'
+index_msg2: 'Forbindelsen til serveren %dbsys% er oprettet, men databasen med GRR-tabellerne kan ikke vælges.'
+index_msg3: 'Fejl ved forbindelse til serveren %dbsys%. Filen "connect.inc.php" indeholder muligvis ikke de korrekte forbindelsesoplysninger.'
+index_msg4: 'Filen "connect.inc.php" med forbindelsesoplysningerne blev ikke fundet.'
+index_msg5: 'Enten er du ved at opdatere til en ny version af GRR. I så fald skal du opdatere MySql-databasen.'
+index_msg6: 'Opdatér Mysql-databasen'
+index_msg7: 'Eller også er installationen af GRR måske ikke afsluttet. Du kan installere/geninstallere databasen.'
+index_msg8: 'Installér databasen %dbsys%'
+index_msg9: 'Ukendt årsag.'
+info_bulle0: 'Intet værktøjstip'
+info_bulle1: 'Visning af efternavn og fornavn på reservationens modtager'
+info_bulle2: 'Visning af reservationens fulde beskrivelse'
+infosinFile: 'Oplysninger i filen'
+Installer: Installér
+intitule_creneau: 'Betegnelse for tidsrum nr. '
+invalid_entry_id: 'Ugyldigt reservationsnummer: det kan være en reservation, der er blevet slettet.'
+invalid_file: |
+    Den valgte fil er ugyldig!
+invalid_owner_email_address: 'Modtagerens e-mailadresse er forkert'
+invalid_parameters: 'Forkerte data'
+invalid_search: 'Ugyldig søgning.'
+invalid_test_mail_address: 'Test-e-mailadressen er ugyldig'
+ip_adr: 'Standardområde for følgende klient-IP-adresse'
+ip_adr_explain: |-
+    Bemærkninger om klientens IP-adresse:
+    1) Adresseområder af typen 192.168.1.0/24 accepteres.
+    2) Hvis klientmaskinens IP-adresse svarer til denne adresse, bliver dette område standardområdet.
+    Det forudsætter desuden, at:
+    - administratoren ikke har defineret et standardområde på siden for generel konfiguration,
+    - brugeren ikke har defineret sit eget standardområde på siden til administration af sin konto.
+ip_adress: IP-adresse
+ip_autorise_save_err: 'Fejl ved lagring af ip_autorise!'
+is_not_numeric: 'du skal angive et tal.'
+item_area_list_format: 'Visning som knapper'
+javascript_info_admin_disabled0: ' Aktivér JavaScript-meddelelser'
+javascript_info_admin_disabled1: ' Deaktivér JavaScript-meddelelser'
+javascript_info_admin_disabled_msg: 'Visning af bekræftelses-"popups" i administrationsmenuerne'
+javascript_info_admin_disabled_save_err: 'Fejl ved lagring af javascript_info_admin_disabled!'
+javascript_info_disabled0: 'Aktivér JavaScript-meddelelser'
+javascript_info_disabled1: 'Deaktivér JavaScript-meddelelser'
+javascript_info_disabled_msg: 'Visning af bekræftelses-"pop-ups" efter oprettelse/ændring/sletning af en reservation.'
+javascript_info_disabled_save_err: 'Fejl ved lagring af javascript_info_disabled!'
+jour_cycle: cyklusdag
+Journee_du: 'Dagen '
+justifier_decision_moderation: 'Angiv begrundelsen for beslutningen ved siden af (valgfrit)'
+langue_da-dk: Dansk
+langue_de-de: Tysk
+langue_el-gr: Græsk
+langue_en-gb: Engelsk
+langue_es-es: Spansk
+langue_fi-fi: Finsk
+langue_fr-be: 'Fransk (Belgien)'
+langue_fr-ca: 'Fransk (Canada)'
+langue_fr-ch: 'Fransk (Schweiz)'
+langue_fr-fr: Fransk
+langue_fr-lu: 'Fransk (Luxembourg)'
+langue_it-it: Italiensk
+langue_nl-nl: Nederlandsk
+langue_pl-pl: Polsk
+langue_pt-pt: Portugisisk
+langue_sv-se: Svensk
+lasso_already_federated: 'Du er allerede fødereret.'
+lasso_defederate_this_account: 'Ophæv denne kontos føderation med Lasso'
+lasso_defederated: 'Din føderation er ophævet.'
+lasso_federate_this_account: 'Føderér denne konto med Lasso'
+lasso_federated: 'Du er fødereret.'
+lasso_local_user: 'Lokal bruger'
+lasso_nameid_for_idp: 'NameID for identitetsudbyderen'
+lasso_please_connect: 'Log venligst ind i GRR.'
+lasso_SSO_explain: "Hvis du har et Lasso-miljø (ID-FF 1.2 eller SAML 2.0), kan du nedenfor aktivere GRR's brug af denne tjeneste. Se GRR's dokumentation for at få flere oplysninger."
+last_name: Navn
+lastofmonth: sidste
+lastupdate: 'Seneste opdatering'
+lcs_SSO_explain: "Hvis du installerer GRR på en LCS-server, kan du nedenfor aktivere GRR's brug af godkendelsessystemet. Se GRR's dokumentation for at få flere oplysninger."
+lcs_SSO_explain_2: 'Bemærk: Ovenstående indstillinger gælder kun ved første login og dermed kun for brugere, hvis profil endnu ikke er importeret i GRR-databasen.'
+lcs_SSO_explain_3: 'I feltet nedenfor kan du angive listen over LCS-grupper, der har adgang til GRR. Hvis feltet er tomt, er der ingen begrænsning. Ellers har kun brugere, der tilhører mindst én af de angivne grupper, adgang til GRR. (Skriv grupperne adskilt af semikolon: "gruppe1;gruppe2;gruppe3").'
+ldap_chemin_invalide: 'Søgningen i kataloget mislykkedes (problem med filter eller sti). Kontakt administratoren for at rapportere problemet.'
+ldap_doublon_identifiant: 'Søgningen i kataloget med det brugernavn, du har brugt, gav flere resultater. Kontakt administratoren for at rapportere problemet.'
+ldap_recherche_identifiant_aucun_resultats: 'Søgningen i kataloget med det brugernavn, du har brugt, gav ingen resultater. Kontakt administratoren for at rapportere problemet.'
+ldap_record_success: 'Dataene om adgang til LDAP-kataloget er nu gemt i filen'
+ldapAddFilter: 'Ekstra LDAP-filter (valgfrit):'
+LDAPadresse: 'LDAP-katalogets adresse '
+LDAPauthActive: 'LDAP-godkendelse er aktiveret.'
+ldapAuthImpossible: 'LDAP-godkendelse er derfor i øjeblikket ikke mulig.'
+ldapAuthInactive: 'LDAP-godkendelse er ikke aktiveret.'
+ldapConnectSuccess: 'LDAP-forbindelsen lykkedes.'
+ldapConnexion: 'Forbindelse til LDAP-kataloget.'
+ldapConnFailed: 'Forbindelsen til LDAP-serveren mislykkedes.'
+ldapConnInfo: 'Forbindelsesoplysninger til LDAP-kataloget.'
+ldapFieldExpl: |-
+    Værdien, der skal angives ovenfor, afhænger af katalogtypen og dens konfiguration
+    Eksempler på felter, der normalt bruges til ldap-kataloger: "uid", "cn", "sn".
+    Eksempler på felter, der normalt bruges til Active Directory: "samaccountname", "userprincipalname".
+    Selvom det ikke anbefales, kan du angive flere attributter adskilt af tegnet | (eksempel: uid|sn|cn). 
+LDAPimpossible: 'LDAP-konfiguration er derfor i øjeblikket ikke mulig.'
+LDAPinactive: 'Bemærk: Funktionerne til LDAP-godkendelse er ikke aktiveret på din PHP-server.'
+ldapLogin: 'Konto til adgang'
+ldapPath: 'Sti i kataloget'
+LDAPpossible: 'Hvis du har adgang til et LDAP-katalog, kan du konfigurere GRR, så kataloget bruges til automatisk at importere brugere.'
+ldapPwdWarning: 'Bemærk: Der er allerede konstateret problemer med adgangskoder, der indeholder et eller flere tegn med accenter.'
+ldapSE3Expl: 'Særtilfælde for SE3-servere: I feltet nedenfor kan du angive listen over SE3-grupper, der har adgang til GRR. Hvis feltet er tomt, er der ingen begrænsninger. Ellers har kun brugere, der tilhører mindst én af de angivne grupper, adgang til GRR. Skriv grupperne adskilt af semikolon, f.eks.: "Lærere;Administration". Kun grupper af typen "posixGroup" understøttes (grupper af typen "groupOfNames" understøttes ikke).'
+LDAPstatutExpl: ' Aktivér LDAP-godkendelse ved at vælge den status, der tildeles personer fra LDAP-kataloget, når de logger ind for første gang. Du kan senere ændre denne værdi for hver bruger.'
+LDAPV3impossible: 'LDAP V3-standarden kan ikke bruges'
+le: ' den '
+legend_msg: 'Visning af signaturforklaringen'
+lemon_SSO_explain: "Hvis du har et Lemonldap-miljø, kan du nedenfor aktivere GRR's brug af denne tjeneste. Se GRR's dokumentation for at få flere oplysninger."
+les_administrateurs_restreints: 'kun de begrænsede administratorer'
+les_gestionnaires_de_la_ressource: 'ressourcens ansvarlige'
+les_journees_cochees_sont_ignorees: 'De markerede dage er dage, hvor det ikke er muligt at reservere. For gentagne reservationer ignoreres disse dage, når reservationen bekræftes.'
+les_journees_cochees_sont_ignorees_warning: 'Hvis der allerede er registreret reservationer på de markerede dage, slettes de automatisk og uigenkaldeligt. Desuden får de berørte personer ikke besked pr. e-mail.'
+les_journees_cochees_sont_valides: 'De markerede dage er de dage, for hvilke vi ønsker at oprette en kalender over "cyklusdage" ud fra følgende indstillinger (kan ændres under den første fane på denne side)'
+les_jours_feries: ' helligdagene'
+les_vacances: ' ferierne'
+liaisonsGrrLdap: 'Tilknytninger GRR/LDAP'
+libelle_fonction: 'LDAP-profilens betegnelse'
+licence: Licens
+'lien aide pointe vers adresse perso': 'Linket "hjælp" i den øverste bjælke peger på adressen ved siden af'
+'lien aide pointe vers documentation officielle site GRR': 'Linket "hjælp" i den øverste bjælke peger på den officielle dokumentation på GRR''s websted'
+link: Link
+liste_area_list_format: 'Visning som træstruktur'
+Liste_des_champs: 'Liste over mulige valg adskilt af tegnet |, med standardvalget efter tegnet & (eksempel: valg1|&valg2|valg3)'
+liste_nouveaux_utilisateurs: 'Liste over nye brugere, der er indsat i den lokale database: '
+liste_pb_insertion: 'Problem: Følgende brugere kunne ikke indsættes i den lokale database: '
+liste_pb_update: 'Problem: Følgende brugere kunne ikke opdateres i den lokale database: '
+liste_privileges: 'Liste over brugerens rettigheder '
+liste_utilisateurs_modifie: 'Liste over brugere, der er opdateret i den lokale database: '
+log: 'Log over logins siden '
+log_mail: 'Log over afsendte e-mails siden '
+login: Brugernavn
+login_name: Loginnavn
+logo_msg: 'Valg af logo'
+logs_number: 'Antal poster, der i øjeblikket findes i loginloggen: '
+longueur_liste_ressources: 'Maksimal højde for rullelisten over ressourcer'
+mail_a: Til
+mail_admin_off: 'Aktivér ikke automatisk afsendelse af e-mails'
+mail_admin_on: 'Aktivér automatisk afsendelse af e-mails'
+mail_compte_mdp_externe: 'den til din sædvanlige konto (ekstern godkendelse)'
+mail_de: Fra
+mail_demandeur: 'Ansøgerens e-mail'
+mail_desc_admin_test: "Test-e-mail sendt fra GRR's administration."
+mail_desc_compte_creation_admin: 'E-mail sendt til brugeren, når en administrator opretter vedkommendes konto og markerer afsendelsesindstillingen. Tilgængelige koder: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (indtastet adgangskode, sendt i klartekst), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Tom skabelon: e-mailen sendes med hovedsprogets skabelon (f.eks. fr-fr for fr-ca), ellers med skabelonen for webstedets standardsprog.'
+mail_reinit: 'Nulstil denne skabelon'
+mail_reinit_confirm: 'Nulstil denne e-mailskabelon til standardværdien? Den nuværende tekst går tabt.'
+mail_reinit_tous_confirm: 'Nulstil alle e-mailskabeloner på alle sprog til deres standardværdi? De nuværende tekster går tabt.'
+mail_desc_compte_creation: 'E-mail til ansøgeren og brugeradministrator(erne) ved anmodning om oprettelse af en konto.'
+mail_desc_compte_decision1: 'E-mail til modtageren ved et positivt svar på anmodningen.'
+mail_desc_compte_decision2: 'E-mail til modtageren ved et negativt svar på anmodningen.'
+mail_desc_dest_adm: 'E-mail til personer, der underrettes via administrationen og/eller et ekstra felt.'
+mail_desc_dest_beneficiaire: 'E-mail til reservationens modtager.'
+mail_desc_dest_gestionnaire: 'E-mail til ressourcens administrator'
+mail_desc_dest_supauto: 'E-mail om automatisk sletning til modtageren og personer, der underrettes via administrationen og/eller et ekstra felt.'
+mail_message: Besked
+mail_not_sent: 'Din besked kunne ikke sendes!'
+mail_raison_1: 'Du modtager denne e-mail, fordi du er ressourcens administrator.'
+mail_raison_2: 'Du modtager denne e-mail, fordi du er administrator for området, og der ikke er defineret nogen ressourceadministrator med en e-mailadresse.'
+mail_raison_3: 'Du modtager denne e-mail, fordi du er administrator for webstedet, og der ikke er defineret nogen ressource- eller områdeadministrator med en e-mailadresse.'
+mail_raison_4: 'Du modtager denne e-mail, fordi du er administrator, og der ikke er defineret nogen administrator med en e-mailadresse.'
+mail_raison_5: 'Du modtager denne e-mail, fordi din adresse er angivet i et ekstra felt eller af administratoren.'
+mail_raison_6: 'Du modtager denne e-mail, fordi du er modtager af reservationen.'
+mail_sending_impossible: 'Beskeder kan ikke sendes, fordi modtagerens e-mailadresse ikke er udfyldt.'
+mail_sent: 'Din besked er sendt!'
+mail_sujet: Emne
+mail_test: Test-e-mail
+mail_type_adm_test: Test
+mail_type_compte_creation: 'Oprettelse af konto'
+mail_type_compte_demande: Kontoanmodning
+mail_type_resa_creation: 'Oprettelse af reservation'
+mail_type_resa_moderation: 'Reservation & moderering'
+mail_type_resa_moderation_decision: Modereringsbeslutning
+mail_type_resa_modif: 'Ændring af reservation'
+mail_type_resa_resultat: Resultat
+mail_type_resa_retard: Forsinkelse
+mail_type_resa_sup: 'Sletning af reservation'
+mail_type_resa_sup_auto: 'Automatisk sletning af reservation'
+mail_user: E-mail
+mail_user_destinataire: 'Send en kopi til brugeren'
+mail_user_list: 'Liste over brugere, der underrettes pr. e-mail:'
+mail_user_obligatoire: 'E-mailadressen er obligatorisk i brugerkontoen'
+mail_user_unique: 'E-mailadressen skal være unik'
+mail_user_unique_error: 'E-mailadressen er allerede i brug'
+mail_user_unique_error_admin: 'En eller flere e-mailadresser forekommer to gange, ret dem venligst.'
+maj_base_locale: 'Oprydning i den lokale database'
+maj_bdd: 'Opdatering af databasen'
+maj_bdd_not_update: 'BEMÆRK: Din database ser ikke ud til at være opdateret.'
+maj_dispo: 'Der er en opdatering tilgængelig.'
+maj_dispo_aucune: 'Der er ingen opdateringer tilgængelige.'
+maj_do_update: 'Klik på følgende knap for at opdatere til version '
+maj_go_www: "Besøg GRR's websted for at se den seneste version: "
+maj_good: 'Opdatering gennemført (læs resultatet af opdateringen nederst på siden omhyggeligt).'
+maj_impossible_rechercher: 'Der kan ikke søges efter opdateringer.'
+maj_no_update_to_do: 'Du behøver ikke at opdatere databasen.'
+maj_recherche_desactive: 'Søgning efter opdateringer er deaktiveret.'
+maj_recherche_grr: 'Søg efter opdateringer på den officielle GRR-server'
+maj_submit_update: Opdatér
+maj_version_bdd: 'Databasens versionsnummer: '
+manage_my_account: 'Administrér min konto'
+match_area: Område
+match_descr: 'Fuld beskrivelse '
+match_entry: ''
+match_login: 'Modtager (brugernavn)'
+match_room: ''
+match_site: Websted
+max_booking: 'Maks. antal reservationer pr. bruger (-1, hvis ingen begrænsning)'
+max_booking_on_range: 'Maks. antal reservationer pr. bruger inden for det antal dage, der er angivet nedenfor (-1, hvis ingen begrænsning)'
+max_resa_affiche: 'Maks. antal viste reservationer'
+max_resa_affiche_explain: 'Herudover vises "..." i visse visninger af planen '
+mdp_taille: 'Adgangskodens længde skal være lig med eller større end '
+mentions_legal_connexion: 'Ved at logge ind accepterer du brugsbetingelserne og oprettelsen af en cookie til identifikation.'
+menuG: 'Venstre menu (planside)'
+mess2_maj_base_locale: 'Følgende brugere er slettet fra den lokale database, fordi de ikke længere fandtes i LCS-databasen:'
+mess3_maj_base_locale: 'Der er ingen brugere at slette fra den lokale database.'
+mess_avertissement_config: "Bemærk: ud over indstillingerne nedenfor findes der andre konfigurationsindstillinger for GRR i filen « config.inc.php » (se GRR's dokumentation)."
+mess_maj_base_locale: "Søgning efter og sletning fra GRR's lokale database af LCS-brugere, der ikke længere findes i LCS-databasen. Klik på OK for at fortsætte."
+mess_synchro_base_locale: "Opdatering af brugerne i GRR's lokale database ud fra oplysningerne i LCS-databasen og indsættelse i GRR's lokale database af LCS-brugere, der ikke findes lokalt. Klik på OK for at fortsætte (denne handling kan tage lang tid!)."
+message_home_page: 'Advarselsbesked på login-siden'
+message_mail_retard: 'Følgende ressource er ikke returneret'
+message_perso: 'Brugerdefineret besked'
+message_perso_explain: 'Beskeden nedenfor vises lige under det øverste banner.'
+Message_poste_par: 'Besked sendt af'
+message_records: 'Ændringerne er gemt!'
+message_records_error: 'Fejl ved lagring af dataene'
+methode_mail: 'Brug metoden "mail" (lokal mailserver)'
+methode_mail_bloque: 'Afsendelse af e-mails er deaktiveret'
+methode_mail_desactive: 'Metoden "mail" er deaktiveret på serveren, brug SMTP-metoden'
+methode_smtp: 'Brug metoden "smtp" (ekstern mailserver)'
+minutes: minut(ter)
+miscellaneous: 'Diverse oplysninger'
+missing_end_period: 'parameter for sluttidsrum mangler'
+missing_period: 'parameter for tidsrum mangler'
+modeDiagnostic: 'Aktivér "diagnose"-tilstand: ved en forbindelsesfejl er GRR''s meddelelser mere detaljerede. På den måde kan det være lettere at finde årsagen til problemet.'
+moderate_entry: 'Moderér en reservation'
+moderation: Moderering
+moderation_acceptee: 'Anmodningen er godkendt.'
+moderation_acceptee_par: 'Anmodning godkendt af'
+moderation_refusee: 'Anmodningen er afvist.'
+modification_mdp: 'Brugere, der må ændre deres adgangskode'
+modification_parametre_affichage: 'Brugere, der må ændre deres visning'
+modification_parametre_domaine: 'Brugere, der må ændre deres standardområde og -ressource'
+modification_parametre_email: 'Brugere, der må ændre deres e-mailadresse'
+modification_parametre_telephone: 'Brugere, der må ændre deres telefon (mobil og fastnet)'
+modification_parametre_langue: 'Brugere, der må ændre deres sprog'
+modification_parametre_theme: 'Brugere, der må ændre deres tema'
+modification_parametres_personnels: 'Brugere, der må ændre deres efternavn og fornavn'
+modifier_droits: 'Du skal ændre rettighederne til mappen include.'
+modifier_site: 'Redigér et websted'
+modify_booking: ' har ændret reservationen af '
+modify_succeed: 'Ændringerne er gemt.'
+Module_Ext_Gestion: 'Administration af eksterne moduler'
+Module_Ext_Import: 'Import af et eksternt modul'
+Module_Ext_Import_Description: 'Du kan importere et modul, men vi kan ikke garantere kompatibiliteten med GRR eller konsekvenserne af installationen (langsomhed, hacking, fejl...), vær forsigtig. Vælg en fil:'
+module_info_missing: |
+    Installations- eller infofilen kan ikke findes!
+Module_Int_Gestion: 'Administration af interne moduler'
+module_not_installed: |
+    Modulet kunne ikke installeres
+module_not_recorded: 'Modulet kunne ikke gemmes!'
+module_transfer_err: 'Modulet kunne ikke importeres: overførselsproblem.'
+moi: 'Mine kontaktoplysninger'
+month: Måned
+monthafter: 'Se næste måned'
+monthbefore: 'Se forrige måned'
+montrer_fiche_presentation_ressource: 'Gør ressourcens præsentationsark synligt i den offentlige brugerflade.'
+morningstarts_area: 'Dagens starttidspunkt'
+motif: Årsag
+mrbs: 'GRR (Administration og reservation af ressourcer)'
+msg_booking_range: 'Det maksimale antal reservationer af denne ressource pr. bruger er begrænset over en periode på '
+msg_clef: 'Markér, hvis nøglen er udlånt'
+msg_courrier: 'Markér, hvis der er sendt bekræftelsesbrev'
+msg_del_bookings: 'Bemærk: de ændringer, du har foretaget af reservationernes start- og slutdatoer, medfører endelig sletning af reservationer, der allerede er foretaget uden for de nye tilladte datoer! Er du sikker på, at du vil fortsætte?'
+msg_explain_log: 'Datoer vist med rødt angiver brugere, der automatisk er logget ud efter for lang inaktivitet. Linjer vist med grønt angiver brugere, der er logget ind i øjeblikket.'
+msg_login1: |-
+    GRR er udgivet under GPL-licensen og er afledt af MRBS.
+    For oplysninger om GRR: 
+msg_login3: 'Webstedet er midlertidigt utilgængeligt. Vi beklager ulejligheden!'
+msg_login_created: 'Du har oprettet en ny bruger. Som standard betragtes denne bruger som aktiv.'
+msg_login_created_error: 'Der opstod et problem ved oprettelse af en ny bruger! Kontakt teknisk support.'
+msg_logout1: 'Du har afsluttet din GRR-session.'
+msg_logout2: 'Din GRR-session er udløbet, du er blevet logget ud, eller du var ikke logget ind.'
+msg_logout3: 'Log ind'
+msg_max_booking: 'Maksimalt antal reservationer af denne ressource pr. bruger'
+msg_max_booking_all: 'Det maksimale antal reservationer pr. bruger for alle ressourcer og områder samlet er fastsat til'
+msg_max_booking_area: 'Det maksimale antal reservationer i dette område pr. bruger er fastsat til'
+msg_moderation_reservation: 'Moderér reservationerne af denne ressource: en reservation træder først i kraft efter godkendelse af en områdeadministrator eller en ressourceadministrator.'
+msg_no_email: "Hvis du ikke længere ønsker at modtage disse automatiske beskeder, så skriv til GRR's administrator: "
+msg_option_de_reservation: 'Foretag reservationer "med forbehold": angiv en værdi forskellig fra 0 for at aktivere denne funktion. Værdien ved siden af angiver det maksimale antal dage, reservanten har til at bekræfte en reservation.'
+msg_ressource_empruntee: 'Markér, hvis ressourcen er udlånt'
+msg_type_created: 'Du har oprettet en ny reservationstype.'
+my_data: 'Mine data'
+name: Navn
+namebooker: 'Kort beskrivelse'
+names: 'Efternavn og fornavn'
+navigator: Browser
+nb_max_resa_form: 'Maksimalt antal ventende reservationer pr. formular (-1, hvis ingen begrænsning):'
+nb_participant_max: 'Maks. antal deltagere'
+nb_participant_zero: '(0 = aktivér ikke indstillingen)'
+ne_contient_pas: 'indeholder ikke'
+Ne_pas_activer_Service_sso: 'Aktivér ikke understøttelse af SSO.'
+necessite_fonction_mail_automatique: 'kræver, at funktionen til automatisk afsendelse af e-mails er aktiveret, og at låntagerens felt "email" er udfyldt.'
+new_pwd1: 'Ny adgangskode'
+new_pwd2: 'Ny adgangskode (bekræft)'
+newImapConfig: 'Du kan foretage en ny IMAP/POP-konfiguration.'
+newLdapConfig: 'Du kan foretage en ny LDAP-konfiguration.'
+next: Næste
+'NO': NEJ
+no_activ_user: 'Ikke aktiv'
+no_admin: 'I øjeblikket må ingen ud over administratorerne administrere ressourcen ved siden af!'
+no_admin_all: 'I øjeblikket må ingen ud over administratorerne administrere alle ressourcerne ved siden af!'
+no_admin_this_area: 'I øjeblikket må ingen ud over administratorerne administrere området ved siden af!'
+no_admin_this_site: 'I øjeblikket må ingen ud over de generelle administratorer administrere webstedet ved siden af!'
+no_area: 'Der er ikke valgt noget område.'
+no_compatibility_n-weekly_value: 'Du kan ikke angive et ugeinterval, hvis du vælger denne type gentagelse.'
+no_compatibility_with_repeat_type: 'Den valgte gentagelsestype er uforenelig med valget: dag (for n-uger).'
+no_entry_deleted: 'Ingen reservationer er slettet.'
+no_mail_user_list: 'Der er i øjeblikket ingen brugere på listen!'
+no_restricted_area: 'Der er ikke defineret noget område med begrænset adgang.'
+no_restricted_room: 'Der er ikke defineret nogen begrænset ressource'
+no_room: 'Der er ikke valgt nogen ressource i dette område.'
+no_room_selected: 'Der er ikke valgt nogen ressource'
+no_rooms_for_area: 'Der er ikke defineret nogen ressourcer for dette område.'
+no_site: 'Der er ikke valgt noget websted.'
+no_user_area: 'I øjeblikket har ingen ud over administratorerne adgang til dette område!'
+no_userbook_room: 'Ingen brugere kan reservere denne ressource'
+no_validate_cert_explain: ': validér ikke TLS/SSL-serverens certifikater, nødvendigt hvis serveren bruger selvsignerede certifikater'
+noAdminRestrict: 'Begrænsningerne gælder ikke for områdets administratorer og ressourceadministratorer.'
+noareas: 'Intet område'
+nobody: (ingen)
+nobookings: 'Ingen reservation mulig for datoen:'
+noImapOnPhp: 'Bemærk: funktionerne til IMAP/POP-godkendelse er ikke aktiveret på din PHP-server.'
+nom_beneficiaire: 'Modtagerens navn'
+nom_complet_demandeur: 'Ansøgerens efternavn og fornavn'
+nom_emprunteur: 'Låntagerens navn'
+Nom_expediteur_messages_automatiques: 'Afsendernavn for automatiske e-mails'
+nom_prenom_valides: 'Feltet "efternavn" eller feltet "fornavn" er ikke udfyldt. Disse felter er obligatoriske.'
+nombre_de_creneaux: 'Antal tidsrum'
+nombre_jours_Jours_Cycles: 'Antal dage i en cyklus'
+nomDomaineImap: IMAP/POP-domænenavn
+nomDomaineImapComm: '(Bruges til at fuldende e-mailadressen)'
+Nommer_journee_par_le_titre_suivant: 'Navngiv dagen med følgende titel (skal begynde med et bogstav)'
+non_precise: 'ikke angivet'
+nonActive: 'Aktivér ikke'
+noreservation: 'Den reservation, du anmoder om, findes ikke. Den er sandsynligvis blevet slettet.'
+norights: 'Du har ikke tilstrækkelige rettigheder til at udføre denne handling.'
+norooms: 'Der er ikke oprettet nogen ressourcer for dette område.'
+noSSL: 'Brug ikke SSL'
+not_found: ' ikke fundet'
+not_php: |
+
+    BEMÆRK: Denne applikation fungerer muligvis ikke korrekt med en version ældre end PHP 8.3
+not_writable_and_reload: |4-
+     er ikke skrivbar.
+    Du skal ændre rettighederne til denne fil og derefter genindlæse siden.
+nothing_found: 'Der blev ikke fundet nogen reservationer.'
+nouveau_jour_cycle: '"cyklusdag" nr. '
+num_version: 'GRR-filernes versionsnummer: '
+num_version_title: Oplysninger
+num_versionbdd: 'GRR-databasens versionsnummer: '
+number_max: ' person maks.'
+number_max2: ' personer maks.'
+Objet_du_message: 'Beskedens emne'
+of: ' af '
+ofmonth: 'i måneden.'
+OK: Bekræft
+old_pwd: 'Gammel adgangskode'
+older_date_log: 'Loggen indeholder i øjeblikket historikken siden '
+one_connected: ' logget ind'
+only_administrators: 'Kun administratorer'
+only_letters_and_numbers: 'Brugerens brugernavn må kun bestå af bogstaver og tal!'
+optionsConnexion: 'Forbindelsesindstillinger:'
+order_display: Visningsrækkefølge
+OU: ELLER
+Ou_bien: Eller
+page_header: Sidehoved
+page_header_hover: 'Sidehoved (hover)'
+pagePrecedente: 'Forrige side'
+param: 'Mine indstillinger'
+Parametres_configuration_envoi_automatique_mails: 'Indstillinger for mailserveren'
+participant_annulation: 'Jeg annullerer min deltagelse'
+participant_confirm_annulation: 'Er du sikker på, at du vil trække din deltagelse tilbage?'
+participant_confirm_validation: 'Er du sikker på, at du vil deltage?'
+participant_inscrit: 'Tilmeldte deltagere'
+participant_list: 'Liste over deltagere'
+participant_list_hide: 'Skjul listen'
+participant_register_form: 'Tilmeld deltagere'
+participant_register_form_hide: 'Luk formularen'
+participant_validation: 'Jeg tilmelder mig'
+participants: Deltagere
+pas_de_privileges: 'Ingen rettigheder'
+Pas_image_disponible: 'Intet billede tilgængeligt'
+pass_change_conditions: 'Hvis en af reglerne ikke overholdes, skal brugeren ændre sin adgangskode.'
+pass_faciles: 'Forbyd simple adgangskoder.'
+pass_leng_error: 'Adgangskodens minimumslængde er for kort i forhold til kriterierne!'
+pass_leng_explain: 'Adgangskodens minimumslængde'
+pass_leng_save_err: 'Fejl ved lagring af pass_leng!'
+pass_nb_ch: 'Minimumsantal tal'
+pass_nb_maj: 'Minimumsantal store bogstaver'
+pass_nb_min: 'Minimumsantal små bogstaver'
+pass_nb_sp: 'Minimumsantal specialtegn'
+pass_x_ch: tal
+pass_x_chs: tal
+pass_x_maj: 'stort bogstav'
+pass_x_majs: 'store bogstaver'
+pass_x_min: 'lille bogstav'
+pass_x_mins: 'små bogstaver'
+pass_x_sp: specialtegn
+pass_x_sps: specialtegn
+passwd_error: 'Fejl ved indtastning af adgangskoden, prøv igen!'
+period: Tidsrum
+periodicite_associe: 'Denne reservation er knyttet til en gentagelse'
+periodicite_msg: 'Tillad gentagelse i reservationerne'
+periodicite_msg1: 'Markér for at aktivere gentagelse'
+periodicite_option_feries: 'Indstillingen « Undtagen helligdage »'
+periodicite_option_vacances: 'Indstillingen « Undtagen skoleferier »'
+periodicite_titre: Gentagelse
+periods: tidsrum
+personne: person
+personne_exterieure: '(ekstern person)'
+pl2_cell: Plancelle
+pl2_entete: Planoverskrift
+pl2_titre: Plantitel
+please_contact: 'Kontakt '
+please_enter_name: 'Indtast et efternavn og fornavn for brugeren!'
+please_go_to_admin_maj: 'Det anbefales kraftigt at opdatere din database via ADMINISTRATION.'
+plusieurs_adresses_separees_points_virgules: 'Du kan angive flere adresser adskilt af semikolon'
+pop3Port: 'POP3, standardport 110'
+pop3SPort: 'Sikker POP3, standardport'
+Portail_accueil: Startportal
+portNo: Portnummer
+portUtilise: 'Anvendt port'
+ppreview: 'Udskriftsvenlig version'
+preciserChemin: 'Angiv stien: '
+prefixe: Præfiks
+previous: Forrige
+previous_year: 'Forrige år'
+previsualisation: Forhåndsvisning
+privileges: Rettigheder
+pview_new_windows0: 'Åbn ikke siderne i et nyt browservindue'
+pview_new_windows1: 'Åbn siderne i et nyt browservindue'
+pview_new_windows_msg: 'Åbn udskriftsvenlige sider i et nyt browservindue.'
+pwd: Adgangskode
+pwd_change: 'Ændring af adgangskode'
+pwd_msg_warning: 'Bemærk: adgangskoden skal indeholde mindst %pass_leng% tegn (bogstaver, tal, ...). Det anbefales kraftigt ikke at vælge en for simpel adgangskode.'
+pwd_msg_warning2: 'Af sikkerhedsmæssige årsager skal du bruge modulet "Administrér min konto", som er tilgængeligt fra forsiden, til at ændre din adgangskode!'
+pwd_strength: 'Din adgangskodes styrke'
+pwd_too_short: 'Adgangskode (mindst %pass_leng% tegn)'
+pwd_toot_short: 'Minimum: 8 tegn '
+qui_peut_reserver_pour_autre_utilisateur: 'Angiv ved siden af, hvilke brugertyper ud over administratorerne der har ret til at foretage reservationer i andre brugeres navn.'
+qui_peut_voir_ressource: 'Hvem kan se denne ressource (og eventuelt reservere i henhold til de tildelte rettigheder)?'
+rappel_de_la_demande: 'Påmindelse om anmodningen'
+recherche_choix_r: 'Søg efter en ledig ressource'
+recherche_choix_s: 'Søg blandt reservationerne'
+recherche_res1: 'Fra '
+recherche_res2: ' til '
+recherche_res3: ' ledige ressourcer ud af '
+recherche_res4: 'optaget indtil '
+recherche_res5: 'seneste reservation'
+recherche_titre: 'Søgning efter ledige ressourcer'
+records: 'Poster '
+Redigez_votre_message_ci_dessous: 'Skriv din besked nedenfor'
+redirection_https: 'Omdiriger brugerne til https'
+refer_to_admin: |4
+     Rapportér problemet til serveradministratoren.
+referer: Oprindelse
+refuser_resa: 'Afvis og slet reservationen'
+refuser_resa_serie: 'Afvis og slet reservationen og alle reservationer i samme gentagelse, der endnu ikke er modereret.'
+Remarques: Bemærkninger
+remplissage_description_breve0: 'Udfyldning af feltet "kort beskrivelse" er valgfri'
+remplissage_description_breve1: 'Udfyldning af feltet "kort beskrivelse" er obligatorisk'
+remplissage_description_breve2: 'Feltet "kort beskrivelse" indeholder som standard brugerens navn'
+remplissage_description_breve_msg: 'Udfyldning af feltet "kort beskrivelse" i reservationsformularen'
+remplissage_description_complete0: 'Udfyldning af feltet "fuld beskrivelse" er valgfri'
+remplissage_description_complete1: 'Udfyldning af feltet "fuld beskrivelse" er obligatorisk'
+remplissage_description_complete2: 'Feltet "fuld beskrivelse" er skjult'
+remplissage_description_complete_msg: 'Udfyldning af feltet "fuld beskrivelse" i reservationsformularen'
+renommer: 'Du kan omdøbe filen manuelt'
+rep_end_date: 'Slutdato for gentagelse:'
+rep_hors_feries: 'Undtagen helligdage'
+rep_hors_vacances: 'Undtagen skoleferier'
+rep_freq: 'Hyppighed:'
+rep_rep_day: 'Dag for gentagelsen:'
+rep_rep_days: 'Dage for gentagelsen:'
+rep_type: 'Gentagelsestype:'
+rep_type_0: Ingen
+rep_type_1: 'Hver dag'
+rep_type_2: 'Hver uge'
+rep_type_3: 'Hver måned, samme dato'
+rep_type_4: 'Hvert år, samme dato'
+rep_type_5: 'Hver måned, samme ugedag'
+rep_type_6: Cyklusdage
+rep_type_7: 'X Y i måneden'
+repeat_id: 'gentagelse nr. '
+report: 'Søgning & statistik'
+report_and_summary: 'Reservationsdetaljer og oversigt'
+report_end: 'Slutdato for søgningen'
+report_only: Reservationsdetaljer
+report_start: 'Startdato for søgningen'
+required: 'Felter markeret med * er obligatoriske.'
+resa: 'Mine reservationer'
+resa_menu_explain: 'Liste over reservationer, hvor du er modtager.'
+resas_a_venir: 'kommende reservationer.'
+resas_toutes: 'alle reservationer, '
+resasToModerate: ' reservationer til moderering'
+resaToModerate: ' reservation til moderering'
+'Reservation confirmee': 'Reservation bekræftet'
+reservation_a_confirmer_au_plus_tard_le: 'Reservationen skal bekræftes senest:'
+reservation_au_nom_de: 'Reservation i navnet på '
+reservation_confirmee: 'Reservation bekræftet'
+reservation_en_attente_de_moderation: 'Følgende reservation afventer moderering for '
+reservation_en_cours: 'Ressource udlånt.'
+reservation_impossible: 'Reservation ikke mulig'
+reservations_et_logs: 'Reservationer & reservationslog'
+reservations_moderees: 'Modererede reservationer'
+reservations_supprimes: 'Slettede reservationer'
+reservee_au_nom_de: 'Reservation i navnet på '
+reserver: Reservér
+reset: Standardværdier
+resolution_area: 'Mindste blok, der kan reserveres, i sekunder (1800 sekunder = 1/2 time)'
+ressource_actuellement_empruntee: 'Ressourcen er i øjeblikket udlånt.'
+ressource_empruntee_non_restituee: 'Medmindre der er tale om en fejl, er følgende ressource, som du har lånt, ikke returneret. Hvis der er tale om en fejl, kan du se bort fra denne besked.'
+ressource_ou_domaine_non_defini: 'Ressource eller område er ikke defineret'
+ressource_temporairement_indisponible: 'Midlertidigt utilgængelig'
+Restauration_de_la_base_GRR: 'Gendannelse af GRR-databasen'
+Restaurer_la_sauvegarde: 'Gendan sikkerhedskopien'
+restricted: begrænset
+retour_planning: 'Tilbage til planen'
+returnprev: 'Tilbage til forrige side'
+room: Ressource
+rooms: Ressourcer
+save: Gem
+save_and_back: 'Gem og tilbage'
+save_err: 'Fejl ved lagring af '
+saveInfos: 'Gem oplysningerne'
+saveInfosLDAPWarning: 'Bemærk: indtil videre er der ikke foretaget ændringer i konfigurationsfilen "config_ldap.inc.php".'
+saveInfosLDAPWarning2: 'Oplysningerne gemmes først ved afslutningen af konfigurationsproceduren.'
+sched_conflict: 'Konflikt mellem reservationer '
+School_holidays: Skoleferier
+school_holidays: ' feriedage'
+search_button: Søg
+search_for: Søg
+search_report_stats: 'Søgning - Rapporter - Statistik'
+search_results: 'Søgeresultater for:'
+searchAttr: 'Attribut, der bruges til søgning i kataloget'
+secondofmonth: '2.'
+seconds: sekund(er)
+see_all_the_rooms_for_several_months: 'Se reservationer over flere måneder for alle områdets ressourcer'
+see_all_the_rooms_for_the_day: 'Se alle områdets ressourcer for denne dag'
+see_all_the_rooms_for_the_month: 'Se månedens reservationer for alle ressourcer'
+see_connexions_explain: 'En igangværende forbindelse vises med grønt, en forbindelse lukket på grund af timeout vises med rødt'
+see_day_for_this_room: 'Se dagens reservationer for denne ressource'
+see_month_for_this_room: 'Se månedens reservationer for denne ressource'
+see_week_for_this_area: 'Se ugens reservationer for alle ressourcer'
+see_week_for_this_room: 'Se ugens reservationer for denne ressource'
+select: (Vælg)
+select_all: (alle)
+SELECT_AREA: 'VÆLG ET OMRÅDE'
+select_area_list_format: 'Visning som rulleliste'
+select_date_directe: 'Direkte valg af dato'
+select_fichier: 'Vælg en fil'
+SELECT_ROOM: 'VÆLG EN RESSOURCE'
+select_specific_days: 'Vælg bestemte dage'
+selectLdapPath: 'Vælg stien i kataloget nedenfor:'
+semaine: Uge
+send_a_mail: 'Send en e-mail'
+session_max_length: 'Maksimal inaktivitetstid (i minutter):'
+sessionMaxLength_save_err: 'Fejl ved lagring af sessionMaxLength!'
+several_connected: ' logget ind'
+show_all_rooms: 'Se alle ressourcer i alle områder'
+show_color_key: 'Forklaring til reservationer'
+show_left_menu: 'Vis menuen til venstre'
+show_header: 'Vis banneret'
+signaler_reservation_en_cours: 'Angiv, at ressourcen er udlånt'
+signaler_reservation_en_cours_option_0: |-
+    Ressourcen er returneret.
+    (Vælg også denne indstilling, hvis du ikke bruger denne funktion)
+signaler_reservation_en_cours_option_1: 'Angiv, at ressourcen er udlånt i forbindelse med denne reservation.'
+signaler_reservation_en_cours_option_2: 'Angiv, at ressourcen er udlånt i forbindelse med denne reservation, og send dagligt en e-mail om forsinkelsen.'
+site: Websted
+site_access: 'Begrænset adgang'
+site_adresse_ligne1: Adresse
+site_adresse_ligne2: Adresse
+site_adresse_ligne3: Adresse
+site_code: Kode
+site_cp: Postnummer
+site_fax: Fax
+site_id: Identifikator
+site_name: Navn
+site_pays: Land
+site_tel: Tlf.
+site_ville: By
+sites: Websteder
+skip_entry_in_conflict: 'Opret de nye reservationer undtagen dem i konflikt'
+skip_holidays: ' arbejdsdage'
+skip_school_holidays: ' dage uden for ferier'
+smtp_allow_self_signed: 'Tillad selvsignerede certifikater (standard false)'
+smtp_auth: 'SMTP-godkendelse (SMTP-AUTH)'
+smtp_param_sup: 'Nedenfor findes ekstra indstillinger, der er beregnet til erfarne brugere.'
+smtp_port: 'SMTP-serverens port'
+smtp_port_save_err: 'Fejl ved lagring af smtp_port!'
+smtp_secure: 'Krypteret forbindelse (tom, ssl, tls)'
+smtp_secure_save_err: 'Fejl ved lagring af smtp_secure!'
+smtp_verify_depth: 'Kædens dybde (standard 3)'
+smtp_verify_peer: 'Kontrol af peernavn (standard true)'
+smtp_verify_peer_name: 'Kontrol af det anvendte SSL-certifikat (standard true)'
+SSL: 'Brug SSL'
+SSLexplain: 'SSL: bruger Secure Socket Layer til at kryptere sessionen'
+ssmenuadm_actif: 'Aktivt undermenupunkt'
+sso_actif_cacher_lien_deconnecter: 'Du har aktiveret understøttelse af SSO. Markér feltet ved siden af, hvis linket "Log ud" i det øverste banner ikke skal vises for personer, der er godkendt i GRR via SSO.'
+sso_active_correspondance_profil_statut: 'Vis brugerfladen til tilknytning ldap <--> status i GRR.'
+sso_active_correspondance_profil_statut_text: "Du kan også nedenfor aktivere visning i venstremenuen af en indstilling, der gør det muligt at knytte en brugerprofil defineret af en LDAP-attribut (vedkommendes funktion) til status i GRR. Du skal så også konfigurere din CAS-server og GRR's fil config_CAS.inc.php (se dokumentationen)."
+sso_environnement: SSO-miljø
+sso_IsNotAllowedModify: 'Eksterne brugere kan ikke ændre deres efternavn, fornavn og e-mail i GRR.'
+sso_redirection_accueil_grr_text1: "Hvis du har aktiveret understøttelse af CAS-tjenesten, kan du ved at markere feltet nedenfor omdirigere en ikke-godkendt bruger til GRR's forside i stedet for til CAS-godkendelsesportalen."
+sso_redirection_accueil_grr_text2: "Omdiriger en bruger, der ikke er godkendt via CAS, til GRR's forside."
+start_date: Startdato
+start_history: 'Historikkens start'
+start_of_the_booking: 'Reservationens start: '
+start_time: Starttidspunkt
+status_clef: 'Nøglens status'
+status_courrier: Bekræftelsesbrev
+statut: Status
+statut_administrator: Administrator
+statut_eleve: 'Elevernes status'
+statut_grr: GRR-status
+statut_grr_modif: 'Ændring af status'
+statut_non_connecte: 'Ikke logget ind'
+statut_non_eleve: 'Status for andre brugere (ikke elever)'
+Statut_par_defaut_utilisateurs_importes: 'Aktivering og standardstatus for importerede brugere'
+Statut_pour_domaine_particulier: 'Tildel en status til et domænenavn'
+statut_user: Bruger
+statut_user_administrator: Brugeradministrator
+statut_user_gestionnaire: Administrator
+statut_visitor: Besøgende
+statutDefaut: 'Standardstatus for importerede brugere: '
+subject_a_moderer: 'En reservationsanmodning skal modereres:'
+subject_mail1: 'GRR: meddelelse '
+subject_mail_creation: ' - Ny reservation'
+subject_mail_decision_moderation: ' - Behandling af en reservation, der afventer moderering'
+subject_mail_delete: ' - Sletning af en reservation'
+subject_mail_moderation: ' - Reservation afventer moderering'
+subject_mail_modify: ' - Ændring af en reservation'
+subject_mail_retard: ' - Meddelelse om forsinkelse'
+submit: Send
+submit_backup: 'Start en sikkerhedskopi'
+Sujet: Emne
+sum_by_creator: Modtager
+sum_by_descrip: 'Kort beskrivelse'
+summarize_by: 'Oversigt efter '
+summarize_by_precisions: '(gælder kun oversigterne)'
+summary_header: 'Opgørelse af reserverede timer'
+summary_header_per: 'Opgørelse af reserverede tidsrum'
+summary_header_resa: 'Opgørelse af reservationer'
+summary_only: 'Statistisk oversigt'
+suppression_automatique: 'Fristen for bekræftelse af reservationen er overskredet. Automatisk sletning af reservationen af '
+suppression_automatique_des_reservations: 'Metode til automatisk udførelse af opgaver'
+supprimer_avant_date: 'Slet før en dato'
+supprimer_image_ressource: 'Slet dette billede'
+supprimer_logo: 'Slet det nuværende logo'
+supprimer_site: 'Slet et websted'
+supprimer_tout: 'Slet alt'
+sure: 'Er du sikker?'
+swap_entry: 'Byt om på to reservationer'
+swap_entry_choose: |-
+    Markér i tabellen nedenfor den linje, der svarer til den reservation, du vil bytte med den aktuelle reservation,
+    og bekræft, eller annullér for at vende tilbage til planen.
+swap_entry_confirm: ' Er du sikker på, at du vil bytte reservationen '
+swap_entry_confirm1: ' med reservationen '
+swapentry: 'Byt om på to reservationer'
+synchro_base_locale: 'Opdatering af den lokale database'
+system: 'Operativsystem: '
+table_utilisateurs: Brugertabel
+tables_liaison: Koblingstabeller
+tables_reservations: Reservationstabeller
+technical_contact: 'Kontakt teknisk support'
+technical_support_email: 'Teknisk supports e-mailadresse'
+telephone_fixe: Fastnettelefon
+telephone_mobile: Mobiltelefon
+temp_access: ' Skriveproblem i mappen "temp".'
+tentative_reservation_ressource_indisponible: 'PROBLEM: Du har forsøgt at reservere en ikke-tilladt eller midlertidigt utilgængelig ressource!'
+Terminer: Afslut
+Test: Test
+testConnAnnuaire: 'Test af forbindelse til kataloget'
+testConnChemAnnErr1: 'Problem: Den valgte sti ser ikke ud til at være gyldig.'
+testConnChemAnnErr1bis: 'Problem: Den valgte sti og/eller det ekstra filter ser ikke ud til at være gyldige.'
+testConnChemAnnErr2: 'Problem: Den valgte sti ser ud til at være gyldig, men søgning på denne sti giver ingen resultater.'
+testConnChemAnnErr2bis: 'Problem: Den valgte sti og det ekstra filter ser ud til at være gyldige, men søgning på denne sti giver ingen resultater.'
+testRechChemAnn: 'Test af søgning i kataloget med den angivne sti'
+text: Tekst
+texte_en_attente_de_moderation: 'Din anmodning afventer moderering. Du får besked, så snart ressourcens administrator har truffet en beslutning.'
+the_file: 'Filen '
+the_room: 'ressourcen: '
+the_user: 'Brugeren '
+theme_perso: 'Brugerdefinerede farver'
+thirdofmonth: '3.'
+through: ' til '
+time: Klokkeslæt
+title_automatic_mail: 'Afsendelse af automatiske e-mails'
+title_backup: 'Sikkerhedskopi af GRR-databasen'
+title_begin_end_bookings: 'Reservationernes start og slut'
+title_disable_login: 'Aktivering/deaktivering af login'
+title_home_page: 'Hovedoverskrift på login-siden'
+title_horaire_autorise: 'Login-tidspunkt fra'
+title_ip_autorise: 'Begrænsning af login via IP'
+title_mail: 'Automatisk besked sendt af GRR-webstedet: '
+title_mail_creation: 'En reservation i GRR er registreret: '
+title_mail_delete: 'En reservation i GRR er slettet: '
+title_mail_modify: 'En reservation i GRR er ændret: '
+title_session_max_length: 'En sessions varighed'
+titre_config_Jours_Cycles: 'Konfiguration af "cyklusdage"'
+titreLdap: 'Konfiguration af LDAP-godkendelse'
+TLSexplain: 'TLS: gennemtvinger brug af start-TLS til at kryptere sessionen og afviser forbindelser til servere, der ikke understøtter det.'
+TLSimpossible: 'TLS kan ikke bruges'
+to: ' til '
+too_may_entrys: |-
+    De valgte indstillinger vil oprette for mange reservationer.
+    Vælg andre indstillinger!
+top_of_page: '^ Til toppen af siden'
+total: 'I alt'
+tous_les_utilisateurs: 'alle brugere'
+traite_moderation: ' har behandlet reservationsanmodningen fra '
+transfer_err: ' kunne ikke overføres til mappen "temp".'
+trier_par: 'Sortér efter'
+twentyfourhour_format_12: '12-timers visning'
+twentyfourhour_format_24: '24-timers visning'
+twentyfourhour_format_area: 'Visningsformat for tid'
+type: Type
+type_affichage_reservation: 'Ved en ny reservation eller ændring af en reservation angiver brugeren reservationens startdato/-tidspunkt og'
+type_apercu: Forhåndsvisning
+type_area: 'Flere linjer (tekst)'
+type_checkbox: Afkrydsningsfelter
+type_color: Farve
+type_color_actuel: 'Nuværende farve'
+type_color_fond: 'Valg af baggrundsfarve i hexadecimal'
+type_color_icone: 'Valg af farve til ikoner i hexadecimal'
+type_color_predefinie: 'Valg af baggrundsfarve blandt foruddefinerede farver'
+type_color_text: 'Tekstens hexadecimale farve'
+type_color_texte: 'Valg af tekstfarve i hexadecimal'
+type_de_creneaux: 'Konfiguration af typen af tidsrum'
+type_list: Liste
+type_name: 'Typens navn'
+type_num: Identifikator
+type_numeric: 'En linje (numerisk)'
+type_order: Visningsrækkefølge
+type_par_defaut: 'Type, der som standard er valgt ved en ny reservation'
+type_resa_manquant_msg: 'En eller flere typer bruges i øjeblikket i reservationerne, men findes ikke i typetabellen. Det kan give fejlmeddelelser. Du skal derfor definere den eller de manglende typer nedenfor. Det drejer sig om følgende type(r): '
+type_resa_manquant_titre: 'BEMÆRK: din tabel over reservationstyper er ikke opdateret!'
+type_resa_vide_msg: 'Mindst én reservation har ingen angivet type. Du bør kontrollere og rette din reservationstabel.'
+type_text: 'En linje (tekst)'
+type_valide_domaine: 'Gyldig type for området'
+typeAcces: Adgangstype
+typeAccesExpl: 'Hvis LDAP-serveren ikke accepterer anonym adgang, skal du angive en identifikator (f.eks. « cn=jean, o=lycée, c=fr »). Er du i tvivl, så lad følgende felter være tomme for anonym adgang.'
+un_email_envoye: 'En e-mail om forsinkelsen er sendt til adressen '
+uncheck_all_: 'Fjern alle markeringer'
+uncheck_all_the: 'Fjern markeringen af alle '
+unknown_area: 'Ukendt område'
+unknown_room: 'Ukendt ressource'
+update_area_failed: 'Opdateringen af området mislykkedes: '
+update_pwd_failed: 'Fejl ved opdatering af adgangskoden!'
+update_pwd_succeed: 'Adgangskoden er ændret!'
+update_room_failed: 'Opdateringen af ressourcen mislykkedes: '
+update_type_failed: 'Opdateringen af reservationstypen mislykkedes: '
+Url_de_deconnexion: Logout-URL
+Url_de_deconnexion_explain: 'Når en bruger logger ud, omdirigeres browseren efter lukning af sessionen til den side, hvis URL er angivet nedenfor.'
+Url_de_deconnexion_explain2: 'Hvis feltet er tomt, sendes brugeren afhængigt af indstillingerne for adgang til GRR enten til forsiden eller til logout-siden.'
+url_disconnect_save_err: 'Fejl ved lagring af url_disconnect!'
+Url_portail_sso_explain: 'Du kan nedenfor angive et link (http://...) for at vise et link "Startportal" til denne adresse i det øverste banner.'
+use_fckeditor0: 'Brug ikke formateringsmodulet "wysiwyg"'
+use_fckeditor1: 'Brug formateringsmodulet "wysiwyg"'
+use_fckeditor_explain: 'Modulet "ckEditor" giver mulighed for "wysiwyg"-formatering (som i et tekstbehandlingsprogram). Hvis modulet er aktiveret, har du adgang til værktøjet i administrationen, når du udfylder visse felter, f.eks. en ressources beskrivelsesark.'
+use_fckeditor_msg: 'Modulet "ckEditor"'
+useCert: 'Brug certifikat'
+useful_n-weekly_value: 'et gyldigt ugeinterval.'
+user_admin_area_list: 'Liste over personer, der må administrere området ved siden af (undtagen administratorer):'
+user_admin_site_list: 'Liste over personer, der må administrere webstedet ved siden af (undtagen generelle administratorer)'
+user_area_list: 'Liste over personer med adgang til dette område (undtagen administratorer):'
+user_book_room_list: 'Brugere, der må reservere denne ressource'
+user_can_book: 'kan reservere de begrænsede ressourcer:'
+user_change_pwd_connexion: 'Brugeren skal ændre sin adgangskode ved næste login'
+user_change_pwd_interdit: 'Du har ikke tilladelse til at ændre din adgangskode!'
+user_change_pwd_obligatoire: 'Du skal ændre din adgangskode'
+user_list: 'Liste over personer, der må administrere ressourcen/ressourcerne ved siden af (undtagen administratorer):'
+user_name: 'Brugerens efternavn og fornavn:'
+user_site_list: 'Liste over personer med adgang til dette websted (undtagen administratorer):'
+userName: 'Brugernavn: '
+userPwd: 'Brugerens adgangskode: '
+users_connected: 'Brugere, der er logget ind i øjeblikket'
+useTLS: 'Brug TLS'
+UTF8storage: 'Dataene (efternavne, fornavne...) er gemt i UTF-8 i kataloget (standardkonfiguration)'
+utilisateur_doublon: 'Flere brugere har samme brugernavn som brugeren ovenfor. Rapportér problemet til administratoren.'
+utilisateur_inconnu: 'Ukendt bruger (brugernavn: '
+utilisateur_inconnu_droits_insuffisants: 'Ukendt bruger eller utilstrækkelige rettigheder'
+utilisateur_rendu_inactif: 'Bemærk: den valgte bruger ovenfor er gjort inaktiv af administratoren.'
+utilisateur_simple_visiteur: 'Bemærk: den valgte bruger ovenfor har status som "besøgende".'
+utilisateur_smtp: SMTP-bruger
+utilisateur_supprime: 'Bemærk: den aktuelt registrerede modtager er en bruger, der er slettet fra brugerdatabasen. '
+utilisateurs_acces_restreint: 'Følgende brugere har adgang til denne ressource:'
+utilisateurs_acces_restreint_domaine: 'Følgende brugere har adgang til dette område:'
+utilisateurs_administrateurs: 'Følgende brugere er administratorer for det område, der indeholder denne ressource:'
+utilisateurs_administrateurs_domaine: 'Følgende brugere er administratorer for området:'
+utilisateurs_administrateurs_site: 'Følgende brugere er administratorer for webstedet:'
+utilisateurs_ayant_privileges: 'Liste over brugere med rettigheder til denne ressource (undtagen generelle administratorer):'
+utilisateurs_ayant_privileges_sur_domaine: 'Liste over brugere med rettigheder til dette område (undtagen generelle administratorer):'
+utilisateurs_ayant_privileges_sur_site: 'Liste over brugere med rettigheder til dette websted (undtagen generelle administratorer):'
+utilisateurs_gestionnaires_ressource: 'Følgende brugere er administratorer for denne ressource:'
+utilisateurs_mail_automatique: 'Følgende brugere underrettes pr. e-mail:'
+utilisateurs_reservant: 'Ressourcen er begrænset. Følgende brugere kan reservere denne ressource:'
+vacances_feries_description: 'De markerede dage fremhæves i planen, hvis indstillingen "Vis skoleferier" står på JA.'
+vacances_feries_description2: 'De markerede dage fremhæves i planen, hvis indstillingen "Vis helligdage" står på JA.'
+vacances_feries_FR: 'Markér de franske helligdage'
+vacances_FR: 'Markér skoleferiedagene i zone '
+valid_time_of_day: 'et gyldigt klokkeslæt.'
+validate_cert_explain: ': validerer TLS/SSL-serverens certifikater (standardadfærd)'
+valide_au_moins_une_des_conditions_suivantes: 'Opfylder mindst én af følgende betingelser'
+valide_toutes_les_conditions_suivantes: 'Opfylder alle følgende betingelser'
+valide_toutes_moderation: 'Godkend alle reservationer, der afventer moderering (uden notifikation)'
+verif_resa_conflit_gestionnaire: 'Som administrator kan du slette eller ignorere reservationer i konflikt, når der gemmes.'
+verif_resa_encours: 'Kontrollerer tilgængelighed…'
+verif_resa_ok: 'Ingen konflikt: reservationen kan gemmes.'
+verif_reservation_auto0: 'Den automatiske opgave udløses én gang om dagen, når den første bruger logger ind'
+verif_reservation_auto1: 'Den automatiske opgave udløses ved kørsel af scriptet « verif_auto_grr.php ». (kræver mulighed for at planlægge automatisk og periodisk kørsel af scriptet verif_auto_grr.php)'
+verif_reservation_auto2: 'Adgangskode til kørsel af scriptet verif_auto_grr.php (kun hvis du har valgt 2. indstilling)'
+verif_reservation_auto3: "Fuld sti til GRR's installationsmappe (kun hvis du har valgt 2. indstilling og bruger scriptet verif_auto_grr.php som cron-job)"
+verif_reservation_auto_mdp_requis: 'Automatisk sletning af reservationer kræver en adgangskode: indstillingerne er ikke gemt.'
+verif_reservation_auto_save_err: 'Fejl ved lagring af verif_reservation_auto!'
+version: Version
+via_fichier: 'Via en fil'
+view: Se
+viewday: 'Se dagen'
+viewmonth: 'Se måneden'
+viewweek: 'Se ugen'
+viewyear: 'Flere måneder'
+visu_fiche_description0: 'Alle, der besøger webstedet, også uden at være logget ind'
+visu_fiche_description1: 'Man skal være logget ind, også som almindelig besøgende.'
+visu_fiche_description2: 'Man skal være logget ind og have status som "bruger" '
+visu_fiche_description3: 'Man skal være logget ind og mindst være administrator for en ressource'
+visu_fiche_description4: 'Man skal logge ind og mindst være administrator for området'
+visu_fiche_description5: 'Man skal være logget ind og være webstedsadministrator'
+visu_fiche_description6: 'Man skal være logget ind og være generel administrator'
+visu_fiche_description_msg: 'Hvem har adgang til en ressources beskrivelsesark?'
+voir_details: 'Se detaljer'
+voir_resa: 'Se reservationen'
+Vos_coordonnees: 'Dine kontaktoplysninger'
+Votre_message: 'Din besked'
+Votre_nom: 'Dit efternavn'
+Votre_prenom: 'Dit fornavn'
+Vous_avez_modifie: 'Du har ændret '
+Vous_avez_reserve: 'Du har reserveret '
+Vous_avez_supprime: 'Du har slettet '
+warning_exist: 'Den bruger, du forsøgte at tilføje, er allerede på listen!'
+warning_message_backup: 'Hvis en meddelelse af typen "Maximum execution time exceeded" vises et øjeblik efter, at sikkerhedskopieringen er startet, betyder det, at sikkerhedskopieringen er mislykkedes!'
+warning_message_mail: 'Nogle hostingudbydere deaktiverer automatisk afsendelse af e-mails fra deres servere. I så fald fungerer følgende funktion ikke.'
+warning_restore: 'Bemærk! Hvis du gendanner databasen, mister du alle de data, den indeholder i øjeblikket. Desuden bliver alle brugere, der er logget ind, inklusive dig selv, logget ud. Det anbefales derfor først at oprette en sikkerhedskopi og sikre dig, at du er den eneste, der er logget ind.'
+webmaster_email: 'Webstedsadministratorens e-mailadresse'
+webmaster_name: 'Webstedsadministratorens efternavn og fornavn'
+week: Uge
+week_1_of_2: 'hver 2. uge'
+week_1_of_3: 'hver 3. uge'
+week_1_of_4: 'hver 4. uge'
+week_1_of_5: 'hver 5. uge'
+weekafter: 'Se næste uge '
+weekbefore: ' Se forrige uge'
+weeks: uge(r)
+weekstarts_area: 'Ugens start'
+welcome: Forside
+welcome_to: 'Velkommen '
+who_can_book_explain: 'Hvis feltet er markeret, kan kun autoriserede brugere reservere denne ressource.'
+wrong_old_pwd: 'Den gamle adgangskode er forkert!'
+wrong_pwd: 'Forkert brugernavn eller adgangskode'
+wrong_pwd2: 'Fejl ved indtastning af adgangskoden, prøv igen!'
+wrong_pwd3: 'Du skal angive en anden adgangskode end den nuværende!'
+years: år
+'YES': JA
+you_have_not_entered: 'Du har ikke indtastet '
+Your_email: 'Din e-mailadresse'
+YourPhoneNr: 'Dit telefonnummer'
+zip_import_err: |
+    Modulet kunne ikke importeres: den eneste tilladte filtype er zip.
+pwa_install_title: 'Installér GRR på din enhed'
+pwa_install_description: 'Føj GRR til din startskærm eller dit skrivebord for hurtigere adgang.'
+pwa_install_button: Installér
+pwa_install_later: Senere
+pwa_install_instructions: 'Installér GRR'
+pwa_install_windows_title: 'Windows (Chrome eller Edge)'
+pwa_install_windows_steps: 'I Edge skal du åbne menuen ⋯ og derefter « Apps > Installer dette websted som en app ». I Chrome skal du vælge installationsikonet i adresselinjen. For en almindelig genvej i Chrome: menu ⋮ > « Cast, gem og del > Opret genvej ».'
+pwa_install_android_title: 'Android (Chrome)'
+pwa_install_android_steps: 'Åbn Chromes menu ⋮, og vælg derefter « Installer app » eller « Føj til startskærm ».'
+pwa_install_close: Luk
+proposition_connexion_locale: 'Den centrale godkendelsestjeneste (CAS) er utilgængelig eller har returneret en fejl. Du kan logge ind med en lokal GRR-konto.'
+se_connecter_localement: 'Log ind lokalt'
+reinit_mdp_lien: 'Glemt adgangskode?'
+reinit_mdp_titre: 'Nulstilling af adgangskode'
+reinit_mdp_explain_login: 'Indtast dit brugernavn. Et nulstillingslink sendes til den e-mailadresse, der er knyttet til din konto.'
+reinit_mdp_explain_login_email: 'Indtast dit brugernavn eller din e-mailadresse. Et nulstillingslink sendes til den e-mailadresse, der er knyttet til din konto.'
+reinit_mdp_identifiant: Brugernavn
+reinit_mdp_identifiant_email: 'Brugernavn eller e-mailadresse'
+reinit_mdp_envoyer: 'Send nulstillingslinket'
+reinit_mdp_demande_ok: 'Hvis der findes en tilsvarende konto, er der netop sendt en e-mail med et nulstillingslink. Linket er gyldigt i %duree% minutter.'
+reinit_mdp_lien_invalide: 'Dette nulstillingslink er ugyldigt eller udløbet. Du kan sende en ny anmodning.'
+reinit_mdp_nouveau: 'Ny adgangskode'
+reinit_mdp_confirmation: 'Bekræft den nye adgangskode'
+reinit_mdp_valider: 'Gem adgangskoden'
+reinit_mdp_ok: 'Din adgangskode er ændret. Du kan nu logge ind.'
+reinit_mdp_inactif: 'Fejl: funktionen er ikke aktiv'
+reinit_mdp_retour_login: 'Tilbage til login'
+reinit_mdp_admin_explain: 'Giv aktive lokale brugere mulighed for selv at nulstille deres adgangskode fra login-siden. Et tidsbegrænset engangslink sendes til kontoens e-mailadresse.'
+reinit_mdp_admin_activer: 'Brugerens nulstilling af adgangskode'
+reinit_mdp_admin_avert_mail: 'Afsendelse af e-mails er deaktiveret: funktionen tilbydes ikke, før den er konfigureret.'
+reinit_mdp_admin_config_mail: 'Konfigurér afsendelse af e-mails'
+reinit_mdp_admin_avert_url: "GRR's adresse (parameteren grr_url) er ikke udfyldt: funktionen tilbydes ikke, før den er konfigureret."
+reinit_mdp_admin_mode_login: 'Brugeren indtaster sit brugernavn. Aktivér « E-mailadressen skal være unik » (kontoindstillinger) for også at tillade indtastning af e-mailadressen.'
+reinit_mdp_admin_mode_email: 'Brugeren indtaster sit brugernavn eller sin e-mailadresse (e-mailadresserne er unikke).'
+reinit_mdp_admin_modele: 'Redigér skabelonen for nulstillings-e-mailen'
+mail_type_reinit_mdp: 'Glemt adgangskode'
+mail_desc_reinit_mdp: 'E-mail sendt til den bruger, der anmoder om nulstilling af sin adgangskode. Tilgængelige koder: %identifiant%, %nom%, %prenom%, %lienreinit% (nulstillingslink), %dureevalidite% (i minutter), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+reinit_mdp_admin_duree: 'Linkets gyldighedsperiode (i minutter, fra 5 til 1440)'
+reinit_mdp_admin_duree_erreur: 'Linkets gyldighedsperiode skal ligge mellem 5 og 1440 minutter.'
+api_admin_titre: REST-API
+api_admin_explain: "REST-API'en giver applikationer (mobilapp, interne værktøjer…) mulighed for at se planerne og administrere reservationer på vegne af en bruger med vedkommendes rettigheder. Hver applikation får et token med brugerens GRR-brugernavn og -adgangskode."
+api_admin_activer: "Aktivér REST-API'en"
+api_admin_url: "API'ens adresse:"
+api_admin_https: "Brug kun API'en via HTTPS: loginoplysninger og tokens sendes med hver forespørgsel."
+api_admin_duree: 'Tokens gyldighedsperiode (i dage, fra 1 til 365)'
+api_admin_duree_erreur: 'Tokens gyldighedsperiode skal ligge mellem 1 og 365 dage.'
+api_admin_nb_jetons: 'Aktive tokens:'
+api_admin_revoquer: 'Tilbagekald alle tokens ved lagring (alle applikationer skal logge ind igen)'

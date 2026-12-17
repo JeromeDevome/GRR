@@ -1246,17 +1246,22 @@ javascript_info_disabled_save_err: 'Error saving javascript_info_disabled !'
 jour_cycle: 'cycle day'
 Journee_du: 'Day of the'
 justifier_decision_moderation: 'Indicate opposite the motive for the decision (optional) '
+langue_da-dk: Danish
 langue_de-de: German
 langue_el-gr: Greek
 langue_en-gb: English
 langue_es-es: Spanish
+langue_fi-fi: Finnish
 langue_fr-be: 'French (Belgium)'
 langue_fr-ca: 'French (Canada)'
 langue_fr-ch: 'French (Switzerland)'
 langue_fr-fr: French
 langue_fr-lu: 'French (Luxembourg)'
 langue_it-it: Italian
+langue_nl-nl: Dutch
+langue_pl-pl: Polish
 langue_pt-pt: Portuguese
+langue_sv-se: Swedish
 lasso_already_federated: "You're already federated"
 lasso_defederate_this_account: 'Disconnect this account of Lasso'
 lasso_defederated: "You're not federated"

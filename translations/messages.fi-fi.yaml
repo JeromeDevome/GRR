@@ -1,0 +1,2219 @@
+# Suomi (Suomi) : traduction complète de messages.fr-fr.yaml.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+a_acces_au_domaine: 'Tällä käyttäjällä on pääsy tähän rajoitettuun alueeseen.'
+a_acces_au_site: 'Tällä käyttäjällä on pääsy tähän rajoitettuun toimipaikkaan.'
+accepter_resa: 'Hyväksy varaus'
+accepter_resa_serie: 'Hyväksy varaus sekä kaikki siihen liittyvät toistuvat varaukset, joita ei ole vielä moderoitu.'
+acces_config_msg: 'Kuka voi käyttää resurssin muokkaussivua?'
+acces_fiche_reservation_msg: 'Kuka näkee resurssin yksityiskohtaiset varaustiedot?'
+accesAnonyme: 'Anonyymi pääsy.'
+accesLdapNonConfigure: 'LDAP-hakemiston käyttöä ei ole määritetty.'
+access: 'Rajoitettu pääsy'
+accessdenied: 'Pääsy estetty'
+accessdeniedtoomanybooking: 'Pääsy estetty: varauspyyntösi hylättiin, koska se ylittäisi sallittujen varausten enimmäismäärän!'
+action: Toiminto
+activ_no_activ: Tila
+activ_user: Aktiivinen
+activation: Aktivointi
+active_btn_primary_: 'Ensisijaiset painikkeet käytössä'
+active_lcs: 'Ota käyttöön LCS:n SSO-palvelu'
+Activer: 'Ota käyttöön'
+Activer_export_plus_xml: 'Ota käyttöön toiminto "XML-vienti +"'
+Activer_export_xml: 'Ota käyttöön toiminto "XML-vienti"'
+activer_fonctionalite_gestion_cle: 'Ota käyttöön toiminto "avainten hallinta"'
+activer_fonctionalite_participant: 'Kuka voi käyttää "osallistuja"-toimintoa varausta luotaessa'
+activer_fonctionalite_ressource_empruntee_restituee: 'Ota käyttöön toiminto "resurssi lainattu/palautettu"'
+Activer_log_email: 'Ota sähköpostien loki käyttöön'
+Activer_module_jours_cycles: Jaksopäivät
+Activer_module_multisite: Monitoimipaikka
+adapter_fichiers_langue: 'Mukauta kielitiedostoja'
+adapter_fichiers_langue_explain: 'GRR käyttää kielitiedostoja näytettäviin teksteihin. Voit korvata viralliset tekstit omillasi. Lisätietoja löydät ohjeesta.'
+add: Lisää
+add_multi_user_succeed: 'Käyttäjät on lisätty luetteloon.'
+add_multiple_user_to_list: 'Lisää useita käyttäjiä luetteloon'
+add_user_succeed: 'Käyttäjä on lisätty luetteloon.'
+add_user_to_list: 'Lisää käyttäjä luetteloon:'
+addarea: 'Lisää alue'
+addentry: 'Lisää varaus'
+addroom: 'Lisää resurssi'
+addsite: 'Lisää toimipaikka'
+adm_cfg5_err1: 'Virhe 1 - Moduulia ei voitu tuoda: ainoa sallittu tiedostotyyppi on zip.'
+adm_cfg5_err2: 'Virhe 2 - Moduulia ei voitu tuoda: ainoa sallittu tiedostotyyppi on zip.'
+adm_cfg5_err3d: 'Virhe 3 - Moduulia ei voitu tuoda: siirto-ongelma. Tiedostoa '
+adm_cfg5_err3f: |4
+     ei voitu siirtää hakemistoon "temp". Ilmoita tästä ongelmasta palvelimen ylläpitäjälle.
+adm_cfg5_err5: |
+    Virhe 5 - Moduulia ei voitu tallentaa: kirjoitusongelma hakemistossa "temp". Ilmoita tästä ongelmasta palvelimen ylläpitäjälle.
+adm_cfg5_err6: |
+    Virhe 6 - Moduulia ei voitu tallentaa: valittu tiedosto on virheellinen!
+adm_cfg5_err7: |
+    Virhe 7 - Moduulia ei voitu tallentaa!
+adm_cfg5_err8: |
+    Virhe 8 - Moduulia ei voitu asentaa
+adm_cfg5_err9: |
+    Virhe 9 - Asennus onnistui, mutta arkistoa ei poistettu. Tämän virheen voi ohittaa.
+adm_cfg5_msg0: 'Asennus- tai tietotiedostoa ei löydy!'
+admin: Hallinta
+admin_access_area: 'Pääsy rajoitettuihin alueisiin'
+admin_access_site: 'Pääsy rajoitettuihin toimipaikkoihin'
+admin_accueil: Koontinäyttö
+admin_accueil_actualites: 'DEVOMEn uutiset'
+admin_accueil_aucune_anomalie: 'Ei poikkeamia'
+admin_accueil_a_moderer: 'moderoitavaa varausta'
+admin_accueil_dernieres_connexions: 'Viimeisimmät kirjautumiset'
+admin_admin_site: 'Toimipaikkojen hallinta'
+admin_admin_site_explain: 'Tavallisten oikeuksiensa lisäksi toimipaikan ylläpitäjä voi hallita toimipaikkaa kokonaan: luoda, poistaa ja muokata alueita tai resursseja, lisätä ja poistaa varausten hallinnoijia ja alueiden ylläpitäjiä sekä hallita automaattisia sähköposteja.'
+admin_alerte_dates_bientot: 'Varausten aukioloaika päättyy pian.'
+admin_alerte_dates_fermees: 'Varausten aukioloaika on tällä hetkellä suljettu!'
+admin_alerte_dates_lien: 'Määritä päivämäärät'
+admin_alerte_demo: 'Tämä on esittelyversio! Jotkin asetukset ovat pois käytöstä.'
+admin_alerte_https: 'Yhteys ei ole suojattu!'
+admin_alerte_https_lien: 'Määritä HTTPS'
+admin_alerte_installation: 'Asennushakemisto on poistettava, jotta asennus on turvallinen!'
+admin_alerte_sauvegarde: 'Tietokannan viimeisin varmuuskopio on yli kuukauden vanha!'
+admin_alerte_sauvegarde_lien: 'Tee varmuuskopio'
+admin_alerte_version_dev: 'Kehitysversio, älä käytä tuotannossa!'
+admin_alerte_version_dev_lien: 'Etsi toinen versio'
+admin_application_interne: 'Sisäinen sovellus'
+admin_appliquer: Käytä
+admin_avertissement: 'Varoitus:'
+admin_backup_recommande: 'Suosittelemme varmuuskopioimaan tietokannan ensin'
+admin_book_room: 'Oikeus varata rajoitettuja resursseja'
+admin_reservation_bloc: 'Varaus/poisto ryhmänä'
+admin_reservation_bloc_expl: 'Tämän toiminnon avulla voit kerralla varata tai vapauttaa aikavälejä useisiin resursseihin useilla alueilla kalenterin mukaan. Esimerkiksi estää koko vuodeksi viikonloput, lomat tai pyhäpäivät.'
+admin_reservation_bloc_avertissement: 'Päällekkäiset olemassa olevat varaukset poistetaan pysyvästi. Edunsaajille ilmoitetaan vain, jos automaattinen sähköpostien lähetys on käytössä.'
+admin_reservation_bloc_etape1: 'Toiminto ja alueet'
+admin_reservation_bloc_etape2: Resurssit
+admin_reservation_bloc_etape3: 'Päivät ja ajat'
+admin_reservation_bloc_etape4: Tulos
+admin_reservation_bloc_action: 'Toiminnon tyyppi'
+admin_reservation_bloc_action_resa: 'Varaa aikavälejä'
+admin_reservation_bloc_action_suppression: 'Vapauta aikavälejä (poista varaukset)'
+admin_reservation_bloc_domaines: Kohdealueet
+admin_reservation_bloc_tout_cocher: 'Valitse kaikki'
+admin_reservation_bloc_beneficiaire: 'Varaus nimellä'
+admin_reservation_bloc_aucune_ressource: 'Näillä alueilla ei ole käytettävissä olevia resursseja'
+admin_reservation_bloc_horaire: Aika
+admin_reservation_bloc_debut: Alku
+admin_reservation_bloc_fin: Loppu
+admin_reservation_bloc_journee_entiere: 'Valitut resurssit kuuluvat erityyppisiin alueisiin: kokonaiset päivät varataan tai vapautetaan.'
+admin_reservation_bloc_jours: 'Päivien pikavalinta'
+admin_reservation_bloc_precedent: Edellinen
+admin_reservation_bloc_valider_resa: Varaa
+admin_reservation_bloc_valider_suppression: Poista
+admin_reservation_bloc_confirmer: 'Päällekkäiset olemassa olevat varaukset poistetaan pysyvästi. Jatketaanko?'
+admin_reservation_bloc_resultat_creees: 'Luodut varaukset'
+admin_reservation_bloc_resultat_non_creees: 'Luomatta jääneet varaukset (pysyvä päällekkäisyys)'
+admin_reservation_bloc_resultat_supprimees: 'Poistetut varaukset'
+admin_reservation_bloc_nouvelle: 'Uusi toimenpide'
+admin_reservation_bloc_aucun_domaine: 'Valitse vähintään yksi alue'
+admin_reservation_bloc_aucun_jour: 'Valitse vähintään yksi päivä'
+admin_reservation_bloc_horaire_invalide: 'Lopun on oltava alun jälkeen'
+admin_reservation_bloc_nom_trop_long: 'Lyhyt kuvaus saa olla enintään 80 merkkiä'
+admin_delete_entry: 'Poista varauksia päivämäärien mukaan'
+admin_delete_entry_expl: 'Valittujen alueiden varaukset, jotka vastaavat alla olevaa valintaa, poistetaan pysyvästi osallistujineen, moderointihistorioineen sekä tyhjiksi jäävät sarjat. Valitut päivämäärät sisältyvät; rajapäivän yli ulottuvaa varausta ei poisteta.'
+admin_delete_entry_sauvegarde: 'Tietokanta kannattaa varmuuskopioida ennen poistoa'
+admin_delete_entry_mode: 'Poistettavat varaukset'
+admin_delete_entry_mode_avant: 'Päättyneet ennen päivämäärää'
+admin_delete_entry_mode_apres: 'Alkavat päivämäärän jälkeen'
+admin_delete_entry_mode_entre: 'Kahden päivämäärän välillä'
+admin_delete_entry_debut: Alkaen
+admin_delete_entry_fin: 'Päättyneet viimeistään'
+admin_delete_entry_periode_entre: '%debut% – %fin%'
+admin_delete_entry_domaines: Kohdealueet
+admin_delete_entry_tout_cocher: 'Valitse kaikki'
+admin_delete_entry_verifier: 'Tarkista ennen poistoa'
+admin_delete_entry_confirmer: 'Poistettavat varaukset'
+admin_delete_entry_domaine: Alue
+admin_delete_entry_nb: Varaukset
+admin_delete_entry_total: Yhteensä
+admin_delete_entry_supprimer: 'Poista pysyvästi'
+admin_delete_entry_resultat: '%nb% varausta poistettu'
+admin_delete_entry_date_invalide: 'Virheellinen päivämäärä'
+admin_delete_entry_plage_invalide: 'Päättymispäivän on oltava sama tai myöhäisempi kuin alkamispäivä'
+admin_delete_entry_aucun_domaine: 'Valitse vähintään yksi alue'
+admin_delete_entry_erreur: 'Virhe varausten poistossa'
+admin_calend_feries: 'Pyhäpäivien kalenteri'
+admin_calend_feries_activer: 'Ota pyhäpäivien näyttö käyttöön napsauttamalla tästä'
+admin_calend_feries_inactif: 'Pyhäpäivien näyttö on otettava käyttöön jatkaaksesi.'
+admin_calend_ignore: 'Varauksettomien päivien kalenteri'
+admin_calend_ignore_feries: 'Valitse kaikki pyhäpäivät '
+admin_calend_ignore_vacances: 'Valitse kaikki lomapäivät '
+admin_calend_jour_cycle1: '"Jaksopäivien" kalenteri'
+admin_calend_vacances: Lomakalenteri
+admin_calend_vacances_feries: 'Lomat ja pyhäpäivät'
+admin_cgu: Käyttöehdot
+admin_cgu_accueil: Etusivu
+admin_cgu_accueil_explain: 'Kun etusivu on määritetty, käyttäjät ohjataan tälle sivulle kirjautuessaan tai uudelleenohjauksen yhteydessä.'
+admin_cgu_cgu: 'Käyttöehtojen sivu'
+admin_cgu_choix: 'Valitse muokattava sivu'
+admin_cgu_h2: 'Käyttöehtosivun ja etusivun hallinta'
+admin_cgu_h3_accueil: 'Etusivun muokkaus'
+admin_cgu_record_error: 'Virhe sivun tallennuksessa'
+admin_clean_accounts_desc: 'Alla oleva toiminto siivoaa kaikki käyttäjätilien liitostaulut. Kyseessä on ylläpitotoimenpide, joka on yleensä tarpeeton eikä vaikuta GRR:n toimintaan. Varmuuden vuoksi varmuuskopioi tietokanta ensin'
+admin_config: 'Yleiset asetukset'
+admin_config1: Sisältö
+admin_config11.php: Etusivu
+admin_config12.php: Näkymät
+admin_config2: 'Pääsy ja oikeudet'
+admin_config3: Vuorovaikutus
+admin_config4: 'Tietoturva / Yhteydet'
+admin_config5: Moduulit
+admin_config6: Ulkoasu
+admin_config7: Toiminnot
+admin_calend_jour_cycle_debut_invalide: 'Ensimmäisen päivän numeron on oltava välillä 1 ja jakson päivien määrä.'
+admin_calend_jour_cycle_regeneration: 'Nykyinen jaksopäivien kalenteri korvataan kokonaan, myös käsin tehdyt muutokset.'
+admin_calend_jour_cycle_titre_invalide: 'Otsikon on alettava kirjaimella ja siinä saa olla enintään 20 merkkiä (kirjaimia, numeroita, välilyöntejä, . _ -).'
+admin_calend_jour_cycle_tout_cocher: 'Valitse kaikki'
+admin_calend_jour_cycle_titre: '"Jaksopäivien" kalenteri'
+admin_calend_vacances_activer: 'Ota lomien näyttö käyttöön napsauttamalla tästä'
+admin_calend_vacances_inactif: 'Lomien näyttö on otettava käyttöön jatkaaksesi.'
+admin_champ_titre: Otsikko
+admin_config_calend1: 'Kalenterin asetukset'
+admin_config_calend2: '"Jaksopäivien" kalenterin luonti/uudelleenluonti'
+admin_config_calend3: '"Jaksopäivien" kalenterin muokkaus/tarkastelu'
+admin_config_imap: IMAP-asetukset
+admin_config_imap_pop: 'IMAP/POP-todennuksen asetukset'
+admin_config_imap_alerte: Hälytys
+admin_config_imap_cert: Varmenne
+admin_config_imap_chaine_testee: 'Testattu yhteysmerkkijono:'
+admin_config_imap_connexion_echouee: 'Yhteys epäonnistui.'
+admin_config_imap_connexion_reussie: 'Yhteys onnistui.'
+admin_config_imap_erreur: Virhe
+admin_config_imap_novalidate_cert_explain: 'Älä vahvista TLS/SSL-palvelimen varmenteita. Tarpeen, jos palvelin käyttää itse allekirjoitettuja varmenteita.'
+admin_config_imap_pop3s_port: 'Suojattu POP3, oletusportti: 995'
+admin_config_imap_port: Porttinumero
+admin_config_imap_port_invalide: 'Porttinumeron on oltava välillä 1–65535.'
+admin_config_imap_remarques: Huomautuksia
+admin_config_imap_ssl_explain: 'Käyttää Secure Socket Layeria istunnon salaamiseen.'
+admin_config_imap_ssl_non: 'Älä käytä SSL:ää'
+admin_config_imap_ssl_oui: 'Käytä SSL:ää'
+admin_config_imap_statut_defaut: 'Tuotujen käyttäjien oletustila'
+admin_config_imap_tester: Testaa
+admin_config_imap_tls_explain: 'Pakottaa STARTTLS:n käytön istunnon salaamiseen ja hylkää palvelimet, jotka eivät tue sitä.'
+admin_config_imap_type: 'IMAP tai POP'
+admin_config_imap_validate_cert_explain: 'Vahvistaa TLS/SSL-palvelimen varmenteet (oletustoiminta).'
+admin_config_ldap: LDAP-asetukset
+admin_config_ldap_acces_anonyme: 'Anonyymi pääsy'
+admin_config_ldap_adresse_invalide: 'Hakemiston osoitteen on alettava ldap:// tai ldaps://.'
+admin_config_ldap_autre_chemin: 'Muu polku:'
+admin_config_ldap_champ_recherche: 'Hakemistohaussa käytettävä attribuutti'
+admin_config_ldap_chemin_filtre_invalide: 'Polku ja/tai lisäsuodatin eivät vaikuta kelvollisilta.'
+admin_config_ldap_chemin_filtre_vide: 'Polku ja lisäsuodatin vaikuttavat kelvollisilta, mutta haku ei palauta tuloksia.'
+admin_config_ldap_chemin_invalide: 'Polku ei vaikuta kelvolliselta.'
+admin_config_ldap_chemin_vide: 'Polku vaikuttaa kelvolliselta, mutta haku ei palauta tuloksia.'
+admin_config_ldap_choix_chemin: 'Valitse polku hakemistossa:'
+admin_config_ldap_cliquer_enregistrer: 'Kirjoita tiedosto napsauttamalla « Tallenna asetukset ».'
+admin_config_ldap_config_actuelle: 'Hakemiston käyttö '
+admin_config_ldap_diagnostic: '« Diagnostiikka »-tila: yhteysvirheen sattuessa GRR:n viestit ovat yksityiskohtaisempia, jotta ongelman syy löytyisi helpommin.'
+admin_config_ldap_enregistrement: 'Asetusten tallennus'
+admin_config_ldap_enregistrer: 'Tallenna asetukset'
+admin_config_ldap_erreur_connexion: 'Yhteyttä ei voi muodostaa.'
+admin_config_ldap_erreur_identification: 'Yhteys muodostettu, mutta tunnistautuminen palvelimelle epäonnistui.'
+admin_config_ldap_erreur_tls: 'TLS:ää ei voi käyttää.'
+admin_config_ldap_etape: Vaihe
+admin_config_ldap_fichier_creation: 'Tiedostoa %s ei voi luoda. Tarkista personnalisation-hakemiston käyttöoikeudet.'
+admin_config_ldap_fichier_ecriture: 'Tiedostoa %s ei voi tallentaa.'
+admin_config_ldap_fichier_suppression: 'Olemassa olevaa tiedostoa %s ei voi korvata. Muuta tiedoston käyttöoikeuksia ja yritä uudelleen.'
+admin_config_ldap_non: Ei
+admin_config_ldap_oui: Kyllä
+admin_config_ldap_port: Porttinumero
+admin_config_ldap_pwd_inchange: 'Jätä tyhjäksi säilyttääksesi nykyisen salasanan'
+admin_config_ldap_se3: 'Sallitut SE3-ryhmät'
+admin_config_ldap_session_expiree: 'Yhteystiedot ovat vanhentuneet. Aloita määritys alusta.'
+admin_config_ldap_terminer: Valmis
+admin_config_ldap_test_chemin: 'Haku annetulla polulla'
+admin_config_ldap_test_connexion: 'Yhteys hakemistoon'
+admin_config_ldap_tls: 'Käytä TLS:ää'
+admin_config_ldap_utf8: 'Tiedot (sukunimet, etunimet...) on tallennettu hakemistoon UTF-8-muodossa (oletusasetus)'
+admin_config_ldap_verifier: 'Palaa edelliseen vaiheeseen ja tarkista syöttämäsi tiedot.'
+admin_config_lemon.php: 'Lemonldap-asetukset (SSO)'
+admin_config_sso: SSO-asetukset
+admin_change_date_bookings_nb: 'varausta poistetaan pysyvästi.'
+admin_configurer: Määritä
+admin_confirm_change_date_bookings: 'Varausten alku- ja loppupäivien muutoksen vahvistus'
+admin_connexion_demande_compte_explain: 'Salli kirjautumattomien henkilöiden pyytää tilin luomista. Käyttäjä antaa kerran sukunimensä, etunimensä, sähköpostiosoitteensa ja salasanansa. Käyttäjien hallinnoija tai ylläpitäjä voi hyväksyä tai hylätä pyynnön antamalla käyttäjätunnuksen ja tilan.'
+admin_connexion_demande_compte_mail: 'Sähköpostien lähetys kannattaa ottaa käyttöön: muuten käyttäjä ei saa käyttäjätunnustaan.'
+admin_connexion_format_email: Sähköposti
+admin_connexion_format_identifiant: 'Oletuksena käyttäjätunnuksen muoto on:'
+admin_connexion_statut_defaut: 'Oletustila:'
+admin_connexion_template: 'Kirjautumissivun malli:'
+admin_connexion_template_centre: Keskitetty
+admin_connexion_template_centre_explain: 'GRR:n perinteinen tyyli, yksinkertainen ja selkeä.'
+admin_connexion_template_droite: Oikealla
+admin_connexion_template_droite_explain: 'Moderni ja ammattimainen tyyli.'
+admin_corresp_statut: SSO-vastaavuudet
+admin_corresp_statut_existe: 'Tälle profiilitunnisteelle on jo vastaavuus.'
+admin_corresp_statut_trop_long: 'Tunniste on rajattu 30 merkkiin ja nimi 200 merkkiin.'
+admin_corresp_statut_desc: 'Tällä sivulla ylläpitäjä voi määrittää vastaavuudet käyttäjän LDAP-hakemistossa olevan profiilin (tehtävän) ja GRR:ssä ensimmäisellä kirjautumiskerralla annettavan tilan välillä. Jotta tämä toiminto toimisi, sinun on myös määritettävä CAS-palvelin ja GRR:n tiedosto config_CAS.inc.php. Huomautus: tämä toiminto ei vaikuta käyttäjiin, jotka ovat jo GRR:n tietokannassa (katso dokumentaatio)'
+admin_couleurs: 'Värien hallinta'
+admin_couleurs_css_avertissement: 'Huomio: syötettäsi ei tarkisteta!'
+admin_couleurs_css_perso: 'Oma CSS-koodi'
+admin_couleurs_explications: |-
+    Tällä sivulla voit määrittää joukon värejä, jotka muuttavat omaa tyyliä.
+    Muita tyylimuutoksia voi tehdä muokkaamalla tyylitiedostoa personnalisation/css/perso.css
+    Alkuperäiset värit vastaavat oletusmallia.
+admin_domaine_droit_consulter_fichiers: 'Oikeus tarkastella tiedostoja'
+admin_domaine_droit_televerser_fichiers: 'Oikeus ladata tiedostoja'
+admin_domaine_fonctionnalites_avancees: Lisätoiminnot
+admin_domaine_restrictions: Rajoitukset
+admin_dual_ajouter_selection: 'Lisää valinta'
+admin_dual_filtre: Suodatettu
+admin_dual_filtrer: Suodata
+admin_dual_groupes_dispo: 'Käytettävissä olevat ryhmät'
+admin_dual_groupes_select: 'Valitut ryhmät'
+admin_dual_info: '{0} kohdetta'
+admin_dual_info_filtre: '{0} / {1}'
+admin_dual_retirer_selection: 'Poista valinta'
+admin_dual_tout_afficher: 'näytä kaikki'
+admin_dual_tout_ajouter: 'Lisää kaikki'
+admin_dual_tout_retirer: 'Poista kaikki'
+admin_dual_utilisateurs_dispo: 'Käytettävissä olevat käyttäjät'
+admin_dual_utilisateurs_select: 'Valitut käyttäjät'
+admin_dual_vide: 'Tyhjä luettelo'
+admin_recherche_aucun: 'Ei tuloksia'
+admin_recherche_placeholder: 'Hae asetusta…'
+admin_edit_ressource_confidentiel: 'Luottamukselliset varaukset'
+admin_edit_ressource_img_droits: 'Kuvaa ei voitu poistaa: hakemistoon kirjoittamisessa on ongelma. Ilmoita ongelmasta palvelimen ylläpitäjälle.'
+admin_edit_ressource_photo_principale: Pääkuva
+admin_edit_ressource_inscription_participant: 'Kuka voi ilmoittautua osallistujaksi'
+admin_edit_ressource_nb_participant_defaut: 'Osallistujien oletusmäärä'
+admin_edit_ressource_reservations: Varaukset
+admin_edit_ressource_voir_fiche: 'Näytä esittelykortti'
+admin_email_manager: 'Automaattiset sähköpostit'
+admin_email_manager_mail_hebdo: 'Viikoittainen sähköposti'
+admin_email_manager_mail_resa: 'Sähköposti jokaisesta varauksesta'
+admin_email_manager_utilisateur_invalide: 'Tätä käyttäjää ei voi lisätä luetteloon (tili ei ole aktiivinen, ei sähköpostia tai ei pääsyä alueelle)'
+admin_fermer: Sulje
+admin_generale_https_avertissement: 'Huomio: ennen HTTPS-uudelleenohjauksen käyttöönottoa palvelimesi on määritettävä hyväksymään se.'
+admin_generale_langues_dispo: 'Käytettävissä olevat kielet'
+admin_groupe: Ryhmät
+admin_import: Tuo
+admin_import_titre_etape1: Tuo
+admin_import_format_csv: 'Tiedoston on oltava CSV-muodossa'
+admin_import_sauvegarde: 'Tietokanta kannattaa varmuuskopioida ennen tuontia.'
+admin_import_quoi: 'Mitä haluat tuoda?'
+admin_import_type_groupes: Ryhmät
+admin_import_type_reservations: Varaukset
+admin_import_type_types: Varaustyypit
+admin_import_type_utilisateurs: Käyttäjät
+admin_import_quel_format: 'Mikä tuontimuoto?'
+admin_import_format_grr_standard: GRR-vakiomuoto
+admin_import_periode_explication: 'Lukujärjestyksen jokaisesta rivistä tulee viikoittainen varaus tälle jaksolle. Päällekkäiset olemassa olevat varaukset poistetaan.'
+admin_import_date_debut: 'Tuonnin alkupäivä'
+admin_import_date_fin: 'Tuonnin loppupäivä'
+admin_import_separateur: 'Kenttien erotin'
+admin_import_separateur_multiples: 'Moniarvoisten kenttien erotin'
+admin_import_exemple: 'Esimerkki:'
+admin_import_ignorer_premiere_ligne: 'Ohita ensimmäinen rivi'
+admin_import_ignorer_premiere_ligne_aide: 'Rivi näytetään seuraavassa vaiheessa ja ohitetaan tuonnissa.'
+admin_import_titre_etape2: 'Tarkista sarakkeet'
+admin_import_fichier_illisible: 'Valittua tiedostoa ei voi lukea.'
+admin_import_fichier_apercu: 'Tiedosto: %fichier%. Ensimmäiset 10 riviä näytetään sarakkeiden tarkistamista varten.'
+admin_import_colonne: 'Sarake %n%'
+admin_import_ignorer_colonne: 'Ohita tämä sarake'
+admin_import_continuer: Jatka
+admin_import_titre_etape3: 'Tarkistus ennen tuontia'
+admin_import_aucune_ligne: 'Ei tarkistettavia rivejä.'
+admin_import_aucune_colonne: 'Yhtään saraketta ei ole liitetty kenttään. Palaa edelliseen vaiheeseen liittääksesi sarakkeet.'
+admin_import_periode_rappel: 'Tuontijakso: %periode%. Jokaisesta kelvollisesta rivistä tulee viikoittainen varaus; saman oppitunnin peräkkäiset aikavälit yhdistetään ja päällekkäiset olemassa olevat varaukset poistetaan.'
+admin_import_total: 'Yhteensä: %n% tuotavaa riviä.'
+admin_import_total_hors_entete: 'Yhteensä: %n% tuotavaa riviä ensimmäistä riviä lukuun ottamatta.'
+admin_import_toutes_lignes: 'Kaikki tiedoston rivit näytetään liitettyine sarakkeineen.'
+admin_import_action: Toiminto
+admin_import_ligne_invalide: 'Tätä riviä ei tuoda, koska se sisältää virheellisen arvon.'
+admin_import_modification: Muokkaus
+admin_import_creation: Luonti
+admin_import_importer_valides: 'Tuo kelvolliset rivit (%n% / %total%)'
+admin_import_titre_etape4: 'Tuonti valmis'
+admin_import_resultat_series: 'Luotiin %series% viikoittaista sarjaa eli %reservations% varausta %lignes% kelvollisesta rivistä.'
+admin_import_resultat_supprimees: '%n% päällekkäistä olemassa olevaa varausta poistettu.'
+admin_import_resultat_creneaux_echecs: '%n% aikaväliä jäi tuomatta.'
+admin_import_resultat_importees: '%n% / %total% riviä tuotu tai päivitetty.'
+admin_import_resultat_ignorees: '%n% virheellistä riviä ohitettu.'
+admin_import_resultat_echecs: '%n% riviä ei voitu tallentaa.'
+admin_import_ligne_n: 'Rivi %n%'
+admin_import_erreur_sql: 'Tuntematon SQL-virhe'
+admin_import_champs_disponibles: 'Käytettävissä olevat kentät'
+admin_import_colonnes_attendues: 'Odotetut sarakkeet'
+admin_import_udt_colonnes_ignorees: 'Seuraavat UnDeuxTemps-viennin sarakkeet ohitetaan'
+admin_import_udt_horaire_aide: '8h00 tai 8h00-9h30'
+admin_import_identifiant_aide: 'Enintään 40 merkkiä. Se voi olla mikä tahansa kirjainten ja/tai numeroiden jono ilman välilyöntejä. Myös merkki _ on sallittu.'
+admin_import_note_obligatoire: 'Pakolliset kentät'
+admin_import_note_unique: 'Yksilöllinen kenttä, ei voi esiintyä kahdesti. Jos se on jo GRR:ssä, olemassa olevat tiedot korvataan tuodun tiedoston tiedoilla.'
+admin_import_note_multiples: 'Voi sisältää useita arvoja moniarvoisten kenttien erottimella erotettuina.'
+admin_import_exemple_csv: CSV-esimerkki
+admin_import_champ_udt_jour: Viikonpäivä
+admin_import_champ_udt_horaire: Aika
+admin_import_champ_udt_classe: 'Luokka tai ryhmä'
+admin_import_champ_udt_discipline: Oppiaine
+admin_import_champ_udt_enseignant: Opettaja
+admin_import_champ_udt_salle: Sali
+admin_import_champ_resa_date_debut: Alkamispäivä
+admin_import_champ_resa_heure_debut: Alkamisaika
+admin_import_champ_resa_date_fin: Päättymispäivä
+admin_import_champ_resa_heure_fin: Päättymisaika
+admin_import_champ_resa_ressource: Resurssi
+admin_import_champ_resa_description: Kuvaus
+admin_import_champ_resa_type: Varaustyyppi
+admin_import_champ_user_identifiant: Käyttäjätunnus
+admin_import_champ_user_nom: Sukunimi
+admin_import_champ_user_prenom: Etunimi
+admin_import_champ_user_statut: Tila
+admin_import_champ_user_email: Sähköposti
+admin_import_champ_user_mot_de_passe: Salasana
+admin_import_champ_user_authentification: Tunnistautumistapa
+admin_import_champ_user_actif: Aktiivinen
+admin_import_champ_user_changement_mdp: 'Salasana on vaihdettava'
+admin_import_champ_user_groupes: Ryhmä(t)
+admin_import_champ_user_desactiver_mails: 'Poista sähköpostit käytöstä'
+admin_import_champ_user_commentaire: Kommentti
+admin_import_champ_gr_nom: Nimi
+admin_import_champ_gr_description: Kuvaus
+admin_import_champ_gr_archiver: Arkistoi
+admin_import_champ_type_identifiant: Tunniste
+admin_import_champ_type_nom: Nimi
+admin_import_champ_type_ordre: Järjestys
+admin_import_champ_type_couleur_fond: Taustaväri
+admin_import_champ_type_couleur_texte: 'Tekstin väri'
+admin_import_champ_type_couleur_icones: 'Kuvakkeiden väri'
+admin_import_champ_type_disponible: Käytettävissä
+admin_import_type_inconnu: 'Valittu tuontityyppi on tuntematon.'
+admin_import_periode_invalide: 'Virheellinen tuontijakso.'
+admin_import_periode_ordre: 'Tuonnin loppupäivän on oltava alkupäivän jälkeen.'
+admin_import_periode_plage: 'Tuontijakson on oltava välillä %debut% – %fin%.'
+admin_import_periode_absente: 'Tuontijakso puuttuu: aloita tuonti alusta.'
+admin_import_err_obligatoire: 'Pakollinen arvo'
+admin_import_err_max: 'Enintään %n% merkkiä'
+admin_import_err_trop_long: 'Liian pitkä teksti'
+admin_import_err_valeur_attendue: 'Odotettu arvo: %valeurs%'
+admin_import_err_identifiant: 'Virheellinen käyttäjätunnus (enintään 40 merkkiä, ei välilyöntejä)'
+admin_import_err_statut: 'Tuntematon tila'
+admin_import_err_email: 'Virheellinen tai liian pitkä sähköpostiosoite'
+admin_import_err_mot_de_passe: 'Salasana ei täytä monimutkaisuusvaatimuksia'
+admin_import_err_groupe: 'Ryhmää ei ole olemassa'
+admin_import_err_identifiant_type: 'Virheellinen tyyppitunniste'
+admin_import_err_entier: 'Kokonaisluku odotettu'
+admin_import_err_couleur: 'Väri odotettu muodossa #RRGGBB'
+admin_import_err_date: 'Virheellinen päivämäärä (odotettu muoto: VVVV-KK-PP)'
+admin_import_err_heure: 'Virheellinen kellonaika (odotettu muoto: TT:MM)'
+admin_import_err_ressource: 'Resurssia ei ole olemassa'
+admin_import_err_type_reservation: 'Varaustyyppiä ei ole olemassa'
+admin_import_err_jour: 'Virheellinen päivä (odotettu: lundi, mardi...)'
+admin_import_err_horaire: 'Virheellinen aika (odotettu: 8h00 tai 8h00-9h30)'
+admin_import_err_salle_absente: 'Sali puuttuu'
+admin_import_err_repas: 'Ateria: rivi ohitettu'
+admin_import_err_plage: 'Virheellinen aikaväli'
+admin_import_err_occupe: 'Aikaväli on jo varattu'
+admin_import_err_groupe_introuvable: 'Ryhmää ei löydy: %nom%'
+admin_import_err_aucune_date: 'Jaksolla ei ole päivämääriä'
+admin_import_err_serie: 'Virhe sarjan luonnissa'
+admin_import_entries_csv_direct.php: 'Tuo varaustiedosto CSV-muodossa'
+admin_import_users_csv0: 'Tuotava CSV-tiedosto: '
+admin_import_users_csv1: 'Tuotavan tiedoston ensimmäinen rivi on otsikkorivi, joka ohitetaan'
+admin_import_users_csv10: 'Tuonti epäonnistui!'
+admin_import_users_csv11: 'Tiedostoa ei ole valittu!'
+admin_import_users_csv12: 'Käyttäjä on luotu!'
+admin_import_users_csv2: |
+
+    Tuontitiedoston on oltava csv-muodossa (erotin: puolipiste, merkistö: UTF-8)<br>
+    Tiedoston on sisällettävä seuraavat kentät:<br>
+    --> Käyttäjätunnus: käyttäjän tunnus<br>
+    --> Sukunimi<br>
+    --> Etunimi<br>
+    --> Salasana<br>
+    --> Sähköpostiosoite<br>
+    --> Käyttäjätyyppi: kolme sallittua arvoa: "visiteur", "utilisateur", "administrateur"<br>
+    --> Tila: kaksi sallittua arvoa: "actif" tai "inactif"<br>
+    --> Tunnistautumistapa: kaksi sallittua arvoa: "local" tai "ext"<br>
+    --> Salasanan vaihto seuraavalla kirjautumiskerralla: kaksi sallittua arvoa: "0" = ei tai "1" = kyllä<br>
+admin_import_users_csv3: |+
+
+    MUUTAMA TARKENNUS:<br>
+    <br>
+    Käyttäjätunnus<br>
+    Enintään 40 merkkiä. Se voi olla mikä tahansa kirjainten ja/tai numeroiden jono ilman välilyöntejä. Myös merkki _ on sallittu. Jos muotoa ei noudateta, käyttäjätunnuksen tilalla näkyy merkkijono ???. Punaisella näkyvät käyttäjätunnukset vastaavat GRR-tietokannassa jo olevia käyttäjänimiä. Olemassa olevat tiedot korvataan tällöin tuodun tiedoston tiedoilla!<br>
+    <br>
+    Sukunimi<br>
+    Käyttäjän sukunimi. Enintään 30 merkkiä. Se voi olla mikä tahansa kirjainten ja/tai numeroiden jono, mahdollisesti välilyönneillä ja heittomerkeillä.<br>
+    <br>
+    Etunimi<br>
+    Käyttäjän etunimi. Sama huomautus kuin sukunimelle. Sinisellä näkyvät suku- ja etunimet vastaavat GRR-tietokannassa olevia käyttäjiä, joilla on samat suku- ja etunimet.<br>
+    <br>
+    Salasana<br>
+    Jätä tyhjäksi, jos tunnistautumistapa on "ext". Muuten vähintään %pass_leng% ja enintään 30 merkkiä.<br>
+    <br>
+    Sähköpostiosoite<br>
+    Enintään 100 merkkiä. Kirjoita merkki "-", jos sähköpostiosoitetta ei ole<br>
+    <br>
+    Tunnistautumistapa<br>
+    Kirjoita yleensä "local" ja "ext", jos käyttäjä kirjautuu LDAP-hakemiston tai tunnistautumisjärjestelmän (CAS, LemonLdap, ...) kautta
+
+admin_import_users_csv4: 'CSV-tiedostoa ei voi avata'
+admin_import_users_csv5: 'Tuonnin ensimmäinen vaihe: '
+admin_import_users_csv6: 'tietuetta havaittu!'
+admin_import_users_csv7: 'Oranssina näkyvät tunnukset ovat jo olemassa GRR:n tietokannassa. Olemassa olevat tiedot korvataan siis tuotavan tiedoston tiedoilla!'
+admin_import_users_csv8: |+
+
+    HUOMIO: sinisellä näkyvät suku- ja etunimet vastaavat käyttäjiä, jotka ovat jo GRR:n tietokannassa samoilla suku- ja etunimillä.
+
+admin_import_users_csv9: 'Merkit ??? tarkoittavat, että kyseinen kenttä on virheellinen. Tietojen tuontia ei voida jatkaa normaalisti. Korjaa tuotava tiedosto.'
+admin_import_users_fichier: 'Tuo käyttäjätiedosto'
+admin_infos: 'GRR:n ja palvelimen tiedot'
+admin_infos_copier: 'Kopioi tiedot tukea varten'
+admin_infos_date_heure_php: 'PHP:n päivämäärä ja aika (päivä-kuukausi-vuosi)'
+admin_infos_date_heure_sql: 'SQL-palvelimen päivämäärä ja aika'
+admin_infos_dossiers: 'Kansiot:'
+admin_infos_dossier_absent: Puuttuu
+admin_infos_dossier_installation: 'Kansio "installation" olemassa'
+admin_infos_dossier_present: 'Olemassa - suosittelemme sen poistamista'
+admin_infos_droits_dossier: 'Kansion oikeudet'
+admin_infos_ecriture: Kirjoitus
+admin_infos_fuseau: 'Aikavyöhyke (date_default_timezone_set)'
+admin_infos_onglet_config: Asetustiedosto
+admin_infos_onglet_grr: GRR-tiedot
+admin_infos_onglet_php: PHP-tiedot
+admin_infos_onglet_serveur: Palvelin
+admin_infos_support: Tukitiedot
+admin_infos_support_explain: '(liitettävä jokaiseen tukipyyntöön)'
+admin_infos_temps: 'Aika:'
+admin_infos_time: 'Aikaleima (time)'
+admin_infos_version_bdd: 'Tietokannan versio'
+admin_infos_version_php: PHP-versio
+admin_layout_connexions_desactivees: 'Kirjautuminen on poistettu käytöstä'
+admin_layout_grr_nom: 'Resurssien hallinta ja varaus'
+admin_layout_journaux: Lokit
+admin_layout_raccourcis: Pikakuvakkeet
+admin_logo: Logo
+admin_log_resa_cle: Avain
+admin_log_resa_cle_empruntee: Lainattu
+admin_log_resa_cle_non_empruntee: 'Ei lainattu'
+admin_log_resa_debut: 'Varauksen alku'
+admin_log_resa_detail: Tiedot
+admin_log_resa_empruntee: 'Resurssi lainattu'
+admin_log_resa_empruntee_retard: 'Resurssi lainattu ja myöhässä'
+admin_log_resa_liste: Varausloki
+admin_log_resa_numero: 'Varaus nro'
+admin_log_resa_restituee: 'Resurssi on palautettu'
+admin_mail_serveur: Sähköpostipalvelimet
+admin_mails: 'Sähköpostien mukautus'
+admin_maj: 'Versio ja päivitys'
+admin_menu_apparence: Ulkoasu
+admin_menu_arearoom: 'Alueet ja resurssit'
+admin_menu_auth: 'Todennus ja LDAP'
+admin_menu_book_room: 'Rajoitetut resurssit'
+admin_menu_calendriers: Kalenterit
+admin_menu_calend_feries: Pyhäpäivät
+admin_menu_calend_ignore: 'Varausten ulkopuolella'
+admin_menu_calend_jour_cycle1: Jaksopäivät
+admin_menu_calend_vacances: Lomat
+admin_menu_connexion_externe: Tunnistautuminen
+admin_menu_droits: Käyttöoikeudet
+admin_menu_general: Yleiset
+admin_menu_mail: Ilmoitukset
+admin_menu_page: Asetukset
+admin_menu_page_compte: 'Tilien asetukset'
+admin_menu_page_connexion: Asetukset
+admin_menu_page_generale: 'Yleiset asetukset'
+admin_menu_page_reservation: Asetukset
+admin_menu_page_stat: 'Haku ja raportit'
+admin_menu_resa: Varaukset
+admin_menu_resa_bloc: Ryhmänä
+admin_menu_resa_suppr: 'Poisto päivämäärien mukaan'
+admin_menu_right: 'Resurssien hallinnoijat'
+admin_menu_site_area_room: 'Toimipaikat, alueet ja resurssit'
+admin_menu_structure: Rakenne
+admin_menu_systeme: Järjestelmä
+admin_menu_user: Käyttäjät
+admin_menu_various: Muut
+admin_module: Moduulit
+admin_msg_creneau_libre: 'Vapaa aikaväli'
+admin_msg_creneau_occupe: 'Varattu aikaväli'
+admin_msg_css_interdit: 'CSS-sisältö sisältää kiellettyä koodia (JavaScript, PHP, SQL tai muita skriptejä)'
+admin_msg_demande_introuvable: 'Pyyntöä ei löydy!'
+admin_msg_erreur_chargement_pages: 'Virhe sivujen latauksessa'
+admin_msg_erreur_chargement_settings: 'Virhe asetusten latauksessa'
+admin_msg_exception: 'Vastaanotettu poikkeus:'
+admin_msg_groupe_synchro: 'Ryhmän synkronointi valmis'
+admin_msg_image_import_erreur: 'Kuvaa ei voitu tuoda:'
+admin_msg_image_suppr_erreur: 'Kuvaa ei voitu poistaa: hakemistoon kirjoittamisessa on ongelma. Ilmoita ongelmasta palvelimen ylläpitäjälle.'
+admin_msg_ip_autorise_format: 'Sallitut IP-osoitteet: virheellinen muoto!'
+admin_msg_logo_import_erreur: 'Logoa ei voitu tuoda:'
+admin_msg_mail_modele_sans_defaut: 'Mallille ei ole oletusarvoa'
+admin_msg_mail_reinit_erreur: 'Virhe palautettaessa'
+admin_msg_mail_test_erreur: 'Virhe testisähköpostin lähetyksessä:'
+admin_msg_mail_test_ok: 'Testisähköposti lähetetty'
+admin_msg_maj_bdd_aucune: 'Ei mitään'
+admin_msg_maj_bdd_lien: 'Päivitä se napsauttamalla tästä.'
+admin_msg_module_illisible: 'Tiedostoa ei voi lukea'
+admin_msg_sites_erreur_comptage: 'Toimipaikkojen laskennassa tapahtui virhe.'
+admin_msg_sites_erreur_requete_comptage: 'Toimipaikkojen laskentakyselyn valmistelussa tapahtui virhe.'
+admin_msg_sites_erreur_requete_lecture: 'Toimipaikkojen lukukyselyn valmistelussa tapahtui virhe.'
+admin_msg_suppr_ok: 'Poisto onnistui.'
+admin_msg_types_fusionnes: 'Tyypit yhdistetty.'
+admin_msg_types_fusion_erreur: 'Virhe tyyppien yhdistämisessä.'
+admin_msg_types_fusion_identiques: 'Virhe: sinun on valittava kaksi eri tyyppiä.'
+admin_msg_types_tries: 'Tyypit lajiteltu.'
+admin_msg_type_defaut_invalide: 'Oletusarvon on oltava alueelle kelvollinen tyyppi!'
+admin_msg_type_lettre_existe: 'Tallennus ei onnistu: samalla kirjaimella on jo tyyppi.'
+admin_msg_type_suppr_impossible: 'Poisto ei onnistu: tällä tyypillä on tallennettuja varauksia.'
+admin_nettoyage_bdd: 'Tietokannan siivous'
+admin_nettoyage_bdd_bloc: 'Tietokannan hallinta'
+admin_nettoyage_date_invalide: 'Virheellinen päivämäärä: anna päivämäärä muodossa pp/kk/vvvv'
+admin_nettoyage_resa: Varaukset
+admin_open_mysql_aucune_attente: 'Ei odottavaa palautusta: lähetä varmuuskopiotiedosto uudelleen.'
+admin_open_mysql_avec_erreurs: '%nb% virhettä:'
+admin_open_mysql_bdd: Tietokanta
+admin_open_mysql_desactive: 'Tietokannan palautus on poistettu käytöstä ($restaureBBD tiedostossa include/config.inc.php).'
+admin_open_mysql_extension: 'Tiedoston on oltava SQL-muodossa (.sql).'
+admin_open_mysql_lecture: 'Lähetettyä tiedostoa ei voi lukea.'
+admin_open_mysql_pas_grr: 'Tämä ei ole GRR:n varmuuskopiotiedosto.'
+admin_open_mysql_sans_erreur: 'Ei virheitä.'
+admin_open_mysql_termine: 'Palautus valmis: %nb% kyselyä suoritettu.'
+admin_open_mysql_type: 'Tiedostotyyppi ei ole sallittu.'
+admin_overload: Lisäkentät
+admin_overload_ajout: 'Lisää lisäkenttä'
+admin_overload_aucun: 'Tällä alueella ei ole lisäkenttiä.'
+admin_overload_options: Asetukset
+admin_overload_introuvable: 'Lisäkenttää tai aluetta ei löydy'
+admin_overload_nom_existe: 'Tällä alueella on jo samanniminen lisäkenttä'
+admin_overload_nom_obligatoire: 'Kentän nimi on pakollinen'
+admin_page: 'Muut sivut'
+admin_page_champs_obligatoires: 'Teksti ja linkki ovat pakollisia'
+admin_page_lien_introuvable: 'Linkkiä ei löydy'
+admin_page_lien_invalide: 'Linkki hylätty: vain suhteelliset linkit tai http-, https-, mailto- ja tel-linkit hyväksytään'
+admin_page_login: Kirjautumissivu
+admin_page_menu: 'Oikean yläkulman valikko'
+admin_page_nouvel_onglet: 'Uusi välilehti'
+admin_page_compte: Käyttäjätili
+admin_page_connexion: Kirjautuminen
+admin_page_generale: Yleiset
+admin_page_reservation: Varaus
+admin_page_reservation_calcul_mois: 'Vapaiden aikavälien laskenta kuukausinäkymässä'
+admin_page_reservation_calcul_mois_all: 'Vapaiden aikavälien laskenta kuukausinäkymässä (kaikki resurssit)'
+admin_page_reservation_calcul_semaine_all: 'Vapaiden aikavälien laskenta viikkonäkymässä (kaikki resurssit)'
+admin_page_reservation_feries: 'Näytä pyhäpäivät'
+admin_page_reservation_layout: 'Lomakkeen asettelu'
+admin_page_reservation_layout_centre: 'Keskitetty, pystysuunnassa pinottu lomake'
+admin_page_reservation_layout_explain: 'Keskitetty asettelu toimii paremmin mobiililaitteilla ja tekee käyttöliittymästä nykyaikaisemman.'
+admin_page_reservation_layout_standard: 'Vakio (2 saraketta vierekkäin)'
+admin_page_reservation_performance: Suorituskyky
+admin_page_reservation_plannings_divers: 'Aikataulujen näyttö'
+admin_page_reservation_quotas: Kiintiöt
+admin_page_reservation_sync_affichage: 'Käytetäänkö tallennettua näyttötyyppiä kaikille käyttäjille?'
+admin_page_reservation_sync_defaut: 'Käytetäänkö tallennettua oletustoimipaikkaa, -aluetta ja -resurssia kaikille käyttäjille?'
+admin_page_reservation_sync_terminee: 'Synkronointi valmis.'
+admin_page_reservation_synchronisation: 'Käytä kaikille käyttäjille'
+admin_page_reservation_texte_formulaire: 'Ennen lomaketta näytettävä teksti'
+admin_page_stat: Tilastot
+admin_purge_accounts: 'Tilien ja niihin liittyvien varausten poisto'
+admin_purge_accounts_confirm: 'HUOMIO: Tämä toiminto poistaa kaikki GRR:n ulkopuoliset käyttäjät (paitsi pääylläpitäjät) ja heidän oikeutensa. Näihin tileihin liittyviä varauksia ei poisteta. Haluatko varmasti suorittaa tämän toiminnon?'
+admin_purge_accounts_confirm2: 'HUOMIO: Tämä toiminto poistaa kaikki GRR:n ulkopuoliset käyttäjät (paitsi pääylläpitäjät) ja heidän oikeutensa sekä kaikki niihin liittyvät varaukset (menneet ja tulevat). Haluatko varmasti suorittaa tämän toiminnon?'
+admin_purge_accounts_confirm4: 'HUOMIO: Tämä toiminto poistaa kaikki GRR:n ulkopuoliset käyttäjät paitsi pääylläpitäjät ja käyttäjät, joilla on oikeuksia. Näihin tileihin liittyviä varauksia ei poisteta. Haluatko varmasti suorittaa tämän toiminnon?'
+admin_purge_accounts_desc: |-
+    Alla olevilla toiminnoilla voit poistaa kaikki käyttäjätilit, jotka on lisätty GRR:n ulkopuolisesta lähteestä ja jotka eivät ole pääylläpitäjiä, sekä valitusta vaihtoehdosta riippuen kaikki niihin liittyvät varaukset.
+    Huomio, näitä toimintoja ei voi peruuttaa, varmista että haluat todella suorittaa poiston. Varmuuskopioi tietokanta ensin
+
+    Huomautus: suorita tämä toimenpide, kun yksikään käyttäjä ei ole kirjautuneena GRR:ään (ylläpitäjää lukuun ottamatta).
+    Muistutus: voit tilapäisesti estää kirjautumiset GRR:ään (valikko "yleiset asetukset").
+admin_purge_accounts_sauf_privileges: 'Poista vain ulkoiset tilit, joilla ei ole oikeuksia'
+admin_purge_accounts_with_bookings: 'Poista ulkoiset tilit ja niihin liittyvät varaukset'
+admin_purge_resultat: Tulos
+admin_purge_tables_confirm: 'Tämä toiminto siivoaa käyttäjien liitostaulut. Vahvistatko toiminnon?'
+admin_purge_tables_liaison: 'Liitostaulujen siivous'
+admin_right: 'Resurssien hallinta'
+admin_right_admin: 'Alueiden hallinta'
+admin_right_admin_explain: 'Tavallisten oikeuksiensa lisäksi alueen ylläpitäjä voi hallita aluetta kokonaan: luoda, poistaa ja muokata resursseja, lisätä ja poistaa varausten hallinnoijia sekä hallita automaattisia sähköposteja.'
+admin_right_explain: 'Tavallisten oikeuksiensa lisäksi resurssin hallinnoija voi muokata tai poistaa minkä tahansa resurssin varauksen. Lisäksi resurssin varausten enimmäismäärää koskevat rajoitukset eivät koske häntä.'
+admin_room: 'Alueet ja resurssit'
+admin_room_capacite_max: enint.
+admin_room_deplier_tout: 'Laajenna kaikki'
+admin_room_replier_tout: 'Tiivistä kaikki'
+admin_site: Toimipaikat
+admin_site_err1: 'Toimipaikkojen laskennassa tapahtui virhe.'
+admin_site_err2: 'Toimipaikkojen laskentakyselyn valmistelussa tapahtui virhe.'
+admin_site_err3: 'Toimipaikkojen lukukyselyn valmistelussa tapahtui virhe.'
+admin_site_explications: 'Toimipaikka vastaa alueen maantieteellistä sijaintia;'
+admin_synchronisation: Synkronointi
+admin_titre_config_imap: IMAP-palvelin
+admin_titre_config_ldap: LDAP-hakemisto
+admin_titre_config_sso: 'Kertakirjautuminen (SSO)'
+admin_titre_corresp_statut: 'SSO-profiilien ja tilojen vastaavuudet'
+admin_titre_page_connexion: 'Kirjautumisen asetukset'
+admin_type: Varaustyypit
+admin_type_area: 'Alueen varaustyypit'
+admin_type_explications: 'Oletuksena uusi varaustyyppi on yhteinen kaikille alueille. Voit sen jälkeen määrittää kullekin alueelle, mitkä tyypit ovat käytössä.'
+admin_type_fusionner: Yhdistä
+admin_type_fusion_avec: tunnisteeseen
+admin_type_fusion_de: 'Yhdistä tunniste'
+admin_type_fusion_explain: 'Ensimmäinen poistetaan ja kaikki sen varaukset liitetään toiseen.'
+admin_type_fusion_titre: 'Yhdistä tyyppejä:'
+admin_type_modify_create: 'Uuden varaustyypin lisäys'
+admin_type_modify_modify: 'Varaustyypin muokkaus'
+admin_type_msg1: 'Poisto ei ole mahdollinen: tällä tyypillä on tallennettu varauksia.'
+admin_type_msg2: 'HUOMIO: varaustyyppien taulu ei ole ajan tasalla!'
+admin_type_msg3: 'Yksi tai useampi tyyppi on tällä hetkellä käytössä varauksissa, mutta sitä ei ole tyyppitaulussa. Tämä voi aiheuttaa virheilmoituksia. '
+admin_type_msg4: 'Kyseessä on seuraava tyyppi tai seuraavat tyypit: '
+admin_type_msg5: 'Sinun on siis määritettävä puuttuva tyyppi tai puuttuvat tyypit yllä.'
+admin_type_msg6: 'Ainakin yhdellä varauksella ei ole tyyppiä.'
+admin_type_msg7: 'Sinun kannattaa tarkistaa ja korjata varaustaulu.'
+admin_type_msg8: 'Korjaa varaus nro'
+admin_user: Käyttäjät
+admin_user1: 'Käyttäjien yleiset oikeudet'
+admin_user_action_groupee: Ryhmätoiminto...
+admin_user_commentaire: 'Kommentti (näkyy vain käyttäjien hallinnoijille ja ylläpitäjille):'
+admin_user_demandes: Pyynnöt
+admin_user_demandes_telephone: Puhelin
+admin_user_demandes_titre: Tilinluontipyynnöt
+admin_user_demandes_commentaire: Kommentti
+admin_user_demandes_date: 'Pyynnön päivämäärä'
+admin_user_demandes_accepter: 'Hyväksy ja luo tili'
+admin_user_demandes_refuser: 'Hylkää pyyntö'
+admin_user_demandes_refuser_confirm: 'Hylätäänkö tämä tilipyyntö? Pyytäjälle lähetetään sähköposti.'
+admin_user_envoi_mail_creation: 'Lähetä käyttäjälle sähköposti tilin luonnista'
+admin_user_mail_creation_envoye: 'Tilin luonnin sähköposti lähetetty osoitteeseen'
+admin_user_mail_creation_erreur: 'Tilin luonnin sähköpostia ei voitu lähettää'
+admin_user_mail_creation_sans_email: 'Ei sähköpostiosoitetta: tilin luonnin sähköpostia ei lähetetty.'
+admin_user_mdp_caracteres: 'merkkiä vähintään'
+admin_user_mdp_conditions: 'Salasanan vaatimukset'
+admin_user_mdp_courant: 'Ei saa kuulua yleisimpiin salasanoihin (tarkistetaan tallennettaessa)'
+admin_user_mdp_facile: 'Käyttäjät, joilla on helppo salasana'
+admin_user_mdp_facile_description: 'Pidämme helppona salasanana: käyttäjätunnus salasanana, azerty, tyhjä, 123456, 12345678, 000000, 00000000... . Myös muut salasanat voivat olla helppoja: tiedota käyttäjiä asiasta.'
+admin_user_mdp_identiques: 'Salasanat ovat samat'
+admin_user_modify_create: 'Uuden käyttäjän lisäys'
+admin_user_modify_modify: 'Olemassa olevan käyttäjän muokkaus'
+admin_user_parametres_affichage: Näyttöasetukset
+admin_user_parametres_base: Perusasetukset
+admin_user_rendre_actif: Aktivoi
+admin_user_rendre_inactif: 'Poista käytöstä'
+admin_user_tout_selectionner: 'Valitse kaikki käyttäjät'
+admin_view_connexions: Kirjautumisloki
+admin_view_emails: 'Sähköpostien seuranta'
+administrateur_du_domaine: 'Alueen ylläpitäjä'
+administrateur_du_site: 'Toimipaikan ylläpitäjä'
+administrateur_general: Pääylläpitäjä
+administration1: 'Resurssin hallinta:'
+administration2: 'Seuraavien resurssien hallinta:'
+administration_domaine: 'Alueen hallinta:'
+administration_site: 'Toimipaikan hallinta'
+administrator_contact: 'Ota yhteyttä ylläpitäjään'
+adresseServeurImap: 'IMAP/POP-palvelimen osoite'
+advanced_search: 'Tarkennettu haku'
+affichage_calendriers: 'Kalentereiden näyttö'
+affichage_calendriers_msg: 'Kussakin suunnitelmassa näytettävien kalentereiden määrä'
+affichage_pdf: 'Painikkeen "Luo pdf" näyttäminen'
+affichage_reservation_date_heure: 'varauksen päättymispäivä/-aika'
+affichage_reservation_duree: ' varauksen kesto'
+affichage_type: 'Varaustyypin näyttäminen päivä-, viikko- ja kuukausinäkymissä.'
+affichages_divers: 'Muut näyttöasetukset'
+affichages_divers_explain: 'Valitse ottaaksesi asetukset käyttöön'
+affiche_dans_les_mails: 'Näytä sisältö automaattisissa sähköposteissa'
+affiche_dans_les_vues: 'Näytä sisältö päivä-, viikko- ja kuukausinäkymissä'
+Afficher_description_complete_dans_titre_plannings: 'Näytä koko kuvaus suunnitelmien otsikossa.'
+afficher_non: 'Älä näytä'
+afficher_oui: Näytä
+afficher_popup: Työkaluvihje
+ajout_correspondance_profil_statut: 'Lisää vastaavuus Profiili / Tila'
+ajout_fichier_joint: 'Toiminnon "Liitetiedosto" asetukset'
+ajout_fichier_joint_explain: |-
+    Toiminnon "Liitetiedosto" avulla valtuutetut käyttäjät voivat ladata varaukseen liitettyjä tiedostoja ja valtuutetut käyttäjät voivat tarkastella liitetiedostoja alla määritettyjen oikeuksien mukaisesti.
+    Lataus ja tarkastelu tehdään varauksen näyttösivulta.
+all: Kaikki
+all_areas: 'Kaikki varaukset'
+all_but_visitors: 'Kaikki (paitsi vierailijat)'
+all_day: 'Koko päivä'
+all_day2: '=========='
+all_entries_in_conflict: 'Kaikki pyynnöt ovat päällekkäisiä: yksikään varaus ei ole mahdollinen'
+all_rooms: 'Kaikki resurssit'
+all_rooms_of_area: 'Kaikille alueen resursseille'
+allday: Päivä
+allow_action_in_past: 'Salli varaukset menneisyyteen sekä menneiden varausten muokkaus/poisto.'
+allow_action_in_past_explain: 'Jos ruutua ei ole valittu, käyttäjä (ei edes hallinnoija tai rajoitettu ylläpitäjä) ei voi tehdä varausta menneisyyteen eikä muokata tai poistaa mennyttä varausta. Vain pääylläpitäjällä on tämä mahdollisuus.'
+allow_gestionnaire_modify_del0: 'Resurssin hallinnoija ei voi poistaa tai muokata resurssiin tehtyjä varauksia, paitsi niitä, jotka hän on itse tehnyt.'
+allow_gestionnaire_modify_del1: 'Resurssin hallinnoija voi poistaa tai muokata mitä tahansa resurssiin tehtyä varausta'
+allow_search_level0: 'Kuka tahansa sivustolla vieraileva voi käyttää hakutyökalua, myös kirjautumatta'
+allow_search_level1: 'Hakutyökalun käyttö edellyttää kirjautumista'
+allow_search_level2: 'Hakutyökalun käyttö edellyttää kirjautumista ja tilaa "käyttäjä"'
+allow_search_level5: 'Hakutyökalun käyttö edellyttää kirjautumista ja pääylläpitäjän oikeuksia.'
+allow_search_level_msg: 'Pääsy haku- ja tilastotyökaluun '
+allow_user_delete_after_beginning0: 'Käyttäjä ei voi poistaa tai muokata käynnissä olevaa varausta eikä luoda varausta "alkaneeseen" aikaväliin.'
+allow_user_delete_after_beginning1: 'Käyttäjä voi tietyin edellytyksin poistaa tai muokata käynnissä olevaa varausta (jonka edunsaaja hän on) ja luoda varauksen "alkaneeseen" aikaväliin'
+allow_user_delete_after_beginning2: 'Käyttäjä voi tietyin edellytyksin muokata käynnissä olevaa varausta (jonka edunsaaja hän on), mutta ei voi luoda eikä poistaa varausta "alkaneessa" aikavälissä'
+allow_user_delete_after_beginning_msg: 'Varausten poisto/muokkaus'
+Alphanumericeric: 'Aakkosnumeerinen arvo'
+alterseries: 'Sellaisen varaussarjan muokkaaminen, johon osallistujia on ilmoittautunut, peruuttaa ilmoittautumiset!'
+annee: 'Vuosi:'
+any_area: 'Kaikki alueet'
+any_day: ' mitä tahansa päiviä'
+archive_not_deleted: |
+    Asennus onnistui, mutta arkistoa ei poistettu. Tämän virheen voi ohittaa.
+archiver: Arkistoi
+areas: 'Alueet:'
+attention: Huomio
+attention_mail_automatique_desactive: 'HUOMIO: automaattisten sähköpostien lähetys on tällä hetkellä pois käytöstä. Ota se käyttöön yleisten asetusten paneelissa.'
+attention_mail_desactive: 'HUOMIO: sähköpostin lähetyspalvelin on tällä hetkellä pois käytöstä. Määritä'
+aucun_utilisateur: 'Yhdelläkään käyttäjällä ei ole oikeuksia'
+aucun_utilisateur_reservant: 'Yksikään käyttäjä ilman oikeuksia ei voi varata.'
+aucune_correspondance: 'Profiili / GRR-tila -vastaavuuksia ei ole tällä hetkellä tallennettu'
+aucune_periodicite_associe: 'Tähän varaukseen ei liity toistuvuutta.'
+auteur: Tekijä
+authentification: Todennus
+authentification_base_externe: 'Ulkoinen (SSO, LDAP, ...)'
+authentification_base_locale: 'Paikallinen (GRR-tietokanta)'
+authentification_CAS: 'Kirjaudu CAS SSO:n kautta'
+authentification_http: 'Kirjaudu palvelimelle HTTP:n kautta'
+authentification_lasso: 'Kirjaudu identiteetintarjoajan Lasso kautta'
+authentification_lcs: 'Kirjaudu suoraan omaan LCS-tilaasi'
+authentification_lemon: 'Kirjaudu LemonLdap-todennuspalvelun kautta'
+authentification_locale: 'Tai kirjaudu alla GRR:ään paikallisella tilillä'
+authentification_obli0: 'Vaikka varausten katselu ei vaadi kirjautumista, kirjautuminen on silti pakollista varaamiseen tai muokkaamiseen.'
+authentification_obli1: 'Sivuston käyttö edellyttää kirjautumista'
+authentification_obli_msg: 'Pääsy GRR:ään'
+automatic_mail_save_err: 'Virhe automatic_mail-asetuksen tallennuksessa!'
+autor_contact: 'Ota yhteyttä tekijään'
+autres_parametres_sso: 'Muut asetukset'
+avertissement_actions_irreverssibles: 'HUOMIO: tällä sivulla tehtyjä toimintoja ei voi peruuttaa!'
+avertissement_change_type: 'HUOMIO: aikavälien kaksi määritystyyppiä eivät ole keskenään yhteensopivia: aikavälityypin vaihtaminen johtaa siis vahvistuksen jälkeen kaikkien tämän alueen varausten poistamiseen.'
+avertissement_effacement: 'Haluatko varmasti luoda tai luoda uudelleen kalenterin? Kaikki mahdollisesti tekemäsi manuaaliset muutokset poistetaan.'
+avertissement_reservation_a_confirmer: '(vahvistamattomat varaukset poistetaan automaattisesti)'
+avertissement_suppression_champ_additionnel: 'Lisäkentän poisto on lopullinen ja poistaa vastaavat tiedot jo tehdyistä varauksista.'
+back: Takaisin
+backup_pwd_save_err: 'Virhe motdepasse_backup-asetuksen tallennuksessa!'
+bdd_informations: 'Tietokannan tiedot'
+bdd_nom_table: 'Taulun nimi'
+bdd_nombre_enregistrement: 'Tietueiden määrä'
+begin_bookings: 'Varausten alkamispäivä: '
+begin_bookings_explain: 'Varaukset eivät ole mahdollisia näiden päivämäärien ulkopuolella. Lisäksi näiden päivämäärien ulkopuolelle jo tehdyt varaukset poistetaan tietokannasta.'
+begining_of_session: 'Istunnon alku'
+bgcolor: Tausta
+booking_in_past: 'Varaus ennen nykyistä päivämäärää'
+booking_in_past_explain: 'Uuden varauksen alkamispäivä on mennyt. Valitse varauksen alkamispäivä nykyisen päivämäärän jälkeen:'
+booking_in_past_explain_with_periodicity: |-
+    Yksi tai useampi varaus aiheuttaa ongelman, koska ne ovat menneisyydessä.
+    Valitse varausten päättymispäivät nykyisen päivämäärän jälkeen:
+booking_range: 'Käyttäjäkohtaisen varausten enimmäismäärän rajoituksen kattavuus (päivinä)'
+booking_room_out: 'Varaus ei ole mahdollinen'
+bookingsfor: 'Varaus kohteelle'
+bordcolor: Reunus
+brief_description: 'lyhyt kuvaus.'
+btn_primary_: 'Ensisijaiset painikkeet'
+cacher_page_login: |-
+    Voit määrittää alla linkin (http://...), jolla estetään pääsy kirjautumissivulle ohjaamalla tunnistautumaton käyttäjä alla annettuun osoitteeseen.
+    Huomautus: kirjautumissivulle pääsee aina osoitteella, joka on muotoa http://.../grr/login.php?local :
+cal_cell: 'Solu (kalenteri)'
+cal_cellhover: 'Solu (osoitus)'
+cal_current_day_: 'Nykyinen päivä (kalenteri)'
+cal_jours: 'Päivät (kalenteri)'
+cal_sem: 'Viikot (kalenteri)'
+cal_semhovercolor: 'Viikko (osoitus)'
+cal_titre: 'Kalenterin otsikko'
+cal_week: 'Valittu viikko (kalenteri)'
+calendrier_des_jours_hors_reservation: 'Varauksettomien päivien kalenteri'
+calendrier_feries: 'Pyhäpäivien kalenteri'
+calendrier_jours/cycles: '"Jaksopäivien" kalenteri'
+calendrier_vacances: Lomakalenteri
+calendriers: Kalenterit
+cancel: Peruuta
+cant_create: 'Tiedostoa ei voi luoda'
+cant_record: 'Tiedostoa ei voi tallentaa'
+cantDeleteFile: 'Olemassa olevaa tiedostoa ei voi poistaa'
+cantDeleteFileComm: |-
+    .
+    Sinun on muutettava tiedoston käyttöoikeuksia ja ladattava sivu sitten uudelleen.
+capacity: 'Salissa sallittu enimmäishenkilömäärä (0, jos kyseessä ei ole sali)'
+capacity_2: 'Kapasiteetti: '
+captcha_incorrect: 'Virheellinen captcha!'
+captcha_utiliser: 'Käytä captchaa'
+cas_code_fonction: 'Tehtävän koodi'
+cas_fonctionnalite_mail_actif: 'Jos mail/smtp-toiminto on käytössä.'
+cas_language: Kieli
+cas_libelle_fonction: 'Tehtävän nimi'
+cas_logout: 'Jos olet ottanut CAS-palvelun käyttöön ja annat alla uudelleenohjausosoitteen, GRR:stä uloskirjautuminen kirjaa ulos myös CAS-portaalista (Single-Sign-Out).'
+cas_logout2: 'Uudelleenohjausosoite Single-Sign-Out-uloskirjautumisen jälkeen:'
+cas_port: Portti
+cas_proxy_explain: 'Jos GRR:ää ylläpitävä palvelin on välityspalvelimen takana, seuraavat arvot voi olla tarpeen täyttää: '
+cas_proxy_port: Portti
+cas_proxy_server: 'Välityspalvelimen IP-osoite'
+cas_racine: Juuri
+cas_serveur: CAS-palvelin
+CAS_SSO_explain: 'Jos käytössäsi on CAS-ympäristö (Central Authentification Service), voit ottaa tämän palvelun käyttöön GRR:ssä alla. Lisätietoja löydät GRR:n dokumentaatiosta.'
+cas_version: 'CAS-protokollan versio'
+causes_possibles: 'Mahdolliset syyt:'
+Cette_journee_ne_correspond_pas_a_un_jour_cycle: 'Tämä päivä ei vastaa jaksopäivää'
+cgu: Käyttöehdot
+cgu_grr: 'Voit muokata käyttöehtojen sivua. Olet vastuussa sen sisällöstä. GRR:n oikeudelliset tiedot: GRR tai sen kehittäjät eivät ole vastuussa sisällöstä. GRR on avoimen lähdekoodin ohjelmisto GPL-lisenssillä. Julkaisija ei kerää mitään tietoja GRR:stäsi. Käyttäjien salasanat on salattu. Käyttäjien henkilötiedot rajoittuvat suku- ja etunimeen sekä sähköpostiosoitteeseen, jotka näkyvät sivulla "Hallitse tiliäni"'
+cgu_titre: 'Käyttöehdot: Yleiset käyttöehdot'
+champ_confidentiel: 'Luottamuksellinen kenttä'
+champ_obligatoire: 'Pakollinen kenttä'
+champ_vide_mot_de_passe_inchange: 'Jos jätät alla olevat kentät tyhjiksi, salasanaa ei vaihdeta.'
+champNonVide: 'Alla oleva kenttä ei saa olla tyhjä.'
+champs_non_remplis: 'Kaikkia kenttiä ei ole täytetty.'
+change: Muokkaa
+change_pwd: 'Vaihda salasana'
+change_view: 'Vaihda näkymätila'
+changer_statut_lorsque_ressource_restituee: 'Kun resurssi on palautettu, siirry seuraavaan osoitteeseen muuttaaksesi varauksen tilan'
+check_all_the: 'Valitse kaikki '
+check_right: 'Haluat tarkistaa oikeudet käyttäjätunnukselle:'
+cheminFiltreOKetResultatKO: 'Ongelma: valitsemasi polku ja lisäsuodatin vaikuttavat kelvollisilta, mutta haku tällä polulla ei palauta tuloksia.'
+cheminNonValide: 'Ongelma: valitsemasi polku ei vaikuta kelvolliselta'
+cheminOKetResultatKO: 'Ongelma: valitsemasi polku vaikuttaa kelvolliselta, mutta haku tällä polulla ei palauta tuloksia.'
+cheminOuFiltreNonValide: 'Ongelma: valitsemasi polku ja/tai lisäsuodatin eivät vaikuta kelvollisilta'
+choisir_image_login: 'Valitse kirjautumissivulla näytettävä kuva (vain malli 2)'
+choisir_image_logo: 'Valitse yläpalkin vasemmassa kulmassa näytettävä logo (vain png, jpg ja gif).'
+choisir_image_ressource: 'Lisää yksi tai useampi resurssin kuva esittelykorttiin (vain png, jpg, gif ja webp).'
+choix_statut_CAS_SSO: 'Ota CAS-palvelu käyttöön valitsemalla alla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa CAS-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+choix_statut_http_SSO: 'Ota HTTP-todennuspalvelu käyttöön valitsemalla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa tämän palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+choix_statut_lasso_SSO: 'Ota Lasso-palvelu käyttöön valitsemalla alla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa Lasso-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+choix_statut_lcs_SSO: 'Ota LCS:n SSO-palvelu käyttöön ja valitse alla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa CAS-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+choix_statut_lemon_SSO: 'Ota Lemonldap-palvelu käyttöön valitsemalla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa lemonldap-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+choixStatutDefaut: 'Valitse tila, joka annetaan LDAP-hakemistossa oleville henkilöille heidän kirjautuessaan ensimmäistä kertaa. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+choose: (valitse)
+Choose: Valitse
+choose_a_day: 'Valitse vähintään yksi viikonpäivä.'
+choose_a_room: 'Sinun on valittava vähintään yksi resurssi.'
+choose_a_site: '(Valitse toimipaikka)'
+choose_a_type: 'Sinun on valittava varaustyyppi.'
+choose_an_area: '(Valitse alue)'
+choose_css: 'Valitse viereisestä luettelosta: '
+choose_date: 'Valitse päivämäärä'
+choose_language: 'Oletuskielen valinta'
+choose_room: 'Valitse resurssi tai napsauta tätä '
+cleaning_log: 'Lokin siivous'
+clef: 'Avain lainattu'
+click_here_for_series_close: 'Sulje toistoasetukset napsauttamalla tästä'
+click_here_for_series_open: 'Avaa toistoasetukset napsauttamalla tästä'
+click_here_to_hide_connexions: 'Piilota kirjautumishistoria napsauttamalla tästä'
+click_here_to_modify_pwd: '>>>Vaihda salasanasi napsauttamalla tästä<<<'
+click_here_to_see_connexions: 'Näytä kirjautumishistoriasi napsauttamalla tästä'
+clickToSave: 'Tallenna tiedot napsauttamalla painiketta'
+cliquez_pour_effectuer_une_reservation: 'Tee varaus napsauttamalla'
+cocher_jours_a_afficher: |-
+    Valitse eri suunnitelmissa näytettävät päivät.
+    Huomautus: valitsemattomille päiville ei voi tehdä varauksia.
+code_fonction: 'LDAP-profiilin tunniste'
+company: 'Laitoksen nimi'
+compte_ancien_mdp_requis: 'Anna nykyinen salasanasi vaihtaaksesi sen'
+compte_choix_admin: 'Ylläpitäjän valinta'
+compte_coordonnees: Yhteystiedot
+compte_identite: Henkilöllisyys
+compte_langue: Kieli
+compte_preferences: Näyttöasetukset
+compte_theme: Teema
+config_cas_attributs: 'Haettavat CAS-attribuutit, jotka yhdistetään GRR-tietokannan kenttiin (jotta CAS-palvelu toimisi, myös CAS-palvelin on määritettävä):'
+config_cas_title: 'CAS-ympäristön (SSO) käyttö'
+config_http_title: 'HTTP-todennuksen käyttö'
+config_lasso_title: 'Lasso-ympäristön (SSO) käyttö'
+config_lcs_title: 'LCS-palvelimen SSO-ympäristön käyttö'
+config_lemon_title: 'Lemonldap-ympäristön (SSO) käyttö'
+configuration_liens_adresses: 'Sähköpostilinkkien asetukset'
+configuration_plages_horaires: 'Tämän alueen resurssien suunnitelmien näyttöasetukset'
+configuration_ressource: 'Toimintojen asetukset'
+configurationActuelle: 'Nykyiset asetukset'
+configureImap: 'Määritä IMAP/POP'
+configureLdap: 'Määritä LDAP'
+'Configurer la ressource': 'Määritä resurssi'
+configurerLdap: 'LDAP-yhteyden asetukset'
+confirm_del: 'Vahvista poisto'
+confirm_pwd: 'Salasana (vahvistus)'
+confirmdel: 'Haluatko varmasti suorittaa seuraavan toiminnon?'
+confirmer: Vahvista
+confirmer_reservation: 'Vahvista varaus valitsemalla ruutu'
+conflict: 'Uusi varaus on päällekkäinen seuraavan varauksen (seuraavien varausten) kanssa:'
+conn: Kirjautumiseni
+connect: 'Kirjaudu sisään'
+connect_local: 'Kirjaudu paikallisesti'
+connexion_a_grr_ip: 'IP-osoite ei ole sallittu.'
+connexion_a_grr_non_autorisee: 'Sinulla ei ole oikeutta käyttää tätä sovellusta.'
+connexionTest: 'Yhteystesti:'
+connKO: 'Yhteyttä ei voi muodostaa'
+connOK_idKO: 'Yhteys muodostettu, mutta tunnistautuminen palvelimelle epäonnistui'
+contient: sisältää
+copie_cachee: 'Lisää vastaanottajat piilokopioon, kun viesti lähetetään usealle henkilölle.'
+copy_clipboard: 'Kopioi leikepöydälle'
+copyentry: 'Kopioi tämä varaus'
+courrier: Posti
+courrier_msg: 'Näytä salien hallinta postitse'
+crea_compte_inscrivez: Rekisteröidy
+created_by: 'Varauksen teki '
+created_by_you: ', jonka olit tehnyt.'
+createdby: 'Luonut:'
+creation_booking: ' on varannut '
+creation_booking_for_you: ' on varannut sinulle '
+Creneau_initial: 'Alkuperäinen aikaväli'
+creneaux_de_reservation_pre_definis: 'Varausaikavälit perustuvat ennalta määritettyihin nimikkeisiin.'
+creneaux_de_reservation_temps: 'Varausaikavälit perustuvat aikaan.'
+ctrl_click: 'CTRL + hiiren napsautus valitaksesi useamman kuin yhden resurssin'
+ctrl_click_area: 'CTRL + hiiren napsautus valitaksesi useamman kuin yhden alueen'
+cycle_cplt: 'Valitse kaikki jakson päivät'
+'dans les champs suivants :': 'Seuraavissa kentissä: '
+database: 'Tietokanta: '
+date: 'Varauksen alku'
+Date: ' Päivämäärä'
+date2: Päivämäärä
+date_invalide: 'Virheellinen päivämäärä'
+datefin: 'Varauksen loppu'
+dayafter: 'Näytä seuraava päivä '
+daybefore: ' Näytä edellinen päivä'
+days: päivä(ä)
+debut_Jours_Cycles: 'Ensimmäisen päiväjakson aloittavan päivän numero'
+declarer_ressource_indisponible: 'Merkitse tämä resurssi tilapäisesti poissa käytöstä olevaksi. Varaukset eivät tällöin ole mahdollisia.'
+deconnect_changing_pwd: 'Kirjaa ulos salasanan vaihdon yhteydessä'
+def_type_non_valide: 'Sinun on määritettävä vähintään yksi kelvollinen tyyppi!'
+default: Oletusarvot
+default_area: 'Oletusalue: '
+default_parameter_values_title: 'Oletusnäyttöasetusten valinta'
+default_report_days_explain: 'Haun alku- ja loppupäivän välisen aikavälin oletusarvo (päivinä)'
+default_report_days_msg: 'Työkalun "Haku & tilastot" asetukset'
+default_room: 'Näytettävät resurssit: '
+default_room_all: "Kaikki resurssit ('päivä'-näkymä)"
+default_room_month_all: "Kaikki resurssit ('kuukausi'-näkymä)"
+default_room_month_all_bis: "Kaikki resurssit ('kuukausi'-näkymä bis)"
+default_room_week_all: "Kaikki resurssit ('viikko'-näkymä)"
+default_site: Oletustoimipaikka
+Definir: Määritä
+definir_par_defaut: 'Aseta oletukseksi'
+del: Poista
+del_entry_in_conflict: 'Poista yllä oleva varaus (yllä olevat varaukset), jotta uusi varaus voidaan vahvistaa.'
+del_group_succeed: 'Ryhmä on poistettu onnistuneesti.'
+del_user_succeed: 'Käyttäjä on poistettu luettelosta.'
+delais_max_resa_room: 'Päivien enimmäismäärä, jonka jälkeen käyttäjä ei voi varata tai muokata varausta (-1, jos ei rajoitusta)'
+delais_max_resa_room_exemple: 'Arvo 30 tarkoittaa, että käyttäjä voi varata resurssin enintään 30 päivää etukäteen.'
+delais_max_resa_room_2: 'Päivien enimmäismäärä, jonka jälkeen käyttäjä ei voi tehdä tai muokata varausta:'
+delais_min_resa_room: 'Aika minuutteina, jota lyhyemmällä varoitusajalla käyttäjä ei voi varata tai muokata varausta (0, jos ei rajoitusta)'
+delais_min_resa_room_exemple: 'Arvo 60 tarkoittaa, että käyttäjä ei voi varata resurssia tai muokata varausta alle 60 minuuttia ennen varauksen alkua.'
+delais_resa_room_exception: 'Tämä rajoitus ei koske resurssin hallinnoijia eikä alueen ylläpitäjiä.'
+delais_min_resa_room_2: 'Aika minuutteina, jota lyhyemmällä varoitusajalla käyttäjä ei voi tehdä tai muokata varausta:'
+delarea: 'Sinun on poistettava kaikki tämän alueen resurssit ennen kuin voit poistaa alueen.'
+delete: Poista
+delete_booking: ' on poistanut varauksen kohteesta '
+delete_up_to: 'Poista päivämäärään asti'
+deleteentry: 'Poista tämä varaus'
+deletefollowing: 'Olet poistamassa seuraavat varaukset'
+deleteseries: 'Poista toistuvuus (ja kaikki siihen liittyvät varaukset)'
+deleteseriesafter: 'Poista toistuvuus päivämäärän jälkeen '
+deleteseriesposterieure: 'Poista kaikki tähän liittyvät varaukset tämän päivämäärän jälkeen'
+demo_info_cache: '**DEMO**'
+depot_grr_officiel: 'GRR:n virallinen tietovarasto Githubissa'
+derniere_version_publiee: 'Viimeisin julkaistu versio'
+desactiverLDAPauth: 'Poista LDAP-todennus käytöstä'
+description: Kuvaus
+description_complete: 'Täydellinen kuvaus (näkyy esittelysivulla)'
+description_complete2: ' Voit käyttää HTML-tageja'
+deux_points: ': '
+dirURI: 'Hakemiston URI'
+dirURIexpl: |-
+    Jätä arvoksi «ldap://localhost», jos hakemisto on asennettu samalle koneelle kuin GRR. Muussa tapauksessa anna palvelimen osoite.
+    Käytä protokollaa ldaps://, jos se koskee sinua.
+dirURIPort: 'Hakemiston porttinumero'
+dirURIPortExpl: |-
+    Jos olet epävarma, jätä oletusarvo: 389
+    (3268 AD:n global catalog -palvelimelle, 636 ldaps:lle (LDAP over SSH)
+disable_login_off: 'Salli kirjautumiset'
+disable_login_on: 'Estä kirjautumiset'
+disable_login_save_err: 'Virhe disable_login-asetuksen tallennuksessa!'
+disconnect: 'Kirjaudu ulos'
+disconnect2: 'Kirjaa ulos'
+Display: Näytä
+display_add_site: 'Lisää toimipaikka'
+display_add_type: 'Lisää varaustyyppi'
+display_add_user: 'Lisää käyttäjä'
+display_add_user_list_csv: 'Tuo GRR:ään käyttäjätiedosto (CSV-muoto)'
+display_all_user.php: 'kaikki käyttäjät'
+display_file: 'Salli tiedostojen lähetys '
+display_file1: 'Salli tiedostojen liittäminen varauksiin '
+display_file2: 'Tiedostojen lähetys on sallittu '
+display_file3: 'Tiedostojen lähetys ei ole sallittu '
+display_full_description0: 'täydellistä kuvausta ei näytetä'
+display_full_description1: 'täydellinen kuvaus näytetään'
+display_full_description_msg: 'Varauksen täydellisen kuvauksen näyttäminen päivä-, viikko- ja kuukausinäkymissä.'
+display_info_bulle_msg: '"Työkaluvihjeiden" näyttäminen ja sisältö, kun suunnitelmien solujen päälle osoitetaan'
+display_level_email_msg1: 'Sähköpostilinkkien näyttäminen yksityiskohtaisissa varaustiedoissa'
+display_level_email_msg2: |-
+    Yksityiskohtaisissa varaustiedoissa "sähköpostilinkkien" avulla voi ottaa sähköpostitse yhteyttä varauksen tekijöihin.
+    Määritä alla, kuka voi käyttää tätä toimintoa.
+display_level_view_entry: 'Varausten tietojen näyttö ponnahdusikkunassa.'
+display_level_view_entry_0: 'Näyttö ponnahdusikkunana.'
+display_level_view_entry_1: 'Näyttö sivuna.'
+display_mail_destinataire: 'Vastaanottajan sähköpostiosoite:'
+display_mail_etat_destinataire: 'Varauksen yhteydenottolomake'
+display_mail_etat_destinataire_1: 'Valitse, onko varauspyyntöjen yhteydenottolomake vierailijoiden käytettävissä.'
+display_mail_etat_destinataire_2: 'Varauksen yhteydenottolomake on pois käytöstä'
+display_mail_etat_destinataire_3: 'Varauksen yhteydenottolomake on käytössä kirjautumattomille henkilöille ja vierailijatilalle'
+display_mail_etat_destinataire_4: 'Varauksen yhteydenottolomake on käytössä vierailijatilalle (kirjautuneet)'
+display_mail_etat_destinataire_5: 'Varauksen yhteydenottolomake on käytössä ja saatavilla kirjautumissivulta'
+display_menu: 'Valikon näyttäminen'
+display_menu_1: 'Valikon näyttö (kalenteri, alueet ja resurssit)'
+display_menu_2: 'Valikkoa ei näytetä'
+display_menu_3: 'Valikko näytetään vasemmalla '
+display_menu_4: 'Valikko näytetään ylhäällä'
+display_planning_resa: 'Varaustietojen näyttäminen päivä-, viikko- ja kuukausinäkymissä'
+display_planning_resa_msg: 'Jos mitään tietoa ei ole valittu, näytetään varauksen numero.'
+display_short_description0: 'lyhyttä kuvausta ei näytetä'
+display_short_description1: 'lyhyt kuvaus näytetään'
+display_short_description_msg: 'Varauksen lyhyen kuvauksen näyttäminen päivä-, viikko- ja kuukausinäkymissä.'
+display_type_order_identifiant: 'Lajittele tunnisteen mukaan'
+display_type_order_nom: 'Lajittele nimen mukaan'
+display_user_off.php: 'passiiviset käyttäjät'
+display_user_on.php: 'aktiiviset käyttäjät'
+display_week: "('viikko'-näkymä)"
+disponible_pour: Käytettävissä
+dlcsv2: CSV2-tiedosto
+dlcsv2_explain: 'CSV2-tiedostomuoto vastaa varausten tuontimuotoa.'
+dlrapportcsv: 'Varausten CSV-tiedosto'
+dlresumecsv: 'Yhteenvedon CSV-tiedosto'
+donner_droits: 'ja antaa hänelle riittävät oikeudet.'
+dont_allow_modify: 'Älä salli käyttäjien (hallinnoijia ja ylläpitäjiä lukuun ottamatta) muokata tai poistaa omia varauksiaan.'
+dontDisplay: 'Älä näytä'
+drag_drop: 'Varausten vedä ja pudota'
+droits_insuffisants_pour_voir_ressources: 'Sinulla ei ole riittäviä oikeuksia tämän alueen resurssien käyttöön.'
+duplicate_field: 'Alueella on jo samanniminen lisäkenttä'
+duplicate_sitecode_name: 'Toimipaikan koodin ja nimen on oltava yksilöllisiä'
+duplique_domaine: 'Monista alue'
+duplique_ressource: 'Monista resurssi'
+duration: Kesto
+duree_heures: 'Kesto tunteina'
+duree_max_periodicite: 'Toiston enimmäiskesto päivinä (-1, jos ei rajoitusta)'
+duree_max_periodicite_2: 'Toiston enimmäiskesto tällä alueella:'
+duree_max_periodicite_exemple: 'Arvo 90 tarkoittaa, että toistuva varaus ei voi ulottua yli 90 päivän ajalle ensimmäisen ja viimeisen kerran välillä kaikissa alueen resursseissa. 0 = ei toistoa.'
+duree_max_resa_aera: 'Pyydetty varaus on liian pitkä'
+duree_max_resa_area: 'Varauksen enimmäiskesto minuutteina (yksi päivä = 1440 minuuttia) (-1, jos ei rajoitusta).'
+duree_max_resa_area2: 'Varauksen enimmäiskesto päivinä (-1, jos ei rajoitusta).'
+duree_par_defaut_reservation_area: 'Varauksen oletuskesto sekunteina (oltava edellisen arvon monikerta)'
+Désactiver: 'Poista käytöstä'
+'E-mail pour la reponse': Vastausosoite
+Echec: Epäonnistui
+echec_authentification_cas: 'CAS-tunnistautuminen epäonnistui.'
+echec_authentification_horaire: 'Kirjautuminen on sallittu välillä'
+echec_authentification_imap: 'IMAP-todennus epäonnistui'
+echec_authentification_ip: 'Todennus epäonnistui, IP-osoite ei ole sallittu'
+echec_authentification_ldap: 'LDAP-todennus epäonnistui'
+echec_connexion_GRR: 'Kirjautuminen GRR:ään epäonnistui.'
+edit: Muokkaa
+editarea: 'Muokkaa aluetta'
+editentry: 'Muokkaa tätä varausta'
+editroom: 'Muokkaa resurssia'
+editseries: 'Muokkaa toistuvuutta (ja kaikkia siihen liittyviä varauksia)'
+edittype: Varaustyypit
+email: 'Käyttäjän sähköposti'
+email_beneficiaire: 'Edunsaajan sähköposti'
+Email_expediteur_messages_automatiques: 'Automaattisten sähköpostien lähettäjän osoite'
+Email_pour_la_reponse: Sähköpostiosoitteesi
+en: '-'
+en_attente_moderation: 'Odottaa hyväksyntää'
+end_bookings: 'Varausten päättymispäivä: '
+end_bookings_explain: 'Varaukset eivät ole mahdollisia tämän päivämäärän jälkeen. Lisäksi tämän päivämäärän jälkeen jo tehdyt varaukset poistetaan tietokannasta.'
+end_date: 'Päättymispäivä:'
+end_of_session: 'Istunnon loppu'
+end_time: Päättymisaika
+enregistrerConfig: 'Asetusten tallennus.'
+entres_supprimees: ' tietuetta poistettu'
+entries_found: 'varausta löytyi'
+entry: Varaus
+entry_found: 'varaus löytyi'
+entryid: 'Varaus nro '
+Envoi_d_un_courriel: 'Sähköpostin lähetys'
+envoie_mail_spec_exp: 'Jos kenttä on täytetty tai eri kuin nolla, lähettää sähköpostin määritetylle vastaanottajalle.'
+envoie_mail_specifique: 'Lähettää erityisen sähköpostin'
+'envoyer maintenant mail retard': 'Lähetä heti sähköposti-ilmoitus myöhästymisestä (ei palautettu ajallaan)'
+Envoyer_demande: 'Lähetä varauspyyntö'
+envoyer_email_avec_formulaire_non: 'Käytä "mailto"-tageja: tällöin "sähköpostilinkin" napsauttaminen avaa asiakkaan koneen oletussähköpostiohjelman ja valmistelee uuden viestin, jonka vastaanottajakenttä täytetään automaattisesti (vaikka sähköpostiosoitteet näkyvät GRR:ssä selväkielisinä, koodausmekanismi estää roskapostirobotteja keräämästä niitä).'
+envoyer_email_avec_formulaire_oui: 'Käytä sähköpostin lähetyslomaketta: tällöin "sähköpostilinkin" napsauttaminen näyttää lomakkeen, jolla voi lähettää sähköpostin vastaanottajalle (vastaanottajille) paljastamatta heidän sähköpostiosoitettaan.'
+envoyer_email_avec_formulaire_save_err: 'Virhe envoyer_email_avec_formulaire-asetuksen tallennuksessa!'
+envoyer_maintenant_mail_retard: 'Lähetä heti sähköposti-ilmoitus myöhästymisestä (ei palautettu ajallaan)'
+erase_log: 'Alla olevaa päivämäärää vanhemmat lokimerkinnät poistetaan.'
+errCorruptedFile: 'Kuvaa ei voitu tallentaa: tiedosto on vioittunut.'
+erreur_caract_login: 'Käyttäjätunnus voi sisältää vain seuraavia merkkejä: A-Z a-z 0-9 _ @ . - (välilyönti ei sallittu)'
+erreur_choix_statut: 'Sinulla ei ole riittäviä oikeuksia muokata tai luoda käyttäjää, jolla on ylläpitäjän tai käyttäjien hallinnoijan tila.'
+Erreur_lecture: Lukuvirhe
+errImgTransfer: 'Kuvaa ei voitu tallentaa: siirto-ongelma. Tiedostoa ei voitu siirtää IMAGES-hakemistoon. Ilmoita ongelmasta palvelimen ylläpitäjälle.'
+errInvalidFile: 'Kuvaa ei voitu tallentaa: valittu kuvatiedosto on virheellinen!'
+error: Virhe
+error_area: 'Virhe: alue '
+error_begin_end_date: 'Virhe varauksen alku- tai päättymispäivässä'
+error_chevauchement: 'Huomio, varaus ei ole mahdollinen: varausaikavälit ja toistuvuus ovat sellaiset, että jotkin aikavälit menevät päällekkäin.'
+error_date_confirm_reservation: 'Sinun on valittava vahvistuspäivä, joka on ennen varauksen alkamispäivää.'
+error_delais_max_resa_room: 'Et voi varata tätä resurssia näin pitkälle etukäteen.'
+error_delais_min_resa_room: 'Et voi varata tätä resurssia tai tehdä tätä muutosta: tämän resurssin varauksen vähimmäisaika on ylitetty.'
+error_duree_max_periodicite: 'Toisto ylittää tälle resurssille sallitun enimmäiskeston.'
+error_duree_max_resa_area: |-
+    Et voi varata tätä resurssia näin pitkäksi aikaa. Lyhennä varauksen kestoa tai ota yhteyttä ylläpitäjään.
+
+    Varauksen enimmäiskesto: 
+error_end_date: 'Virhe varauksen päättymispäivässä'
+error_exist_login: 'Samalla käyttäjätunnuksella on jo käyttäjä. Tallennus ei onnistu!'
+error_heure_debut_fin: 'Huomio, varaus ei ole mahdollinen: varauksen alkamis- tai päättymisaika on sallittujen aikavälien ulkopuolella.'
+error_qui_peut_reserver_pour: 'Huomio, varaus ei ole mahdollinen: yrität varata resurssia toisen henkilön nimissä, vaikka sinulla ei ole riittäviä oikeuksia.'
+error_room: 'Virhe: resurssi '
+error_settings_load: 'Virhe asetusten latauksessa'
+errRecLogo: 'Virhe logon tallennuksessa!'
+errRecMimeLogo: 'Kuvaa ei voitu tallentaa: yhteensopimaton MIME-tyyppi.'
+errSuppLogo: 'Kuvaa ei voitu poistaa: hakemistoon kirjoittamisessa on ongelma. Ilmoita ongelmasta palvelimen ylläpitäjälle.'
+errTempLogo: 'Virhe logon tallennuksessa! (väliaikaisen tiedoston poisto)'
+errTypeLogo: 'Kuvaa ei voitu tallentaa: ainoat sallitut tiedostotyypit ovat gif, png ja jpg.'
+est_prevenu_par_mail: 'Tälle käyttäjälle ilmoitetaan automaattisesti sähköpostitse seuraavasta resurssista (seuraavista resursseista).'
+et: ja
+etape_n: 'Vaihe nro '
+eveningends_area: 'Päivän päättymisaika (myöhäisempi kuin päivän alkamisaika)'
+eveningends_minutes_area: 'Päivän päättymisaikaan lisättävä minuuttimäärä päivän todellisen päättymisajan saamiseksi.'
+every_week: 'joka viikko'
+exclude_type_in_views_all: 'Voit valita tässä olemassa olevan varaustyypin, joka jätetään pois aluekohtaisista näkymistä (week_all, month_all, month_all2, year ja year_all).'
+execution_automatique_backup: 'Varmuuskopion automaattinen suoritus'
+execution_automatique_backup_explications: |-
+    Automaattisen varmuuskopion voi käynnistää suorittamalla skriptin « admin_save_mysql.php », esimerkiksi ajastamalla sen « cron »-tehtävällä.
+    Ottaaksesi tämän toiminnon käyttöön sinun on määritettävä alla salasana.
+    Jos salasana on esimerkiksi jamesbond007, URL-osoite kuten: http://mon-site.fr/grr/admin/admin_save_mysql.php?p_mdp=jamesbond007 käynnistää varmuuskopion.
+    On erittäin suositeltavaa valita monimutkainen salasana, jossa on kirjaimia, numeroita ja erikoismerkkejä!
+execution_automatique_backup_mdp: 'Skriptin « admin_save_mysql.php » suorittamiseen käytettävä salasana'
+explain_area_list_format: 'Alue- ja resurssiluetteloiden näyttötapa'
+explain_automatic_mail: 'Tietyissä tapauksissa (varauksen luonti, poisto/muokkaus, moderointi, ...) GRR voi lähettää automaattisesti sähköposteja tietyille käyttäjille. Lisätietoja löydät ohjeesta.'
+explain_automatic_mail1: 'Kun käyttäjä varaa resurssin tai muokkaa tai poistaa varauksen itselleen (edunsaajana), valitse viereinen ruutu, jotta vahvistussähköposti lähetetään aina.'
+explain_automatic_mail2: 'Lisäksi kun käyttäjä varaa resurssin tai muokkaa tai poistaa varauksen, tietyille käyttäjille voidaan ilmoittaa sähköpostitse. Voit nimetä kullekin resurssille yhden tai useamman käyttäjän, joille ilmoitetaan:'
+explain_automatic_mail3: 'Kun käyttäjä varaa resurssin tai muokkaa tai poistaa varauksen toisen käyttäjän nimissä, tälle (jos sähköpostikenttä on täytetty) ilmoitetaan siitä automaattisesti sähköpostiviestillä.'
+explain_backup: 'GRR-tietokannan täydellisen varmuuskopiotiedoston luonti. Jos GRR-tietokannassa on ongelmia, käytä toimintoa "Palauta varmuuskopio".'
+explain_champs_recherche: |-
+    HTTP-todennuksen yhteydessä käyttäjien suku- ja etunimiä sekä sähköpostiosoitteita voidaan yrittää hakea todennusjärjestelmän välittämän taulukon $_SERVER tiedoista.
+
+    Jos esimerkiksi $_SERVER["sn"] sisältää käyttäjän sukunimen, kirjoita "sn" alla olevaan ensimmäiseen kenttään. Kirjoita vastaavasti "givenName" toiselle riville, jos $_SERVER["givenName"] sisältää etunimen, ja "mail" kolmannelle riville, jos $_SERVER["mail"] sisältää sähköpostiosoitteen.
+explain_css: 'Tyylin/teeman valinta'
+explain_default_area_and_room: 'Oletusalue ja -resurssi'
+explain_default_area_and_room_and_site: 'Oletustoimipaikka, -alue ja -resurssi'
+explain_default_parameter: 'Valitse tässä osiossa etusivun oletusnäkymä. Näitä asetuksia käytetään, jos käyttäjä ei ole itse valinnut oletusnäyttöasetuksia.'
+explain_disable_login: 'Estämällä kirjautumiset teet sivustolle kirjautumisen mahdottomaksi muille kuin ylläpitäjille. Lisäksi parhaillaan kirjautuneena olevat käyttäjät kirjataan automaattisesti ulos. Jos sivuston katselu ei edellytä kirjautumista, tämä pääsy on kuitenkin edelleen mahdollinen.'
+explain_horaire_autorise: 'Voit rajoittaa GRR:ään kirjautumisen tiettyihin kellonaikoihin. Jätä tyhjäksi, jos et halua rajoittaa kirjautumista kellonaikoihin, tai syötä sallittu aikaväli (muoto TT:MM). Rajoitus ei koske ylläpitäjiä.'
+explain_ip_autorise: 'Rajoittaa käyttäjien kirjautumisen tiettyihin IP-osoitteisiin (ylläpitäjiä lukuun ottamatta). Jos GRR on ulkoisesti isännöity, anna julkinen IP-osoite, muuten sisäiset IP-osoitteet. Erota IP-osoitteet puolipisteillä.'
+explain_max_booking: 'Rajoitus ei koske resurssin hallinnoijia.'
+explain_multisite: 'Mahdollistaa lisätason hallinnan. Alueet liitetään toimipaikkoihin.'
+explain_restore: 'Jos tietoja katoaa tai GRR-tietokannassa on ongelma, tällä toiminnolla voit palauttaa sen varmuuskopion mukaiseen aiempaan tilaan. Sinun on valittava toiminnolla "Käynnistä varmuuskopiointi" luotu tiedosto.'
+explain_session_max_length: 'Tämä kesto ilmoittaa enimmäisajan ilman toimintaa, jonka jälkeen käyttäjä kirjataan automaattisesti ulos.'
+explication_champs_additionnels: 'Tällä sivulla voit määrittää aluekohtaisesti haluamiasi lisäkenttiä, jotka näkyvät varausten syöttölomakkeissa ylimääräisinä kenttinä.'
+explication_debut_Jours_Cycles: '"Jaksopäivien" kalenteria luotaessa ensimmäisen kelvollisen päivämäärän ensimmäisen päivän numero.'
+explication_Jours_Cycles1: 'Seuraavia asetuksia käytetään "jaksopäivien" kalenterin luonnissa tai uudelleenluonnissa. Jos muutat asetuksia tällä sivulla, ne otetaan siis huomioon vasta, kun luot tai luot uudelleen "jaksopäivien" kalenterin.'
+explication_Jours_Cycles2: 'Kun kalenteri on luotu, voit muokata jaksopäivien määritystä manuaalisesti kalenterin jokaiselle päivämäärälle'
+explication_Jours_Cycles3: 'Alla olevassa kalenterissa jokaisen päivämäärän alla on vastaavan "jaksopäivän" numero. Linkkiä napsauttamalla voit poistaa tai muuttaa "jaksopäivän" määrityksen. Voit myös määrittää numeron sijaan tekstin.'
+explication_Jours_Cycles4: 'Edellisellä välilehdellä voit myös nopeasti luoda tai luoda uudelleen "jaksopäivien" kalenterin ja muokata sitten luotuja "jaksopäiviä" manuaalisesti.'
+explications_active_type: 'Huomautus: kun tyypin valinta poistetaan, sitä ei enää tarjota varausta tekevälle tai muokkaavalle käyttäjälle, mutta jo tehdyt varaukset näkyvät edelleen suunnitelmissa tällä tyypillä, vaikka se on pois käytöstä.'
+Explications_des_Parametres_configuration_envoi_automatique_mails: |-
+    GRR käyttää PHPMaileria sähköpostien lähettämiseen. PHPMailerilla sähköposteja voi lähettää kahdella tavalla:
+    1) Menetelmä "smtp", jolla muodostetaan yhteys etäsähköpostipalvelimeen;
+    2) Menetelmä "mail", kun sähköpostipalvelin on paikallinen.
+    Menetelmää "smtp" voi käyttää myös paikallisen palvelimen kanssa, mutta paikallisen palvelimen kanssa kannattaa suosia menetelmää "mail", koska se on nopeampi.
+Explications_methode_mail_1: Sähköpostipalvelin
+Explications_methode_smtp_1: SMTP-palvelin
+Explications_methode_smtp_2: 'Jos menetelmä "smtp" on valittu ja palvelin vaatii todennuksen, anna käyttäjänimi ja salasana.'
+explications_signaler_reservation_en_cours: 'Resurssin voi merkitä lainatuksi. Valitsemalla 2. tai 3. vaihtoehdon hallinnoija ilmoittaa, että resurssi on lainattu eikä sitä siis ole palautettu.'
+Explications_suppression_automatique_des_reservations: |-
+    Joidenkin GRR:n toimintojen käyttöönotto edellyttää mahdollisuutta suorittaa tehtäviä automaattisesti.
+    Esimerkiksi tiettyjen varausten automaattinen poisto « alustavien varausten » tapauksessa tai myöhästymisilmoituksen lähettäminen, jos resurssia ei palauteta.
+    Näiden automaattisten poistotehtävien suorittamiseen on kaksi mahdollista määritystä, joilla kummallakin on omat haittansa ja etunsa. Lisätietoja löydät ohjeesta.
+failed_connect_db: 'Vakava virhe: yhteys tietokantaan epäonnistui'
+failed_to_acquire: 'Virhe, tietokantaan ei saada yksinoikeutta'
+familyName: 'Sukunimi: '
+fermer: Sulje
+fiche_ressource: 'Resurssin esittelysivu'
+fichier_joint: Liitetiedosto
+fichier_joint_aide: 'Valitse tiedosto, jonka liität tähän varaukseen.'
+fichier_joint_nom: 'Tiedoston nimi'
+fichier_joint_parcourir: Selaa…
+fieldname: 'Kentän nimi'
+fieldtype: 'Kentän tyyppi'
+filtreLdapSupp: 'Ylimääräinen LDAP-suodatin'
+fin_reservation: 'Varauksen loppu'
+first_name: Etunimi
+firstofmonth: '1.'
+fiveofmonth: '5.'
+focus_btn_primary_: 'Ensisijaiset painikkeet (osoitus)'
+following_year: 'Seuraava vuosi'
+format_identifiant_incorrect: 'Käyttäjätunnus sisältää kiellettyjä merkkejä.'
+formulaire_reservation: Varauslomake
+fouthofmonth: '4.'
+from: alkaen
+From_: 'Lähettäjä '
+fulldescription: 'Täydellinen kuvaus'
+fuseau_horaire: Aikavyöhyke
+fuseau_horaire_aide: 'GRR:n nykyinen aika:'
+fuseau_horaire_config: 'Tiedoston config.inc.php aikavyöhyke'
+fuseau_horaire_invalide: 'Virheellinen aikavyöhyke'
+Generer_pdf: 'Luo PDF'
+'Gestion lien aide bandeau superieur': 'Yläpalkin ohjelinkin hallinta'
+gestionnaire_des_ressources_suivantes: 'Seuraavien resurssien hallinnoija:'
+gestionnaires_et_administrateurs: 'Hallinnoijat ja ylläpitäjät'
+goBackVerify: 'Palaa edelliselle sivulle ja tarkista antamasi tiedot.'
+goto: ' Näytä'
+gototoday: Tänään
+groupe_add: 'Lisää ryhmä'
+groupe_exist: 'Tämänniminen ryhmä on jo olemassa!'
+groupe_membre_inactif: 'ei aktiivinen'
+groupe_membres: 'Ryhmän jäsenet'
+groupe_membres_explain: 'Valitse käyttäjät, jotka ovat tämän ryhmän jäseniä. Tallennettaessa ryhmän oikeudet (toimipaikat, alueet, resurssit) päivitetään sen jäsenille.'
+groupe_modifier: 'Muokkaa ryhmää'
+groupe_utilisateurs_disponibles: 'Käytettävissä olevat käyttäjät'
+groupes: Ryhmät
+grr_mail_Bcc_save_err: 'Virhe grr_mail_Bcc-asetuksen tallennuksessa!'
+grr_mail_from_save_err: 'Virhe grr_mail_from-asetuksen tallennuksessa!'
+grr_mail_fromname_save_err: 'Virhe grr_mail_fromname-asetuksen tallennuksessa!'
+grr_mail_method_save_err: 'Virhe grr_mail_method-asetuksen tallennuksessa!'
+grr_mail_Password_save_err: 'Virhe grr_mail_Password-asetuksen tallennuksessa!'
+grr_mail_sender: 'Lähetä sähköpostit aina SMTP-tililtä'
+grr_mail_sender_explain: 'Jotkin sähköpostipalvelimet kieltäytyvät välittämästä viestejä, joiden lähettäjä on tuntematon. Valitse tällöin alla oleva ruutu, jotta sähköposti lähetetään yllä määritetyltä SMTP-tililtä.'
+grr_mail_smtp_save_err: 'Virhe grr_mail_smtp-asetuksen tallennuksessa!'
+grr_mail_Username_save_err: 'Virhe grr_mail_Username-asetuksen tallennuksessa!'
+grr_url: 'GRR:n tarkka osoite (URL)'
+grr_url_explain: 'Käytä yllä olevaa osoitetta tietyissä linkeissä, erityisesti "tulostettava versio" -linkeissä. Jos et valitse ruutua tai jos yllä oleva kenttä on tyhjä, GRR yrittää itse määrittää sivuston osoitteen.'
+grr_version: 'Versio '
+help: Ohje
+heure_invalide: 'Kellonajan on oltava välillä 00:00–23:59.'
+hide_left_menu: 'Piilota vasen valikko'
+hide_header: 'Piilota otsikkopalkki'
+holidays: ' pyhäpäivät'
+Holidays: Pyhäpäivät
+holidays_msg: 'Näytä lomat'
+holidays_zone_msg: 'Koululomavyöhykkeen valinta (Ranska)'
+horaires: Ajat
+hours: tunti(a)
+hover_text: Osoitus
+http_domaine_particulier: Verkkotunnus
+http_explain_statut_domaine: 'Jos olet täyttänyt yllä kentän "Email", voit määrittää alla verkkotunnuksen (esimerkiksi "oma-verkkotunnus.fi") ja tilan. Uudet käyttäjät, joiden sähköpostiosoite kuuluu alla olevaan verkkotunnukseen (esimerkiksi "m.virtanen@oma-verkkotunnus.fi"), saavat alla määritetyn tilan.'
+http_SSO_explain: 'Jos todennat käyttäjäsi HTTP:n kautta, voit ottaa tämän todennusjärjestelmän käyttöön GRR:ssä alla. Lisätietoja löydät GRR:n dokumentaatiosta.'
+icons_color: 'Kuvakkeiden väri'
+identification: Tunnistautuminen
+Image_de_la_ressource: 'Resurssin kuva '
+imap_record_success: 'IMAP/POP-hakemiston käyttöä koskevat tiedot on nyt tallennettu tiedostoon '
+imapActive: 'IMAP/POP-todennus on käytössä.'
+imapActiverExplain: 'Ota IMAP/POP-todennus käyttöön valitsemalla tila, joka annetaan IMAP/POP-hakemistossa oleville henkilöille heidän kirjautuessaan ensimmäistä kertaa. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+imapDesactiver: 'Poista IMAP/POP-todennus käytöstä'
+imapImpossible: 'IMAP/POP-määritys ei siis tällä hetkellä ole mahdollinen.'
+imapInactive: 'IMAP/POP-todennus ei ole käytössä.'
+imapNonConfigure: 'IMAP/POP-hakemiston käyttöä ei ole määritetty.'
+imapPort: 'IMAP, oletusportti: 143'
+imapSPort: 'Suojattu IMAP, oletusportti 993'
+importation_impossible: 'Tunnistautuminen onnistui, mutta profiilin tuonti ei ole mahdollinen. Ilmoita tästä ongelmasta GRR:n ylläpitäjälle'
+Impossible: 'Ei mahdollinen'
+imprimante_msg: 'Tulostimen näyttäminen'
+in: 'kohteesta:'
+include: 'Tulosten esitys'
+incomplete_date: 'Puutteellinen päivämäärä'
+incomplete_end_date: 'Puutteellinen päättymispäivä'
+index_msg1: 'Yhteys palvelimeen %dbsys% on muodostettu, mutta tietokannasta %dbDb% puuttuu joitakin tauluja.'
+index_msg2: 'Yhteys palvelimeen %dbsys% on muodostettu, mutta GRR-tauluja sisältävää tietokantaa ei voi valita.'
+index_msg3: 'Virhe yhteydessä palvelimeen %dbsys%. Tiedosto "connect.inc.php" ei ehkä sisällä oikeita yhteystietoja.'
+index_msg4: 'Yhteystiedot sisältävää tiedostoa "connect.inc.php" ei löydy.'
+index_msg5: 'Joko olet päivittämässä GRR:n uuteen versioon. Tässä tapauksessa sinun on päivitettävä MySql-tietokanta.'
+index_msg6: 'Päivitä Mysql-tietokanta'
+index_msg7: 'Tai GRR:n asennus ei ehkä ole valmis. Voit asentaa tietokannan / asentaa sen uudelleen.'
+index_msg8: 'Asenna tietokanta %dbsys%'
+index_msg9: 'Tuntematon syy.'
+info_bulle0: 'Ei työkaluvihjettä'
+info_bulle1: 'Varauksen edunsaajan suku- ja etunimen näyttäminen'
+info_bulle2: 'Varauksen täydellisen kuvauksen näyttäminen'
+infosinFile: 'Tiedoston sisältämät tiedot'
+Installer: Asenna
+intitule_creneau: 'Aikavälin nimi nro '
+invalid_entry_id: 'Virheellinen varausnumero: kyseessä voi olla poistettu varaus.'
+invalid_file: |
+    Valittu tiedosto on virheellinen!
+invalid_owner_email_address: 'Edunsaajan sähköpostiosoite on virheellinen'
+invalid_parameters: 'Virheelliset tiedot'
+invalid_search: 'Virheellinen haku.'
+invalid_test_mail_address: 'Testisähköpostiosoite on virheellinen'
+ip_adr: 'Oletusalue seuraavalle asiakkaan IP-osoitteelle'
+ip_adr_explain: |-
+    Huomautuksia asiakkaan IP-osoitteesta:
+    1) Osoitealueet muotoa 192.168.1.0/24 hyväksytään.
+    2) Jos asiakaskoneen IP-osoite vastaa tätä osoitetta, tästä alueesta tulee oletusalue.
+    Tämä edellyttää lisäksi, että:
+    - ylläpitäjä ei ole määrittänyt oletusaluetta yleisten asetusten sivulla,
+    - käyttäjä ei ole määrittänyt omaa oletusaluettaan tilinsä hallintasivulla.
+ip_adress: IP-osoite
+ip_autorise_save_err: 'Virhe ip_autorise-asetuksen tallennuksessa!'
+is_not_numeric: 'sinun on annettava numero.'
+item_area_list_format: 'Näyttö painikkeina'
+javascript_info_admin_disabled0: ' Ota JavaScript-viestit käyttöön'
+javascript_info_admin_disabled1: ' Poista JavaScript-viestit käytöstä'
+javascript_info_admin_disabled_msg: 'Vahvistus-"ponnahdusikkunoiden" näyttäminen hallintavalikoissa'
+javascript_info_admin_disabled_save_err: 'Virhe javascript_info_admin_disabled-asetuksen tallennuksessa!'
+javascript_info_disabled0: 'Ota JavaScript-viestit käyttöön'
+javascript_info_disabled1: 'Poista JavaScript-viestit käytöstä'
+javascript_info_disabled_msg: 'Vahvistus-"ponnahdusikkunoiden" näyttö varauksen luonnin/muokkauksen/poiston jälkeen.'
+javascript_info_disabled_save_err: 'Virhe javascript_info_disabled-asetuksen tallennuksessa!'
+jour_cycle: jaksopäivä
+Journee_du: 'Päivä '
+justifier_decision_moderation: 'Kerro viereen päätöksen perustelu (valinnainen)'
+langue_da-dk: Tanska
+langue_de-de: Saksa
+langue_el-gr: Kreikka
+langue_en-gb: Englanti
+langue_es-es: Espanja
+langue_fi-fi: Suomi
+langue_fr-be: 'Ranska (Belgia)'
+langue_fr-ca: 'Ranska (Kanada)'
+langue_fr-ch: 'Ranska (Sveitsi)'
+langue_fr-fr: Ranska
+langue_fr-lu: 'Ranska (Luxemburg)'
+langue_it-it: Italia
+langue_nl-nl: Hollanti
+langue_pl-pl: Puola
+langue_pt-pt: Portugali
+langue_sv-se: Ruotsi
+lasso_already_federated: 'Olet jo federoitu.'
+lasso_defederate_this_account: 'Pura tämän tilin federointi Lassoon'
+lasso_defederated: 'Federointisi on purettu.'
+lasso_federate_this_account: 'Federoi tämä tili Lassoon'
+lasso_federated: 'Olet federoitu.'
+lasso_local_user: 'Paikallinen käyttäjä'
+lasso_nameid_for_idp: 'Identiteetintarjoajan NameID'
+lasso_please_connect: 'Kirjaudu GRR:ään.'
+lasso_SSO_explain: 'Jos käytössäsi on Lasso-ympäristö (ID-FF 1.2 tai SAML 2.0), voit ottaa tämän palvelun käyttöön GRR:ssä alla. Lisätietoja löydät GRR:n dokumentaatiosta.'
+last_name: Sukunimi
+lastofmonth: viimeinen
+lastupdate: 'Viimeisin päivitys'
+lcs_SSO_explain: 'Jos asennat GRR:n LCS-palvelimelle, voit ottaa tämän todennusjärjestelmän käyttöön GRR:ssä alla. Lisätietoja löydät GRR:n dokumentaatiosta.'
+lcs_SSO_explain_2: 'Huomautus: yllä olevia asetuksia sovelletaan vain ensimmäisellä kirjautumiskerralla ja siten vain käyttäjiin, joiden profiilia ei ole vielä tuotu GRR:n tietokantaan.'
+lcs_SSO_explain_3: 'Alla olevaan kenttään voit määrittää luettelon LCS-ryhmistä, joilla on pääsy GRR:ään. Jos kenttä jätetään tyhjäksi, rajoitusta ei ole. Muussa tapauksessa vain käyttäjät, jotka kuuluvat vähintään yhteen luetelluista ryhmistä, pääsevät GRR:ään. (Erota ryhmät puolipisteellä: "ryhmä1;ryhmä2;ryhmä3").'
+ldap_chemin_invalide: 'Haku hakemistosta epäonnistui (suodatin- tai polkuongelma). Ilmoita ongelmasta ylläpitäjälle.'
+ldap_doublon_identifiant: 'Haku hakemistosta käyttämälläsi tunnuksella palautti useita tuloksia. Ilmoita ongelmasta ylläpitäjälle.'
+ldap_recherche_identifiant_aucun_resultats: 'Haku hakemistosta käyttämälläsi tunnuksella ei palauttanut tuloksia. Ilmoita ongelmasta ylläpitäjälle.'
+ldap_record_success: 'LDAP-hakemiston käyttöä koskevat tiedot on nyt tallennettu tiedostoon'
+ldapAddFilter: 'Ylimääräinen LDAP-suodatin (valinnainen):'
+LDAPadresse: 'LDAP-hakemiston osoite '
+LDAPauthActive: 'LDAP-todennus on käytössä.'
+ldapAuthImpossible: 'LDAP-todennus ei siis toistaiseksi ole mahdollinen.'
+ldapAuthInactive: 'LDAP-todennus ei ole käytössä.'
+ldapConnectSuccess: 'LDAP-yhteys onnistui.'
+ldapConnexion: 'Yhteys LDAP-hakemistoon.'
+ldapConnFailed: 'Yhteys LDAP-palvelimeen epäonnistui.'
+ldapConnInfo: 'LDAP-hakemiston yhteystiedot.'
+ldapFieldExpl: |-
+    Yllä annettava arvo vaihtelee käytetyn hakemiston tyypin ja sen määritysten mukaan
+    Esimerkkejä ldap-hakemistoissa yleisesti käytetyistä kentistä: "uid", "cn", "sn".
+    Esimerkkejä Active Directoryssa yleisesti käytetyistä kentistä: "samaccountname", "userprincipalname".
+    Vaikka sitä ei suositella, voit antaa useita attribuutteja merkillä | erotettuina (esimerkki: uid|sn|cn). 
+LDAPimpossible: 'LDAP-määritys ei siis tällä hetkellä ole mahdollinen.'
+LDAPinactive: 'Huomio: LDAP-todennukseen liittyvät toiminnot eivät ole käytössä PHP-palvelimellasi.'
+ldapLogin: Käyttötili
+ldapPath: 'Polku hakemistossa'
+LDAPpossible: 'Jos sinulla on pääsy LDAP-hakemistoon, voit määrittää GRR:n käyttämään tätä hakemistoa käyttäjien automaattiseen tuontiin.'
+ldapPwdWarning: 'Huomautus: ongelmia on jo havaittu salasanoissa, jotka sisältävät yhden tai useamman tarkkeellisen merkin.'
+ldapSE3Expl: 'SE3-palvelinten erityistapaus: alla olevaan kenttään voit määrittää luettelon SE3-ryhmistä, joilla on pääsy GRR:ään. Jos kenttä jätetään tyhjäksi, rajoituksia ei ole. Muussa tapauksessa vain käyttäjät, jotka kuuluvat vähintään yhteen luetelluista ryhmistä, pääsevät GRR:ään. Erota ryhmät puolipisteellä, esimerkiksi: "Opettajat;Hallinto". Vain tyypin "posixGroup" ryhmiä tuetaan (tyypin "groupOfNames" ryhmiä ei tueta).'
+LDAPstatutExpl: ' Ota LDAP-todennus käyttöön valitsemalla tila, joka annetaan LDAP-hakemistossa oleville henkilöille heidän kirjautuessaan ensimmäistä kertaa. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
+LDAPV3impossible: 'LDAP V3 -standardia ei voi käyttää'
+le: ' '
+legend_msg: 'Selitteen näyttäminen'
+lemon_SSO_explain: 'Jos käytössäsi on Lemonldap-ympäristö, voit ottaa tämän palvelun käyttöön GRR:ssä alla. Lisätietoja löydät GRR:n dokumentaatiosta.'
+les_administrateurs_restreints: 'vain rajoitetut ylläpitäjät'
+les_gestionnaires_de_la_ressource: 'resurssin hallinnoijat'
+les_journees_cochees_sont_ignorees: 'Valitut päivät ovat päiviä, joina varaaminen ei ole mahdollista. Toistuvissa varauksissa nämä päivät ohitetaan varausta vahvistettaessa.'
+les_journees_cochees_sont_ignorees_warning: 'Jos valituille päiville on jo tallennettu varauksia, ne poistetaan automaattisesti ja peruuttamattomasti. Lisäksi poistojen kohteena oleville henkilöille ei ilmoiteta sähköpostitse.'
+les_journees_cochees_sont_valides: 'Valitut päivät ovat päiviä, joille haluamme luoda "jaksopäivien" kalenterin seuraavien asetusten mukaan (muokattavissa tämän sivun ensimmäisellä välilehdellä)'
+les_jours_feries: ' pyhäpäivät'
+les_vacances: ' lomat'
+liaisonsGrrLdap: GRR/LDAP-liitokset
+libelle_fonction: 'LDAP-profiilin nimi'
+licence: Lisenssi
+'lien aide pointe vers adresse perso': 'Yläpalkin "ohje"-linkki osoittaa viereiseen osoitteeseen'
+'lien aide pointe vers documentation officielle site GRR': 'Yläpalkin "ohje"-linkki osoittaa GRR:n sivuston viralliseen dokumentaatioon'
+link: Linkki
+liste_area_list_format: 'Näyttö puurakenteena'
+Liste_des_champs: 'Luettelo mahdollisista vaihtoehdoista merkillä | erotettuina, ja oletusvaihtoehdon edessä merkki & (esimerkki: valinta1|&valinta2|valinta3)'
+liste_nouveaux_utilisateurs: 'Luettelo paikalliseen tietokantaan lisätyistä uusista käyttäjistä: '
+liste_pb_insertion: 'Ongelma: seuraavia käyttäjiä ei voitu lisätä paikalliseen tietokantaan: '
+liste_pb_update: 'Ongelma: seuraavia käyttäjiä ei voitu päivittää paikallisessa tietokannassa: '
+liste_privileges: 'Käyttäjän oikeuksien luettelo '
+liste_utilisateurs_modifie: 'Luettelo paikallisessa tietokannassa päivitetyistä käyttäjistä: '
+log: 'Kirjautumisloki alkaen '
+log_mail: 'Sähköpostien lähetysloki alkaen '
+login: Käyttäjätunnus
+login_name: Kirjautumisnimi
+logo_msg: 'Logon valinta'
+logs_number: 'Kirjautumislokissa tällä hetkellä olevien merkintöjen määrä: '
+longueur_liste_ressources: 'Resurssien pudotusvalikon enimmäiskorkeus'
+mail_a: Vastaanottaja
+mail_admin_off: 'Älä ota automaattista sähköpostien lähetystä käyttöön'
+mail_admin_on: 'Ota automaattinen sähköpostien lähetys käyttöön'
+mail_compte_mdp_externe: 'tavallisen tilisi salasana (ulkoinen tunnistautuminen)'
+mail_de: Lähettäjä
+mail_demandeur: 'Pyytäjän sähköposti'
+mail_desc_admin_test: 'GRR:n hallinnasta lähetetty testisähköposti.'
+mail_desc_compte_creation_admin: 'Käyttäjälle lähetettävä sähköposti, kun ylläpitäjä luo hänen tilinsä ja valitsee lähetysvaihtoehdon. Käytettävissä olevat koodit: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (syötetty salasana, lähetetään selväkielisenä), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Tyhjä malli: sähköposti lähetetään pääkielen mallilla (esim. fr-fr kielelle fr-ca) tai sen puuttuessa sivuston oletuskielen mallilla.'
+mail_reinit: 'Palauta tämä malli'
+mail_reinit_confirm: 'Palautetaanko tämä sähköpostimalli oletusarvoonsa? Nykyinen teksti menetetään.'
+mail_reinit_tous_confirm: 'Palautetaanko kaikki sähköpostimallit kaikilla kielillä oletusarvoihinsa? Nykyiset tekstit menetetään.'
+mail_desc_compte_creation: 'Sähköposti pyytäjälle ja käyttäjien hallinnoijille tilin luontipyynnön yhteydessä.'
+mail_desc_compte_decision1: 'Sähköposti edunsaajalle myönteisestä vastauksesta pyyntöön.'
+mail_desc_compte_decision2: 'Sähköposti edunsaajalle kielteisestä vastauksesta pyyntöön.'
+mail_desc_dest_adm: 'Sähköposti henkilöille, joille ilmoitetaan hallinnan ja/tai lisäkentän kautta.'
+mail_desc_dest_beneficiaire: 'Sähköposti varauksen edunsaajalle.'
+mail_desc_dest_gestionnaire: 'Sähköposti resurssin hallinnoijalle'
+mail_desc_dest_supauto: 'Automaattisen poiston sähköposti edunsaajalle ja henkilöille, joille ilmoitetaan hallinnan ja/tai lisäkentän kautta.'
+mail_message: Viesti
+mail_not_sent: 'Viestiäsi ei voitu lähettää!'
+mail_raison_1: 'Saat tämän viestin, koska olet resurssin hallinnoija.'
+mail_raison_2: 'Saat tämän viestin, koska olet alueen ylläpitäjä eikä yhdellekään resurssin hallinnoijalle ole määritetty sähköpostiosoitetta.'
+mail_raison_3: 'Saat tämän viestin, koska olet toimipaikan ylläpitäjä eikä yhdellekään resurssin tai alueen hallinnoijalle ole määritetty sähköpostiosoitetta.'
+mail_raison_4: 'Saat tämän viestin, koska olet ylläpitäjä eikä yhdellekään hallinnoijalle ole määritetty sähköpostiosoitetta.'
+mail_raison_5: 'Saat tämän viestin, koska osoitteesi on annettu lisäkentässä tai ylläpitäjän toimesta.'
+mail_raison_6: 'Saat tämän viestin, koska olet varauksen edunsaaja.'
+mail_sending_impossible: 'Viestejä ei voi lähettää, koska vastaanottajan sähköpostiosoitetta ei ole annettu.'
+mail_sent: 'Viestisi on lähetetty!'
+mail_sujet: Aihe
+mail_test: Testisähköposti
+mail_type_adm_test: Testi
+mail_type_compte_creation: 'Tilin luonti'
+mail_type_compte_demande: Tilipyyntö
+mail_type_resa_creation: 'Varauksen luonti'
+mail_type_resa_moderation: 'Varaus ja moderointi'
+mail_type_resa_moderation_decision: Moderointipäätös
+mail_type_resa_modif: 'Varauksen muokkaus'
+mail_type_resa_resultat: Tulos
+mail_type_resa_retard: Myöhästyminen
+mail_type_resa_sup: 'Varauksen poisto'
+mail_type_resa_sup_auto: 'Varauksen automaattinen poisto'
+mail_user: Sähköposti
+mail_user_destinataire: 'Lähetä kopio käyttäjälle'
+mail_user_list: 'Sähköpostitse tiedotettavat käyttäjät:'
+mail_user_obligatoire: 'Sähköpostiosoite on pakollinen käyttäjätilissä'
+mail_user_unique: 'Sähköpostiosoitteen on oltava yksilöllinen'
+mail_user_unique_error: 'Sähköpostiosoite on jo käytössä'
+mail_user_unique_error_admin: 'Yksi tai useampi sähköpostiosoite esiintyy kahdesti, korjaa ne.'
+maj_base_locale: 'Paikallisen tietokannan siivous'
+maj_bdd: 'Tietokannan päivitys'
+maj_bdd_not_update: 'HUOMIO: Tietokantasi ei näytä olevan ajan tasalla.'
+maj_dispo: 'Päivitys on saatavilla.'
+maj_dispo_aucune: 'Päivityksiä ei ole saatavilla.'
+maj_do_update: 'Napsauta seuraavaa painiketta päivittääksesi versioon '
+maj_go_www: 'Katso uusin versio GRR:n verkkosivustolta: '
+maj_good: 'Päivitys tehty (lue päivityksen tulos huolellisesti sivun alaosasta).'
+maj_impossible_rechercher: 'Päivityksiä ei voi hakea.'
+maj_no_update_to_do: 'Tietokantaa ei tarvitse päivittää.'
+maj_recherche_desactive: 'Päivitysten haku on poistettu käytöstä.'
+maj_recherche_grr: 'Päivitysten haku GRR:n virallisesta palvelimesta'
+maj_submit_update: Päivitä
+maj_version_bdd: 'Tietokannan versionumero: '
+manage_my_account: 'Hallinnoi tiliäni'
+match_area: Alue
+match_descr: 'Täydellinen kuvaus '
+match_entry: ''
+match_login: 'Edunsaaja (käyttäjätunnus)'
+match_room: ''
+match_site: Toimipaikka
+max_booking: 'Varausten enimmäismäärä käyttäjää kohden (-1, jos ei rajoitusta)'
+max_booking_on_range: 'Varausten enimmäismäärä käyttäjää kohden alla määritetyn päivien määrän aikana (-1, jos ei rajoitusta)'
+max_resa_affiche: 'Näytettävien varausten enimmäismäärä'
+max_resa_affiche_explain: 'Tämän ylittyessä joissakin aikataulunäkymissä näytetään "..." '
+mdp_taille: 'Salasanan pituuden on oltava vähintään '
+mentions_legal_connexion: 'Kirjautumalla hyväksyt käyttöehdot ja tunnistamiseen käytettävän evästeen luomisen.'
+menuG: 'Vasen valikko (aikataulusivu)'
+mess2_maj_base_locale: 'Seuraavat käyttäjät on poistettu paikallisesta tietokannasta, koska heitä ei enää ollut LCS-tietokannassa:'
+mess3_maj_base_locale: 'Paikallisesta tietokannasta ei ole poistettavia käyttäjiä.'
+mess_avertissement_config: 'Huomautus: alla olevien asetusten lisäksi GRR:n muita määritysasetuksia on käytettävissä tiedostossa « config.inc.php » (katso GRR:n dokumentaatio).'
+mess_maj_base_locale: 'GRR:n paikallisesta tietokannasta haetaan ja poistetaan LCS-käyttäjät, joita ei enää ole LCS-tietokannassa. Jatka napsauttamalla OK.'
+mess_synchro_base_locale: 'GRR:n paikallisen tietokannan käyttäjät päivitetään LCS-tietokannan tietojen perusteella, ja paikallisesta tietokannasta puuttuvat LCS-käyttäjät lisätään siihen. Jatka napsauttamalla OK (toiminto voi kestää kauan!).'
+message_home_page: 'Kirjautumissivun varoitusviesti'
+message_mail_retard: 'Seuraavaa resurssia ei ole palautettu'
+message_perso: 'Mukautettu viesti'
+message_perso_explain: 'Alla oleva viesti näytetään heti yläpalkin alapuolella.'
+Message_poste_par: 'Viestin lähettäjä'
+message_records: 'Muutokset on tallennettu!'
+message_records_error: 'Virhe tietojen tallennuksessa'
+methode_mail: 'Käytä "mail"-menetelmää (paikallinen sähköpostipalvelin)'
+methode_mail_bloque: 'Sähköpostien lähetys on poistettu käytöstä'
+methode_mail_desactive: '"mail"-menetelmä on poistettu käytöstä palvelimella, käytä SMTP-menetelmää'
+methode_smtp: 'Käytä "smtp"-menetelmää (etäsähköpostipalvelin)'
+minutes: minuutti(a)
+miscellaneous: 'Muut tiedot'
+missing_end_period: 'päättymisaikavälin parametri puuttuu'
+missing_period: 'aikavälin parametri puuttuu'
+modeDiagnostic: 'Ota "diagnostiikka"-tila käyttöön: yhteysvirheen sattuessa GRR:n palauttamat viestit ovat selkeämpiä. Näin ongelman syy on helpompi selvittää.'
+moderate_entry: 'Moderoi varaus'
+moderation: Moderointi
+moderation_acceptee: 'Pyyntö on hyväksytty.'
+moderation_acceptee_par: 'Pyynnön hyväksyi'
+moderation_refusee: 'Pyyntö on hylätty.'
+modification_mdp: 'Käyttäjät, jotka saavat vaihtaa salasanansa'
+modification_parametre_affichage: 'Käyttäjät, jotka saavat muuttaa näyttöään'
+modification_parametre_domaine: 'Käyttäjät, jotka saavat muuttaa oletusaluettaan ja -resurssiaan'
+modification_parametre_email: 'Käyttäjät, jotka saavat muuttaa sähköpostiosoitettaan'
+modification_parametre_telephone: 'Käyttäjät, jotka saavat muuttaa puhelinnumeroaan (matkapuhelin ja lankapuhelin)'
+modification_parametre_langue: 'Käyttäjät, jotka saavat vaihtaa kieltään'
+modification_parametre_theme: 'Käyttäjät, jotka saavat vaihtaa teemaansa'
+modification_parametres_personnels: 'Käyttäjät, jotka saavat muuttaa suku- ja etunimeään'
+modifier_droits: 'Sinun on muutettava include-hakemiston oikeuksia.'
+modifier_site: 'Muokkaa toimipaikkaa'
+modify_booking: ' muokkasi varausta: '
+modify_succeed: 'Muutokset on tallennettu.'
+Module_Ext_Gestion: 'Ulkoisten moduulien hallinta'
+Module_Ext_Import: 'Ulkoisen moduulin tuonti'
+Module_Ext_Import_Description: 'Voit tuoda moduulin, mutta emme voi taata yhteensopivuutta GRR:n kanssa emmekä asennuksen seurauksia (hitaus, tietomurto, virheet...), ole varovainen. Valitse tiedosto:'
+module_info_missing: |
+    Asennus- tai tietotiedostoa ei löydy!
+Module_Int_Gestion: 'Sisäisten moduulien hallinta'
+module_not_installed: |
+    Moduulia ei voitu asentaa
+module_not_recorded: 'Moduulia ei voitu tallentaa!'
+module_transfer_err: 'Moduulia ei voitu tuoda: siirto-ongelma.'
+moi: Yhteystietoni
+month: Kuukausi
+monthafter: 'Näytä seuraava kuukausi'
+monthbefore: 'Näytä edellinen kuukausi'
+montrer_fiche_presentation_ressource: 'Näytä resurssin esittelykortti julkisessa käyttöliittymässä.'
+morningstarts_area: 'Päivän alkamisaika'
+motif: Syy
+mrbs: 'GRR (Resurssien hallinta ja varaus)'
+msg_booking_range: 'Tämän resurssin varausten enimmäismäärä käyttäjää kohden on rajoitettu ajanjaksolle '
+msg_clef: 'Valitse, jos avain on lainattu'
+msg_courrier: 'Valitse, jos vahvistuskirje on lähetetty'
+msg_del_bookings: 'Huomio: varausten alkamis- ja päättymispäiviin tekemäsi muutokset johtavat uusien sallittujen päivämäärien ulkopuolella jo tehtyjen varausten pysyvään poistoon! Haluatko varmasti jatkaa?'
+msg_explain_log: 'Punaisella näkyvät päivämäärät osoittavat käyttäjät, jotka on kirjattu ulos automaattisesti liian pitkän käyttämättömyyden jälkeen. Vihreällä näkyvät rivit osoittavat parhaillaan kirjautuneet käyttäjät.'
+msg_login1: |-
+    GRR on GPL-lisensoitu ja pohjautuu MRBS:ään.
+    Lisätietoja GRR:stä: 
+msg_login3: 'Sivusto ei ole tilapäisesti käytettävissä. Pahoittelemme häiriötä!'
+msg_login_created: 'Olet luonut uuden käyttäjän. Oletuksena tämä käyttäjä on aktiivinen.'
+msg_login_created_error: 'Uuden käyttäjän luonnissa tapahtui virhe! Ota yhteyttä tekniseen tukeen.'
+msg_logout1: 'Olet sulkenut GRR-istuntosi.'
+msg_logout2: 'GRR-istuntosi on vanhentunut, sinut on kirjattu ulos tai et ollut kirjautuneena.'
+msg_logout3: 'Kirjaudu sisään'
+msg_max_booking: 'Tämän resurssin varausten enimmäismäärä käyttäjää kohden'
+msg_max_booking_all: 'Varausten enimmäismäärä käyttäjää kohden kaikissa resursseissa ja alueissa yhteensä on asetettu arvoon'
+msg_max_booking_area: 'Tämän alueen varausten enimmäismäärä käyttäjää kohden on asetettu arvoon'
+msg_moderation_reservation: 'Moderoi tämän resurssin varaukset: varaus tulee voimaan vasta, kun alueen ylläpitäjä tai resurssin hallinnoija on hyväksynyt sen.'
+msg_no_email: 'Jos et enää halua vastaanottaa näitä automaattisia viestejä, kirjoita asiasta GRR:n hallinnoijalle: '
+msg_option_de_reservation: 'Tee "alustavia" varauksia: anna arvo, joka on eri kuin 0, ottaaksesi tämän toiminnon käyttöön. Viereinen arvo on enimmäismäärä päiviä, joiden kuluessa varaajan on vahvistettava varaus.'
+msg_ressource_empruntee: 'Valitse, jos resurssi on lainattu'
+msg_type_created: 'Olet luonut uuden varaustyypin.'
+my_data: 'Omat tietoni'
+name: Nimi
+namebooker: 'Lyhyt kuvaus'
+names: 'Suku- ja etunimi'
+navigator: Selain
+nb_max_resa_form: 'Odottavien varausten enimmäismäärä lomaketta kohden (-1, jos ei rajoitusta):'
+nb_participant_max: 'Osallistujien enimmäismäärä'
+nb_participant_zero: '(0 = älä ota asetusta käyttöön)'
+ne_contient_pas: 'ei sisällä'
+Ne_pas_activer_Service_sso: 'Älä ota SSO-tukea käyttöön.'
+necessite_fonction_mail_automatique: 'edellyttää, että automaattinen sähköpostien lähetys on käytössä ja lainaajan "email"-kenttä on täytetty.'
+new_pwd1: 'Uusi salasana'
+new_pwd2: 'Uusi salasana (vahvista)'
+newImapConfig: 'Voit tehdä uuden IMAP/POP-määrityksen.'
+newLdapConfig: 'Voit tehdä uuden LDAP-määrityksen.'
+next: Seuraava
+'NO': EI
+no_activ_user: 'Ei aktiivinen'
+no_admin: 'Tällä hetkellä kukaan muu kuin ylläpitäjät ei saa hallinnoida viereistä resurssia!'
+no_admin_all: 'Tällä hetkellä kukaan muu kuin ylläpitäjät ei saa hallinnoida kaikkia viereisiä resursseja!'
+no_admin_this_area: 'Tällä hetkellä kukaan muu kuin ylläpitäjät ei saa ylläpitää viereistä aluetta!'
+no_admin_this_site: 'Tällä hetkellä kukaan muu kuin pääylläpitäjät ei saa ylläpitää viereistä toimipaikkaa!'
+no_area: 'Yhtään aluetta ei ole valittu.'
+no_compatibility_n-weekly_value: 'Et voi määrittää viikkoväliä, jos valitset tämän toistotyypin.'
+no_compatibility_with_repeat_type: 'Valitsemasi toistotyyppi ei sovi yhteen valinnan kanssa: päivä (n viikolle).'
+no_entry_deleted: 'Yhtään varausta ei poistettu.'
+no_mail_user_list: 'Luettelossa ei ole tällä hetkellä yhtään käyttäjää!'
+no_restricted_area: 'Rajoitetun pääsyn alueita ei ole määritetty.'
+no_restricted_room: 'Rajoitettuja resursseja ei ole määritetty'
+no_room: 'Tällä alueella ei ole valittu yhtään resurssia.'
+no_room_selected: 'Yhtään resurssia ei ole valittu'
+no_rooms_for_area: 'Tälle alueelle ei ole määritetty resursseja.'
+no_site: 'Yhtään toimipaikkaa ei ole valittu.'
+no_user_area: 'Tällä hetkellä kenelläkään muulla kuin ylläpitäjillä ei ole pääsyä tälle alueelle!'
+no_userbook_room: 'Kukaan käyttäjä ei voi varata tätä resurssia'
+no_validate_cert_explain: ': älä vahvista TLS/SSL-palvelimen varmenteita, tarpeen jos palvelin käyttää itse allekirjoitettuja varmenteita'
+noAdminRestrict: 'Rajoitukset eivät koske alueen ylläpitäjiä ja resurssien hallinnoijia.'
+noareas: 'Ei aluetta'
+nobody: '(ei ketään)'
+nobookings: 'Varaus ei ole mahdollinen päivälle:'
+noImapOnPhp: 'Huomio: IMAP/POP-tunnistautumiseen liittyvät toiminnot eivät ole käytössä PHP-palvelimellasi.'
+nom_beneficiaire: 'Edunsaajan nimi'
+nom_complet_demandeur: 'Pyytäjän suku- ja etunimi'
+nom_emprunteur: 'Lainaajan nimi'
+Nom_expediteur_messages_automatiques: 'Automaattisten sähköpostien lähettäjän nimi'
+nom_prenom_valides: 'Kenttää "sukunimi" tai "etunimi" ei ole täytetty. Nämä kentät ovat pakollisia.'
+nombre_de_creneaux: 'Aikavälien määrä'
+nombre_jours_Jours_Cycles: 'Jakson päivien määrä'
+nomDomaineImap: IMAP/POP-verkkotunnus
+nomDomaineImapComm: '(Käytetään sähköpostiosoitteen täydentämiseen)'
+Nommer_journee_par_le_titre_suivant: 'Nimeä päivä seuraavalla otsikolla (alettava kirjaimella)'
+non_precise: 'ei määritetty'
+nonActive: 'Älä ota käyttöön'
+noreservation: 'Pyytämääsi varausta ei ole olemassa. Se on todennäköisesti poistettu.'
+norights: 'Sinulla ei ole riittäviä oikeuksia tämän toiminnon suorittamiseen.'
+norooms: 'Tälle alueelle ei ole luotu resursseja.'
+noSSL: 'Älä käytä SSL:ää'
+not_found: ' ei löytynyt'
+not_php: |
+
+    HUOMIO: Tämä sovellus ei välttämättä toimi oikein PHP 8.3:a vanhemmalla versiolla
+not_writable_and_reload: |4-
+     ei ole kirjoitettavissa.
+    Sinun on muutettava tämän tiedoston oikeuksia ja ladattava sivu sitten uudelleen.
+nothing_found: 'Varauksia ei löytynyt.'
+nouveau_jour_cycle: '"jaksopäivä" nro '
+num_version: 'GRR-tiedostojen versionumero: '
+num_version_title: Tiedot
+num_versionbdd: 'GRR-tietokannan versionumero: '
+number_max: ' henkilö enint.'
+number_max2: ' henkilöä enint.'
+Objet_du_message: 'Viestin aihe'
+of: ' / '
+ofmonth: kuukauden.
+OK: Vahvista
+old_pwd: 'Vanha salasana'
+older_date_log: 'Loki sisältää tällä hetkellä historian alkaen '
+one_connected: ' kirjautunut'
+only_administrators: 'Vain ylläpitäjät'
+only_letters_and_numbers: 'Käyttäjätunnus saa sisältää vain kirjaimia ja numeroita!'
+optionsConnexion: 'Yhteysasetukset:'
+order_display: Näyttöjärjestys
+OU: TAI
+Ou_bien: Tai
+page_header: 'Sivun ylätunniste'
+page_header_hover: 'Sivun ylätunniste (osoitettaessa)'
+pagePrecedente: 'Edellinen sivu'
+param: Asetukseni
+Parametres_configuration_envoi_automatique_mails: 'Sähköpostin lähetyspalvelimen asetukset'
+participant_annulation: 'Peruutan osallistumiseni'
+participant_confirm_annulation: 'Haluatko varmasti perua osallistumisesi?'
+participant_confirm_validation: 'Haluatko varmasti osallistua?'
+participant_inscrit: 'Ilmoittautuneet osallistujat'
+participant_list: Osallistujaluettelo
+participant_list_hide: 'Piilota luettelo'
+participant_register_form: 'Ilmoita osallistujia'
+participant_register_form_hide: 'Sulje lomake'
+participant_validation: Ilmoittaudun
+participants: Osallistujat
+pas_de_privileges: 'Ei oikeuksia'
+Pas_image_disponible: 'Kuvaa ei ole saatavilla'
+pass_change_conditions: 'Jos jotakin säännöistä ei noudateta, käyttäjän on vaihdettava salasanansa.'
+pass_faciles: 'Kiellä yksinkertaiset salasanat.'
+pass_leng_error: 'Salasanan vähimmäispituus on liian lyhyt ehtoihin nähden!'
+pass_leng_explain: 'Salasanan vähimmäispituus'
+pass_leng_save_err: 'Virhe pass_leng-arvon tallennuksessa!'
+pass_nb_ch: 'Numeroiden vähimmäismäärä'
+pass_nb_maj: 'Isojen kirjainten vähimmäismäärä'
+pass_nb_min: 'Pienten kirjainten vähimmäismäärä'
+pass_nb_sp: 'Erikoismerkkien vähimmäismäärä'
+pass_x_ch: numero
+pass_x_chs: numeroa
+pass_x_maj: 'iso kirjain'
+pass_x_majs: 'isoa kirjainta'
+pass_x_min: 'pieni kirjain'
+pass_x_mins: 'pientä kirjainta'
+pass_x_sp: erikoismerkki
+pass_x_sps: erikoismerkkiä
+passwd_error: 'Virhe salasanan syötössä, yritä uudelleen!'
+period: Aikaväli
+periodicite_associe: 'Tämä varaus kuuluu toistoon'
+periodicite_msg: 'Salli toisto varauksissa'
+periodicite_msg1: 'Valitse ottaaksesi toiston käyttöön'
+periodicite_option_feries: 'Asetus « Pyhäpäiviä lukuun ottamatta »'
+periodicite_option_vacances: 'Asetus « Koulujen lomia lukuun ottamatta »'
+periodicite_titre: Toisto
+periods: aikaväli(ä)
+personne: henkilö
+personne_exterieure: '(ulkopuolinen henkilö)'
+pl2_cell: 'Aikataulun solu'
+pl2_entete: 'Aikataulun otsikkorivi'
+pl2_titre: 'Aikataulun otsikko'
+please_contact: 'Ota yhteyttä: '
+please_enter_name: 'Anna käyttäjän suku- ja etunimi!'
+please_go_to_admin_maj: 'Tietokanta kannattaa ehdottomasti päivittää HALLINTA-osiossa.'
+plusieurs_adresses_separees_points_virgules: 'Voit antaa useita osoitteita puolipisteillä erotettuina'
+pop3Port: 'POP3, oletusportti 110'
+pop3SPort: 'Suojattu POP3, oletusportti'
+Portail_accueil: Aloitusportaali
+portNo: Porttinumero
+portUtilise: 'Käytetty portti'
+ppreview: 'Tulostettava versio'
+preciserChemin: 'Määritä polku: '
+prefixe: Etuliite
+previous: Edellinen
+previous_year: 'Edellinen vuosi'
+previsualisation: Esikatselu
+privileges: Oikeudet
+pview_new_windows0: 'Älä avaa sivuja uudessa selainikkunassa'
+pview_new_windows1: 'Avaa sivut uudessa selainikkunassa'
+pview_new_windows_msg: 'Avaa tulostettavat sivut uudessa selainikkunassa.'
+pwd: Salasana
+pwd_change: 'Salasanan vaihto'
+pwd_msg_warning: 'Huomio: salasanassa on oltava vähintään %pass_leng% merkkiä (kirjaimia, numeroita, ...). Liian yksinkertaista salasanaa ei kannata valita.'
+pwd_msg_warning2: 'Käytä turvallisuussyistä salasanan vaihtamiseen etusivulta löytyvää "Hallinnoi tiliäni" -moduulia!'
+pwd_strength: 'Salasanasi vahvuus'
+pwd_too_short: 'Salasana (vähintään %pass_leng% merkkiä)'
+pwd_toot_short: 'Vähintään: 8 merkkiä '
+qui_peut_reserver_pour_autre_utilisateur: 'Määritä viereen, millä käyttäjätyypeillä ylläpitäjien lisäksi on oikeus tehdä varauksia muiden käyttäjien nimissä.'
+qui_peut_voir_ressource: 'Kuka voi nähdä tämän resurssin (ja mahdollisesti varata sen myönnettyjen oikeuksien mukaan)?'
+rappel_de_la_demande: 'Muistutus pyynnöstä'
+recherche_choix_r: 'Hae vapaata resurssia'
+recherche_choix_s: 'Hae varauksista'
+recherche_res1: 'Alkaen '
+recherche_res2: ' – '
+recherche_res3: ' vapaata resurssia / '
+recherche_res4: 'varattu asti '
+recherche_res5: 'viimeisin varaus'
+recherche_titre: 'Vapaiden resurssien haku'
+records: 'Tietueet '
+Redigez_votre_message_ci_dessous: 'Kirjoita viestisi alle'
+redirection_https: 'Ohjaa käyttäjät https-yhteyteen'
+refer_to_admin: |4
+     Ilmoita ongelmasta palvelimen ylläpitäjälle.
+referer: Lähde
+refuser_resa: 'Hylkää ja poista varaus'
+refuser_resa_serie: 'Hylkää ja poista varaus sekä kaikki samaan toistoon kuuluvat varaukset, joita ei ole vielä moderoitu.'
+Remarques: Huomautuksia
+remplissage_description_breve0: 'Kentän "lyhyt kuvaus" täyttäminen on valinnaista'
+remplissage_description_breve1: 'Kentän "lyhyt kuvaus" täyttäminen on pakollista'
+remplissage_description_breve2: 'Kenttä "lyhyt kuvaus" sisältää oletuksena käyttäjän nimen'
+remplissage_description_breve_msg: 'Kentän "lyhyt kuvaus" täyttäminen varauslomakkeessa'
+remplissage_description_complete0: 'Kentän "täydellinen kuvaus" täyttäminen on valinnaista'
+remplissage_description_complete1: 'Kentän "täydellinen kuvaus" täyttäminen on pakollista'
+remplissage_description_complete2: 'Kenttä "täydellinen kuvaus" on piilotettu'
+remplissage_description_complete_msg: 'Kentän "täydellinen kuvaus" täyttäminen varauslomakkeessa'
+renommer: 'Voit nimetä tiedoston uudelleen käsin'
+rep_end_date: 'Toiston päättymispäivä:'
+rep_hors_feries: 'Pyhäpäiviä lukuun ottamatta'
+rep_hors_vacances: 'Koulujen lomia lukuun ottamatta'
+rep_freq: 'Toistuvuus:'
+rep_rep_day: 'Toiston päivä:'
+rep_rep_days: 'Toiston päivät:'
+rep_type: 'Toiston tyyppi:'
+rep_type_0: 'Ei mitään'
+rep_type_1: 'Joka päivä'
+rep_type_2: 'Joka viikko'
+rep_type_3: 'Joka kuukausi, sama päivämäärä'
+rep_type_4: 'Joka vuosi, sama päivämäärä'
+rep_type_5: 'Joka kuukausi, sama viikonpäivä'
+rep_type_6: Jaksopäivät
+rep_type_7: 'Kuukauden X Y'
+repeat_id: 'toisto nro '
+report: 'Haku & tilastot'
+report_and_summary: 'Varausten tiedot ja yhteenveto'
+report_end: 'Haun päättymispäivä'
+report_only: 'Varausten tiedot'
+report_start: 'Haun alkamispäivä'
+required: 'Tähdellä * merkityt kentät ovat pakollisia.'
+resa: 'Omat varaukseni'
+resa_menu_explain: 'Luettelo varauksista, joiden edunsaaja olet.'
+resas_a_venir: 'tulevat varaukset.'
+resas_toutes: 'kaikki varaukset, '
+resasToModerate: ' moderoitavaa varausta'
+resaToModerate: ' moderoitava varaus'
+'Reservation confirmee': 'Varaus vahvistettu'
+reservation_a_confirmer_au_plus_tard_le: 'Varaus on vahvistettava viimeistään:'
+reservation_au_nom_de: 'Varaus nimellä '
+reservation_confirmee: 'Varaus vahvistettu'
+reservation_en_attente_de_moderation: 'Seuraava varaus odottaa moderointia: '
+reservation_en_cours: 'Resurssi lainattu.'
+reservation_impossible: 'Varaus ei ole mahdollinen'
+reservations_et_logs: 'Varaukset & varauslokit'
+reservations_moderees: 'Moderoidut varaukset'
+reservations_supprimes: 'Poistetut varaukset'
+reservee_au_nom_de: 'Varaus nimellä '
+reserver: Varaa
+reset: Oletusarvot
+resolution_area: 'Pienin varattava jakso sekunteina (1800 sekuntia = 1/2 tuntia)'
+ressource_actuellement_empruntee: 'Resurssi on tällä hetkellä lainassa.'
+ressource_empruntee_non_restituee: 'Ellei kyseessä ole virhe, seuraavaa lainaamaasi resurssia ei ole palautettu. Jos kyseessä on virhe, voit jättää tämän viestin huomiotta.'
+ressource_ou_domaine_non_defini: 'Resurssia tai aluetta ei ole määritetty'
+ressource_temporairement_indisponible: 'Tilapäisesti poissa käytöstä'
+Restauration_de_la_base_GRR: 'GRR-tietokannan palautus'
+Restaurer_la_sauvegarde: 'Palauta varmuuskopio'
+restricted: rajoitettu
+retour_planning: 'Takaisin aikatauluun'
+returnprev: 'Takaisin edelliselle sivulle'
+room: Resurssi
+rooms: Resurssit
+save: Tallenna
+save_and_back: 'Tallenna ja palaa'
+save_err: 'Virhe tallennettaessa '
+saveInfos: 'Tallenna tiedot'
+saveInfosLDAPWarning: 'Huomautus: toistaiseksi asetustiedostoon "config_ldap.inc.php" ei ole tehty muutoksia.'
+saveInfosLDAPWarning2: 'Tiedot tallennetaan vasta määritysmenettelyn lopussa.'
+sched_conflict: 'Varausten päällekkäisyys '
+School_holidays: 'Koulujen lomat'
+school_holidays: ' lomapäivää'
+search_button: Haku
+search_for: Hae
+search_report_stats: 'Haku - Raportit - Tilastot'
+search_results: 'Hakutulokset haulle:'
+searchAttr: 'Hakemistohaussa käytettävä attribuutti'
+secondofmonth: '2.'
+seconds: sekunti(a)
+see_all_the_rooms_for_several_months: 'Näytä useamman kuukauden varaukset alueen kaikille resursseille'
+see_all_the_rooms_for_the_day: 'Näytä alueen kaikki resurssit tälle päivälle'
+see_all_the_rooms_for_the_month: 'Näytä kuukauden varaukset kaikille resursseille'
+see_connexions_explain: 'Käynnissä oleva yhteys näytetään vihreällä, aikakatkaisun vuoksi suljettu yhteys punaisella'
+see_day_for_this_room: 'Näytä päivän varaukset tälle resurssille'
+see_month_for_this_room: 'Näytä kuukauden varaukset tälle resurssille'
+see_week_for_this_area: 'Näytä viikon varaukset kaikille resursseille'
+see_week_for_this_room: 'Näytä viikon varaukset tälle resurssille'
+select: (Valitse)
+select_all: (kaikki)
+SELECT_AREA: 'VALITSE ALUE'
+select_area_list_format: 'Näyttö avattavana luettelona'
+select_date_directe: 'Suora päivämäärän valinta'
+select_fichier: 'Valitse tiedosto'
+SELECT_ROOM: 'VALITSE RESURSSI'
+select_specific_days: 'Valitse tietyt päivät'
+selectLdapPath: 'Valitse alta polku hakemistossa:'
+semaine: Vko
+send_a_mail: 'Lähetä sähköposti'
+session_max_length: 'Käyttämättömyyden enimmäiskesto (minuutteina):'
+sessionMaxLength_save_err: 'Virhe sessionMaxLength-arvon tallennuksessa!'
+several_connected: ' kirjautunutta'
+show_all_rooms: 'Näytä kaikkien alueiden kaikki resurssit'
+show_color_key: 'Varausten selite'
+show_left_menu: 'Näytä valikko vasemmalla'
+show_header: 'Näytä otsikkopalkki'
+signaler_reservation_en_cours: 'Ilmoita, että resurssi on lainattu'
+signaler_reservation_en_cours_option_0: |-
+    Resurssi on palautettu.
+    (Valitse tämä vaihtoehto myös, jos et käytä tätä toimintoa)
+signaler_reservation_en_cours_option_1: 'Ilmoita, että resurssi on lainattu tämän varauksen yhteydessä.'
+signaler_reservation_en_cours_option_2: 'Ilmoita, että resurssi on lainattu tämän varauksen yhteydessä, ja lähetä päivittäin sähköposti myöhästymisestä.'
+site: Toimipaikka
+site_access: 'Rajoitettu pääsy'
+site_adresse_ligne1: Osoite
+site_adresse_ligne2: Osoite
+site_adresse_ligne3: Osoite
+site_code: Koodi
+site_cp: Postinumero
+site_fax: Faksi
+site_id: Tunniste
+site_name: Nimi
+site_pays: Maa
+site_tel: Puh.
+site_ville: Kaupunki
+sites: Toimipaikat
+skip_entry_in_conflict: 'Tee uudet varaukset päällekkäisiä lukuun ottamatta'
+skip_holidays: ' arkipäivää'
+skip_school_holidays: ' päivää lomien ulkopuolella'
+smtp_allow_self_signed: 'Salli itse allekirjoitetut varmenteet (oletus false)'
+smtp_auth: 'SMTP-tunnistautuminen (SMTP-AUTH)'
+smtp_param_sup: 'Alla on lisäasetuksia, jotka on tarkoitettu kokeneille käyttäjille.'
+smtp_port: 'SMTP-palvelimen portti'
+smtp_port_save_err: 'Virhe smtp_port-arvon tallennuksessa!'
+smtp_secure: 'Salattu yhteys (tyhjä, ssl, tls)'
+smtp_secure_save_err: 'Virhe smtp_secure-arvon tallennuksessa!'
+smtp_verify_depth: 'Ketjun syvyys (oletus 3)'
+smtp_verify_peer: 'Vastapuolen nimen tarkistus (oletus true)'
+smtp_verify_peer_name: 'Käytetyn SSL-varmenteen tarkistus (oletus true)'
+SSL: 'Käytä SSL:ää'
+SSLexplain: 'SSL: käyttää Secure Socket Layeria istunnon salaamiseen'
+ssmenuadm_actif: 'Aktiivinen alivalikon kohta'
+sso_actif_cacher_lien_deconnecter: 'Olet ottanut SSO-tuen käyttöön. Valitse viereinen ruutu, jos haluat, ettei yläpalkin "Kirjaudu ulos" -linkki näy henkilöille, jotka ovat tunnistautuneet GRR:ään SSO:n kautta.'
+sso_active_correspondance_profil_statut: 'Näytä vastaavuuksien käyttöliittymä ldap <--> tila GRR:ssä.'
+sso_active_correspondance_profil_statut_text: 'Voit myös ottaa alla käyttöön vasemman valikon vaihtoehdon, jolla LDAP-attribuutin (käyttäjän tehtävän) määrittämä käyttäjäprofiili voidaan liittää GRR:n tilaan. Tällöin sinun on myös määritettävä CAS-palvelimesi ja GRR:n tiedosto config_CAS.inc.php (katso dokumentaatio).'
+sso_environnement: SSO-ympäristö
+sso_IsNotAllowedModify: 'Ulkoiset käyttäjät eivät voi muuttaa suku- ja etunimeään eikä sähköpostiaan GRR:ssä.'
+sso_redirection_accueil_grr_text1: 'Jos olet ottanut CAS-palvelun tuen käyttöön, voit valitsemalla alla olevan ruudun ohjata tunnistautumattoman käyttäjän GRR:n etusivulle CAS-tunnistautumisportaalin sijaan.'
+sso_redirection_accueil_grr_text2: 'Ohjaa CAS:n kautta tunnistautumaton käyttäjä GRR:n etusivulle.'
+start_date: Alkamispäivä
+start_history: 'Historian alku'
+start_of_the_booking: 'Varauksen alku: '
+start_time: Alkamisaika
+status_clef: 'Avaimen tila'
+status_courrier: Vahvistuskirje
+statut: Tila
+statut_administrator: Ylläpitäjä
+statut_eleve: 'Oppilaiden tila'
+statut_grr: GRR-tila
+statut_grr_modif: 'Tilan muutos'
+statut_non_connecte: 'Ei kirjautunut'
+statut_non_eleve: 'Muiden käyttäjien (ei oppilaiden) tila'
+Statut_par_defaut_utilisateurs_importes: 'Tuotujen käyttäjien aktivointi ja oletustila'
+Statut_pour_domaine_particulier: 'Määritä tila verkkotunnukselle'
+statut_user: Käyttäjä
+statut_user_administrator: 'Käyttäjien hallinnoija'
+statut_user_gestionnaire: Hallinnoija
+statut_visitor: Vierailija
+statutDefaut: 'Tuotujen käyttäjien oletustila: '
+subject_a_moderer: 'Varauspyyntö odottaa moderointia:'
+subject_mail1: 'GRR: ilmoitus '
+subject_mail_creation: ' - Uusi varaus'
+subject_mail_decision_moderation: ' - Moderointia odottavan varauksen käsittely'
+subject_mail_delete: ' - Varauksen poisto'
+subject_mail_moderation: ' - Varaus odottaa moderointia'
+subject_mail_modify: ' - Varauksen muutos'
+subject_mail_retard: ' - Ilmoitus myöhästymisestä'
+submit: Lähetä
+submit_backup: 'Käynnistä varmuuskopiointi'
+Sujet: Aihe
+sum_by_creator: Edunsaaja
+sum_by_descrip: 'Lyhyt kuvaus'
+summarize_by: 'Yhteenveto: '
+summarize_by_precisions: '(koskee vain yhteenvetoja)'
+summary_header: 'Varattujen tuntien laskelma'
+summary_header_per: 'Varattujen aikavälien laskelma'
+summary_header_resa: 'Varausten laskelma'
+summary_only: 'Tilastollinen yhteenveto'
+suppression_automatique: 'Varauksen vahvistusaika on ylittynyt. Varauksen automaattinen poisto: '
+suppression_automatique_des_reservations: 'Tehtävien automaattisen suorituksen menetelmä'
+supprimer_avant_date: 'Poista ennen päivämäärää'
+supprimer_image_ressource: 'Poista tämä kuva'
+supprimer_logo: 'Poista nykyinen logo'
+supprimer_site: 'Poista toimipaikka'
+supprimer_tout: 'Poista kaikki'
+sure: 'Oletko varma?'
+swap_entry: 'Vaihda kaksi varausta keskenään'
+swap_entry_choose: |-
+    Valitse alla olevasta taulukosta rivi, joka vastaa varausta, jonka haluat vaihtaa nykyisen varauksen kanssa,
+    ja vahvista, tai peruuta palataksesi aikatauluun.
+swap_entry_confirm: ' Haluatko varmasti vaihtaa varauksen '
+swap_entry_confirm1: ' varauksen kanssa '
+swapentry: 'Vaihda kaksi varausta keskenään'
+synchro_base_locale: 'Paikallisen tietokannan päivitys'
+system: 'Käyttöjärjestelmä: '
+table_utilisateurs: Käyttäjätaulu
+tables_liaison: Liitostaulut
+tables_reservations: Varaustaulut
+technical_contact: 'Ota yhteyttä tekniseen tukeen'
+technical_support_email: 'Teknisen tuen sähköpostiosoite'
+telephone_fixe: Lankapuhelin
+telephone_mobile: Matkapuhelin
+temp_access: ' Ongelma kirjoitettaessa "temp"-hakemistoon.'
+tentative_reservation_ressource_indisponible: 'ONGELMA: Yritit varata resurssin, joka ei ole sallittu tai on tilapäisesti poissa käytöstä!'
+Terminer: Valmis
+Test: Testi
+testConnAnnuaire: 'Hakemistoyhteyden testi'
+testConnChemAnnErr1: 'Ongelma: Valitsemasi polku ei vaikuta kelvolliselta.'
+testConnChemAnnErr1bis: 'Ongelma: Valitsemasi polku ja/tai lisäsuodatin eivät vaikuta kelvollisilta.'
+testConnChemAnnErr2: 'Ongelma: Valitsemasi polku vaikuttaa kelvolliselta, mutta haku tällä polulla ei palauta tuloksia.'
+testConnChemAnnErr2bis: 'Ongelma: Valitsemasi polku ja lisäsuodatin vaikuttavat kelvollisilta, mutta haku tällä polulla ei palauta tuloksia.'
+testRechChemAnn: 'Hakemistohaun testi annetulla polulla'
+text: Teksti
+texte_en_attente_de_moderation: 'Pyyntösi odottaa moderointia. Saat ilmoituksen heti, kun resurssin hallinnoija on tehnyt päätöksen.'
+the_file: 'Tiedosto '
+the_room: 'resurssi: '
+the_user: 'Käyttäjä '
+theme_perso: 'Mukautetut värit'
+thirdofmonth: '3.'
+through: ' – '
+time: Aika
+title_automatic_mail: 'Automaattisten sähköpostien lähetys'
+title_backup: 'GRR-tietokannan varmuuskopiointi'
+title_begin_end_bookings: 'Varausten alku ja loppu'
+title_disable_login: 'Kirjautumisen käyttöönotto/poisto'
+title_home_page: 'Kirjautumissivun pääotsikko'
+title_horaire_autorise: 'Kirjautumisaika alkaen'
+title_ip_autorise: 'Kirjautumisen rajoitus IP-osoitteen mukaan'
+title_mail: 'GRR-sivuston lähettämä automaattinen viesti: '
+title_mail_creation: 'GRR:ssä on tallennettu varaus: '
+title_mail_delete: 'GRR:ssä on poistettu varaus: '
+title_mail_modify: 'GRR:ssä on muutettu varausta: '
+title_session_max_length: 'Istunnon kesto'
+titre_config_Jours_Cycles: '"Jaksopäivien" määritys'
+titreLdap: 'LDAP-tunnistautumisen määritys'
+TLSexplain: 'TLS: pakottaa start-TLS:n käytön istunnon salaamiseen ja hylkää yhteydet palvelimiin, jotka eivät tue sitä.'
+TLSimpossible: 'TLS:ää ei voi käyttää'
+to: ' – '
+too_may_entrys: |-
+    Valitut asetukset luovat liian monta varausta.
+    Valitse eri asetukset!
+top_of_page: '^ Sivun alkuun'
+total: Yhteensä
+tous_les_utilisateurs: 'kaikki käyttäjät'
+traite_moderation: ' käsitteli varauspyynnön: '
+transfer_err: ' ei voitu siirtää "temp"-hakemistoon.'
+trier_par: Lajittele
+twentyfourhour_format_12: '12 tunnin näyttö'
+twentyfourhour_format_24: '24 tunnin näyttö'
+twentyfourhour_format_area: 'Ajan näyttömuoto'
+type: Tyyppi
+type_affichage_reservation: 'Uutta varausta tehtäessä tai varausta muokattaessa käyttäjä antaa varauksen alkamispäivän/-ajan ja'
+type_apercu: Esikatselu
+type_area: 'Useita rivejä (teksti)'
+type_checkbox: Valintaruudut
+type_color: Väri
+type_color_actuel: 'Nykyinen väri'
+type_color_fond: 'Taustavärin valinta heksadesimaalina'
+type_color_icone: 'Kuvakkeiden värin valinta heksadesimaalina'
+type_color_predefinie: 'Taustavärin valinta valmiista väreistä'
+type_color_text: 'Tekstin heksadesimaaliväri'
+type_color_texte: 'Tekstin värin valinta heksadesimaalina'
+type_de_creneaux: 'Aikavälien tyypin määritys'
+type_list: Luettelo
+type_name: 'Tyypin nimi'
+type_num: Tunniste
+type_numeric: 'Yksi rivi (numero)'
+type_order: Näyttöjärjestys
+type_par_defaut: 'Uudessa varauksessa oletuksena valittu tyyppi'
+type_resa_manquant_msg: 'Yhtä tai useampaa tyyppiä käytetään tällä hetkellä varauksissa, mutta niitä ei ole tyyppitaulussa. Tämä voi aiheuttaa virheilmoituksia. Sinun on siksi määritettävä alla puuttuva tyyppi tai puuttuvat tyypit. Kyseessä on seuraava tyyppi tai seuraavat tyypit: '
+type_resa_manquant_titre: 'HUOMIO: varaustyyppien taulusi ei ole ajan tasalla!'
+type_resa_vide_msg: 'Vähintään yhdellä varauksella ei ole tyyppiä. Sinun kannattaa tarkistaa ja korjata varaustaulusi.'
+type_text: 'Yksi rivi (teksti)'
+type_valide_domaine: 'Alueelle kelvollinen tyyppi'
+typeAcces: 'Pääsyn tyyppi'
+typeAccesExpl: 'Jos LDAP-palvelin ei hyväksy anonyymia pääsyä, anna tunniste (esimerkiksi « cn=jean, o=lycée, c=fr »). Jos olet epävarma, jätä seuraavat kentät tyhjiksi anonyymia pääsyä varten.'
+un_email_envoye: 'Myöhästymisestä ilmoittava sähköposti on lähetetty osoitteeseen '
+uncheck_all_: 'Poista kaikki valinnat'
+uncheck_all_the: 'Poista valinta kaikista: '
+unknown_area: 'Tuntematon alue'
+unknown_room: 'Tuntematon resurssi'
+update_area_failed: 'Alueen päivitys epäonnistui: '
+update_pwd_failed: 'Virhe salasanan päivityksessä!'
+update_pwd_succeed: 'Salasana on vaihdettu!'
+update_room_failed: 'Resurssin päivitys epäonnistui: '
+update_type_failed: 'Varaustyypin päivitys epäonnistui: '
+Url_de_deconnexion: 'Uloskirjautumisen URL'
+Url_de_deconnexion_explain: 'Kun käyttäjä kirjautuu ulos, selain ohjataan istunnon sulkemisen jälkeen sivulle, jonka URL on määritetty alla.'
+Url_de_deconnexion_explain2: 'Jos kenttä on tyhjä, käyttäjä ohjataan GRR:n pääsyasetusten mukaan joko etusivulle tai uloskirjautumissivulle.'
+url_disconnect_save_err: 'Virhe url_disconnect-arvon tallennuksessa!'
+Url_portail_sso_explain: 'Voit määrittää alla linkin (http://...), jolloin yläpalkissa näytetään tähän osoitteeseen vievä "Aloitusportaali"-linkki.'
+use_fckeditor0: 'Älä käytä "wysiwyg"-muotoilumoduulia'
+use_fckeditor1: 'Käytä "wysiwyg"-muotoilumoduulia'
+use_fckeditor_explain: '"ckEditor"-moduuli mahdollistaa "wysiwyg"-muotoilun (kuten tekstinkäsittelyohjelmassa). Jos moduuli on käytössä, voit käyttää työkalua hallinnassa tiettyjen kenttien, kuten resurssin kuvauskortin, täyttämiseen.'
+use_fckeditor_msg: '"ckEditor"-moduuli'
+useCert: 'Käytä varmennetta'
+useful_n-weekly_value: 'kelvollinen viikkoväli.'
+user_admin_area_list: 'Luettelo henkilöistä, jotka saavat hallinnoida viereistä aluetta (ylläpitäjiä lukuun ottamatta):'
+user_admin_site_list: 'Luettelo henkilöistä, jotka saavat hallinnoida viereistä toimipaikkaa (pääylläpitäjiä lukuun ottamatta)'
+user_area_list: 'Luettelo henkilöistä, joilla on pääsy tälle alueelle (ylläpitäjiä lukuun ottamatta):'
+user_book_room_list: 'Käyttäjät, jotka saavat varata tämän resurssin'
+user_can_book: 'voi varata rajoitettuja resursseja:'
+user_change_pwd_connexion: 'Käyttäjän on vaihdettava salasanansa seuraavalla kirjautumiskerralla'
+user_change_pwd_interdit: 'Sinulla ei ole lupaa vaihtaa salasanaasi!'
+user_change_pwd_obligatoire: 'Sinun on vaihdettava salasanasi'
+user_list: 'Luettelo henkilöistä, jotka saavat hallinnoida viereistä resurssia/viereisiä resursseja (ylläpitäjiä lukuun ottamatta):'
+user_name: 'Käyttäjän suku- ja etunimi:'
+user_site_list: 'Luettelo henkilöistä, joilla on pääsy tähän toimipaikkaan (ylläpitäjiä lukuun ottamatta):'
+userName: 'Käyttäjänimi: '
+userPwd: 'Käyttäjän salasana: '
+users_connected: 'Tällä hetkellä kirjautuneet käyttäjät'
+useTLS: 'Käytä TLS:ää'
+UTF8storage: 'Tiedot (sukunimet, etunimet...) on tallennettu hakemistoon UTF-8-muodossa (oletusasetus)'
+utilisateur_doublon: 'Usealla käyttäjällä on sama käyttäjätunnus kuin yllä olevalla käyttäjällä. Ilmoita ongelmasta ylläpitäjälle.'
+utilisateur_inconnu: 'Tuntematon käyttäjä (käyttäjätunnus: '
+utilisateur_inconnu_droits_insuffisants: 'Tuntematon käyttäjä tai riittämättömät oikeudet'
+utilisateur_rendu_inactif: 'Huomio: yllä valittu käyttäjä on ylläpitäjän poistama käytöstä.'
+utilisateur_simple_visiteur: 'Huomio: yllä valitun käyttäjän tila on "vierailija".'
+utilisateur_smtp: SMTP-käyttäjä
+utilisateur_supprime: 'Huomio: tällä hetkellä tallennettu edunsaaja on käyttäjä, joka on poistettu käyttäjätietokannasta. '
+utilisateurs_acces_restreint: 'Seuraavilla käyttäjillä on pääsy tähän resurssiin:'
+utilisateurs_acces_restreint_domaine: 'Seuraavilla käyttäjillä on pääsy tälle alueelle:'
+utilisateurs_administrateurs: 'Seuraavat käyttäjät ovat tämän resurssin sisältävän alueen ylläpitäjiä:'
+utilisateurs_administrateurs_domaine: 'Seuraavat käyttäjät ovat alueen ylläpitäjiä:'
+utilisateurs_administrateurs_site: 'Seuraavat käyttäjät ovat toimipaikan ylläpitäjiä:'
+utilisateurs_ayant_privileges: 'Luettelo käyttäjistä, joilla on oikeuksia tähän resurssiin (pääylläpitäjiä lukuun ottamatta):'
+utilisateurs_ayant_privileges_sur_domaine: 'Luettelo käyttäjistä, joilla on oikeuksia tälle alueelle (pääylläpitäjiä lukuun ottamatta):'
+utilisateurs_ayant_privileges_sur_site: 'Luettelo käyttäjistä, joilla on oikeuksia tähän toimipaikkaan (pääylläpitäjiä lukuun ottamatta):'
+utilisateurs_gestionnaires_ressource: 'Seuraavat käyttäjät ovat tämän resurssin hallinnoijia:'
+utilisateurs_mail_automatique: 'Seuraaville käyttäjille ilmoitetaan sähköpostitse:'
+utilisateurs_reservant: 'Resurssi on rajoitettu. Seuraavat käyttäjät voivat varata tämän resurssin:'
+vacances_feries_description: 'Valitut päivät korostetaan aikataulussa, jos asetus "Näytä koulujen lomat" on KYLLÄ.'
+vacances_feries_description2: 'Valitut päivät korostetaan aikataulussa, jos asetus "Näytä pyhäpäivät" on KYLLÄ.'
+vacances_feries_FR: 'Valitse Ranskan pyhäpäivät'
+vacances_FR: 'Valitse koulujen lomapäivät alueelle '
+valid_time_of_day: 'kelvollinen kellonaika.'
+validate_cert_explain: ': vahvistaa TLS/SSL-palvelimen varmenteet (oletustoiminta)'
+valide_au_moins_une_des_conditions_suivantes: 'Täyttää vähintään yhden seuraavista ehdoista'
+valide_toutes_les_conditions_suivantes: 'Täyttää kaikki seuraavat ehdot'
+valide_toutes_moderation: 'Hyväksy kaikki moderointia odottavat varaukset (ilman ilmoitusta)'
+verif_resa_conflit_gestionnaire: 'Hallinnoijana voit poistaa päällekkäiset varaukset tai ohittaa ne tallennettaessa.'
+verif_resa_encours: 'Tarkistetaan saatavuutta…'
+verif_resa_ok: 'Ei päällekkäisyyksiä: varauksen voi tallentaa.'
+verif_reservation_auto0: 'Automaattinen tehtävä käynnistyy kerran päivässä ensimmäisen käyttäjän kirjautuessa'
+verif_reservation_auto1: 'Automaattinen tehtävä käynnistyy suorittamalla skripti « verif_auto_grr.php ». (edellyttää mahdollisuutta ajastaa skriptin verif_auto_grr.php automaattinen ja säännöllinen suoritus)'
+verif_reservation_auto2: 'Skriptin verif_auto_grr.php suorittamiseen käytettävä salasana (vain jos valitsit 2. vaihtoehdon)'
+verif_reservation_auto3: 'GRR:n asennuskansion koko polku (vain jos valitsit 2. vaihtoehdon ja käytät skriptiä verif_auto_grr.php cron-tehtävänä)'
+verif_reservation_auto_mdp_requis: 'Varausten automaattinen poisto vaatii salasanan: asetuksia ei tallennettu.'
+verif_reservation_auto_save_err: 'Virhe verif_reservation_auto-arvon tallennuksessa!'
+version: Versio
+via_fichier: 'Tiedoston kautta'
+view: Näytä
+viewday: 'Näytä päivä'
+viewmonth: 'Näytä kuukausi'
+viewweek: 'Näytä viikko'
+viewyear: 'Useita kuukausia'
+visu_fiche_description0: 'Kuka tahansa sivustolla vieraileva, vaikkei olisi kirjautunut'
+visu_fiche_description1: 'Kirjautuminen on pakollista, vaikka vain vierailijana.'
+visu_fiche_description2: 'Kirjautuminen on pakollista ja tilan on oltava "käyttäjä" '
+visu_fiche_description3: 'Kirjautuminen on pakollista ja on oltava vähintään jonkin resurssin hallinnoija'
+visu_fiche_description4: 'On kirjauduttava ja oltava vähintään alueen ylläpitäjä'
+visu_fiche_description5: 'Kirjautuminen on pakollista ja on oltava toimipaikan ylläpitäjä'
+visu_fiche_description6: 'Kirjautuminen on pakollista ja on oltava pääylläpitäjä'
+visu_fiche_description_msg: 'Kenellä on pääsy resurssin kuvauskorttiin?'
+voir_details: 'Näytä tiedot'
+voir_resa: 'Näytä varaus'
+Vos_coordonnees: Yhteystietosi
+Votre_message: Viestisi
+Votre_nom: Sukunimesi
+Votre_prenom: Etunimesi
+Vous_avez_modifie: 'Olet muokannut: '
+Vous_avez_reserve: 'Olet varannut: '
+Vous_avez_supprime: 'Olet poistanut: '
+warning_exist: 'Käyttäjä, jota yritit lisätä, on jo luettelossa!'
+warning_message_backup: 'Jos viesti tyyppiä "Maximum execution time exceeded" ilmestyy hetki varmuuskopioinnin käynnistämisen jälkeen, varmuuskopiointi on epäonnistunut!'
+warning_message_mail: 'Jotkin palveluntarjoajat poistavat automaattisen sähköpostien lähetyksen käytöstä palvelimiltaan. Tällöin seuraava toiminto ei toimi.'
+warning_restore: 'Huomio! Tietokannan palauttaminen hävittää kaikki sen nykyiset tiedot. Lisäksi kaikki tällä hetkellä kirjautuneet käyttäjät, myös sinä, kirjataan ulos. Siksi on suositeltavaa tehdä ensin varmuuskopio ja varmistaa, että olet ainoa kirjautunut käyttäjä.'
+webmaster_email: 'Sivuston hallinnoijan sähköpostiosoite'
+webmaster_name: 'Sivuston hallinnoijan suku- ja etunimi'
+week: Viikko
+week_1_of_2: 'joka 2. viikko'
+week_1_of_3: 'joka 3. viikko'
+week_1_of_4: 'joka 4. viikko'
+week_1_of_5: 'joka 5. viikko'
+weekafter: 'Näytä seuraava viikko '
+weekbefore: ' Näytä edellinen viikko'
+weeks: viikko(a)
+weekstarts_area: 'Viikon alku'
+welcome: Etusivu
+welcome_to: 'Tervetuloa '
+who_can_book_explain: 'Jos ruutu on valittu, vain valtuutetut käyttäjät voivat varata tämän resurssin.'
+wrong_old_pwd: 'Vanha salasana on väärin!'
+wrong_pwd: 'Väärä käyttäjätunnus tai salasana'
+wrong_pwd2: 'Virhe salasanan syötössä, yritä uudelleen!'
+wrong_pwd3: 'Sinun on annettava eri salasana kuin nykyinen!'
+years: vuotta
+'YES': KYLLÄ
+you_have_not_entered: 'Et ole syöttänyt: '
+Your_email: Sähköpostiosoitteesi
+YourPhoneNr: Puhelinnumerosi
+zip_import_err: |
+    Moduulia ei voitu tuoda: ainoa sallittu tiedostotyyppi on zip.
+pwa_install_title: 'Asenna GRR laitteellesi'
+pwa_install_description: 'Lisää GRR aloitusnäytölle tai työpöydälle, niin pääset siihen nopeammin.'
+pwa_install_button: Asenna
+pwa_install_later: Myöhemmin
+pwa_install_instructions: 'Asenna GRR'
+pwa_install_windows_title: 'Windows (Chrome tai Edge)'
+pwa_install_windows_steps: 'Avaa Edgessä valikko ⋯ ja valitse « Sovellukset > Asenna tämä sivusto sovelluksena ». Valitse Chromessa osoiterivin asennuskuvake. Tavallinen pikakuvake Chromessa: valikko ⋮ > « Suoratoista, tallenna ja jaa > Luo pikakuvake ».'
+pwa_install_android_title: 'Android (Chrome)'
+pwa_install_android_steps: 'Avaa Chromen valikko ⋮ ja valitse « Asenna sovellus » tai « Lisää aloitusnäytölle ».'
+pwa_install_close: Sulje
+proposition_connexion_locale: 'Keskitetty tunnistautumispalvelu (CAS) ei ole käytettävissä tai palautti virheen. Voit kirjautua paikallisella GRR-tilillä.'
+se_connecter_localement: 'Kirjaudu paikallisesti'
+reinit_mdp_lien: 'Unohditko salasanan?'
+reinit_mdp_titre: 'Salasanan palautus'
+reinit_mdp_explain_login: 'Anna käyttäjätunnuksesi. Palautuslinkki lähetetään tiliisi liitettyyn sähköpostiosoitteeseen.'
+reinit_mdp_explain_login_email: 'Anna käyttäjätunnuksesi tai sähköpostiosoitteesi. Palautuslinkki lähetetään tiliisi liitettyyn sähköpostiosoitteeseen.'
+reinit_mdp_identifiant: Käyttäjätunnus
+reinit_mdp_identifiant_email: 'Käyttäjätunnus tai sähköpostiosoite'
+reinit_mdp_envoyer: 'Lähetä palautuslinkki'
+reinit_mdp_demande_ok: 'Jos vastaava tili on olemassa, palautuslinkin sisältävä sähköposti on juuri lähetetty. Linkki on voimassa %duree% minuuttia.'
+reinit_mdp_lien_invalide: 'Tämä palautuslinkki on virheellinen tai vanhentunut. Voit tehdä uuden pyynnön.'
+reinit_mdp_nouveau: 'Uusi salasana'
+reinit_mdp_confirmation: 'Vahvista uusi salasana'
+reinit_mdp_valider: 'Tallenna salasana'
+reinit_mdp_ok: 'Salasanasi on vaihdettu. Voit nyt kirjautua sisään.'
+reinit_mdp_inactif: 'Virhe: toiminto ei ole käytössä'
+reinit_mdp_retour_login: 'Takaisin kirjautumiseen'
+reinit_mdp_admin_explain: 'Salli aktiivisten paikallisten käyttäjien palauttaa salasanansa itse kirjautumissivulta. Tilin sähköpostiosoitteeseen lähetetään määräaikainen, kertakäyttöinen linkki.'
+reinit_mdp_admin_activer: 'Käyttäjän tekemä salasanan palautus'
+reinit_mdp_admin_avert_mail: 'Sähköpostien lähetys on poistettu käytöstä: toimintoa ei tarjota ennen kuin se on määritetty.'
+reinit_mdp_admin_config_mail: 'Määritä sähköpostien lähetys'
+reinit_mdp_admin_avert_url: 'GRR:n osoitetta (parametri grr_url) ei ole annettu: toimintoa ei tarjota ennen kuin se on määritetty.'
+reinit_mdp_admin_mode_login: 'Käyttäjä antaa käyttäjätunnuksensa. Ota käyttöön « Sähköpostiosoitteen on oltava yksilöllinen » (tilien asetukset), jotta myös sähköpostiosoitteen syöttäminen on mahdollista.'
+reinit_mdp_admin_mode_email: 'Käyttäjä antaa käyttäjätunnuksensa tai sähköpostiosoitteensa (sähköpostiosoitteet ovat yksilöllisiä).'
+reinit_mdp_admin_modele: 'Muokkaa palautussähköpostin mallia'
+mail_type_reinit_mdp: 'Unohtunut salasana'
+mail_desc_reinit_mdp: 'Sähköposti, joka lähetetään salasanan palautusta pyytävälle käyttäjälle. Käytettävissä olevat koodit: %identifiant%, %nom%, %prenom%, %lienreinit% (palautuslinkki), %dureevalidite% (minuutteina), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+reinit_mdp_admin_duree: 'Linkin voimassaoloaika (minuutteina, 5–1440)'
+reinit_mdp_admin_duree_erreur: 'Linkin voimassaoloajan on oltava 5–1440 minuuttia.'
+api_admin_titre: REST-rajapinta
+api_admin_explain: 'REST-rajapinnan avulla sovellukset (mobiilisovellus, sisäiset työkalut…) voivat tarkastella aikatauluja ja hallinnoida varauksia käyttäjän puolesta tämän oikeuksin. Kukin sovellus saa tunnisteen käyttäjän GRR-käyttäjätunnuksella ja -salasanalla.'
+api_admin_activer: 'Ota REST-rajapinta käyttöön'
+api_admin_url: 'Rajapinnan osoite:'
+api_admin_https: 'Käytä rajapintaa vain HTTPS:n kautta: tunnukset ja tunnisteet kulkevat jokaisessa pyynnössä.'
+api_admin_duree: 'Tunnisteiden voimassaoloaika (päivinä, 1–365)'
+api_admin_duree_erreur: 'Tunnisteiden voimassaoloajan on oltava 1–365 päivää.'
+api_admin_nb_jetons: 'Aktiiviset tunnisteet:'
+api_admin_revoquer: 'Mitätöi kaikki tunnisteet tallennettaessa (kaikkien sovellusten on kirjauduttava uudelleen)'

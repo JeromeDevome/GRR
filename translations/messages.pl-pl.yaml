@@ -1,0 +1,2219 @@
+# Polski (Polska) : traduction complète de messages.fr-fr.yaml.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+a_acces_au_domaine: 'Ten użytkownik ma dostęp do tego obszaru z ograniczonym dostępem.'
+a_acces_au_site: 'Ten użytkownik ma dostęp do tej witryny z ograniczonym dostępem.'
+accepter_resa: 'Zaakceptuj rezerwację'
+accepter_resa_serie: 'Zaakceptuj rezerwację oraz wszystkie powiązane rezerwacje cykliczne, które nie zostały jeszcze zmoderowane.'
+acces_config_msg: 'Kto ma dostęp do strony edycji zasobu?'
+acces_fiche_reservation_msg: 'Kto ma dostęp do szczegółowej karty rezerwacji zasobu?'
+accesAnonyme: 'Dostęp anonimowy.'
+accesLdapNonConfigure: 'Dostęp do katalogu LDAP nie jest skonfigurowany.'
+access: 'Dostęp ograniczony'
+accessdenied: 'Odmowa dostępu'
+accessdeniedtoomanybooking: 'Odmowa dostępu: Twoja prośba o rezerwację została odrzucona, ponieważ przekroczyłaby maksymalną dozwoloną liczbę rezerwacji!'
+action: Akcja
+activ_no_activ: Stan
+activ_user: Aktywny
+activation: Aktywacja
+active_btn_primary_: 'Aktywne przyciski główne'
+active_lcs: 'Włącz obsługę usługi SSO LCS'
+Activer: Włącz
+Activer_export_plus_xml: 'Włącz funkcję "Eksport XML +"'
+Activer_export_xml: 'Włącz funkcję "Eksport XML"'
+activer_fonctionalite_gestion_cle: 'Włącz funkcję "zarządzanie kluczami"'
+activer_fonctionalite_participant: 'Kto może korzystać z funkcji "uczestnik" podczas tworzenia rezerwacji'
+activer_fonctionalite_ressource_empruntee_restituee: 'Włącz funkcję "zasób wypożyczony/zwrócony"'
+Activer_log_email: 'Włącz dziennik wiadomości e-mail'
+Activer_module_jours_cycles: 'Dni cyklu'
+Activer_module_multisite: 'Wiele witryn'
+adapter_fichiers_langue: 'Dostosuj pliki językowe'
+adapter_fichiers_langue_explain: 'GRR używa plików językowych do wyświetlania tekstów. Możesz zastąpić oficjalne etykiety własnymi tekstami. Więcej informacji znajdziesz w pomocy.'
+add: Dodaj
+add_multi_user_succeed: 'Użytkownicy zostali dodani do listy.'
+add_multiple_user_to_list: 'Dodaj wielu użytkowników do listy'
+add_user_succeed: 'Użytkownik został dodany do listy.'
+add_user_to_list: 'Dodaj użytkownika do listy:'
+addarea: 'Dodaj obszar'
+addentry: 'Dodaj rezerwację'
+addroom: 'Dodaj zasób'
+addsite: 'Dodaj witrynę'
+adm_cfg5_err1: 'Błąd 1 - Nie udało się zaimportować modułu: jedynym dozwolonym rozszerzeniem jest zip.'
+adm_cfg5_err2: 'Błąd 2 - Nie udało się zaimportować modułu: jedynym dozwolonym rozszerzeniem jest zip.'
+adm_cfg5_err3d: 'Błąd 3 - Nie udało się zaimportować modułu: problem z przesyłaniem. Pliku '
+adm_cfg5_err3f: |4
+     nie udało się przesłać do katalogu "temp". Zgłoś ten problem administratorowi serwera.
+adm_cfg5_err5: |
+    Błąd 5 - Nie udało się zapisać modułu: problem z zapisem w katalogu "temp". Zgłoś ten problem administratorowi serwera.
+adm_cfg5_err6: |
+    Błąd 6 - Nie udało się zapisać modułu: wybrany plik jest nieprawidłowy!
+adm_cfg5_err7: |
+    Błąd 7 - Nie udało się zapisać modułu!
+adm_cfg5_err8: |
+    Błąd 8 - Nie udało się zainstalować modułu
+adm_cfg5_err9: |
+    Błąd 9 - Instalacja zakończona powodzeniem, jednak archiwum nie zostało usunięte. Ten błąd można zignorować.
+adm_cfg5_msg0: 'Nie można znaleźć pliku instalacyjnego lub pliku informacyjnego!'
+admin: Administracja
+admin_access_area: 'Dostęp do obszarów z ograniczonym dostępem'
+admin_access_site: 'Dostęp do witryn z ograniczonym dostępem'
+admin_accueil: Pulpit
+admin_accueil_actualites: 'Aktualności DEVOME'
+admin_accueil_aucune_anomalie: 'Brak nieprawidłowości'
+admin_accueil_a_moderer: 'rezerwacji do zmoderowania'
+admin_accueil_dernieres_connexions: 'Ostatnie logowania'
+admin_admin_site: 'Administracja witryn'
+admin_admin_site_explain: 'Oprócz zwykłych uprawnień administrator witryny może w pełni zarządzać witryną: tworzyć, usuwać i modyfikować obszary lub zasoby, dodawać i usuwać zarządców rezerwacji oraz administratorów obszarów, zarządzać automatycznymi wiadomościami e-mail.'
+admin_alerte_dates_bientot: 'Okres otwarcia rezerwacji wkrótce się zakończy.'
+admin_alerte_dates_fermees: 'Okres otwarcia rezerwacji jest obecnie zamknięty!'
+admin_alerte_dates_lien: 'Konfiguruj daty'
+admin_alerte_demo: 'To jest wersja demonstracyjna! Niektóre opcje są wyłączone.'
+admin_alerte_https: 'Połączenie nie jest bezpieczne!'
+admin_alerte_https_lien: 'Konfiguruj HTTPS'
+admin_alerte_installation: 'Katalog instalacyjny musi zostać usunięty, aby instalacja była bezpieczna!'
+admin_alerte_sauvegarde: 'Ostatnia kopia zapasowa bazy danych ma ponad miesiąc!'
+admin_alerte_sauvegarde_lien: 'Wykonaj kopię zapasową'
+admin_alerte_version_dev: 'Wersja rozwojowa, nie używaj w środowisku produkcyjnym!'
+admin_alerte_version_dev_lien: 'Znajdź inną wersję'
+admin_application_interne: 'Aplikacja wewnętrzna'
+admin_appliquer: Zastosuj
+admin_avertissement: 'Ostrzeżenie:'
+admin_backup_recommande: 'Zalecamy wcześniejsze wykonanie kopii zapasowej bazy danych'
+admin_book_room: 'Dostęp do rezerwacji zasobów z ograniczonym dostępem'
+admin_reservation_bloc: 'Rezerwacja/usuwanie blokowe'
+admin_reservation_bloc_expl: 'Ta procedura pozwala jednorazowo zarezerwować lub zwolnić przedziały czasowe w wielu zasobach z wielu obszarów, zgodnie z kalendarzem. Na przykład zablokować na cały rok weekendy, wakacje lub dni świąteczne.'
+admin_reservation_bloc_avertissement: 'Kolidujące istniejące rezerwacje zostaną trwale usunięte. Beneficjenci są powiadamiani tylko wtedy, gdy włączone jest automatyczne wysyłanie wiadomości e-mail.'
+admin_reservation_bloc_etape1: 'Akcja i obszary'
+admin_reservation_bloc_etape2: Zasoby
+admin_reservation_bloc_etape3: 'Daty i godziny'
+admin_reservation_bloc_etape4: Wynik
+admin_reservation_bloc_action: 'Rodzaj akcji'
+admin_reservation_bloc_action_resa: 'Zarezerwuj przedziały'
+admin_reservation_bloc_action_suppression: 'Zwolnij przedziały (usuń rezerwacje)'
+admin_reservation_bloc_domaines: 'Obszary objęte akcją'
+admin_reservation_bloc_tout_cocher: 'Zaznacz wszystko'
+admin_reservation_bloc_beneficiaire: 'Rezerwacja w imieniu'
+admin_reservation_bloc_aucune_ressource: 'Brak dostępnych zasobów w tych obszarach'
+admin_reservation_bloc_horaire: Godziny
+admin_reservation_bloc_debut: Początek
+admin_reservation_bloc_fin: Koniec
+admin_reservation_bloc_journee_entiere: 'Wybrane zasoby należą do obszarów różnego typu: zostaną zarezerwowane lub zwolnione całe dni.'
+admin_reservation_bloc_jours: 'Szybki wybór dni'
+admin_reservation_bloc_precedent: Wstecz
+admin_reservation_bloc_valider_resa: Zarezerwuj
+admin_reservation_bloc_valider_suppression: Usuń
+admin_reservation_bloc_confirmer: 'Kolidujące istniejące rezerwacje zostaną trwale usunięte. Kontynuować?'
+admin_reservation_bloc_resultat_creees: 'Utworzone rezerwacje'
+admin_reservation_bloc_resultat_non_creees: 'Nieutworzone rezerwacje (trwały konflikt)'
+admin_reservation_bloc_resultat_supprimees: 'Usunięte rezerwacje'
+admin_reservation_bloc_nouvelle: 'Nowa operacja'
+admin_reservation_bloc_aucun_domaine: 'Wybierz co najmniej jeden obszar'
+admin_reservation_bloc_aucun_jour: 'Zaznacz co najmniej jeden dzień'
+admin_reservation_bloc_horaire_invalide: 'Koniec musi być późniejszy niż początek'
+admin_reservation_bloc_nom_trop_long: 'Krótki opis nie może przekraczać 80 znaków'
+admin_delete_entry: 'Usuń rezerwacje według dat'
+admin_delete_entry_expl: 'Rezerwacje w zaznaczonych obszarach odpowiadające poniższemu wyborowi zostaną trwale usunięte wraz z uczestnikami, historią moderacji oraz seriami, które staną się puste. Wybrane daty są uwzględniane; rezerwacja obejmująca datę graniczną nie jest usuwana.'
+admin_delete_entry_sauvegarde: 'Zaleca się wykonanie kopii zapasowej bazy danych przed usunięciem'
+admin_delete_entry_mode: 'Rezerwacje do usunięcia'
+admin_delete_entry_mode_avant: 'Zakończone przed datą'
+admin_delete_entry_mode_apres: 'Rozpoczynające się po dacie'
+admin_delete_entry_mode_entre: 'Mieszczące się między dwiema datami'
+admin_delete_entry_debut: 'Rozpoczynające się od'
+admin_delete_entry_fin: 'Zakończone najpóźniej'
+admin_delete_entry_periode_entre: 'Od %debut% do %fin%'
+admin_delete_entry_domaines: 'Obszary objęte akcją'
+admin_delete_entry_tout_cocher: 'Zaznacz wszystko'
+admin_delete_entry_verifier: 'Sprawdź przed usunięciem'
+admin_delete_entry_confirmer: 'Rezerwacje, które zostaną usunięte'
+admin_delete_entry_domaine: Obszar
+admin_delete_entry_nb: Rezerwacje
+admin_delete_entry_total: Razem
+admin_delete_entry_supprimer: 'Usuń trwale'
+admin_delete_entry_resultat: 'Usunięte rezerwacje: %nb%'
+admin_delete_entry_date_invalide: 'Nieprawidłowa data'
+admin_delete_entry_plage_invalide: 'Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia'
+admin_delete_entry_aucun_domaine: 'Wybierz co najmniej jeden obszar'
+admin_delete_entry_erreur: 'Błąd podczas usuwania rezerwacji'
+admin_calend_feries: 'Kalendarz dni świątecznych'
+admin_calend_feries_activer: 'Kliknij tutaj, aby włączyć wyświetlanie dni świątecznych'
+admin_calend_feries_inactif: 'Aby kontynuować, należy włączyć wyświetlanie dni świątecznych.'
+admin_calend_ignore: 'Kalendarz dni bez rezerwacji'
+admin_calend_ignore_feries: 'Zaznacz wszystkie dni świąteczne '
+admin_calend_ignore_vacances: 'Zaznacz wszystkie dni wakacji '
+admin_calend_jour_cycle1: 'Kalendarz "dni cyklu"'
+admin_calend_vacances: 'Kalendarz wakacji'
+admin_calend_vacances_feries: 'Wakacje i dni świąteczne'
+admin_cgu: Regulamin
+admin_cgu_accueil: 'Strona główna'
+admin_cgu_accueil_explain: 'Po zdefiniowaniu strony głównej użytkownicy będą przekierowywani na tę stronę po zalogowaniu lub podczas przekierowania.'
+admin_cgu_cgu: 'Strona regulaminu'
+admin_cgu_choix: 'Wybierz stronę do edycji'
+admin_cgu_h2: 'Zarządzanie stronami regulaminu i stroną główną'
+admin_cgu_h3_accueil: 'Edycja strony głównej'
+admin_cgu_record_error: 'Błąd podczas zapisywania strony'
+admin_clean_accounts_desc: 'Poniższa akcja pozwala wyczyścić wszystkie tabele powiązań kont użytkowników. Jest to operacja konserwacyjna, zwykle zbędna i bez wpływu na działanie GRR. Na wszelki wypadek wykonaj wcześniej kopię zapasową bazy danych'
+admin_config: 'Konfiguracja ogólna'
+admin_config1: Treść
+admin_config11.php: 'Strona główna'
+admin_config12.php: Wyświetlanie
+admin_config2: 'Dostęp i uprawnienia'
+admin_config3: Interaktywność
+admin_config4: 'Bezpieczeństwo / Połączenia'
+admin_config5: Moduły
+admin_config6: Wygląd
+admin_config7: Funkcje
+admin_calend_jour_cycle_debut_invalide: 'Numer pierwszego dnia musi mieścić się między 1 a liczbą dni cyklu.'
+admin_calend_jour_cycle_regeneration: 'Obecny kalendarz dni cyklu zostanie całkowicie zastąpiony, łącznie z ręcznie wprowadzonymi zmianami.'
+admin_calend_jour_cycle_titre_invalide: 'Tytuł musi zaczynać się od litery i mieć najwyżej 20 znaków (litery, cyfry, spacje, . _ -).'
+admin_calend_jour_cycle_tout_cocher: 'Zaznacz wszystko'
+admin_calend_jour_cycle_titre: 'Kalendarz "dni cyklu"'
+admin_calend_vacances_activer: 'Kliknij tutaj, aby włączyć wyświetlanie wakacji'
+admin_calend_vacances_inactif: 'Aby kontynuować, należy włączyć wyświetlanie wakacji.'
+admin_champ_titre: Tytuł
+admin_config_calend1: 'Ustawienia kalendarza'
+admin_config_calend2: 'Tworzenie/odtwarzanie kalendarza "dni cyklu"'
+admin_config_calend3: 'Modyfikacja/podgląd kalendarza "dni cyklu"'
+admin_config_imap: 'Konfiguracja IMAP'
+admin_config_imap_pop: 'Konfiguracja uwierzytelniania IMAP/POP'
+admin_config_imap_alerte: Alert
+admin_config_imap_cert: Certyfikat
+admin_config_imap_chaine_testee: 'Testowany ciąg połączenia:'
+admin_config_imap_connexion_echouee: 'Połączenie nie powiodło się.'
+admin_config_imap_connexion_reussie: 'Połączenie powiodło się.'
+admin_config_imap_erreur: Błąd
+admin_config_imap_novalidate_cert_explain: 'Nie weryfikuj certyfikatów serwera TLS/SSL. Konieczne, jeśli serwer używa certyfikatów samopodpisanych.'
+admin_config_imap_pop3s_port: 'Bezpieczny POP3, port domyślny: 995'
+admin_config_imap_port: 'Numer portu'
+admin_config_imap_port_invalide: 'Numer portu musi mieścić się między 1 a 65535.'
+admin_config_imap_remarques: Uwagi
+admin_config_imap_ssl_explain: 'Używa Secure Socket Layer do szyfrowania sesji.'
+admin_config_imap_ssl_non: 'Nie używaj SSL'
+admin_config_imap_ssl_oui: 'Używaj SSL'
+admin_config_imap_statut_defaut: 'Domyślny status importowanych użytkowników'
+admin_config_imap_tester: Testuj
+admin_config_imap_tls_explain: 'Wymusza użycie STARTTLS do szyfrowania sesji i odrzuca serwery, które go nie obsługują.'
+admin_config_imap_type: 'IMAP lub POP'
+admin_config_imap_validate_cert_explain: 'Weryfikuje certyfikaty serwera TLS/SSL (zachowanie domyślne).'
+admin_config_ldap: 'Konfiguracja LDAP'
+admin_config_ldap_acces_anonyme: 'Dostęp anonimowy'
+admin_config_ldap_adresse_invalide: 'Adres katalogu musi zaczynać się od ldap:// lub ldaps://.'
+admin_config_ldap_autre_chemin: 'Inna ścieżka:'
+admin_config_ldap_champ_recherche: 'Atrybut używany do wyszukiwania w katalogu'
+admin_config_ldap_chemin_filtre_invalide: 'Ścieżka i/lub dodatkowy filtr nie wydają się prawidłowe.'
+admin_config_ldap_chemin_filtre_vide: 'Ścieżka i dodatkowy filtr wydają się prawidłowe, ale wyszukiwanie nie zwraca żadnych wyników.'
+admin_config_ldap_chemin_invalide: 'Ścieżka nie wydaje się prawidłowa.'
+admin_config_ldap_chemin_vide: 'Ścieżka wydaje się prawidłowa, ale wyszukiwanie nie zwraca żadnych wyników.'
+admin_config_ldap_choix_chemin: 'Wybierz ścieżkę dostępu w katalogu:'
+admin_config_ldap_cliquer_enregistrer: 'Kliknij « Zapisz konfigurację », aby zapisać plik.'
+admin_config_ldap_config_actuelle: 'Dostęp do katalogu '
+admin_config_ldap_diagnostic: 'Tryb « diagnostyczny »: w przypadku błędu połączenia komunikaty GRR są bardziej szczegółowe, aby pomóc znaleźć przyczynę problemu.'
+admin_config_ldap_enregistrement: 'Zapisywanie konfiguracji'
+admin_config_ldap_enregistrer: 'Zapisz konfigurację'
+admin_config_ldap_erreur_connexion: 'Nie można nawiązać połączenia.'
+admin_config_ldap_erreur_identification: 'Połączenie nawiązane, ale identyfikacja na serwerze nie powiodła się.'
+admin_config_ldap_erreur_tls: 'Nie można użyć TLS.'
+admin_config_ldap_etape: Etap
+admin_config_ldap_fichier_creation: 'Nie można utworzyć pliku %s. Sprawdź uprawnienia do katalogu personnalisation.'
+admin_config_ldap_fichier_ecriture: 'Nie można zapisać pliku %s.'
+admin_config_ldap_fichier_suppression: 'Nie można zastąpić istniejącego pliku %s. Zmień uprawnienia do tego pliku i spróbuj ponownie.'
+admin_config_ldap_non: Nie
+admin_config_ldap_oui: Tak
+admin_config_ldap_port: 'Numer portu'
+admin_config_ldap_pwd_inchange: 'Pozostaw puste, aby zachować obecne hasło'
+admin_config_ldap_se3: 'Dozwolone grupy SE3'
+admin_config_ldap_session_expiree: 'Dane połączenia wygasły. Rozpocznij konfigurację od nowa.'
+admin_config_ldap_terminer: Zakończ
+admin_config_ldap_test_chemin: 'Wyszukiwanie z podaną ścieżką'
+admin_config_ldap_test_connexion: 'Połączenie z katalogiem'
+admin_config_ldap_tls: 'Używaj TLS'
+admin_config_ldap_utf8: 'Dane (nazwiska, imiona...) są przechowywane w katalogu w UTF-8 (konfiguracja domyślna)'
+admin_config_ldap_verifier: 'Wróć do poprzedniego etapu i sprawdź wprowadzone informacje.'
+admin_config_lemon.php: 'Konfiguracja Lemonldap (SSO)'
+admin_config_sso: 'Konfiguracja SSO'
+admin_change_date_bookings_nb: 'rezerwacji zostanie trwale usuniętych.'
+admin_configurer: Konfiguruj
+admin_confirm_change_date_bookings: 'Potwierdzenie zmiany dat początku i końca rezerwacji'
+admin_connexion_demande_compte_explain: 'Pozwól osobom niezalogowanym prosić o utworzenie konta. Użytkownik poda jednorazowo nazwisko, imię, adres e-mail i hasło. Zarządca użytkowników lub administrator może zatwierdzić lub odrzucić prośbę, przypisując login i status.'
+admin_connexion_demande_compte_mail: 'Zaleca się włączenie wysyłania wiadomości e-mail: w przeciwnym razie użytkownik nie otrzyma swojego loginu.'
+admin_connexion_format_email: E-mail
+admin_connexion_format_identifiant: 'Domyślnie login ma format:'
+admin_connexion_statut_defaut: 'Status domyślny:'
+admin_connexion_template: 'Szablon strony logowania:'
+admin_connexion_template_centre: Wyśrodkowany
+admin_connexion_template_centre_explain: 'Klasyczny styl GRR, prosty i przejrzysty.'
+admin_connexion_template_droite: 'Po prawej'
+admin_connexion_template_droite_explain: 'Nowoczesny i profesjonalny styl.'
+admin_corresp_statut: 'Odpowiedniki SSO'
+admin_corresp_statut_existe: 'Odpowiedniość dla tego identyfikatora profilu już istnieje.'
+admin_corresp_statut_trop_long: 'Identyfikator jest ograniczony do 30 znaków, a nazwa do 200.'
+admin_corresp_statut_desc: 'Ta strona pozwala administratorowi zdefiniować odpowiedniości między profilem użytkownika w katalogu LDAP (jego funkcją) a statusem, który otrzyma w GRR przy pierwszym logowaniu. Aby ta funkcja działała, musisz również skonfigurować serwer CAS oraz plik config_CAS.inc.php w GRR. Uwaga: ta akcja nie ma wpływu na użytkowników już obecnych w bazie GRR (zobacz dokumentację)'
+admin_couleurs: 'Zarządzanie kolorami'
+admin_couleurs_css_avertissement: 'Uwaga: wprowadzane dane nie są sprawdzane!'
+admin_couleurs_css_perso: 'Własny kod CSS'
+admin_couleurs_explications: |-
+    Na tej stronie możesz zdefiniować kolory, które zmienią styl własny.
+    Inne zmiany stylu można wprowadzić, edytując plik stylu personnalisation/css/perso.css
+    Kolory początkowe odpowiadają domyślnemu szablonowi.
+admin_domaine_droit_consulter_fichiers: 'Uprawnienie do przeglądania plików'
+admin_domaine_droit_televerser_fichiers: 'Uprawnienie do przesyłania plików'
+admin_domaine_fonctionnalites_avancees: 'Funkcje zaawansowane'
+admin_domaine_restrictions: Ograniczenia
+admin_dual_ajouter_selection: 'Dodaj zaznaczenie'
+admin_dual_filtre: Przefiltrowane
+admin_dual_filtrer: Filtruj
+admin_dual_groupes_dispo: 'Dostępne grupy'
+admin_dual_groupes_select: 'Wybrane grupy'
+admin_dual_info: 'Elementów: {0}'
+admin_dual_info_filtre: '{0} z {1}'
+admin_dual_retirer_selection: 'Usuń zaznaczenie'
+admin_dual_tout_afficher: 'pokaż wszystko'
+admin_dual_tout_ajouter: 'Dodaj wszystko'
+admin_dual_tout_retirer: 'Usuń wszystko'
+admin_dual_utilisateurs_dispo: 'Dostępni użytkownicy'
+admin_dual_utilisateurs_select: 'Wybrani użytkownicy'
+admin_dual_vide: 'Pusta lista'
+admin_recherche_aucun: 'Brak wyników'
+admin_recherche_placeholder: 'Szukaj parametru…'
+admin_edit_ressource_confidentiel: 'Rezerwacje poufne'
+admin_edit_ressource_img_droits: 'Nie udało się usunąć obrazu: problem z zapisem w katalogu. Zgłoś ten problem administratorowi serwera.'
+admin_edit_ressource_photo_principale: 'Zdjęcie główne'
+admin_edit_ressource_inscription_participant: 'Kto może zapisać się jako uczestnik'
+admin_edit_ressource_nb_participant_defaut: 'Domyślna liczba uczestników'
+admin_edit_ressource_reservations: Rezerwacje
+admin_edit_ressource_voir_fiche: 'Zobacz kartę prezentacji'
+admin_email_manager: 'Automatyczne wiadomości e-mail'
+admin_email_manager_mail_hebdo: 'E-mail tygodniowy'
+admin_email_manager_mail_resa: 'E-mail przy każdej rezerwacji'
+admin_email_manager_utilisateur_invalide: 'Nie można dodać tego użytkownika do listy (konto nieaktywne, bez adresu e-mail lub bez dostępu do obszaru)'
+admin_fermer: Zamknij
+admin_generale_https_avertissement: 'Uwaga: przed włączeniem przekierowania HTTPS serwer musi być skonfigurowany do jego obsługi.'
+admin_generale_langues_dispo: 'Dostępne języki'
+admin_groupe: Grupy
+admin_import: Importuj
+admin_import_titre_etape1: Importuj
+admin_import_format_csv: 'Plik musi być w formacie CSV'
+admin_import_sauvegarde: 'Przed importem zaleca się wykonanie kopii zapasowej bazy danych.'
+admin_import_quoi: 'Co chcesz zaimportować?'
+admin_import_type_groupes: Grupy
+admin_import_type_reservations: Rezerwacje
+admin_import_type_types: 'Typy rezerwacji'
+admin_import_type_utilisateurs: Użytkownicy
+admin_import_quel_format: 'Jaki format importu?'
+admin_import_format_grr_standard: 'Standard GRR'
+admin_import_periode_explication: 'Każdy wiersz planu zajęć staje się cotygodniową rezerwacją w tym okresie. Kolidujące istniejące rezerwacje są usuwane.'
+admin_import_date_debut: 'Dzień rozpoczęcia importu'
+admin_import_date_fin: 'Dzień zakończenia importu'
+admin_import_separateur: 'Separator pól'
+admin_import_separateur_multiples: 'Separator pól o wielu wartościach'
+admin_import_exemple: 'Przykład:'
+admin_import_ignorer_premiere_ligne: 'Pomiń pierwszy wiersz'
+admin_import_ignorer_premiere_ligne_aide: 'Wiersz zostanie wyświetlony w następnym kroku i pominięty podczas importu.'
+admin_import_titre_etape2: 'Sprawdź kolumny'
+admin_import_fichier_illisible: 'Nie można odczytać wybranego pliku.'
+admin_import_fichier_apercu: 'Plik: %fichier%. Wyświetlono 10 pierwszych wierszy w celu sprawdzenia kolumn.'
+admin_import_colonne: 'Kolumna %n%'
+admin_import_ignorer_colonne: 'Pomiń tę kolumnę'
+admin_import_continuer: Dalej
+admin_import_titre_etape3: 'Kontrola przed importem'
+admin_import_aucune_ligne: 'Brak wierszy do sprawdzenia.'
+admin_import_aucune_colonne: 'Żadna kolumna nie została przypisana do pola. Wróć do poprzedniego kroku, aby przypisać kolumny.'
+admin_import_periode_rappel: 'Okres importu: %periode%. Każdy prawidłowy wiersz stanie się cotygodniową rezerwacją; kolejne przedziały tych samych zajęć są łączone, a kolidujące istniejące rezerwacje zostaną usunięte.'
+admin_import_total: 'Razem: wierszy do zaimportowania: %n%.'
+admin_import_total_hors_entete: 'Razem: wierszy do zaimportowania: %n%, bez pierwszego wiersza.'
+admin_import_toutes_lignes: 'Wyświetlono wszystkie wiersze pliku z przypisanymi kolumnami.'
+admin_import_action: Akcja
+admin_import_ligne_invalide: 'Ten wiersz nie zostanie zaimportowany, ponieważ zawiera nieprawidłową wartość.'
+admin_import_modification: Modyfikacja
+admin_import_creation: Utworzenie
+admin_import_importer_valides: 'Importuj prawidłowe wiersze (%n% / %total%)'
+admin_import_titre_etape4: 'Import zakończony'
+admin_import_resultat_series: 'Utworzono cotygodniowe serie: %series%, czyli rezerwacji: %reservations%, z prawidłowych wierszy: %lignes%.'
+admin_import_resultat_supprimees: 'Usunięto kolidujące istniejące rezerwacje: %n%.'
+admin_import_resultat_creneaux_echecs: 'Niezaimportowane przedziały: %n%.'
+admin_import_resultat_importees: 'Zaimportowano lub zaktualizowano %n% z %total% wierszy.'
+admin_import_resultat_ignorees: 'Pominięto nieprawidłowe wiersze: %n%.'
+admin_import_resultat_echecs: 'Nie udało się zapisać wierszy: %n%.'
+admin_import_ligne_n: 'Wiersz %n%'
+admin_import_erreur_sql: 'Nieznany błąd SQL'
+admin_import_champs_disponibles: 'Dostępne pola'
+admin_import_colonnes_attendues: 'Oczekiwane kolumny'
+admin_import_udt_colonnes_ignorees: 'Następujące kolumny eksportu UnDeuxTemps są pomijane'
+admin_import_udt_horaire_aide: '8h00 lub 8h00-9h30'
+admin_import_identifiant_aide: 'Maksymalnie 40 znaków. Może to być dowolny ciąg liter i/lub cyfr bez spacji. Dozwolony jest również znak _.'
+admin_import_note_obligatoire: 'Pola obowiązkowe'
+admin_import_note_unique: 'Pole unikalne, nie może się powtarzać. Jeśli już istnieje w GRR, istniejące dane zostaną zastąpione danymi z importowanego pliku.'
+admin_import_note_multiples: 'Może zawierać kilka wartości oddzielonych separatorem pól o wielu wartościach.'
+admin_import_exemple_csv: 'Przykład CSV'
+admin_import_champ_udt_jour: 'Dzień tygodnia'
+admin_import_champ_udt_horaire: Godziny
+admin_import_champ_udt_classe: 'Klasa lub oddział'
+admin_import_champ_udt_discipline: Przedmiot
+admin_import_champ_udt_enseignant: Nauczyciel
+admin_import_champ_udt_salle: Sala
+admin_import_champ_resa_date_debut: 'Data rozpoczęcia'
+admin_import_champ_resa_heure_debut: 'Godzina rozpoczęcia'
+admin_import_champ_resa_date_fin: 'Data zakończenia'
+admin_import_champ_resa_heure_fin: 'Godzina zakończenia'
+admin_import_champ_resa_ressource: Zasób
+admin_import_champ_resa_description: Opis
+admin_import_champ_resa_type: 'Typ rezerwacji'
+admin_import_champ_user_identifiant: Login
+admin_import_champ_user_nom: Nazwisko
+admin_import_champ_user_prenom: Imię
+admin_import_champ_user_statut: Status
+admin_import_champ_user_email: E-mail
+admin_import_champ_user_mot_de_passe: Hasło
+admin_import_champ_user_authentification: 'Typ uwierzytelniania'
+admin_import_champ_user_actif: Aktywny
+admin_import_champ_user_changement_mdp: 'Musi zmienić hasło'
+admin_import_champ_user_groupes: Grupa(y)
+admin_import_champ_user_desactiver_mails: 'Wyłącz e-maile'
+admin_import_champ_user_commentaire: Komentarz
+admin_import_champ_gr_nom: Nazwa
+admin_import_champ_gr_description: Opis
+admin_import_champ_gr_archiver: Archiwizuj
+admin_import_champ_type_identifiant: Identyfikator
+admin_import_champ_type_nom: Nazwa
+admin_import_champ_type_ordre: Kolejność
+admin_import_champ_type_couleur_fond: 'Kolor tła'
+admin_import_champ_type_couleur_texte: 'Kolor tekstu'
+admin_import_champ_type_couleur_icones: 'Kolor ikon'
+admin_import_champ_type_disponible: 'Dostępny dla'
+admin_import_type_inconnu: 'Wybrany typ importu jest nieznany.'
+admin_import_periode_invalide: 'Nieprawidłowy okres importu.'
+admin_import_periode_ordre: 'Dzień zakończenia importu musi być późniejszy niż dzień rozpoczęcia.'
+admin_import_periode_plage: 'Okres importu musi mieścić się między %debut% a %fin%.'
+admin_import_periode_absente: 'Brak okresu importu: rozpocznij import od nowa.'
+admin_import_err_obligatoire: 'Wartość obowiązkowa'
+admin_import_err_max: 'Maksymalnie %n% znaków'
+admin_import_err_trop_long: 'Tekst zbyt długi'
+admin_import_err_valeur_attendue: 'Oczekiwana wartość: %valeurs%'
+admin_import_err_identifiant: 'Nieprawidłowy login (maksymalnie 40 znaków, bez spacji)'
+admin_import_err_statut: 'Nierozpoznany status'
+admin_import_err_email: 'Nieprawidłowy lub zbyt długi adres e-mail'
+admin_import_err_mot_de_passe: 'Hasło nie spełnia kryteriów złożoności'
+admin_import_err_groupe: 'Grupa nie istnieje'
+admin_import_err_identifiant_type: 'Nieprawidłowy identyfikator typu'
+admin_import_err_entier: 'Oczekiwana liczba całkowita'
+admin_import_err_couleur: 'Oczekiwany kolor w formacie #RRGGBB'
+admin_import_err_date: 'Nieprawidłowa data (oczekiwany format: RRRR-MM-DD)'
+admin_import_err_heure: 'Nieprawidłowa godzina (oczekiwany format: GG:MM)'
+admin_import_err_ressource: 'Zasób nie istnieje'
+admin_import_err_type_reservation: 'Typ rezerwacji nie istnieje'
+admin_import_err_jour: 'Nieprawidłowy dzień (oczekiwano: lundi, mardi...)'
+admin_import_err_horaire: 'Nieprawidłowe godziny (oczekiwano: 8h00 lub 8h00-9h30)'
+admin_import_err_salle_absente: 'Brak sali'
+admin_import_err_repas: 'Posiłek: wiersz pominięty'
+admin_import_err_plage: 'Nieprawidłowy przedział czasowy'
+admin_import_err_occupe: 'Przedział jest już zajęty'
+admin_import_err_groupe_introuvable: 'Nie znaleziono grupy: %nom%'
+admin_import_err_aucune_date: 'Brak dat w okresie'
+admin_import_err_serie: 'Błąd podczas tworzenia serii'
+admin_import_entries_csv_direct.php: 'Importuj plik rezerwacji w formacie CSV'
+admin_import_users_csv0: 'Plik CSV do zaimportowania: '
+admin_import_users_csv1: 'Importowany plik zawiera pierwszy wiersz nagłówka, który należy pominąć'
+admin_import_users_csv10: 'Import nie powiódł się!'
+admin_import_users_csv11: 'Nie wybrano żadnego pliku!'
+admin_import_users_csv12: 'Użytkownik został utworzony!'
+admin_import_users_csv2: |
+
+    Plik importu musi być w formacie csv (separator: średnik, kodowanie: UTF-8)<br>
+    Plik musi zawierać następujące pola:<br>
+    --> Login: login użytkownika<br>
+    --> Nazwisko<br>
+    --> Imię<br>
+    --> Hasło<br>
+    --> Adres e-mail<br>
+    --> Typ użytkownika: trzy dozwolone wartości: "visiteur", "utilisateur", "administrateur"<br>
+    --> Status: dwie dozwolone wartości: "actif" lub "inactif"<br>
+    --> Typ uwierzytelniania: dwie dozwolone wartości: "local" lub "ext"<br>
+    --> Zmiana hasła przy następnym logowaniu: dwie dozwolone wartości: "0" = nie lub "1" = tak<br>
+admin_import_users_csv3: |+
+
+    KILKA WYJAŚNIEŃ:<br>
+    <br>
+    Login<br>
+    Maksymalnie 40 znaków. Może to być dowolny ciąg liter i/lub cyfr bez spacji. Dozwolony jest również znak _. Jeśli ten format nie jest zachowany, zamiast loginu pojawia się ciąg znaków ???. Loginy wyświetlone na czerwono odpowiadają nazwom użytkowników już istniejącym w bazie GRR. Istniejące dane zostaną wtedy nadpisane danymi z importowanego pliku!<br>
+    <br>
+    Nazwisko<br>
+    Nazwisko użytkownika. Maksymalnie 30 znaków. Może to być dowolny ciąg liter i/lub cyfr, ewentualnie ze spacjami i apostrofami.<br>
+    <br>
+    Imię<br>
+    Imię użytkownika. Ta sama uwaga co dla nazwiska. Nazwiska i imiona wyświetlone na niebiesko odpowiadają użytkownikom istniejącym w bazie GRR o tych samych nazwiskach i imionach.<br>
+    <br>
+    Hasło<br>
+    Pozostaw puste, jeśli typ uwierzytelniania to "ext". W przeciwnym razie minimum %pass_leng% i maksimum 30 znaków.<br>
+    <br>
+    Adres e-mail<br>
+    Maksymalnie 100 znaków. Wpisz symbol "-", jeśli brak adresu e-mail<br>
+    <br>
+    Typ uwierzytelniania<br>
+    Wpisz "local" w typowym przypadku, a "ext", jeśli użytkownik loguje się za pośrednictwem katalogu LDAP lub systemu uwierzytelniania (CAS, LemonLdap, ...)
+
+admin_import_users_csv4: 'Nie można otworzyć pliku CSV'
+admin_import_users_csv5: 'Pierwsza faza importu: '
+admin_import_users_csv6: 'wykrytych wpisów!'
+admin_import_users_csv7: 'Loginy wyświetlane na pomarańczowo odpowiadają loginom już istniejącym w bazie GRR. Istniejące dane zostaną więc nadpisane danymi z importowanego pliku!'
+admin_import_users_csv8: |+
+
+    UWAGA: nazwiska i imiona wyświetlane na niebiesko odpowiadają użytkownikom już istniejącym w bazie GRR o tych samych nazwiskach i imionach.
+
+admin_import_users_csv9: 'Symbole ??? oznaczają, że dane pole jest nieprawidłowe. Import danych nie może być kontynuowany normalnie. Popraw importowany plik.'
+admin_import_users_fichier: 'Importuj plik użytkowników'
+admin_infos: 'Informacje o GRR i serwerze'
+admin_infos_copier: 'Kopiuj informacje dla pomocy technicznej'
+admin_infos_date_heure_php: 'Data i godzina PHP (dzień-miesiąc-rok)'
+admin_infos_date_heure_sql: 'Data i godzina serwera SQL'
+admin_infos_dossiers: 'Katalogi:'
+admin_infos_dossier_absent: Brak
+admin_infos_dossier_installation: 'Obecność katalogu "installation"'
+admin_infos_dossier_present: 'Obecny - zalecamy jego usunięcie'
+admin_infos_droits_dossier: 'Uprawnienia katalogu'
+admin_infos_ecriture: Zapis
+admin_infos_fuseau: 'Strefa czasowa (date_default_timezone_set)'
+admin_infos_onglet_config: 'Plik konfiguracyjny'
+admin_infos_onglet_grr: 'Informacje o GRR'
+admin_infos_onglet_php: 'Informacje o PHP'
+admin_infos_onglet_serveur: Serwer
+admin_infos_support: 'Informacje dla pomocy technicznej'
+admin_infos_support_explain: '(do dołączenia do każdej prośby o pomoc)'
+admin_infos_temps: 'Godzina:'
+admin_infos_time: 'Znacznik czasu (time)'
+admin_infos_version_bdd: 'Wersja bazy danych'
+admin_infos_version_php: 'Wersja PHP'
+admin_layout_connexions_desactivees: 'Logowanie jest wyłączone'
+admin_layout_grr_nom: 'Zarządzanie i rezerwacja zasobów'
+admin_layout_journaux: Dzienniki
+admin_layout_raccourcis: Skróty
+admin_logo: Logo
+admin_log_resa_cle: Klucz
+admin_log_resa_cle_empruntee: Wypożyczony
+admin_log_resa_cle_non_empruntee: Niewypożyczony
+admin_log_resa_debut: 'Początek rezerwacji'
+admin_log_resa_detail: Szczegóły
+admin_log_resa_empruntee: 'Zasób wypożyczony'
+admin_log_resa_empruntee_retard: 'Zasób wypożyczony i przetrzymany'
+admin_log_resa_liste: 'Dziennik rezerwacji'
+admin_log_resa_numero: 'Rezerwacja nr'
+admin_log_resa_restituee: 'Zasób został zwrócony'
+admin_mail_serveur: 'Serwery poczty'
+admin_mails: 'Dostosowanie wiadomości e-mail'
+admin_maj: 'Wersja i aktualizacja'
+admin_menu_apparence: Wygląd
+admin_menu_arearoom: 'Obszary i zasoby'
+admin_menu_auth: 'Uwierzytelnianie i LDAP'
+admin_menu_book_room: 'Zasoby z ograniczeniami'
+admin_menu_calendriers: Kalendarze
+admin_menu_calend_feries: 'Dni świąteczne'
+admin_menu_calend_ignore: 'Dni bez rezerwacji'
+admin_menu_calend_jour_cycle1: 'Dni cyklu'
+admin_menu_calend_vacances: Wakacje
+admin_menu_connexion_externe: Uwierzytelnianie
+admin_menu_droits: 'Prawa dostępu'
+admin_menu_general: Ogólne
+admin_menu_mail: Powiadomienia
+admin_menu_page: Ustawienia
+admin_menu_page_compte: 'Ustawienia kont'
+admin_menu_page_connexion: Ustawienia
+admin_menu_page_generale: 'Ustawienia ogólne'
+admin_menu_page_reservation: Ustawienia
+admin_menu_page_stat: 'Wyszukiwanie i raporty'
+admin_menu_resa: Rezerwacje
+admin_menu_resa_bloc: Blokowo
+admin_menu_resa_suppr: 'Usuwanie według dat'
+admin_menu_right: 'Zarządcy zasobów'
+admin_menu_site_area_room: 'Witryny, obszary i zasoby'
+admin_menu_structure: Struktura
+admin_menu_systeme: System
+admin_menu_user: Użytkownicy
+admin_menu_various: Różne
+admin_module: Moduły
+admin_msg_creneau_libre: 'Wolny przedział'
+admin_msg_creneau_occupe: 'Zajęty przedział'
+admin_msg_css_interdit: 'Zawartość CSS zawiera niedozwolony kod (JavaScript, PHP, SQL lub inne skrypty)'
+admin_msg_demande_introuvable: 'Nie znaleziono prośby!'
+admin_msg_erreur_chargement_pages: 'Błąd podczas wczytywania stron'
+admin_msg_erreur_chargement_settings: 'Błąd podczas wczytywania ustawień'
+admin_msg_exception: 'Otrzymano wyjątek:'
+admin_msg_groupe_synchro: 'Synchronizacja grupy zakończona'
+admin_msg_image_import_erreur: 'Nie udało się zaimportować obrazu:'
+admin_msg_image_suppr_erreur: 'Nie udało się usunąć obrazu: problem z zapisem w katalogu. Zgłoś ten problem administratorowi serwera.'
+admin_msg_ip_autorise_format: 'Dozwolone adresy IP: nieprawidłowy format!'
+admin_msg_logo_import_erreur: 'Nie udało się zaimportować logo:'
+admin_msg_mail_modele_sans_defaut: 'Brak wartości domyślnej dla szablonu'
+admin_msg_mail_reinit_erreur: 'Błąd podczas resetowania'
+admin_msg_mail_test_erreur: 'Błąd podczas wysyłania testowej wiadomości e-mail:'
+admin_msg_mail_test_ok: 'Testowa wiadomość e-mail została wysłana'
+admin_msg_maj_bdd_aucune: Brak
+admin_msg_maj_bdd_lien: 'Kliknij tutaj, aby ją zaktualizować.'
+admin_msg_module_illisible: 'Nie można odczytać pliku'
+admin_msg_sites_erreur_comptage: 'Wystąpił błąd podczas liczenia witryn.'
+admin_msg_sites_erreur_requete_comptage: 'Wystąpił błąd podczas przygotowywania zapytania liczącego witryny.'
+admin_msg_sites_erreur_requete_lecture: 'Wystąpił błąd podczas przygotowywania zapytania odczytującego witryny.'
+admin_msg_suppr_ok: 'Usunięcie zakończone powodzeniem.'
+admin_msg_types_fusionnes: 'Typy zostały scalone.'
+admin_msg_types_fusion_erreur: 'Błąd podczas scalania typów.'
+admin_msg_types_fusion_identiques: 'Błąd: musisz wybrać dwa różne typy.'
+admin_msg_types_tries: 'Typy zostały posortowane.'
+admin_msg_type_defaut_invalide: 'Wartość domyślna musi być prawidłowym typem dla obszaru!'
+admin_msg_type_lettre_existe: 'Nie można zapisać: typ o tej samej literze już istnieje.'
+admin_msg_type_suppr_impossible: 'Nie można usunąć: istnieją rezerwacje zapisane z tym typem.'
+admin_nettoyage_bdd: 'Czyszczenie bazy danych'
+admin_nettoyage_bdd_bloc: 'Zarządzanie bazą danych'
+admin_nettoyage_date_invalide: 'Nieprawidłowa data: wprowadź datę w formacie dd/mm/rrrr'
+admin_nettoyage_resa: Rezerwacje
+admin_open_mysql_aucune_attente: 'Brak oczekującego przywracania: prześlij ponownie plik kopii zapasowej.'
+admin_open_mysql_avec_erreurs: 'Błędy (%nb%):'
+admin_open_mysql_bdd: 'Baza danych'
+admin_open_mysql_desactive: 'Przywracanie bazy danych jest wyłączone ($restaureBBD w include/config.inc.php).'
+admin_open_mysql_extension: 'Plik musi być w formacie SQL (.sql).'
+admin_open_mysql_lecture: 'Nie można odczytać przesłanego pliku.'
+admin_open_mysql_pas_grr: 'To nie jest plik kopii zapasowej GRR.'
+admin_open_mysql_sans_erreur: 'Brak błędów.'
+admin_open_mysql_termine: 'Przywracanie zakończone: wykonano zapytań: %nb%.'
+admin_open_mysql_type: 'Niedozwolony typ pliku.'
+admin_overload: 'Pola dodatkowe'
+admin_overload_ajout: 'Dodaj pole dodatkowe'
+admin_overload_aucun: 'Brak pól dodatkowych w tym obszarze.'
+admin_overload_options: Opcje
+admin_overload_introuvable: 'Nie znaleziono pola dodatkowego lub obszaru'
+admin_overload_nom_existe: 'Pole dodatkowe o tej nazwie już istnieje w tym obszarze'
+admin_overload_nom_obligatoire: 'Nazwa pola jest obowiązkowa'
+admin_page: 'Strony różne'
+admin_page_champs_obligatoires: 'Tekst i link są obowiązkowe'
+admin_page_lien_introuvable: 'Nie znaleziono linku'
+admin_page_lien_invalide: 'Link odrzucony: akceptowane są tylko linki względne lub http, https, mailto i tel'
+admin_page_login: 'Strona logowania'
+admin_page_menu: 'Menu w prawym górnym rogu'
+admin_page_nouvel_onglet: 'Nowa karta'
+admin_page_compte: 'Konto użytkownika'
+admin_page_connexion: Logowanie
+admin_page_generale: Ogólne
+admin_page_reservation: Rezerwacja
+admin_page_reservation_calcul_mois: 'Obliczanie wolnych przedziałów w widoku miesiąca'
+admin_page_reservation_calcul_mois_all: 'Obliczanie wolnych przedziałów w widoku miesiąca (wszystkie zasoby)'
+admin_page_reservation_calcul_semaine_all: 'Obliczanie wolnych przedziałów w widoku tygodnia (wszystkie zasoby)'
+admin_page_reservation_feries: 'Wyświetlaj dni świąteczne'
+admin_page_reservation_layout: 'Układ formularza'
+admin_page_reservation_layout_centre: 'Formularz wyśrodkowany, ułożony pionowo'
+admin_page_reservation_layout_explain: 'Układ wyśrodkowany zapewnia lepsze działanie na urządzeniach mobilnych i nowocześniejszy wygląd interfejsu.'
+admin_page_reservation_layout_standard: 'Standardowy (2 kolumny obok siebie)'
+admin_page_reservation_performance: Wydajność
+admin_page_reservation_plannings_divers: 'Wyświetlanie planów'
+admin_page_reservation_quotas: Limity
+admin_page_reservation_sync_affichage: 'Zastosować zapisany typ wyświetlania dla wszystkich użytkowników?'
+admin_page_reservation_sync_defaut: 'Zastosować zapisaną domyślną witrynę, obszar i zasób dla wszystkich użytkowników?'
+admin_page_reservation_sync_terminee: 'Synchronizacja zakończona.'
+admin_page_reservation_synchronisation: 'Zastosuj dla wszystkich użytkowników'
+admin_page_reservation_texte_formulaire: 'Tekst wyświetlany przed formularzem'
+admin_page_stat: Statystyki
+admin_purge_accounts: 'Usuwanie kont i powiązanych rezerwacji'
+admin_purge_accounts_confirm: 'UWAGA: Ta akcja usunie wszystkich użytkowników zewnętrznych względem GRR (z wyjątkiem administratorów głównych) wraz z ich uprawnieniami. Rezerwacje powiązane z tymi kontami nie zostaną usunięte. Czy na pewno chcesz wykonać tę akcję?'
+admin_purge_accounts_confirm2: 'UWAGA: Ta akcja usunie wszystkich użytkowników zewnętrznych względem GRR (z wyjątkiem administratorów głównych) wraz z ich uprawnieniami oraz wszystkie powiązane rezerwacje (przeszłe i przyszłe). Czy na pewno chcesz wykonać tę akcję?'
+admin_purge_accounts_confirm4: 'UWAGA: Ta akcja usunie wszystkich użytkowników zewnętrznych względem GRR, z wyjątkiem administratorów głównych i użytkowników posiadających uprawnienia. Rezerwacje powiązane z tymi kontami nie zostaną usunięte. Czy na pewno chcesz wykonać tę akcję?'
+admin_purge_accounts_desc: |-
+    Poniższe akcje pozwalają usunąć wszystkie konta użytkowników dodane ze źródła zewnętrznego względem GRR, które nie są administratorami głównymi, a także, w zależności od wybranej opcji, wszystkie powiązane rezerwacje.
+    Uwaga, te akcje są nieodwracalne, upewnij się, że naprawdę chcesz wykonać to usunięcie. Wykonaj wcześniej kopię zapasową bazy danych
+
+    Uwaga: wykonuj tę operację, gdy żaden użytkownik nie jest zalogowany do GRR (oprócz administratora).
+    Przypomnienie: możesz tymczasowo wyłączyć logowanie do GRR (menu "konfiguracja ogólna").
+admin_purge_accounts_sauf_privileges: 'Usuń tylko konta zewnętrzne bez uprawnień'
+admin_purge_accounts_with_bookings: 'Usuń konta zewnętrzne i powiązane rezerwacje'
+admin_purge_resultat: Wynik
+admin_purge_tables_confirm: 'Ta akcja wyczyści tabele powiązań użytkowników. Czy potwierdzasz tę akcję?'
+admin_purge_tables_liaison: 'Czyszczenie tabel powiązań'
+admin_right: 'Zarządzanie zasobami'
+admin_right_admin: 'Administracja obszarów'
+admin_right_admin_explain: 'Oprócz zwykłych uprawnień administrator obszaru może w pełni zarządzać obszarem: tworzyć, usuwać i modyfikować zasoby, dodawać i usuwać zarządców rezerwacji, zarządzać automatycznymi wiadomościami e-mail.'
+admin_right_explain: 'Oprócz zwykłych uprawnień zarządca zasobu może modyfikować lub usuwać dowolną rezerwację tego zasobu. Ponadto nie obowiązują go ograniczenia dotyczące maksymalnej liczby rezerwacji zasobu.'
+admin_room: 'Obszary i zasoby'
+admin_room_capacite_max: maks.
+admin_room_deplier_tout: 'Rozwiń wszystko'
+admin_room_replier_tout: 'Zwiń wszystko'
+admin_site: Witryny
+admin_site_err1: 'Wystąpił błąd podczas liczenia witryn.'
+admin_site_err2: 'Wystąpił błąd podczas przygotowywania zapytania liczącego witryny.'
+admin_site_err3: 'Wystąpił błąd podczas przygotowywania zapytania odczytującego witryny.'
+admin_site_explications: 'Witryna odpowiada lokalizacji geograficznej obszaru;'
+admin_synchronisation: Synchronizacja
+admin_titre_config_imap: 'Serwer IMAP'
+admin_titre_config_ldap: 'Katalog LDAP'
+admin_titre_config_sso: 'Logowanie jednokrotne (SSO)'
+admin_titre_corresp_statut: 'Odpowiedniość profili SSO i statusów'
+admin_titre_page_connexion: 'Ustawienia logowania'
+admin_type: 'Typy rezerwacji'
+admin_type_area: 'Typy rezerwacji obszaru'
+admin_type_explications: 'Domyślnie nowo utworzony typ rezerwacji jest wspólny dla wszystkich obszarów. Następnie możesz określić dla każdego obszaru, które typy są dostępne, a które nie.'
+admin_type_fusionner: Scal
+admin_type_fusion_avec: 'z identyfikatorem'
+admin_type_fusion_de: 'Scal identyfikator'
+admin_type_fusion_explain: 'Pierwszy zostanie usunięty, a wszystkie jego rezerwacje zostaną przypisane do drugiego.'
+admin_type_fusion_titre: 'Scalanie typów:'
+admin_type_modify_create: 'Dodawanie nowego typu rezerwacji'
+admin_type_modify_modify: 'Modyfikacja typu rezerwacji'
+admin_type_msg1: 'Nie można usunąć: istnieją rezerwacje zapisane z tym typem.'
+admin_type_msg2: 'UWAGA: tabela typów rezerwacji nie jest aktualna!'
+admin_type_msg3: 'Jeden lub więcej typów jest obecnie używanych w rezerwacjach, ale nie występuje w tabeli typów. Może to powodować komunikaty o błędach. '
+admin_type_msg4: 'Chodzi o następujący typ lub typy: '
+admin_type_msg5: 'Należy więc zdefiniować powyżej brakujący typ lub typy.'
+admin_type_msg6: 'Co najmniej jedna rezerwacja ma nieokreślony typ.'
+admin_type_msg7: 'Należy sprawdzić i poprawić tabelę rezerwacji.'
+admin_type_msg8: 'Popraw rezerwację nr'
+admin_user: Użytkownicy
+admin_user1: 'Ogólne uprawnienia użytkowników'
+admin_user_action_groupee: 'Akcja zbiorcza...'
+admin_user_commentaire: 'Komentarz (widoczny tylko dla zarządców użytkowników i administratorów):'
+admin_user_demandes: Wnioski
+admin_user_demandes_telephone: Telefon
+admin_user_demandes_titre: 'Prośby o utworzenie konta'
+admin_user_demandes_commentaire: Komentarz
+admin_user_demandes_date: 'Data prośby'
+admin_user_demandes_accepter: 'Zaakceptuj i utwórz konto'
+admin_user_demandes_refuser: 'Odrzuć prośbę'
+admin_user_demandes_refuser_confirm: 'Odrzucić tę prośbę o konto? Do wnioskodawcy zostanie wysłana wiadomość e-mail.'
+admin_user_envoi_mail_creation: 'Wyślij użytkownikowi wiadomość e-mail o utworzeniu konta'
+admin_user_mail_creation_envoye: 'Wiadomość o utworzeniu konta wysłana do'
+admin_user_mail_creation_erreur: 'Nie udało się wysłać wiadomości o utworzeniu konta'
+admin_user_mail_creation_sans_email: 'Brak adresu e-mail: wiadomość o utworzeniu konta nie została wysłana.'
+admin_user_mdp_caracteres: 'znaków minimum'
+admin_user_mdp_conditions: 'Wymagania dotyczące hasła'
+admin_user_mdp_courant: 'Nie należeć do najczęściej używanych haseł (sprawdzane przy zapisie)'
+admin_user_mdp_facile: 'Użytkownicy z łatwym hasłem'
+admin_user_mdp_facile_description: 'Za proste hasło uznajemy: login jako hasło, azerty, puste, 123456, 12345678, 000000, 00000000... . Inne hasła również mogą być proste: uświadamiaj użytkowników.'
+admin_user_mdp_identiques: 'Oba hasła są identyczne'
+admin_user_modify_create: 'Dodawanie nowego użytkownika'
+admin_user_modify_modify: 'Modyfikacja istniejącego użytkownika'
+admin_user_parametres_affichage: 'Ustawienia wyświetlania'
+admin_user_parametres_base: 'Ustawienia podstawowe'
+admin_user_rendre_actif: Aktywuj
+admin_user_rendre_inactif: Dezaktywuj
+admin_user_tout_selectionner: 'Zaznacz wszystkich użytkowników'
+admin_view_connexions: 'Dziennik logowań'
+admin_view_emails: 'Monitorowanie e-maili'
+administrateur_du_domaine: 'Administrator obszaru'
+administrateur_du_site: 'Administrator witryny'
+administrateur_general: 'Administrator główny'
+administration1: 'Zarządzanie zasobem:'
+administration2: 'Zarządzanie następującymi zasobami:'
+administration_domaine: 'Administracja obszaru:'
+administration_site: 'Administracja witryny'
+administrator_contact: 'Skontaktuj się z administratorem'
+adresseServeurImap: 'Adres serwera IMAP/POP'
+advanced_search: 'Wyszukiwanie zaawansowane'
+affichage_calendriers: 'Wyświetlanie kalendarzy'
+affichage_calendriers_msg: 'Liczba kalendarzy wyświetlanych na każdym planie'
+affichage_pdf: 'Wyświetlanie przycisku "Generuj pdf"'
+affichage_reservation_date_heure: 'datę/godzinę zakończenia rezerwacji'
+affichage_reservation_duree: ' czas trwania rezerwacji'
+affichage_type: 'Wyświetlanie typu rezerwacji w widokach dnia, tygodnia i miesiąca.'
+affichages_divers: 'Różne opcje wyświetlania'
+affichages_divers_explain: 'Zaznacz, aby włączyć opcje'
+affiche_dans_les_mails: 'Pokazuj zawartość w automatycznych wiadomościach e-mail'
+affiche_dans_les_vues: 'Pokazuj zawartość w widokach dnia, tygodnia i miesiąca'
+Afficher_description_complete_dans_titre_plannings: 'Pokazuj pełny opis w tytule planów.'
+afficher_non: 'Nie pokazuj'
+afficher_oui: Pokaż
+afficher_popup: 'Dymek podpowiedzi'
+ajout_correspondance_profil_statut: 'Dodaj odpowiedniość Profil / Status'
+ajout_fichier_joint: 'Konfiguracja funkcji "Załącznik"'
+ajout_fichier_joint_explain: |-
+    Funkcja "Załącznik" pozwala uprawnionym użytkownikom przesyłać pliki dołączone do rezerwacji, a uprawnionym użytkownikom przeglądać dołączone pliki, zgodnie z uprawnieniami zdefiniowanymi poniżej.
+    Przesyłanie i przeglądanie odbywa się ze strony podglądu rezerwacji.
+all: Wszyscy
+all_areas: 'Wszystkie rezerwacje'
+all_but_visitors: 'Wszyscy (oprócz gości)'
+all_day: 'Cały dzień'
+all_day2: '=========='
+all_entries_in_conflict: 'Wszystkie wnioski kolidują ze sobą: żadna rezerwacja nie jest możliwa'
+all_rooms: 'Wszystkie zasoby'
+all_rooms_of_area: 'Dla wszystkich zasobów obszaru'
+allday: Dzień
+allow_action_in_past: 'Zezwalaj na rezerwacje w przeszłości oraz na modyfikację/usuwanie przeszłych rezerwacji.'
+allow_action_in_past_explain: 'Jeśli pole nie jest zaznaczone, użytkownik (ani nawet zarządca czy administrator z ograniczeniami) nie może dokonać rezerwacji w przeszłości ani modyfikować lub usuwać przeszłej rezerwacji. Taką możliwość ma tylko administrator główny.'
+allow_gestionnaire_modify_del0: 'Zarządca zasobu nie może usuwać ani modyfikować rezerwacji dokonanych w zasobie, z wyjątkiem tych, których jest autorem.'
+allow_gestionnaire_modify_del1: 'Zarządca zasobu może usuwać lub modyfikować dowolną rezerwację dokonaną w zasobie'
+allow_search_level0: 'Każdy odwiedzający witrynę ma dostęp do narzędzia wyszukiwania, nawet bez zalogowania'
+allow_search_level1: 'Aby uzyskać dostęp do narzędzia wyszukiwania, należy się zalogować'
+allow_search_level2: 'Aby uzyskać dostęp do narzędzia wyszukiwania, należy się zalogować i mieć status "użytkownik"'
+allow_search_level5: 'Aby uzyskać dostęp do narzędzia wyszukiwania, należy się zalogować i być administratorem głównym.'
+allow_search_level_msg: 'Dostęp do narzędzia wyszukiwania i statystyk '
+allow_user_delete_after_beginning0: 'Użytkownik nie może usuwać ani modyfikować trwającej rezerwacji ani tworzyć rezerwacji w "rozpoczętym" przedziale czasowym.'
+allow_user_delete_after_beginning1: 'Użytkownik może w pewnych warunkach usuwać lub modyfikować trwającą rezerwację (której jest beneficjentem) i tworzyć rezerwację w "rozpoczętym" przedziale czasowym'
+allow_user_delete_after_beginning2: 'Użytkownik może w pewnych warunkach modyfikować trwającą rezerwację (której jest beneficjentem), ale nie może tworzyć ani usuwać rezerwacji w "rozpoczętym" przedziale czasowym'
+allow_user_delete_after_beginning_msg: 'Usuwanie/modyfikacja rezerwacji'
+Alphanumericeric: 'Wartość alfanumeryczna'
+alterseries: 'Modyfikacja serii rezerwacji, na którą zapisali się uczestnicy, anuluje ich zapisy!'
+annee: 'Rok:'
+any_area: 'Wszystkie obszary'
+any_day: ' dowolnych dni'
+archive_not_deleted: |
+    Instalacja zakończona powodzeniem, jednak archiwum nie zostało usunięte. Ten błąd można zignorować.
+archiver: Archiwizuj
+areas: 'Obszary:'
+attention: Uwaga
+attention_mail_automatique_desactive: 'UWAGA: wysyłanie automatycznych wiadomości e-mail jest obecnie wyłączone. Aby je włączyć, przejdź do panelu konfiguracji ogólnej.'
+attention_mail_desactive: 'UWAGA: serwer wysyłania poczty jest obecnie wyłączony. Konfiguruj'
+aucun_utilisateur: 'Żaden użytkownik nie ma uprawnień'
+aucun_utilisateur_reservant: 'Żaden użytkownik bez uprawnień nie może rezerwować.'
+aucune_correspondance: 'Brak zapisanych odpowiedniości profil / status GRR'
+aucune_periodicite_associe: 'Z tą rezerwacją nie jest powiązana żadna cykliczność.'
+auteur: Autor
+authentification: Uwierzytelnianie
+authentification_base_externe: 'Zewnętrzne (SSO, LDAP, ...)'
+authentification_base_locale: 'Lokalne (baza GRR)'
+authentification_CAS: 'Zaloguj się przez CAS SSO'
+authentification_http: 'Zaloguj się przez HTTP na serwerze'
+authentification_lasso: 'Zaloguj się u dostawcy tożsamości Lasso'
+authentification_lcs: 'Zaloguj się bezpośrednio do swojej przestrzeni osobistej LCS'
+authentification_lemon: 'Zaloguj się w usłudze uwierzytelniania LemonLdap'
+authentification_locale: 'Lub zaloguj się poniżej do GRR za pomocą konta lokalnego'
+authentification_obli0: 'Jeśli do przeglądania rezerwacji nie trzeba się logować, logowanie pozostaje obowiązkowe do rezerwowania lub modyfikowania.'
+authentification_obli1: 'Logowanie jest obowiązkowe, aby uzyskać dostęp do witryny'
+authentification_obli_msg: 'Dostęp do GRR'
+automatic_mail_save_err: 'Błąd podczas zapisywania automatic_mail!'
+autor_contact: 'Skontaktuj się z autorem'
+autres_parametres_sso: 'Różne ustawienia'
+avertissement_actions_irreverssibles: 'UWAGA: akcje wykonywane na tej stronie są nieodwracalne!'
+avertissement_change_type: 'UWAGA: dwa typy konfiguracji przedziałów czasowych są ze sobą niezgodne: zmiana typu przedziałów spowoduje więc, po zatwierdzeniu, usunięcie wszystkich rezerwacji w tym obszarze.'
+avertissement_effacement: 'Czy na pewno chcesz utworzyć lub odtworzyć kalendarz? Wszystkie ręczne zmiany, które ewentualnie wprowadziłeś, zostaną usunięte.'
+avertissement_reservation_a_confirmer: '(niepotwierdzone rezerwacje są automatycznie usuwane)'
+avertissement_suppression_champ_additionnel: 'Usunięcie pola dodatkowego jest ostateczne i powoduje usunięcie odpowiednich danych z już dokonanych rezerwacji.'
+back: Powrót
+backup_pwd_save_err: 'Błąd podczas zapisywania motdepasse_backup!'
+bdd_informations: 'Informacje o bazie danych'
+bdd_nom_table: 'Nazwa tabeli'
+bdd_nombre_enregistrement: 'Liczba rekordów'
+begin_bookings: 'Data rozpoczęcia rezerwacji: '
+begin_bookings_explain: 'Rezerwacja poza tymi datami nie jest możliwa. Ponadto rezerwacje już dokonane poza tymi datami zostaną usunięte z bazy.'
+begining_of_session: 'Początek sesji'
+bgcolor: Tło
+booking_in_past: 'Rezerwacja wcześniejsza niż bieżąca data'
+booking_in_past_explain: 'Data rozpoczęcia nowej rezerwacji już minęła. Wybierz datę rozpoczęcia rezerwacji późniejszą niż bieżąca data:'
+booking_in_past_explain_with_periodicity: |-
+    Jedna lub więcej rezerwacji stanowi problem, ponieważ znajdują się w przeszłości.
+    Wybierz daty zakończenia rezerwacji późniejsze niż bieżąca data:
+booking_range: 'Zakres (w dniach) ograniczenia maksymalnej liczby rezerwacji na użytkownika'
+booking_room_out: 'Rezerwacja niemożliwa'
+bookingsfor: 'Rezerwacja dla'
+bordcolor: Obramowanie
+brief_description: 'krótki opis.'
+btn_primary_: 'Przyciski główne'
+cacher_page_login: |-
+    Poniżej możesz podać link (http://...), aby zablokować dostęp do strony logowania, kierując nieuwierzytelnionego użytkownika pod podany adres.
+    Uwaga: zawsze będzie można uzyskać dostęp do strony logowania pod adresem typu http://.../grr/login.php?local :
+cal_cell: 'Komórka (kalendarz)'
+cal_cellhover: 'Komórka (najechanie)'
+cal_current_day_: 'Bieżący dzień (kalendarz)'
+cal_jours: 'Dni (kalendarz)'
+cal_sem: 'Tygodnie (kalendarz)'
+cal_semhovercolor: 'Tydzień (najechanie)'
+cal_titre: 'Tytuł kalendarza'
+cal_week: 'Wybrany tydzień (kalendarz)'
+calendrier_des_jours_hors_reservation: 'Kalendarz dni bez rezerwacji'
+calendrier_feries: 'Kalendarz dni świątecznych'
+calendrier_jours/cycles: 'Kalendarz "dni cyklu"'
+calendrier_vacances: 'Kalendarz wakacji'
+calendriers: Kalendarze
+cancel: Anuluj
+cant_create: 'Nie można utworzyć pliku'
+cant_record: 'Nie można zapisać pliku'
+cantDeleteFile: 'Nie można usunąć istniejącego pliku'
+cantDeleteFileComm: |-
+    .
+    Musisz zmienić uprawnienia do tego pliku, a następnie odświeżyć tę stronę.
+capacity: 'Maksymalna dozwolona liczba osób w sali (0, jeśli nie jest to sala)'
+capacity_2: 'Pojemność: '
+captcha_incorrect: 'Nieprawidłowy kod captcha!'
+captcha_utiliser: 'Użyj captcha'
+cas_code_fonction: 'Kod funkcji'
+cas_fonctionnalite_mail_actif: 'W przypadku gdy funkcja mail/smtp jest włączona.'
+cas_language: Język
+cas_libelle_fonction: 'Nazwa funkcji'
+cas_logout: 'Jeśli włączono obsługę usługi CAS, podanie poniżej adresu przekierowania sprawi, że wylogowanie z GRR wyloguje również z portalu CAS (Single-Sign-Out).'
+cas_logout2: 'Adres przekierowania po wylogowaniu Single-Sign-Out:'
+cas_port: Port
+cas_proxy_explain: 'Jeśli serwer obsługujący GRR znajduje się za serwerem proxy, może być konieczne podanie następujących wartości: '
+cas_proxy_port: Port
+cas_proxy_server: 'Adres IP serwera proxy'
+cas_racine: 'Katalog główny'
+cas_serveur: 'Serwer CAS'
+CAS_SSO_explain: 'Jeśli dysponujesz środowiskiem CAS (Central Authentification Service), możesz poniżej włączyć obsługę tej usługi przez GRR. Więcej informacji znajdziesz w dokumentacji GRR.'
+cas_version: 'Wersja protokołu CAS'
+causes_possibles: 'Możliwe przyczyny:'
+Cette_journee_ne_correspond_pas_a_un_jour_cycle: 'Ten dzień nie odpowiada dniu cyklu'
+cgu: Regulamin
+cgu_grr: 'Możesz zmodyfikować stronę regulaminu. Odpowiadasz za jej treść. Informacje prawne dotyczące GRR: ani GRR, ani jego twórcy nie odpowiadają za treść. GRR jest oprogramowaniem Open Source na licencji GPL. Wydawca nie pobiera żadnych danych z Twojego GRR. Hasła użytkowników są szyfrowane. Dane osobowe użytkowników ograniczają się do nazwiska, imienia i adresu e-mail, dostępnych na stronie "Zarządzaj moim kontem"'
+cgu_titre: 'Regulamin: Ogólne warunki korzystania'
+champ_confidentiel: 'Pole poufne'
+champ_obligatoire: 'Pole obowiązkowe'
+champ_vide_mot_de_passe_inchange: 'Jeśli pozostawisz poniższe pola puste, hasło nie zostanie zmienione.'
+champNonVide: 'Poniższe pole nie może być puste.'
+champs_non_remplis: 'Nie wszystkie pola zostały wypełnione.'
+change: Zmień
+change_pwd: 'Zmień hasło'
+change_view: 'Zmień tryb wyświetlania'
+changer_statut_lorsque_ressource_restituee: 'Gdy zasób zostanie zwrócony, przejdź pod następujący adres, aby zmienić status rezerwacji'
+check_all_the: 'Zaznacz wszystkie '
+check_right: 'Chcesz sprawdzić uprawnienia dla loginu:'
+cheminFiltreOKetResultatKO: 'Problem: Wybrana ścieżka i filtr dodatkowy wydają się prawidłowe, ale wyszukiwanie w tej ścieżce nie zwraca żadnych wyników.'
+cheminNonValide: 'Problem: Wybrana ścieżka nie wydaje się prawidłowa'
+cheminOKetResultatKO: 'Problem: Wybrana ścieżka wydaje się prawidłowa, ale wyszukiwanie w tej ścieżce nie zwraca żadnych wyników.'
+cheminOuFiltreNonValide: 'Problem: Wybrana ścieżka i/lub filtr dodatkowy nie wydają się prawidłowe'
+choisir_image_login: 'Wybierz obraz wyświetlany na stronie logowania (tylko szablon 2)'
+choisir_image_logo: 'Wybierz logo wyświetlane w lewym rogu górnego paska (tylko png, jpg i gif).'
+choisir_image_ressource: 'Dodaj jeden lub więcej obrazów zasobu do karty prezentacji (tylko png, jpg, gif i webp).'
+choix_statut_CAS_SSO: 'Włącz obsługę usługi CAS, wybierając poniżej status, który zostanie przypisany osobom logującym się do GRR po raz pierwszy za pomocą usługi CAS. Później możesz zmienić tę wartość dla każdego użytkownika.'
+choix_statut_http_SSO: 'Włącz obsługę usługi uwierzytelniania HTTP, wybierając status, który zostanie przypisany osobom logującym się do GRR po raz pierwszy za pomocą tej usługi. Później możesz zmienić tę wartość dla każdego użytkownika.'
+choix_statut_lasso_SSO: 'Włącz obsługę usługi Lasso, wybierając poniżej status, który zostanie przypisany osobom logującym się do GRR po raz pierwszy za pomocą usługi Lasso. Później możesz zmienić tę wartość dla każdego użytkownika.'
+choix_statut_lcs_SSO: 'Włącz obsługę usługi SSO LCS i wybierz poniżej status, który zostanie przypisany osobom logującym się do GRR po raz pierwszy za pomocą usługi CAS. Później możesz zmienić tę wartość dla każdego użytkownika.'
+choix_statut_lemon_SSO: 'Włącz obsługę usługi Lemonldap, wybierając status, który zostanie przypisany osobom logującym się do GRR po raz pierwszy za pomocą usługi lemonldap. Później możesz zmienić tę wartość dla każdego użytkownika.'
+choixStatutDefaut: 'Wybierz status, który zostanie przypisany osobom z katalogu LDAP przy pierwszym logowaniu. Później możesz zmienić tę wartość dla każdego użytkownika.'
+choose: (wybierz)
+Choose: Wybierz
+choose_a_day: 'Wybierz co najmniej jeden dzień tygodnia.'
+choose_a_room: 'Musisz wybrać co najmniej jeden zasób.'
+choose_a_site: '(Wybierz witrynę)'
+choose_a_type: 'Musisz wybrać typ rezerwacji.'
+choose_an_area: '(Wybierz obszar)'
+choose_css: 'Wybierz z listy obok: '
+choose_date: 'Wybierz datę'
+choose_language: 'Wybór języka domyślnego'
+choose_room: 'Wybierz zasób lub kliknij ten '
+cleaning_log: 'Czyszczenie dziennika'
+clef: 'Klucz wypożyczony'
+click_here_for_series_close: 'Kliknij tutaj, aby zamknąć opcje powtarzania'
+click_here_for_series_open: 'Kliknij tutaj, aby otworzyć opcje powtarzania'
+click_here_to_hide_connexions: 'Kliknij tutaj, aby ukryć historię logowań'
+click_here_to_modify_pwd: '>>>Kliknij tutaj, aby zmienić hasło<<<'
+click_here_to_see_connexions: 'Kliknij tutaj, aby zobaczyć historię logowań'
+clickToSave: 'Aby zapisać informacje, kliknij przycisk'
+cliquez_pour_effectuer_une_reservation: 'Kliknij, aby dokonać rezerwacji'
+cocher_jours_a_afficher: |-
+    Zaznacz dni wyświetlane na poszczególnych planach.
+    Uwaga: rezerwacje w niezaznaczone dni są niemożliwe.
+code_fonction: 'Identyfikator profilu LDAP'
+company: 'Nazwa instytucji'
+compte_ancien_mdp_requis: 'Wprowadź obecne hasło, aby je zmienić'
+compte_choix_admin: 'Wybór administratora'
+compte_coordonnees: 'Dane kontaktowe'
+compte_identite: Tożsamość
+compte_langue: Język
+compte_preferences: 'Preferencje wyświetlania'
+compte_theme: Motyw
+config_cas_attributs: 'Atrybuty CAS do pobrania i przypisania do pól bazy GRR (aby obsługa usługi CAS działała, należy również skonfigurować serwer CAS):'
+config_cas_title: 'Obsługa środowiska CAS (SSO)'
+config_http_title: 'Obsługa uwierzytelniania HTTP'
+config_lasso_title: 'Obsługa środowiska Lasso (SSO)'
+config_lcs_title: 'Obsługa środowiska SSO serwera LCS'
+config_lemon_title: 'Obsługa środowiska Lemonldap (SSO)'
+configuration_liens_adresses: 'Konfiguracja linków e-mail'
+configuration_plages_horaires: 'Konfiguracja wyświetlania planów zasobów tego obszaru'
+configuration_ressource: 'Konfiguracja funkcji'
+configurationActuelle: 'Bieżąca konfiguracja'
+configureImap: 'Konfiguruj IMAP/POP'
+configureLdap: 'Konfiguruj LDAP'
+'Configurer la ressource': 'Konfiguruj zasób'
+configurerLdap: 'Konfiguracja dostępu do LDAP'
+confirm_del: 'Potwierdź usunięcie'
+confirm_pwd: 'Hasło (potwierdzenie)'
+confirmdel: 'Czy na pewno chcesz wykonać następującą akcję?'
+confirmer: Potwierdź
+confirmer_reservation: 'Zaznacz pole, aby potwierdzić rezerwację'
+conflict: 'Nowa rezerwacja koliduje z następującą rezerwacją (rezerwacjami):'
+conn: 'Moje logowania'
+connect: 'Zaloguj się'
+connect_local: 'Zaloguj się lokalnie'
+connexion_a_grr_ip: 'Niedozwolony adres IP.'
+connexion_a_grr_non_autorisee: 'Nie masz uprawnień dostępu do tej aplikacji.'
+connexionTest: 'Test połączenia:'
+connKO: 'Nie można nawiązać połączenia'
+connOK_idKO: 'Połączenie nawiązane, ale identyfikacja na serwerze nie powiodła się'
+contient: zawiera
+copie_cachee: 'Umieszczaj odbiorców w ukrytej kopii, gdy wiadomość jest wysyłana do wielu osób.'
+copy_clipboard: 'Kopiuj do schowka'
+copyentry: 'Kopiuj tę rezerwację'
+courrier: Poczta
+courrier_msg: 'Pokazuj zarządzanie salami pocztą'
+crea_compte_inscrivez: 'Zarejestruj się'
+created_by: 'Rezerwacja dokonana przez '
+created_by_you: ', której dokonałeś.'
+createdby: 'Utworzona przez:'
+creation_booking: ' zarezerwował '
+creation_booking_for_you: ' zarezerwował dla Ciebie '
+Creneau_initial: 'Początkowy przedział czasowy'
+creneaux_de_reservation_pre_definis: 'Przedziały rezerwacji opierają się na predefiniowanych nazwach.'
+creneaux_de_reservation_temps: 'Przedziały rezerwacji opierają się na czasie.'
+ctrl_click: 'CTRL + kliknięcie myszą, aby wybrać więcej niż jeden zasób'
+ctrl_click_area: 'CTRL + kliknięcie myszą, aby wybrać więcej niż jeden obszar'
+cycle_cplt: 'Wybierz wszystkie dni cyklu'
+'dans les champs suivants :': 'W następujących polach: '
+database: 'Baza danych: '
+date: 'Początek rezerwacji'
+Date: ' Data'
+date2: Data
+date_invalide: 'Nieprawidłowa data'
+datefin: 'Koniec rezerwacji'
+dayafter: 'Następny dzień '
+daybefore: ' Poprzedni dzień'
+days: dzień/dni
+debut_Jours_Cycles: 'Numer dnia rozpoczynającego pierwszy cykl dni'
+declarer_ressource_indisponible: 'Oznacz ten zasób jako tymczasowo niedostępny. Rezerwacje są wtedy niemożliwe.'
+deconnect_changing_pwd: 'Wyloguj, zmieniając hasło'
+def_type_non_valide: 'Musisz zdefiniować co najmniej jeden prawidłowy typ!'
+default: 'Wartości domyślne'
+default_area: 'Obszar domyślny: '
+default_parameter_values_title: 'Wybór domyślnych ustawień wyświetlania'
+default_report_days_explain: 'Domyślna wartość przedziału czasu między datą początkową a końcową wyszukiwania (w dniach)'
+default_report_days_msg: 'Ustawienia narzędzia "Wyszukiwanie i statystyki"'
+default_room: 'Wyświetlane zasoby: '
+default_room_all: "Wszystkie zasoby (widok 'dzień')"
+default_room_month_all: "Wszystkie zasoby (widok 'miesiąc')"
+default_room_month_all_bis: "Wszystkie zasoby (widok 'miesiąc' bis)"
+default_room_week_all: "Wszystkie zasoby (widok 'tydzień')"
+default_site: 'Witryna domyślna'
+Definir: Zdefiniuj
+definir_par_defaut: 'Ustaw jako domyślne'
+del: Usuń
+del_entry_in_conflict: 'Usuń powyższą rezerwację (rezerwacje), aby zatwierdzić nową rezerwację.'
+del_group_succeed: 'Grupa została pomyślnie usunięta.'
+del_user_succeed: 'Użytkownik został usunięty z listy.'
+delais_max_resa_room: 'Maksymalna liczba dni, powyżej której użytkownik nie może rezerwować ani modyfikować rezerwacji (-1, jeśli bez ograniczeń)'
+delais_max_resa_room_exemple: 'Wartość 30 oznacza, że użytkownik może zarezerwować zasób najwyżej 30 dni wcześniej.'
+delais_max_resa_room_2: 'Maksymalna liczba dni, powyżej której użytkownik nie może rezerwować ani modyfikować rezerwacji:'
+delais_min_resa_room: 'Czas w minutach, poniżej którego użytkownik nie może rezerwować ani modyfikować rezerwacji (0, jeśli bez ograniczeń)'
+delais_min_resa_room_exemple: 'Wartość 60 oznacza, że użytkownik nie może zarezerwować zasobu ani zmodyfikować rezerwacji później niż 60 minut przed jej rozpoczęciem.'
+delais_resa_room_exception: 'To ograniczenie nie dotyczy zarządców zasobu ani administratorów obszaru.'
+delais_min_resa_room_2: 'Czas w minutach, poniżej którego użytkownik nie może rezerwować ani modyfikować rezerwacji:'
+delarea: 'Przed usunięciem obszaru musisz usunąć wszystkie jego zasoby.'
+delete: Usuń
+delete_booking: ' usunął rezerwację '
+delete_up_to: 'Usuń do'
+deleteentry: 'Usuń tę rezerwację'
+deletefollowing: 'Zamierzasz usunąć następujące rezerwacje'
+deleteseries: 'Usuń cykliczność (i wszystkie powiązane rezerwacje)'
+deleteseriesafter: 'Usuń cykliczność po '
+deleteseriesposterieure: 'Usuń wszystkie powiązane rezerwacje późniejsze niż ta data'
+demo_info_cache: '**DEMO**'
+depot_grr_officiel: 'Oficjalne repozytorium GRR na Github'
+derniere_version_publiee: 'Ostatnia opublikowana wersja'
+desactiverLDAPauth: 'Wyłącz uwierzytelnianie LDAP'
+description: Opis
+description_complete: 'Pełny opis (widoczny na karcie prezentacji)'
+description_complete2: ' Możesz używać znaczników HTML'
+deux_points: ': '
+dirURI: 'URI katalogu'
+dirURIexpl: |-
+    Pozostaw «ldap://localhost», jeśli katalog jest zainstalowany na tej samej maszynie co GRR. W przeciwnym razie podaj adres serwera.
+    Użyj protokołu ldaps://, jeśli dotyczy to Twojego przypadku.
+dirURIPort: 'Numer portu katalogu'
+dirURIPortExpl: |-
+    W razie wątpliwości pozostaw wartość domyślną: 389
+    (3268 dla serwera katalogu globalnego AD, 636 dla ldaps (LDAP over SSH)
+disable_login_off: 'Włącz logowanie'
+disable_login_on: 'Wyłącz logowanie'
+disable_login_save_err: 'Błąd podczas zapisywania disable_login!'
+disconnect: 'Wyloguj się'
+disconnect2: Wyloguj
+Display: Pokaż
+display_add_site: 'Dodaj witrynę'
+display_add_type: 'Dodaj typ rezerwacji'
+display_add_user: 'Dodaj użytkownika'
+display_add_user_list_csv: 'Importuj do GRR plik użytkowników (format CSV)'
+display_all_user.php: 'wszyscy użytkownicy'
+display_file: 'Zezwalaj na przesyłanie plików '
+display_file1: 'Zezwalaj na dołączanie plików do rezerwacji '
+display_file2: 'Przesyłanie plików jest dozwolone '
+display_file3: 'Przesyłanie plików nie jest dozwolone '
+display_full_description0: 'pełny opis nie jest wyświetlany'
+display_full_description1: 'pełny opis jest wyświetlany'
+display_full_description_msg: 'Wyświetlanie pełnego opisu rezerwacji w widokach dnia, tygodnia i miesiąca.'
+display_info_bulle_msg: 'Wyświetlanie i zawartość "dymków" po najechaniu na komórki planów'
+display_level_email_msg1: 'Wyświetlanie linków e-mail na szczegółowych kartach rezerwacji'
+display_level_email_msg2: |-
+    Na szczegółowych kartach rezerwacji "linki e-mail" pozwalają skontaktować się e-mailem z autorami rezerwacji.
+    Wskaż poniżej, kto może korzystać z tej funkcji.
+display_level_view_entry: 'Wyświetlanie informacji o rezerwacjach w okienku popup.'
+display_level_view_entry_0: 'Wyświetlanie w oknie podręcznym.'
+display_level_view_entry_1: 'Wyświetlanie w formie strony.'
+display_mail_destinataire: 'Adres e-mail odbiorcy:'
+display_mail_etat_destinataire: 'Formularz kontaktowy dla rezerwacji'
+display_mail_etat_destinataire_1: 'Określ, czy formularz kontaktowy do zgłaszania próśb o rezerwację jest dostępny dla gości.'
+display_mail_etat_destinataire_2: 'Formularz kontaktowy rezerwacji jest wyłączony'
+display_mail_etat_destinataire_3: 'Formularz kontaktowy rezerwacji jest włączony dla osób niezalogowanych i dla statusu gość'
+display_mail_etat_destinataire_4: 'Formularz kontaktowy rezerwacji jest włączony dla statusu gość (zalogowanych)'
+display_mail_etat_destinataire_5: 'Formularz kontaktowy rezerwacji jest włączony i dostępny ze strony logowania'
+display_menu: 'Wyświetlanie menu'
+display_menu_1: 'Wyświetlanie menu (kalendarz, obszary i zasoby)'
+display_menu_2: 'Menu nie jest wyświetlane'
+display_menu_3: 'Menu jest wyświetlane po lewej '
+display_menu_4: 'Menu jest wyświetlane u góry'
+display_planning_resa: 'Wyświetlanie informacji o rezerwacjach w widokach dnia, tygodnia i miesiąca'
+display_planning_resa_msg: 'Jeśli nie wybrano żadnej informacji, wyświetlany będzie numer rezerwacji.'
+display_short_description0: 'krótki opis nie jest wyświetlany'
+display_short_description1: 'krótki opis jest wyświetlany'
+display_short_description_msg: 'Wyświetlanie krótkiego opisu rezerwacji w widokach dnia, tygodnia i miesiąca.'
+display_type_order_identifiant: 'Sortuj według identyfikatora'
+display_type_order_nom: 'Sortuj według nazwy'
+display_user_off.php: 'nieaktywni użytkownicy'
+display_user_on.php: 'aktywni użytkownicy'
+display_week: "(widok 'tydzień')"
+disponible_pour: 'Dostępne dla'
+dlcsv2: 'Plik CSV2'
+dlcsv2_explain: 'Format pliku CSV2 odpowiada formatowi importu rezerwacji.'
+dlrapportcsv: 'Plik CSV rezerwacji'
+dlresumecsv: 'Plik CSV podsumowania'
+donner_droits: 'i nadać mu wystarczające uprawnienia.'
+dont_allow_modify: 'Nie zezwalaj użytkownikom (z wyjątkiem zarządców i administratorów) na modyfikowanie ani usuwanie własnych rezerwacji.'
+dontDisplay: 'Nie pokazuj'
+drag_drop: 'Przeciąganie i upuszczanie rezerwacji'
+droits_insuffisants_pour_voir_ressources: 'Nie masz wystarczających uprawnień, aby uzyskać dostęp do zasobów tego obszaru.'
+duplicate_field: 'Pole dodatkowe o tej samej nazwie już istnieje w obszarze'
+duplicate_sitecode_name: 'Kod i nazwa witryny muszą być unikalne'
+duplique_domaine: 'Duplikuj obszar'
+duplique_ressource: 'Duplikuj zasób'
+duration: 'Czas trwania'
+duree_heures: 'Czas trwania w godzinach'
+duree_max_periodicite: 'Maksymalny czas trwania powtarzania w dniach (-1, jeśli bez ograniczeń)'
+duree_max_periodicite_2: 'Maksymalny czas trwania powtarzania w tym obszarze:'
+duree_max_periodicite_exemple: 'Wartość 90 oznacza, że rezerwacja cykliczna nie może obejmować więcej niż 90 dni między pierwszym a ostatnim wystąpieniem, dla wszystkich zasobów obszaru. 0 = brak powtarzania.'
+duree_max_resa_aera: 'Żądana rezerwacja jest zbyt długa'
+duree_max_resa_area: 'Maksymalny czas trwania rezerwacji w minutach (jeden dzień = 1440 minut) (-1, jeśli bez ograniczeń).'
+duree_max_resa_area2: 'Maksymalny czas trwania rezerwacji w dniach (-1, jeśli bez ograniczeń).'
+duree_par_defaut_reservation_area: 'Domyślny czas trwania rezerwacji w sekundach (musi być wielokrotnością poprzedniej wartości)'
+Désactiver: Wyłącz
+'E-mail pour la reponse': 'E-mail do odpowiedzi'
+Echec: Niepowodzenie
+echec_authentification_cas: 'Uwierzytelnianie CAS nie powiodło się.'
+echec_authentification_horaire: 'Logowanie jest dozwolone między'
+echec_authentification_imap: 'Niepowodzenie uwierzytelniania IMAP'
+echec_authentification_ip: 'Niepowodzenie uwierzytelniania, niedozwolony adres IP'
+echec_authentification_ldap: 'Niepowodzenie uwierzytelniania LDAP'
+echec_connexion_GRR: 'Nie udało się zalogować do GRR.'
+edit: Edytuj
+editarea: 'Edytuj obszar'
+editentry: 'Edytuj tę rezerwację'
+editroom: 'Edytuj zasób'
+editseries: 'Edytuj cykliczność (i wszystkie powiązane rezerwacje)'
+edittype: 'Typy rezerwacji'
+email: 'E-mail użytkownika'
+email_beneficiaire: 'E-mail beneficjenta'
+Email_expediteur_messages_automatiques: 'Adres nadawcy automatycznych wiadomości e-mail'
+Email_pour_la_reponse: 'Twój adres e-mail'
+en: w
+en_attente_moderation: 'Oczekuje na akceptację'
+end_bookings: 'Data zakończenia rezerwacji: '
+end_bookings_explain: 'Rezerwacja po tej dacie nie jest możliwa. Ponadto rezerwacje już dokonane po tej dacie zostaną usunięte z bazy.'
+end_date: 'Data zakończenia:'
+end_of_session: 'Koniec sesji'
+end_time: 'Godzina zakończenia'
+enregistrerConfig: 'Zapisywanie konfiguracji.'
+entres_supprimees: ' usuniętych wpisów'
+entries_found: 'znalezionych rezerwacji'
+entry: Rezerwacja
+entry_found: 'znaleziona rezerwacja'
+entryid: 'Rezerwacja nr '
+Envoi_d_un_courriel: 'Wysyłanie wiadomości e-mail'
+envoie_mail_spec_exp: 'Jeśli pole jest wypełnione lub różne od zera, wysyła wiadomość e-mail do wskazanego odbiorcy.'
+envoie_mail_specifique: 'Wysyła określoną wiadomość e-mail'
+'envoyer maintenant mail retard': 'Wyślij natychmiast powiadomienie e-mail o opóźnieniu (brak zwrotu w terminie)'
+Envoyer_demande: 'Wyślij prośbę o rezerwację'
+envoyer_email_avec_formulaire_non: 'Używaj znaczników "mailto": w tym przypadku kliknięcie "linku e-mail" otwiera domyślny program pocztowy na komputerze klienta i przygotowuje nową wiadomość, automatycznie wypełniając pole odbiorców (choć adresy e-mail są widoczne w GRR jawnie, mechanizm kodowania zapobiega ich przechwyceniu przez roboty spamerskie).'
+envoyer_email_avec_formulaire_oui: 'Używaj formularza wysyłania wiadomości: w tym przypadku kliknięcie "linku e-mail" wyświetla formularz, który pozwala wysłać wiadomość do odbiorcy (odbiorców) bez ujawniania ich adresu e-mail.'
+envoyer_email_avec_formulaire_save_err: 'Błąd podczas zapisywania envoyer_email_avec_formulaire!'
+envoyer_maintenant_mail_retard: 'Wyślij natychmiast powiadomienie e-mail o opóźnieniu (brak zwrotu w terminie)'
+erase_log: 'Wpisy dziennika wcześniejsze niż poniższa data zostaną usunięte.'
+errCorruptedFile: 'Nie udało się zapisać obrazu: plik uszkodzony.'
+erreur_caract_login: 'Login może zawierać tylko następujące znaki: A-Z a-z 0-9 _ @ . - (spacja niedozwolona)'
+erreur_choix_statut: 'Nie masz wystarczających uprawnień, aby modyfikować lub tworzyć użytkownika ze statusem administratora lub zarządcy użytkowników.'
+Erreur_lecture: 'Błąd odczytu'
+errImgTransfer: 'Nie udało się zapisać obrazu: problem z przesyłaniem. Nie udało się przenieść pliku do katalogu IMAGES. Zgłoś ten problem administratorowi serwera.'
+errInvalidFile: 'Nie udało się zapisać obrazu: wybrany plik obrazu jest nieprawidłowy!'
+error: Błąd
+error_area: 'Błąd: obszar '
+error_begin_end_date: 'Błąd w dacie rozpoczęcia lub zakończenia rezerwacji'
+error_chevauchement: 'Uwaga, rezerwacja niemożliwa: przedziały rezerwacji i cykliczność są takie, że niektóre przedziały nakładają się na siebie.'
+error_date_confirm_reservation: 'Musisz wybrać datę potwierdzenia wcześniejszą niż data rozpoczęcia rezerwacji.'
+error_delais_max_resa_room: 'Nie możesz rezerwować tego zasobu z tak dużym wyprzedzeniem.'
+error_delais_min_resa_room: 'Nie możesz zarezerwować tego zasobu ani wprowadzić tej zmiany: minimalny termin rezerwacji tego zasobu został przekroczony.'
+error_duree_max_periodicite: 'Powtarzanie przekracza maksymalny czas dozwolony dla tego zasobu.'
+error_duree_max_resa_area: |-
+    Nie możesz rezerwować tego zasobu na tak długo, skróć czas trwania rezerwacji lub skontaktuj się z administratorem.
+
+    Maksymalny czas trwania rezerwacji: 
+error_end_date: 'Błąd w dacie zakończenia rezerwacji'
+error_exist_login: 'Użytkownik o tym samym loginie już istnieje. Nie można zapisać!'
+error_heure_debut_fin: 'Uwaga, rezerwacja niemożliwa: godzina rozpoczęcia lub zakończenia rezerwacji wykracza poza dozwolone przedziały.'
+error_qui_peut_reserver_pour: 'Uwaga, rezerwacja niemożliwa: próbujesz zarezerwować zasób w imieniu innej osoby, nie mając wystarczających uprawnień.'
+error_room: 'Błąd: zasób '
+error_settings_load: 'Błąd wczytywania ustawień'
+errRecLogo: 'Błąd podczas zapisywania logo!'
+errRecMimeLogo: 'Nie udało się zapisać obrazu: niezgodny typ MIME.'
+errSuppLogo: 'Nie udało się usunąć obrazu: problem z zapisem w katalogu. Zgłoś ten problem administratorowi serwera.'
+errTempLogo: 'Błąd podczas zapisywania logo! (usuwanie pliku tymczasowego)'
+errTypeLogo: 'Nie udało się zapisać obrazu: dozwolone są tylko rozszerzenia gif, png i jpg.'
+est_prevenu_par_mail: 'Ten użytkownik jest automatycznie powiadamiany e-mailem o następującym zasobie (zasobach).'
+et: i
+etape_n: 'Etap nr '
+eveningends_area: 'Godzina końca dnia (późniejsza niż godzina początku dnia)'
+eveningends_minutes_area: 'Liczba minut dodawana do godziny końca dnia, aby uzyskać faktyczny koniec dnia.'
+every_week: 'co tydzień'
+exclude_type_in_views_all: 'Możesz tu wybrać istniejący typ rezerwacji, który zostanie wykluczony z widoków według obszaru (week_all, month_all, month_all2, year i year_all).'
+execution_automatique_backup: 'Automatyczne wykonywanie kopii zapasowej'
+execution_automatique_backup_explications: |-
+    Automatyczną kopię zapasową można uruchomić, wykonując skrypt « admin_save_mysql.php », na przykład planując jego wykonanie za pomocą zadania « cron ».
+    Aby włączyć tę funkcję, musisz poniżej ustawić hasło.
+    Na przykład, jeśli hasło to jamesbond007, adres URL typu: http://mon-site.fr/grr/admin/admin_save_mysql.php?p_mdp=jamesbond007 uruchomi kopię zapasową.
+    Zdecydowanie zaleca się wybranie złożonego hasła z literami, cyframi i znakami specjalnymi!
+execution_automatique_backup_mdp: 'Hasło używane do wykonania skryptu « admin_save_mysql.php »'
+explain_area_list_format: 'Typ wyświetlania list obszarów i zasobów'
+explain_automatic_mail: 'W wielu przypadkach (utworzenie rezerwacji, usunięcie/modyfikacja, moderacja, ...) GRR może automatycznie wysyłać wiadomości e-mail do niektórych użytkowników. Więcej informacji na ten temat znajdziesz w pomocy.'
+explain_automatic_mail1: 'Gdy użytkownik rezerwuje zasób, modyfikuje lub usuwa rezerwację dla siebie (której jest beneficjentem), zaznacz pole obok, aby zawsze wysyłane było potwierdzenie e-mailem.'
+explain_automatic_mail2: 'Ponadto, gdy użytkownik rezerwuje zasób, modyfikuje lub usuwa rezerwację, niektórzy użytkownicy mogą zostać powiadomieni e-mailem. Dla każdego zasobu możesz wskazać jednego lub więcej użytkowników do powiadomienia:'
+explain_automatic_mail3: 'Gdy użytkownik rezerwuje zasób, modyfikuje lub usuwa rezerwację w imieniu innego użytkownika, ten ostatni (jeśli pole e-mail zostało wypełnione) jest o tym automatycznie powiadamiany wiadomością e-mail.'
+explain_backup: 'Tworzenie pełnego pliku kopii zapasowej bazy GRR. W razie problemów z bazą GRR użyj funkcji "Przywróć kopię zapasową".'
+explain_champs_recherche: |-
+    W przypadku uwierzytelniania HTTP można spróbować pobrać nazwiska, imiona i adresy e-mail użytkowników dzięki informacjom zawartym w tablicy $_SERVER i przekazanym przez system uwierzytelniania.
+
+    Na przykład, jeśli $_SERVER["sn"] zawiera nazwisko użytkownika, wpisz "sn" w pierwszym polu poniżej. Podobnie wpisz "givenName" w drugim wierszu, jeśli $_SERVER["givenName"] zawiera imię, i wpisz "mail" w trzecim wierszu, jeśli $_SERVER["mail"] zawiera adres e-mail.
+explain_css: 'Wybór stylu/motywu'
+explain_default_area_and_room: 'Domyślny obszar i zasób'
+explain_default_area_and_room_and_site: 'Domyślna witryna, obszar i zasób'
+explain_default_parameter: 'Wybierz w tej sekcji domyślny wygląd strony głównej. Są to ustawienia, które będą obowiązywać, jeśli użytkownik sam nie wybrał domyślnych ustawień wyświetlania.'
+explain_disable_login: 'Wyłączając logowanie, uniemożliwiasz użytkownikom (z wyjątkiem administratorów) logowanie się do witryny. Ponadto aktualnie zalogowani użytkownicy są automatycznie wylogowywani. Jeśli jednak logowanie nie jest wymagane do przeglądania witryny, taki dostęp pozostaje możliwy.'
+explain_horaire_autorise: 'Możesz ograniczyć logowanie do GRR do określonych godzin. Pozostaw puste, aby nie ograniczać logowania godzinami, lub wpisz dozwolony przedział czasowy (format GG:MM). Ograniczenie to nie dotyczy administratorów.'
+explain_ip_autorise: 'Ogranicza logowanie użytkowników do określonych adresów IP (z wyjątkiem administratorów). Jeśli GRR jest hostowany zewnętrznie, podaj publiczny adres IP, w przeciwnym razie adresy wewnętrzne. Oddziel adresy IP średnikami.'
+explain_max_booking: 'Ograniczenie nie dotyczy zarządców zasobu.'
+explain_multisite: 'Pozwala zarządzać dodatkowym poziomem. Obszary są przypisane do witryn.'
+explain_restore: 'W przypadku utraty danych lub problemu z bazą GRR ta funkcja pozwala przywrócić jej wcześniejszy stan z kopii zapasowej. Musisz wybrać plik utworzony za pomocą funkcji "Uruchom kopię zapasową".'
+explain_session_max_length: 'Ten czas określa maksymalny okres bezczynności, po którym użytkownik zostaje automatycznie wylogowany.'
+explication_champs_additionnels: 'Na tej stronie możesz zdefiniować dla każdego obszaru wybrane pola dodatkowe, które pojawią się w formularzach rezerwacji jako dodatkowe pola.'
+explication_debut_Jours_Cycles: 'Przy tworzeniu kalendarza "dni cyklu" numer pierwszego dnia pierwszej prawidłowej daty.'
+explication_Jours_Cycles1: 'Poniższe ustawienia są używane podczas tworzenia lub odtwarzania kalendarza "dni cyklu". Jeśli zmienisz ustawienia na tej stronie, zostaną one uwzględnione dopiero po utworzeniu lub odtworzeniu kalendarza "dni cyklu".'
+explication_Jours_Cycles2: 'Po wygenerowaniu kalendarza możesz ręcznie zmienić przypisanie dni cyklu dla każdej daty kalendarza'
+explication_Jours_Cycles3: 'W poniższym kalendarzu pod każdą datą znajduje się numer odpowiadającego jej "dnia cyklu". Klikając link, możesz usunąć lub zmienić przypisanie "dnia cyklu". Możesz też przypisać tekst zamiast numeru.'
+explication_Jours_Cycles4: 'Na poprzedniej karcie możesz również szybko utworzyć lub odtworzyć kalendarz "dni cyklu", a następnie ręcznie zmodyfikować wygenerowane "dni cyklu".'
+explications_active_type: 'Uwaga: gdy typ zostanie odznaczony, nie jest już proponowany użytkownikowi tworzącemu lub modyfikującemu rezerwację, ale już dokonane rezerwacje nadal pojawiają się na planach z tym typem, mimo że jest wyłączony.'
+Explications_des_Parametres_configuration_envoi_automatique_mails: |-
+    GRR używa PHPMailer do wysyłania wiadomości e-mail. Z PHPMailer istnieją dwie metody wysyłania wiadomości:
+    1) Metoda "smtp" pozwalająca połączyć się ze zdalnym serwerem poczty;
+    2) Metoda "mail", gdy serwer poczty jest lokalny.
+    Metody "smtp" można również używać z serwerem lokalnym, ale przy serwerze lokalnym lepiej wybrać metodę "mail", ponieważ jest szybsza.
+Explications_methode_mail_1: 'Serwer poczty'
+Explications_methode_smtp_1: 'Serwer SMTP'
+Explications_methode_smtp_2: 'Jeśli wybrano metodę "smtp" i serwer wymaga uwierzytelnienia, podaj nazwę użytkownika i hasło.'
+explications_signaler_reservation_en_cours: 'Można zaznaczyć, że zasób jest wypożyczony. Zaznaczając 2. lub 3. opcję, zarządca sygnalizuje, że zasób jest wypożyczony, a więc nie został zwrócony.'
+Explications_suppression_automatique_des_reservations: |-
+    Włączenie niektórych funkcji GRR wymaga możliwości automatycznego wykonywania zadań.
+    Na przykład automatycznego usuwania niektórych rezerwacji w przypadku « rezerwacji warunkowych » lub wysyłania powiadomienia o opóźnieniu w przypadku niezwrócenia zasobu.
+    Do wykonywania tych automatycznych zadań usuwania istnieją dwie możliwe konfiguracje, każda ze swoimi wadami i zaletami. Więcej szczegółów znajdziesz w pomocy.
+failed_connect_db: 'Błąd krytyczny: Nie udało się połączyć z bazą danych'
+failed_to_acquire: 'Błąd, nie można uzyskać wyłącznego dostępu do bazy danych'
+familyName: 'Nazwisko: '
+fermer: Zamknij
+fiche_ressource: 'Karta prezentacji zasobu'
+fichier_joint: Załącznik
+fichier_joint_aide: 'Wybierz plik, który chcesz dołączyć do tej rezerwacji.'
+fichier_joint_nom: 'Nazwa pliku'
+fichier_joint_parcourir: Przeglądaj…
+fieldname: 'Nazwa pola'
+fieldtype: 'Typ pola'
+filtreLdapSupp: 'Dodatkowy filtr LDAP'
+fin_reservation: 'Koniec rezerwacji'
+first_name: Imię
+firstofmonth: '1.'
+fiveofmonth: '5.'
+focus_btn_primary_: 'Przyciski główne (najechanie)'
+following_year: 'Następny rok'
+format_identifiant_incorrect: 'Login zawiera niedozwolone znaki.'
+formulaire_reservation: 'Formularz rezerwacji'
+fouthofmonth: '4.'
+from: od
+From_: 'Od '
+fulldescription: 'Pełny opis'
+fuseau_horaire: 'Strefa czasowa'
+fuseau_horaire_aide: 'Bieżąca godzina GRR:'
+fuseau_horaire_config: 'Ta z config.inc.php'
+fuseau_horaire_invalide: 'Nieprawidłowa strefa czasowa'
+Generer_pdf: 'Generuj PDF'
+'Gestion lien aide bandeau superieur': 'Zarządzanie linkiem pomocy w górnym pasku'
+gestionnaire_des_ressources_suivantes: 'Zarządca następujących zasobów:'
+gestionnaires_et_administrateurs: 'Zarządcy i administratorzy'
+goBackVerify: 'Wróć do poprzedniej strony i sprawdź podane informacje.'
+goto: ' Pokaż'
+gototoday: Dzisiaj
+groupe_add: 'Dodaj grupę'
+groupe_exist: 'Grupa o tej nazwie już istnieje!'
+groupe_membre_inactif: nieaktywny
+groupe_membres: 'Członkowie grupy'
+groupe_membres_explain: 'Wybierz użytkowników należących do tej grupy. Przy zapisie uprawnienia grupy (witryny, obszary, zasoby) są aktualizowane dla jej członków.'
+groupe_modifier: 'Edytuj grupę'
+groupe_utilisateurs_disponibles: 'Dostępni użytkownicy'
+groupes: Grupy
+grr_mail_Bcc_save_err: 'Błąd podczas zapisywania grr_mail_Bcc!'
+grr_mail_from_save_err: 'Błąd podczas zapisywania grr_mail_from!'
+grr_mail_fromname_save_err: 'Błąd podczas zapisywania grr_mail_fromname!'
+grr_mail_method_save_err: 'Błąd podczas zapisywania grr_mail_method!'
+grr_mail_Password_save_err: 'Błąd podczas zapisywania grr_mail_Password!'
+grr_mail_sender: 'Zawsze wysyłaj wiadomości z konta SMTP'
+grr_mail_sender_explain: 'Niektóre serwery poczty odmawiają przekazywania wiadomości, których nadawca jest nieznany. W takim przypadku zaznacz poniższe pole, aby wiadomość była wysyłana z konta SMTP podanego powyżej.'
+grr_mail_smtp_save_err: 'Błąd podczas zapisywania grr_mail_smtp!'
+grr_mail_Username_save_err: 'Błąd podczas zapisywania grr_mail_Username!'
+grr_url: 'Dokładny adres (URL) GRR'
+grr_url_explain: 'Używaj powyższego adresu dla niektórych linków, w szczególności linków "wersja do druku". Jeśli nie zaznaczysz pola lub powyższe pole jest puste, GRR sam spróbuje ustalić adres witryny.'
+grr_version: 'Wersja '
+help: Pomoc
+heure_invalide: 'Godzina musi mieścić się między 00:00 a 23:59.'
+hide_left_menu: 'Ukryj menu po lewej'
+hide_header: 'Ukryj nagłówek'
+holidays: ' dni świąteczne'
+Holidays: 'Dni świąteczne'
+holidays_msg: 'Wyświetlaj wakacje'
+holidays_zone_msg: 'Wybór strefy ferii szkolnych (Francja)'
+horaires: Godziny
+hours: godz.
+hover_text: Najechanie
+http_domaine_particulier: 'Nazwa domeny'
+http_explain_statut_domaine: 'Jeśli wypełniono powyżej pole "Email", możesz poniżej określić nazwę domeny (przykład "moja-domena.pl") i status. Nowi użytkownicy, których adres e-mail należy do podanej domeny (przykład "j.kowalski@moja-domena.pl"), otrzymają podany poniżej status.'
+http_SSO_explain: 'Jeśli uwierzytelniasz użytkowników przez HTTP, możesz poniżej włączyć obsługę tego systemu uwierzytelniania przez GRR. Więcej informacji znajdziesz w dokumentacji GRR.'
+icons_color: 'Kolor ikon'
+identification: Identyfikacja
+Image_de_la_ressource: 'Obraz zasobu '
+imap_record_success: 'Dane dotyczące dostępu do katalogu IMAP/POP zostały zapisane w pliku '
+imapActive: 'Uwierzytelnianie IMAP/POP jest włączone.'
+imapActiverExplain: 'Włącz uwierzytelnianie IMAP/POP, wybierając status, który zostanie przypisany osobom z katalogu IMAP/POP przy pierwszym logowaniu. Później możesz zmienić tę wartość dla każdego użytkownika.'
+imapDesactiver: 'Wyłącz uwierzytelnianie IMAP/POP'
+imapImpossible: 'Konfiguracja IMAP/POP jest więc obecnie niemożliwa.'
+imapInactive: 'Uwierzytelnianie IMAP/POP nie jest włączone.'
+imapNonConfigure: 'Dostęp do katalogu IMAP/POP nie jest skonfigurowany.'
+imapPort: 'IMAP, port domyślny: 143'
+imapSPort: 'Bezpieczny IMAP, port domyślny 993'
+importation_impossible: 'Identyfikacja poprawna, ale import profilu jest niemożliwy. Zgłoś ten problem administratorowi GRR'
+Impossible: Niemożliwe
+imprimante_msg: 'Wyświetlanie drukarki'
+in: 'z:'
+include: 'Prezentacja wyników'
+incomplete_date: 'Niepełna data'
+incomplete_end_date: 'Niepełna data zakończenia'
+index_msg1: 'Połączenie z serwerem %dbsys% zostało nawiązane, ale w bazie %dbDb% brakuje niektórych tabel.'
+index_msg2: 'Połączenie z serwerem %dbsys% zostało nawiązane, ale nie można wybrać bazy zawierającej tabele GRR.'
+index_msg3: 'Błąd połączenia z serwerem %dbsys%. Plik "connect.inc.php" może nie zawierać prawidłowych danych połączenia.'
+index_msg4: 'Nie znaleziono pliku "connect.inc.php" zawierającego dane połączenia.'
+index_msg5: 'Albo przeprowadzasz aktualizację do nowej wersji GRR. W takim przypadku musisz zaktualizować bazę danych MySql.'
+index_msg6: 'Zaktualizuj bazę Mysql'
+index_msg7: 'Albo instalacja GRR mogła nie zostać zakończona. Możesz przeprowadzić instalację/ponowną instalację bazy.'
+index_msg8: 'Zainstaluj bazę %dbsys%'
+index_msg9: 'Nieznana przyczyna.'
+info_bulle0: 'Bez dymka podpowiedzi'
+info_bulle1: 'Wyświetlanie nazwiska i imienia beneficjenta rezerwacji'
+info_bulle2: 'Wyświetlanie pełnego opisu rezerwacji'
+infosinFile: 'Informacje zawarte w pliku'
+Installer: Zainstaluj
+intitule_creneau: 'Nazwa przedziału nr '
+invalid_entry_id: 'Nieprawidłowy numer rezerwacji: być może jest to rezerwacja, która została usunięta.'
+invalid_file: |
+    Wybrany plik jest nieprawidłowy!
+invalid_owner_email_address: 'Nieprawidłowy adres e-mail beneficjenta'
+invalid_parameters: 'Nieprawidłowe dane'
+invalid_search: 'Nieprawidłowe wyszukiwanie.'
+invalid_test_mail_address: 'Testowy adres e-mail jest nieprawidłowy'
+ip_adr: 'Obszar domyślny dla następującego adresu IP klienta'
+ip_adr_explain: |-
+    Uwagi dotyczące adresu IP klienta:
+    1) Akceptowane są zakresy adresów typu 192.168.1.0/24.
+    2) Jeśli adres IP komputera klienta odpowiada temu adresowi, ten obszar staje się obszarem domyślnym.
+    Zakłada to ponadto, że:
+    - administrator nie zdefiniował obszaru domyślnego na stronie konfiguracji ogólnej,
+    - użytkownik nie zdefiniował własnego obszaru domyślnego na stronie zarządzania swoim kontem.
+ip_adress: 'Adres IP'
+ip_autorise_save_err: 'Błąd podczas zapisywania ip_autorise!'
+is_not_numeric: 'musisz podać liczbę.'
+item_area_list_format: 'Wyświetlanie w formie przycisków'
+javascript_info_admin_disabled0: ' Włącz komunikaty JavaScript'
+javascript_info_admin_disabled1: ' Wyłącz komunikaty JavaScript'
+javascript_info_admin_disabled_msg: 'Wyświetlanie okien "pop-up" z potwierdzeniem w menu administracji'
+javascript_info_admin_disabled_save_err: 'Błąd podczas zapisywania javascript_info_admin_disabled!'
+javascript_info_disabled0: 'Włącz komunikaty JavaScript'
+javascript_info_disabled1: 'Wyłącz komunikaty JavaScript'
+javascript_info_disabled_msg: 'Wyświetlanie okienek "pop-up" z potwierdzeniem po utworzeniu/modyfikacji/usunięciu rezerwacji.'
+javascript_info_disabled_save_err: 'Błąd podczas zapisywania javascript_info_disabled!'
+jour_cycle: 'dzień cyklu'
+Journee_du: 'Dzień '
+justifier_decision_moderation: 'Podaj obok uzasadnienie decyzji (opcjonalnie)'
+langue_da-dk: Duński
+langue_de-de: Niemiecki
+langue_el-gr: Grecki
+langue_en-gb: Angielski
+langue_es-es: Hiszpański
+langue_fi-fi: Fiński
+langue_fr-be: 'Francuski (Belgia)'
+langue_fr-ca: 'Francuski (Kanada)'
+langue_fr-ch: 'Francuski (Szwajcaria)'
+langue_fr-fr: Francuski
+langue_fr-lu: 'Francuski (Luksemburg)'
+langue_it-it: Włoski
+langue_nl-nl: Niderlandzki
+langue_pl-pl: Polski
+langue_pt-pt: Portugalski
+langue_sv-se: Szwedzki
+lasso_already_federated: 'Jesteś już sfederowany.'
+lasso_defederate_this_account: 'Odłącz to konto od federacji Lasso'
+lasso_defederated: 'Nie jesteś już sfederowany.'
+lasso_federate_this_account: 'Sfederuj to konto z Lasso'
+lasso_federated: 'Jesteś sfederowany.'
+lasso_local_user: 'Użytkownik lokalny'
+lasso_nameid_for_idp: 'NameID dla dostawcy tożsamości'
+lasso_please_connect: 'Zaloguj się do GRR.'
+lasso_SSO_explain: 'Jeśli dysponujesz środowiskiem Lasso (ID-FF 1.2 lub SAML 2.0), możesz poniżej włączyć obsługę tej usługi przez GRR. Więcej informacji znajdziesz w dokumentacji GRR.'
+last_name: Nazwisko
+lastofmonth: ostatni
+lastupdate: 'Ostatnia aktualizacja'
+lcs_SSO_explain: 'Jeśli instalujesz GRR na serwerze LCS, możesz poniżej włączyć obsługę tego systemu uwierzytelniania przez GRR. Więcej informacji znajdziesz w dokumentacji GRR.'
+lcs_SSO_explain_2: 'Uwaga: powyższe ustawienia mają zastosowanie tylko przy pierwszym logowaniu, a więc tylko do użytkowników, których profil nie został jeszcze zaimportowany do bazy GRR.'
+lcs_SSO_explain_3: 'W poniższym polu możesz podać listę grup LCS uprawnionych do dostępu do GRR. Jeśli pole pozostanie puste, nie ma ograniczeń. W przeciwnym razie dostęp do GRR będą mieli tylko użytkownicy należący do co najmniej jednej z wymienionych grup. (Wpisz grupy oddzielone średnikiem: "grupa1;grupa2;grupa3").'
+ldap_chemin_invalide: 'Wyszukiwanie w katalogu nie powiodło się (problem z filtrem lub ścieżką dostępu). Skontaktuj się z administratorem, aby zgłosić problem.'
+ldap_doublon_identifiant: 'Wyszukiwanie w katalogu z użytym loginem zwróciło kilka wyników. Skontaktuj się z administratorem, aby zgłosić problem.'
+ldap_recherche_identifiant_aucun_resultats: 'Wyszukiwanie w katalogu z użytym loginem nie zwróciło żadnych wyników. Skontaktuj się z administratorem, aby zgłosić problem.'
+ldap_record_success: 'Dane dotyczące dostępu do katalogu LDAP zostały zapisane w pliku'
+ldapAddFilter: 'Dodatkowy filtr LDAP (opcjonalnie):'
+LDAPadresse: 'Adres katalogu LDAP '
+LDAPauthActive: 'Uwierzytelnianie LDAP jest włączone.'
+ldapAuthImpossible: 'Uwierzytelnianie LDAP jest więc na razie niemożliwe.'
+ldapAuthInactive: 'Uwierzytelnianie LDAP nie jest włączone.'
+ldapConnectSuccess: 'Połączenie LDAP powiodło się.'
+ldapConnexion: 'Połączenie z katalogiem LDAP.'
+ldapConnFailed: 'Połączenie z serwerem LDAP nie powiodło się.'
+ldapConnInfo: 'Dane połączenia z katalogiem LDAP.'
+ldapFieldExpl: |-
+    Wartość do wpisania powyżej zależy od typu używanego katalogu i jego konfiguracji
+    Przykłady pól zwykle używanych w katalogach ldap: "uid", "cn", "sn".
+    Przykłady pól zwykle używanych w Active Directory: "samaccountname", "userprincipalname".
+    Choć nie jest to zalecane, możesz podać kilka atrybutów oddzielonych znakiem | (przykład: uid|sn|cn). 
+LDAPimpossible: 'Konfiguracja LDAP jest więc obecnie niemożliwa.'
+LDAPinactive: 'Uwaga: funkcje związane z uwierzytelnianiem LDAP nie są włączone na Twoim serwerze PHP.'
+ldapLogin: 'Konto dostępu'
+ldapPath: 'Ścieżka dostępu w katalogu'
+LDAPpossible: 'Jeśli masz dostęp do katalogu LDAP, możesz skonfigurować GRR tak, aby ten katalog był używany do automatycznego importowania użytkowników.'
+ldapPwdWarning: 'Uwaga: odnotowano już problemy z hasłami zawierającymi jeden lub więcej znaków diakrytycznych.'
+ldapSE3Expl: 'Szczególny przypadek serwerów SE3: w poniższym polu możesz podać listę grup SE3 uprawnionych do dostępu do GRR. Jeśli pole pozostanie puste, nie ma ograniczeń. W przeciwnym razie dostęp do GRR będą mieli tylko użytkownicy należący do co najmniej jednej z wymienionych grup. Wpisz grupy oddzielone średnikiem, na przykład: "Nauczyciele;Administracja". Obsługiwane są tylko grupy typu "posixGroup" (grupy typu "groupOfNames" nie są obsługiwane).'
+LDAPstatutExpl: ' Włącz uwierzytelnianie LDAP, wybierając status, który zostanie przypisany osobom z katalogu LDAP przy pierwszym logowaniu. Później możesz zmienić tę wartość dla każdego użytkownika.'
+LDAPV3impossible: 'Nie można użyć standardu LDAP V3'
+le: ' dnia '
+legend_msg: 'Wyświetlanie legendy'
+lemon_SSO_explain: 'Jeśli dysponujesz środowiskiem Lemonldap, możesz poniżej włączyć obsługę tej usługi przez GRR. Więcej informacji znajdziesz w dokumentacji GRR.'
+les_administrateurs_restreints: 'tylko administratorzy z ograniczeniami'
+les_gestionnaires_de_la_ressource: 'zarządcy zasobu'
+les_journees_cochees_sont_ignorees: 'Zaznaczone dni to dni, w których nie można rezerwować. W przypadku rezerwacji cyklicznych dni te są pomijane podczas zatwierdzania rezerwacji.'
+les_journees_cochees_sont_ignorees_warning: 'Jeśli w zaznaczonych dniach zapisano już rezerwacje, zostaną one automatycznie i nieodwracalnie usunięte. Ponadto osoby, których dotyczą usunięcia, nie zostaną powiadomione e-mailem.'
+les_journees_cochees_sont_valides: 'Zaznaczone dni to dni, dla których chcemy utworzyć kalendarz "dni cyklu" według następujących ustawień (do zmiany na pierwszej karcie tej strony)'
+les_jours_feries: ' dni świąteczne'
+les_vacances: ' wakacje'
+liaisonsGrrLdap: 'Powiązania GRR/LDAP'
+libelle_fonction: 'Nazwa profilu LDAP'
+licence: Licencja
+'lien aide pointe vers adresse perso': 'Link "pomoc" w górnym pasku prowadzi do adresu obok'
+'lien aide pointe vers documentation officielle site GRR': 'Link "pomoc" w górnym pasku prowadzi do oficjalnej dokumentacji na stronie GRR'
+link: Link
+liste_area_list_format: 'Wyświetlanie w formie drzewa'
+Liste_des_champs: 'Lista możliwych wyborów oddzielonych znakiem |, z wyborem domyślnym poprzedzonym znakiem & (przykład: wybór1|&wybór2|wybór3)'
+liste_nouveaux_utilisateurs: 'Lista nowych użytkowników dodanych do bazy lokalnej: '
+liste_pb_insertion: 'Problem: nie udało się dodać następujących użytkowników do bazy lokalnej: '
+liste_pb_update: 'Problem: nie udało się zaktualizować następujących użytkowników w bazie lokalnej: '
+liste_privileges: 'Lista uprawnień użytkownika '
+liste_utilisateurs_modifie: 'Lista użytkowników zaktualizowanych w bazie lokalnej: '
+log: 'Dziennik logowań od '
+log_mail: 'Dziennik wysłanych wiadomości e-mail od '
+login: Login
+login_name: 'Nazwa logowania'
+logo_msg: 'Wybór logo'
+logs_number: 'Liczba wpisów obecnie znajdujących się w dzienniku logowań: '
+longueur_liste_ressources: 'Maksymalna wysokość rozwijanej listy zasobów'
+mail_a: Do
+mail_admin_off: 'Nie włączaj automatycznego wysyłania wiadomości e-mail'
+mail_admin_on: 'Włącz automatyczne wysyłanie wiadomości e-mail'
+mail_compte_mdp_externe: 'hasło do Twojego zwykłego konta (uwierzytelnianie zewnętrzne)'
+mail_de: Od
+mail_demandeur: 'E-mail wnioskodawcy'
+mail_desc_admin_test: 'Testowa wiadomość e-mail wysłana z panelu administracyjnego GRR.'
+mail_desc_compte_creation_admin: 'Wiadomość wysyłana do użytkownika, gdy administrator tworzy jego konto i zaznacza opcję wysyłki. Dostępne kody: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (wprowadzone hasło, wysyłane otwartym tekstem), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Pusty szablon: wiadomość zostanie wysłana z szablonem języka głównego (np. fr-fr dla fr-ca), a w razie jego braku z szablonem domyślnego języka witryny.'
+mail_reinit: 'Resetuj ten szablon'
+mail_reinit_confirm: 'Przywrócić wartość domyślną tego szablonu wiadomości? Obecny tekst zostanie utracony.'
+mail_reinit_tous_confirm: 'Przywrócić wartości domyślne wszystkich szablonów wiadomości we wszystkich językach? Obecne teksty zostaną utracone.'
+mail_desc_compte_creation: 'Wiadomość do wnioskodawcy i zarządców użytkowników przy prośbie o utworzenie konta.'
+mail_desc_compte_decision1: 'Wiadomość do beneficjenta w przypadku pozytywnej odpowiedzi na prośbę.'
+mail_desc_compte_decision2: 'Wiadomość do beneficjenta w przypadku negatywnej odpowiedzi na prośbę.'
+mail_desc_dest_adm: 'Wiadomość dla osób powiadamianych przez panel administracyjny i/lub pole dodatkowe.'
+mail_desc_dest_beneficiaire: 'Wiadomość do beneficjenta rezerwacji.'
+mail_desc_dest_gestionnaire: 'Wiadomość do zarządcy zasobu'
+mail_desc_dest_supauto: 'Wiadomość o automatycznym usunięciu dla beneficjenta i osób powiadamianych przez panel administracyjny i/lub pole dodatkowe.'
+mail_message: Wiadomość
+mail_not_sent: 'Nie udało się wysłać wiadomości!'
+mail_raison_1: 'Otrzymujesz tę wiadomość, ponieważ jesteś zarządcą zasobu.'
+mail_raison_2: 'Otrzymujesz tę wiadomość, ponieważ jesteś administratorem obszaru i żaden zarządca zasobu nie ma zdefiniowanego adresu e-mail.'
+mail_raison_3: 'Otrzymujesz tę wiadomość, ponieważ jesteś administratorem witryny i żaden zarządca zasobu ani obszaru nie ma zdefiniowanego adresu e-mail.'
+mail_raison_4: 'Otrzymujesz tę wiadomość, ponieważ jesteś administratorem i żaden zarządca nie ma zdefiniowanego adresu e-mail.'
+mail_raison_5: 'Otrzymujesz tę wiadomość, ponieważ Twój adres został podany w polu dodatkowym lub przez administratora.'
+mail_raison_6: 'Otrzymujesz tę wiadomość, ponieważ jesteś beneficjentem rezerwacji.'
+mail_sending_impossible: 'Nie można wysłać wiadomości, ponieważ nie podano adresu e-mail odbiorcy.'
+mail_sent: 'Wiadomość została wysłana!'
+mail_sujet: Temat
+mail_test: 'Testowa wiadomość e-mail'
+mail_type_adm_test: Test
+mail_type_compte_creation: 'Utworzenie konta'
+mail_type_compte_demande: 'Prośba o konto'
+mail_type_resa_creation: 'Utworzenie rezerwacji'
+mail_type_resa_moderation: 'Rezerwacja i moderacja'
+mail_type_resa_moderation_decision: 'Decyzja moderacji'
+mail_type_resa_modif: 'Modyfikacja rezerwacji'
+mail_type_resa_resultat: Wynik
+mail_type_resa_retard: Opóźnienie
+mail_type_resa_sup: 'Usunięcie rezerwacji'
+mail_type_resa_sup_auto: 'Automatyczne usunięcie rezerwacji'
+mail_user: E-mail
+mail_user_destinataire: 'Wyślij kopię do użytkownika'
+mail_user_list: 'Lista użytkowników powiadamianych e-mailem:'
+mail_user_obligatoire: 'Adres e-mail jest obowiązkowy w koncie użytkownika'
+mail_user_unique: 'Adres e-mail musi być unikalny'
+mail_user_unique_error: 'Adres e-mail jest już używany'
+mail_user_unique_error_admin: 'Co najmniej jeden adres e-mail się powtarza, popraw go.'
+maj_base_locale: 'Czyszczenie lokalnej bazy'
+maj_bdd: 'Aktualizacja bazy danych'
+maj_bdd_not_update: 'UWAGA: Twoja baza danych nie wydaje się aktualna.'
+maj_dispo: 'Dostępna jest aktualizacja.'
+maj_dispo_aucune: 'Brak dostępnych aktualizacji.'
+maj_do_update: 'Kliknij poniższy przycisk, aby zaktualizować do wersji '
+maj_go_www: 'Odwiedź witrynę GRR, aby poznać najnowszą wersję: '
+maj_good: 'Aktualizacja wykonana (uważnie przeczytaj wynik aktualizacji na dole strony).'
+maj_impossible_rechercher: 'Nie można wyszukać aktualizacji.'
+maj_no_update_to_do: 'Nie musisz aktualizować bazy danych.'
+maj_recherche_desactive: 'Wyszukiwanie aktualizacji jest wyłączone.'
+maj_recherche_grr: 'Wyszukiwanie aktualizacji na oficjalnym serwerze GRR'
+maj_submit_update: Aktualizuj
+maj_version_bdd: 'Numer wersji bazy danych: '
+manage_my_account: 'Zarządzaj moim kontem'
+match_area: Obszar
+match_descr: 'Pełny opis '
+match_entry: ''
+match_login: 'Beneficjent (login)'
+match_room: ''
+match_site: Witryna
+max_booking: 'Maks. liczba rezerwacji na użytkownika (-1, jeśli bez ograniczeń)'
+max_booking_on_range: 'Maks. liczba rezerwacji na użytkownika w liczbie dni określonej poniżej (-1, jeśli bez ograniczeń)'
+max_resa_affiche: 'Maks. liczba wyświetlanych rezerwacji'
+max_resa_affiche_explain: 'Powyżej tej liczby w niektórych widokach planu zostanie wyświetlone "..." '
+mdp_taille: 'Długość hasła musi być równa lub większa niż '
+mentions_legal_connexion: 'Logując się, akceptujesz regulamin i utworzenie pliku cookie służącego do identyfikacji.'
+menuG: 'Lewe menu (strona planu)'
+mess2_maj_base_locale: 'Następujący użytkownicy zostali usunięci z lokalnej bazy, ponieważ nie byli już obecni w bazie LCS:'
+mess3_maj_base_locale: 'Brak użytkowników do usunięcia z lokalnej bazy.'
+mess_avertissement_config: 'Uwaga: oprócz poniższych ustawień w pliku « config.inc.php » dostępne są inne ustawienia konfiguracyjne GRR (zobacz dokumentację GRR).'
+mess_maj_base_locale: 'Wyszukiwanie i usuwanie z lokalnej bazy GRR użytkowników LCS, którzy nie są już obecni w bazie LCS. Kliknij OK, aby kontynuować.'
+mess_synchro_base_locale: 'Aktualizacja użytkowników lokalnej bazy GRR na podstawie informacji z bazy LCS i dodanie do lokalnej bazy GRR użytkowników LCS, których w niej brak. Kliknij OK, aby kontynuować (ta operacja może potrwać długo!).'
+message_home_page: 'Komunikat ostrzegawczy na stronie logowania'
+message_mail_retard: 'Następujący zasób nie został zwrócony'
+message_perso: 'Własny komunikat'
+message_perso_explain: 'Poniższy komunikat jest wyświetlany tuż pod górnym nagłówkiem.'
+Message_poste_par: 'Wiadomość opublikowana przez'
+message_records: 'Zmiany zostały zapisane!'
+message_records_error: 'Błąd podczas zapisywania danych'
+methode_mail: 'Użyj metody "mail" (lokalny serwer pocztowy)'
+methode_mail_bloque: 'Wysyłanie wiadomości e-mail jest wyłączone'
+methode_mail_desactive: 'Metoda "mail" jest wyłączona na serwerze, użyj metody SMTP'
+methode_smtp: 'Użyj metody "smtp" (zdalny serwer pocztowy)'
+minutes: minut(y)
+miscellaneous: 'Informacje różne'
+missing_end_period: 'brak parametru przedziału końcowego'
+missing_period: 'brak parametru przedziału'
+modeDiagnostic: 'Włącz tryb "diagnostyczny": w przypadku błędu połączenia komunikaty zwracane przez GRR są bardziej szczegółowe. Dzięki temu łatwiej ustalić przyczynę problemu.'
+moderate_entry: 'Moderuj rezerwację'
+moderation: Moderacja
+moderation_acceptee: 'Prośba została zaakceptowana.'
+moderation_acceptee_par: 'Prośba zaakceptowana przez'
+moderation_refusee: 'Prośba została odrzucona.'
+modification_mdp: 'Użytkownicy uprawnieni do zmiany hasła'
+modification_parametre_affichage: 'Użytkownicy uprawnieni do zmiany wyświetlania'
+modification_parametre_domaine: 'Użytkownicy uprawnieni do zmiany domyślnego obszaru i zasobu'
+modification_parametre_email: 'Użytkownicy uprawnieni do zmiany adresu e-mail'
+modification_parametre_telephone: 'Użytkownicy uprawnieni do zmiany telefonu (komórkowego i stacjonarnego)'
+modification_parametre_langue: 'Użytkownicy uprawnieni do zmiany języka'
+modification_parametre_theme: 'Użytkownicy uprawnieni do zmiany motywu'
+modification_parametres_personnels: 'Użytkownicy uprawnieni do zmiany nazwiska i imienia'
+modifier_droits: 'Musisz zmienić uprawnienia do katalogu include.'
+modifier_site: 'Modyfikuj witrynę'
+modify_booking: ' zmodyfikował(a) rezerwację '
+modify_succeed: 'Zmiany zostały zapisane.'
+Module_Ext_Gestion: 'Zarządzanie modułami zewnętrznymi'
+Module_Ext_Import: 'Import modułu zewnętrznego'
+Module_Ext_Import_Description: 'Możesz zaimportować moduł, jednak nie możemy zagwarantować zgodności z GRR ani skutków instalacji (spowolnienie, włamanie, błędy...), zachowaj ostrożność. Wybierz plik:'
+module_info_missing: |
+    Nie można znaleźć pliku instalacyjnego lub informacyjnego!
+Module_Int_Gestion: 'Zarządzanie modułami wewnętrznymi'
+module_not_installed: |
+    Nie udało się zainstalować modułu
+module_not_recorded: 'Nie udało się zapisać modułu!'
+module_transfer_err: 'Nie udało się zaimportować modułu: problem z przesyłaniem.'
+moi: 'Moje dane kontaktowe'
+month: Miesiąc
+monthafter: 'Zobacz następny miesiąc'
+monthbefore: 'Zobacz poprzedni miesiąc'
+montrer_fiche_presentation_ressource: 'Udostępnij kartę prezentacji zasobu w interfejsie publicznym.'
+morningstarts_area: 'Godzina rozpoczęcia dnia'
+motif: Powód
+mrbs: 'GRR (Zarządzanie i rezerwacja zasobów)'
+msg_booking_range: 'Maksymalna liczba rezerwacji tego zasobu na użytkownika jest ograniczona w okresie '
+msg_clef: 'Zaznacz, jeśli klucz jest wypożyczony'
+msg_courrier: 'Zaznacz, jeśli wysłano pismo potwierdzające'
+msg_del_bookings: 'Uwaga: wprowadzone zmiany dat rozpoczęcia i zakończenia rezerwacji spowodują trwałe usunięcie rezerwacji już dokonanych poza nowymi dozwolonymi datami! Czy na pewno chcesz kontynuować?'
+msg_explain_log: 'Daty wyświetlone na czerwono oznaczają użytkowników wylogowanych automatycznie po zbyt długim okresie bezczynności. Wiersze wyświetlone na zielono oznaczają użytkowników obecnie zalogowanych.'
+msg_login1: |-
+    GRR jest objęty licencją GPL i wywodzi się z MRBS.
+    Wszelkie informacje o GRR: 
+msg_login3: 'Witryna jest chwilowo niedostępna. Przepraszamy za utrudnienia!'
+msg_login_created: 'Utworzono nowego użytkownika. Domyślnie ten użytkownik jest aktywny.'
+msg_login_created_error: 'Wystąpił problem podczas tworzenia nowego użytkownika! Skontaktuj się z pomocą techniczną.'
+msg_logout1: 'Zamknięto sesję GRR.'
+msg_logout2: 'Twoja sesja GRR wygasła, zostałeś(-aś) wylogowany(-a) lub nie byłeś(-aś) zalogowany(-a).'
+msg_logout3: 'Zaloguj się'
+msg_max_booking: 'Maksymalna liczba rezerwacji tego zasobu na użytkownika'
+msg_max_booking_all: 'Maksymalna liczba rezerwacji na użytkownika, łącznie dla wszystkich zasobów i obszarów, została ustalona na'
+msg_max_booking_area: 'Maksymalna liczba rezerwacji w tym obszarze na użytkownika została ustalona na'
+msg_moderation_reservation: 'Moderuj rezerwacje tego zasobu: rezerwacja staje się ważna dopiero po zatwierdzeniu przez administratora obszaru lub zarządcę zasobu.'
+msg_no_email: 'Jeśli nie chcesz już otrzymywać tych automatycznych wiadomości, napisz o tym do zarządcy GRR: '
+msg_option_de_reservation: 'Dokonywanie rezerwacji "wstępnych": podaj wartość różną od 0, aby włączyć tę funkcję. Wartość obok oznacza maksymalną liczbę dni, jakie ma rezerwujący na potwierdzenie rezerwacji.'
+msg_ressource_empruntee: 'Zaznacz, jeśli zasób jest wypożyczony'
+msg_type_created: 'Utworzono nowy typ rezerwacji.'
+my_data: 'Moje dane'
+name: Nazwisko
+namebooker: 'Krótki opis'
+names: 'Imię i nazwisko'
+navigator: Przeglądarka
+nb_max_resa_form: 'Maksymalna liczba oczekujących rezerwacji na formularz (-1, jeśli bez ograniczeń):'
+nb_participant_max: 'Maks. liczba uczestników'
+nb_participant_zero: '(0 = Nie włączaj opcji)'
+ne_contient_pas: 'nie zawiera'
+Ne_pas_activer_Service_sso: 'Nie włączaj obsługi SSO.'
+necessite_fonction_mail_automatique: 'wymaga włączenia funkcji automatycznego wysyłania e-maili oraz wypełnienia pola "email" wypożyczającego.'
+new_pwd1: 'Nowe hasło'
+new_pwd2: 'Nowe hasło (potwierdzenie)'
+newImapConfig: 'Możesz przeprowadzić nową konfigurację IMAP/POP.'
+newLdapConfig: 'Możesz przeprowadzić nową konfigurację LDAP.'
+next: Dalej
+'NO': NIE
+no_activ_user: Nieaktywny
+no_admin: 'Obecnie nikt poza administratorami nie jest uprawniony do zarządzania zasobem obok!'
+no_admin_all: 'Obecnie nikt poza administratorami nie jest uprawniony do zarządzania wszystkimi zasobami obok!'
+no_admin_this_area: 'Obecnie nikt poza administratorami nie jest uprawniony do administrowania obszarem obok!'
+no_admin_this_site: 'Obecnie nikt poza administratorami ogólnymi nie jest uprawniony do administrowania witryną obok!'
+no_area: 'Nie wybrano żadnego obszaru.'
+no_compatibility_n-weekly_value: 'Nie można zdefiniować odstępu tygodni, jeśli wybierzesz ten typ powtarzania.'
+no_compatibility_with_repeat_type: 'Wybrany typ powtarzania jest niezgodny z wyborem: dzień (dla n tygodni).'
+no_entry_deleted: 'Nie usunięto żadnej rezerwacji.'
+no_mail_user_list: 'Obecnie na liście nie ma żadnego użytkownika!'
+no_restricted_area: 'Nie zdefiniowano żadnego obszaru z ograniczonym dostępem.'
+no_restricted_room: 'Nie zdefiniowano żadnego zasobu z ograniczeniami'
+no_room: 'Nie wybrano żadnego zasobu w tym obszarze.'
+no_room_selected: 'Nie wybrano żadnego zasobu'
+no_rooms_for_area: 'Dla tego obszaru nie zdefiniowano żadnych zasobów.'
+no_site: 'Nie wybrano żadnej witryny.'
+no_user_area: 'Obecnie nikt poza administratorami nie ma dostępu do tego obszaru!'
+no_userbook_room: 'Żaden użytkownik nie może zarezerwować tego zasobu'
+no_validate_cert_explain: ': nie weryfikuj certyfikatów serwera TLS/SSL, konieczne, jeśli serwer używa certyfikatów samopodpisanych'
+noAdminRestrict: 'Ograniczenia nie dotyczą administratorów i zarządców zasobów obszaru.'
+noareas: 'Brak obszaru'
+nobody: (nikt)
+nobookings: 'Brak możliwości rezerwacji w dniu:'
+noImapOnPhp: 'Uwaga: funkcje związane z uwierzytelnianiem IMAP/POP nie są włączone na Twoim serwerze PHP.'
+nom_beneficiaire: 'Nazwisko beneficjenta'
+nom_complet_demandeur: 'Imię i nazwisko wnioskodawcy'
+nom_emprunteur: 'Nazwisko wypożyczającego'
+Nom_expediteur_messages_automatiques: 'Nazwa nadawcy automatycznych wiadomości e-mail'
+nom_prenom_valides: 'Pole "nazwisko" lub pole "imię" nie jest wypełnione. Te pola są obowiązkowe.'
+nombre_de_creneaux: 'Liczba przedziałów'
+nombre_jours_Jours_Cycles: 'Liczba dni w cyklu'
+nomDomaineImap: 'Nazwa domeny IMAP/POP'
+nomDomaineImapComm: '(Używana do uzupełnienia adresu e-mail)'
+Nommer_journee_par_le_titre_suivant: 'Nazwij dzień następującym tytułem (musi zaczynać się od litery)'
+non_precise: 'nie określono'
+nonActive: 'Nie włączaj'
+noreservation: 'Żądana rezerwacja nie istnieje. Prawdopodobnie została usunięta.'
+norights: 'Nie masz wystarczających uprawnień do wykonania tej operacji.'
+norooms: 'Dla tego obszaru nie utworzono żadnych zasobów.'
+noSSL: 'Nie używaj SSL'
+not_found: ' nie znaleziono'
+not_php: |
+
+    UWAGA: Ta aplikacja może nie działać poprawnie z wersją wcześniejszą niż PHP 8.3
+not_writable_and_reload: |4-
+     nie jest zapisywalny.
+    Musisz zmienić uprawnienia do tego pliku, a następnie odświeżyć tę stronę.
+nothing_found: 'Nie znaleziono żadnej rezerwacji.'
+nouveau_jour_cycle: '"dzień cyklu" nr '
+num_version: 'Numer wersji plików GRR: '
+num_version_title: Informacje
+num_versionbdd: 'Numer wersji bazy danych GRR: '
+number_max: ' osoba maks.'
+number_max2: ' osób maks.'
+Objet_du_message: 'Temat wiadomości'
+of: ' z '
+ofmonth: miesiąca.
+OK: Zatwierdź
+old_pwd: 'Stare hasło'
+older_date_log: 'Obecnie dziennik zawiera historię od '
+one_connected: ' zalogowany'
+only_administrators: 'Tylko administratorzy'
+only_letters_and_numbers: 'Login użytkownika może składać się tylko z liter i cyfr!'
+optionsConnexion: 'Opcje połączenia:'
+order_display: 'Kolejność wyświetlania'
+OU: LUB
+Ou_bien: Lub
+page_header: 'Nagłówek strony'
+page_header_hover: 'Nagłówek strony (po najechaniu)'
+pagePrecedente: 'Poprzednia strona'
+param: 'Moje ustawienia'
+Parametres_configuration_envoi_automatique_mails: 'Ustawienia serwera wysyłania poczty'
+participant_annulation: 'Rezygnuję z udziału'
+participant_confirm_annulation: 'Czy na pewno chcesz zrezygnować z udziału?'
+participant_confirm_validation: 'Czy na pewno chcesz wziąć udział?'
+participant_inscrit: 'Zapisani uczestnicy'
+participant_list: 'Lista uczestników'
+participant_list_hide: 'Ukryj listę'
+participant_register_form: 'Zapisz uczestników'
+participant_register_form_hide: 'Zamknij formularz'
+participant_validation: 'Zapisuję się'
+participants: Uczestnicy
+pas_de_privileges: 'Brak uprawnień'
+Pas_image_disponible: 'Brak dostępnego obrazu'
+pass_change_conditions: 'Jeśli jedna z zasad nie jest spełniona, użytkownik musi zmienić hasło.'
+pass_faciles: 'Zabroń prostych haseł.'
+pass_leng_error: 'Minimalna długość hasła jest zbyt mała w stosunku do kryteriów!'
+pass_leng_explain: 'Minimalna długość hasła'
+pass_leng_save_err: 'Błąd podczas zapisywania pass_leng!'
+pass_nb_ch: 'Minimalna liczba cyfr'
+pass_nb_maj: 'Minimalna liczba wielkich liter'
+pass_nb_min: 'Minimalna liczba małych liter'
+pass_nb_sp: 'Minimalna liczba znaków specjalnych'
+pass_x_ch: cyfra
+pass_x_chs: cyfry
+pass_x_maj: 'wielka litera'
+pass_x_majs: 'wielkie litery'
+pass_x_min: 'mała litera'
+pass_x_mins: 'małe litery'
+pass_x_sp: 'znak specjalny'
+pass_x_sps: 'znaki specjalne'
+passwd_error: 'Błąd podczas wprowadzania hasła, spróbuj ponownie!'
+period: Przedział
+periodicite_associe: 'Ta rezerwacja jest powiązana z powtarzaniem'
+periodicite_msg: 'Zezwalaj na powtarzanie rezerwacji'
+periodicite_msg1: 'Zaznacz, aby włączyć powtarzanie'
+periodicite_option_feries: 'Opcja « Z wyłączeniem dni świątecznych »'
+periodicite_option_vacances: 'Opcja « Z wyłączeniem ferii szkolnych »'
+periodicite_titre: Powtarzanie
+periods: przedział(y)
+personne: osoba
+personne_exterieure: '(osoba z zewnątrz)'
+pl2_cell: 'Komórka planu'
+pl2_entete: 'Nagłówek planu'
+pl2_titre: 'Tytuł planu'
+please_contact: 'Skontaktuj się z '
+please_enter_name: 'Wprowadź nazwisko i imię użytkownika!'
+please_go_to_admin_maj: 'Zdecydowanie zaleca się zaktualizowanie bazy danych w sekcji ZARZĄDZANIE.'
+plusieurs_adresses_separees_points_virgules: 'Możesz podać kilka adresów oddzielonych średnikami'
+pop3Port: 'POP3, port domyślny 110'
+pop3SPort: 'Bezpieczny POP3, port domyślny'
+Portail_accueil: 'Portal startowy'
+portNo: 'Numer portu'
+portUtilise: 'Używany port'
+ppreview: 'Wersja do druku'
+preciserChemin: 'Podaj ścieżkę: '
+prefixe: Prefiks
+previous: Wstecz
+previous_year: 'Poprzedni rok'
+previsualisation: Podgląd
+privileges: Uprawnienia
+pview_new_windows0: 'Nie otwieraj stron w nowym oknie przeglądarki'
+pview_new_windows1: 'Otwieraj strony w nowym oknie przeglądarki'
+pview_new_windows_msg: 'Otwieraj strony w wersji do druku w nowym oknie przeglądarki.'
+pwd: Hasło
+pwd_change: 'Zmiana hasła'
+pwd_msg_warning: 'Uwaga: hasło musi mieć co najmniej %pass_leng% znaków (litery, cyfry, ...). Zdecydowanie zaleca się, aby nie wybierać zbyt prostego hasła.'
+pwd_msg_warning2: 'Ze względów bezpieczeństwa użyj modułu "Zarządzaj moim kontem" dostępnego ze strony głównej, aby zmienić hasło!'
+pwd_strength: 'Złożoność hasła'
+pwd_too_short: 'Hasło (co najmniej %pass_leng% znaków)'
+pwd_toot_short: 'Minimum: 8 znaków '
+qui_peut_reserver_pour_autre_utilisateur: 'Oprócz administratorów wskaż obok, jakie typy użytkowników mają prawo dokonywać rezerwacji w imieniu innych użytkowników.'
+qui_peut_voir_ressource: 'Kto może widzieć ten zasób (i ewentualnie go rezerwować zgodnie z przyznanymi uprawnieniami)?'
+rappel_de_la_demande: 'Przypomnienie prośby'
+recherche_choix_r: 'Szukaj wolnego zasobu'
+recherche_choix_s: 'Szukaj w rezerwacjach'
+recherche_res1: 'Od '
+recherche_res2: ' do '
+recherche_res3: ' dostępne zasoby z '
+recherche_res4: 'zajęty do '
+recherche_res5: 'ostatnia rezerwacja'
+recherche_titre: 'Wyszukiwanie dostępnych zasobów'
+records: 'Rekordy '
+Redigez_votre_message_ci_dessous: 'Napisz wiadomość poniżej'
+redirection_https: 'Przekierowuj użytkowników na https'
+refer_to_admin: |4
+     Zgłoś ten problem administratorowi serwera.
+referer: Pochodzenie
+refuser_resa: 'Odrzuć i usuń rezerwację'
+refuser_resa_serie: 'Odrzuć i usuń rezerwację oraz wszystkie powiązane rezerwacje cykliczne, które nie zostały jeszcze zmoderowane.'
+Remarques: Uwagi
+remplissage_description_breve0: 'Wypełnienie pola "krótki opis" jest opcjonalne'
+remplissage_description_breve1: 'Wypełnienie pola "krótki opis" jest obowiązkowe'
+remplissage_description_breve2: 'Pole "krótki opis" zawiera domyślnie nazwisko użytkownika'
+remplissage_description_breve_msg: 'Wypełnianie pola "krótki opis" w formularzu rezerwacji'
+remplissage_description_complete0: 'Wypełnienie pola "pełny opis" jest opcjonalne'
+remplissage_description_complete1: 'Wypełnienie pola "pełny opis" jest obowiązkowe'
+remplissage_description_complete2: 'Pole "pełny opis" jest ukryte'
+remplissage_description_complete_msg: 'Wypełnianie pola "pełny opis" w formularzu rezerwacji'
+renommer: 'Możesz ręcznie zmienić nazwę pliku'
+rep_end_date: 'Data zakończenia powtarzania:'
+rep_hors_feries: 'Z wyłączeniem dni świątecznych'
+rep_hors_vacances: 'Z wyłączeniem ferii szkolnych'
+rep_freq: 'Częstotliwość:'
+rep_rep_day: 'Dzień powtarzania:'
+rep_rep_days: 'Dni powtarzania:'
+rep_type: 'Typ powtarzania:'
+rep_type_0: Brak
+rep_type_1: Codziennie
+rep_type_2: 'Co tydzień'
+rep_type_3: 'Co miesiąc, tego samego dnia miesiąca'
+rep_type_4: 'Co rok, tego samego dnia'
+rep_type_5: 'Co miesiąc, w ten sam dzień tygodnia'
+rep_type_6: 'Dni cyklu'
+rep_type_7: 'X Y miesiąca'
+repeat_id: 'powtarzanie nr '
+report: 'Wyszukiwanie i statystyki'
+report_and_summary: 'Szczegóły rezerwacji i podsumowanie'
+report_end: 'Data zakończenia wyszukiwania'
+report_only: 'Szczegóły rezerwacji'
+report_start: 'Data rozpoczęcia wyszukiwania'
+required: 'Pola oznaczone * są obowiązkowe.'
+resa: 'Moje rezerwacje'
+resa_menu_explain: 'Lista rezerwacji, których jesteś beneficjentem.'
+resas_a_venir: 'nadchodzące rezerwacje.'
+resas_toutes: 'wszystkie rezerwacje, '
+resasToModerate: ' rezerwacji do zmoderowania'
+resaToModerate: ' rezerwacja do zmoderowania'
+'Reservation confirmee': 'Rezerwacja potwierdzona'
+reservation_a_confirmer_au_plus_tard_le: 'Rezerwację należy potwierdzić najpóźniej:'
+reservation_au_nom_de: 'Rezerwacja w imieniu '
+reservation_confirmee: 'Rezerwacja potwierdzona'
+reservation_en_attente_de_moderation: 'Następująca rezerwacja oczekuje na moderację dla '
+reservation_en_cours: 'Zasób wypożyczony.'
+reservation_impossible: 'Rezerwacja niemożliwa'
+reservations_et_logs: 'Rezerwacje i dzienniki rezerwacji'
+reservations_moderees: 'Zmoderowane rezerwacje'
+reservations_supprimes: 'Usunięte rezerwacje'
+reservee_au_nom_de: 'Rezerwacja w imieniu '
+reserver: Zarezerwuj
+reset: 'Wartości domyślne'
+resolution_area: 'Najmniejszy blok możliwy do zarezerwowania, w sekundach (1800 sekund = 1/2 godziny)'
+ressource_actuellement_empruntee: 'Zasób jest obecnie wypożyczony.'
+ressource_empruntee_non_restituee: 'O ile nie zaszła pomyłka, następujący wypożyczony przez Ciebie zasób nie został zwrócony. Jeśli to pomyłka, zignoruj tę wiadomość.'
+ressource_ou_domaine_non_defini: 'Zasób lub obszar nie jest zdefiniowany'
+ressource_temporairement_indisponible: 'Tymczasowo niedostępny'
+Restauration_de_la_base_GRR: 'Przywracanie bazy GRR'
+Restaurer_la_sauvegarde: 'Przywróć kopię zapasową'
+restricted: ograniczony
+retour_planning: 'Powrót do planu'
+returnprev: 'Powrót do poprzedniej strony'
+room: Zasób
+rooms: Zasoby
+save: Zapisz
+save_and_back: 'Zapisz i wróć'
+save_err: 'Błąd podczas zapisywania '
+saveInfos: 'Zapisz informacje'
+saveInfosLDAPWarning: 'Uwaga: na razie nie wprowadzono żadnych zmian w pliku konfiguracyjnym "config_ldap.inc.php".'
+saveInfosLDAPWarning2: 'Informacje zostaną zapisane dopiero po zakończeniu procedury konfiguracji.'
+sched_conflict: 'Konflikt między rezerwacjami '
+School_holidays: 'Ferie szkolne'
+school_holidays: ' dni wakacji'
+search_button: Szukaj
+search_for: Szukaj
+search_report_stats: 'Wyszukiwanie - Raporty - Statystyki'
+search_results: 'Wyniki wyszukiwania dla:'
+searchAttr: 'Atrybut używany do wyszukiwania w katalogu'
+secondofmonth: '2.'
+seconds: sekund(y)
+see_all_the_rooms_for_several_months: 'Zobacz rezerwacje z kilku miesięcy dla wszystkich zasobów obszaru'
+see_all_the_rooms_for_the_day: 'Zobacz wszystkie zasoby obszaru w tym dniu'
+see_all_the_rooms_for_the_month: 'Zobacz rezerwacje miesiąca dla wszystkich zasobów'
+see_connexions_explain: 'Trwające połączenie jest wyświetlane na zielono, a połączenie zamknięte z powodu przekroczenia czasu na czerwono'
+see_day_for_this_room: 'Zobacz rezerwacje dnia dla tego zasobu'
+see_month_for_this_room: 'Zobacz rezerwacje miesiąca dla tego zasobu'
+see_week_for_this_area: 'Zobacz rezerwacje tygodnia dla wszystkich zasobów'
+see_week_for_this_room: 'Zobacz rezerwacje tygodnia dla tego zasobu'
+select: (Wybierz)
+select_all: (wszystkie)
+SELECT_AREA: 'WYBIERZ OBSZAR'
+select_area_list_format: 'Wyświetlanie w postaci listy rozwijanej'
+select_date_directe: 'Bezpośredni wybór daty'
+select_fichier: 'Wybierz plik'
+SELECT_ROOM: 'WYBIERZ ZASÓB'
+select_specific_days: 'Wybierz określone dni'
+selectLdapPath: 'Wybierz poniżej ścieżkę dostępu w katalogu:'
+semaine: Tydz.
+send_a_mail: 'Wyślij e-mail'
+session_max_length: 'Maksymalny czas bezczynności (w minutach):'
+sessionMaxLength_save_err: 'Błąd podczas zapisywania sessionMaxLength!'
+several_connected: ' zalogowanych'
+show_all_rooms: 'Zobacz wszystkie zasoby ze wszystkich obszarów'
+show_color_key: 'Legenda rezerwacji'
+show_left_menu: 'Pokaż menu po lewej'
+show_header: 'Pokaż nagłówek'
+signaler_reservation_en_cours: 'Oznacz zasób jako wypożyczony'
+signaler_reservation_en_cours_option_0: |-
+    Zasób został zwrócony.
+    (Wybierz również tę opcję, jeśli nie korzystasz z tej funkcji)
+signaler_reservation_en_cours_option_1: 'Oznacz zasób jako wypożyczony w ramach tej rezerwacji.'
+signaler_reservation_en_cours_option_2: 'Oznacz zasób jako wypożyczony w ramach tej rezerwacji i wysyłaj codziennie e-mail informujący o opóźnieniu.'
+site: Witryna
+site_access: 'Dostęp ograniczony'
+site_adresse_ligne1: Adres
+site_adresse_ligne2: Adres
+site_adresse_ligne3: Adres
+site_code: Kod
+site_cp: 'Kod pocztowy'
+site_fax: Faks
+site_id: Identyfikator
+site_name: Nazwa
+site_pays: Kraj
+site_tel: Tel.
+site_ville: Miasto
+sites: Witryny
+skip_entry_in_conflict: 'Utwórz nowe rezerwacje z wyjątkiem kolidujących'
+skip_holidays: ' dni robocze'
+skip_school_holidays: ' dni poza wakacjami'
+smtp_allow_self_signed: 'Zezwalaj na certyfikaty samopodpisane (domyślnie false)'
+smtp_auth: 'Uwierzytelnianie SMTP (SMTP-AUTH)'
+smtp_param_sup: 'Poniżej znajdują się dodatkowe ustawienia przeznaczone dla zaawansowanych użytkowników.'
+smtp_port: 'Port serwera SMTP'
+smtp_port_save_err: 'Błąd podczas zapisywania smtp_port!'
+smtp_secure: 'Połączenie szyfrowane (puste, ssl, tls)'
+smtp_secure_save_err: 'Błąd podczas zapisywania smtp_secure!'
+smtp_verify_depth: 'Głębokość łańcucha (domyślnie 3)'
+smtp_verify_peer: 'Weryfikacja nazwy hosta (domyślnie true)'
+smtp_verify_peer_name: 'Weryfikacja używanego certyfikatu SSL (domyślnie true)'
+SSL: 'Używaj SSL'
+SSLexplain: 'SSL: używa Secure Socket Layer do szyfrowania sesji'
+ssmenuadm_actif: 'Aktywny element podmenu'
+sso_actif_cacher_lien_deconnecter: 'Włączono obsługę SSO. Zaznacz pole obok, jeśli link "Wyloguj się" w górnym nagłówku ma nie być wyświetlany osobom uwierzytelnionym w GRR przez SSO.'
+sso_active_correspondance_profil_statut: 'Wyświetl interfejs odpowiedniości ldap <--> status w GRR.'
+sso_active_correspondance_profil_statut_text: 'Możesz również włączyć poniżej wyświetlanie w lewym menu opcji umożliwiającej powiązanie profilu użytkownika zdefiniowanego przez atrybut LDAP (jego funkcję) ze statusem w GRR. Musisz wtedy również skonfigurować serwer CAS oraz plik config_CAS.inc.php GRR (zobacz dokumentację).'
+sso_environnement: 'Środowisko SSO'
+sso_IsNotAllowedModify: 'Użytkownicy zewnętrzni nie mogą zmieniać w GRR swojego nazwiska, imienia ani adresu e-mail.'
+sso_redirection_accueil_grr_text1: 'Jeśli włączono obsługę usługi CAS, możesz, zaznaczając poniższe pole, przekierować nieuwierzytelnionego użytkownika na stronę główną GRR zamiast do portalu uwierzytelniania CAS.'
+sso_redirection_accueil_grr_text2: 'Przekieruj użytkownika nieuwierzytelnionego w CAS na stronę główną GRR.'
+start_date: 'Data rozpoczęcia'
+start_history: 'Początek historii'
+start_of_the_booking: 'Początek rezerwacji: '
+start_time: 'Godzina rozpoczęcia'
+status_clef: 'Status klucza'
+status_courrier: 'Pismo potwierdzające'
+statut: Status
+statut_administrator: Administrator
+statut_eleve: 'Status uczniów'
+statut_grr: 'Status w GRR'
+statut_grr_modif: 'Zmiana statusu'
+statut_non_connecte: Niezalogowany
+statut_non_eleve: 'Status pozostałych użytkowników (nie uczniów)'
+Statut_par_defaut_utilisateurs_importes: 'Aktywacja i domyślny status importowanych użytkowników'
+Statut_pour_domaine_particulier: 'Przypisz status do nazwy domeny'
+statut_user: Użytkownik
+statut_user_administrator: 'Zarządca użytkowników'
+statut_user_gestionnaire: Zarządca
+statut_visitor: Gość
+statutDefaut: 'Domyślny status importowanych użytkowników: '
+subject_a_moderer: 'Prośba o rezerwację oczekuje na moderację:'
+subject_mail1: 'GRR: powiadomienie '
+subject_mail_creation: ' - Nowa rezerwacja'
+subject_mail_decision_moderation: ' - Rozpatrzenie rezerwacji oczekującej na moderację'
+subject_mail_delete: ' - Usunięcie rezerwacji'
+subject_mail_moderation: ' - Rezerwacja oczekuje na moderację'
+subject_mail_modify: ' - Modyfikacja rezerwacji'
+subject_mail_retard: ' - Powiadomienie o opóźnieniu'
+submit: Wyślij
+submit_backup: 'Uruchom kopię zapasową'
+Sujet: Temat
+sum_by_creator: Beneficjent
+sum_by_descrip: 'Krótki opis'
+summarize_by: 'Podsumowanie według '
+summarize_by_precisions: '(dotyczy tylko podsumowań)'
+summary_header: 'Zestawienie zarezerwowanych godzin'
+summary_header_per: 'Zestawienie zarezerwowanych przedziałów'
+summary_header_resa: 'Zestawienie rezerwacji'
+summary_only: 'Podsumowanie statystyczne'
+suppression_automatique: 'Termin potwierdzenia rezerwacji minął. Automatyczne usunięcie rezerwacji '
+suppression_automatique_des_reservations: 'Metoda automatycznego wykonywania zadań'
+supprimer_avant_date: 'Usuń przed datą'
+supprimer_image_ressource: 'Usuń ten obraz'
+supprimer_logo: 'Usuń obecne logo'
+supprimer_site: 'Usuń witrynę'
+supprimer_tout: 'Usuń wszystko'
+sure: 'Czy na pewno?'
+swap_entry: 'Zamień dwie rezerwacje'
+swap_entry_choose: |-
+    W poniższej tabeli zaznacz wiersz odpowiadający rezerwacji, którą chcesz zamienić z bieżącą rezerwacją,
+    a następnie zatwierdź lub anuluj, aby wrócić do planu.
+swap_entry_confirm: ' Czy na pewno chcesz zamienić rezerwację '
+swap_entry_confirm1: ' z rezerwacją '
+swapentry: 'Zamień dwie rezerwacje'
+synchro_base_locale: 'Aktualizacja lokalnej bazy'
+system: 'System operacyjny: '
+table_utilisateurs: 'Tabela użytkowników'
+tables_liaison: 'Tabele powiązań'
+tables_reservations: 'Tabele rezerwacji'
+technical_contact: 'Skontaktuj się z pomocą techniczną'
+technical_support_email: 'Adres e-mail pomocy technicznej'
+telephone_fixe: 'Telefon stacjonarny'
+telephone_mobile: 'Telefon komórkowy'
+temp_access: ' Problem z zapisem w katalogu "temp".'
+tentative_reservation_ressource_indisponible: 'PROBLEM: Próbowano zarezerwować niedozwolony lub tymczasowo niedostępny zasób!'
+Terminer: Zakończ
+Test: Test
+testConnAnnuaire: 'Test połączenia z katalogiem'
+testConnChemAnnErr1: 'Problem: wybrana ścieżka nie wydaje się prawidłowa.'
+testConnChemAnnErr1bis: 'Problem: wybrana ścieżka i/lub dodatkowy filtr nie wydają się prawidłowe.'
+testConnChemAnnErr2: 'Problem: wybrana ścieżka wydaje się prawidłowa, ale wyszukiwanie w tej ścieżce nie zwraca żadnych wyników.'
+testConnChemAnnErr2bis: 'Problem: wybrana ścieżka i dodatkowy filtr wydają się prawidłowe, ale wyszukiwanie w tej ścieżce nie zwraca żadnych wyników.'
+testRechChemAnn: 'Test wyszukiwania w katalogu z podaną ścieżką'
+text: Tekst
+texte_en_attente_de_moderation: 'Twoja prośba oczekuje na moderację. Zostaniesz powiadomiony(-a), gdy zarządca zasobu podejmie decyzję.'
+the_file: 'Plik '
+the_room: 'zasób: '
+the_user: 'Użytkownik '
+theme_perso: 'Własne kolory'
+thirdofmonth: '3.'
+through: ' do '
+time: Godzina
+title_automatic_mail: 'Wysyłanie automatycznych wiadomości e-mail'
+title_backup: 'Kopia zapasowa bazy GRR'
+title_begin_end_bookings: 'Początek i koniec rezerwacji'
+title_disable_login: 'Włączanie/wyłączanie logowania'
+title_home_page: 'Główny tytuł strony logowania'
+title_horaire_autorise: 'Godziny logowania od'
+title_ip_autorise: 'Ograniczenie logowania według IP'
+title_mail: 'Automatyczna wiadomość wysłana przez witrynę GRR: '
+title_mail_creation: 'W GRR zapisano rezerwację: '
+title_mail_delete: 'W GRR usunięto rezerwację: '
+title_mail_modify: 'W GRR zmodyfikowano rezerwację: '
+title_session_max_length: 'Czas trwania sesji'
+titre_config_Jours_Cycles: 'Konfiguracja "dni cyklu"'
+titreLdap: 'Konfiguracja uwierzytelniania LDAP'
+TLSexplain: 'TLS: wymusza użycie start-TLS do szyfrowania sesji i odrzuca połączenia z serwerami, które go nie obsługują.'
+TLSimpossible: 'Nie można użyć TLS'
+to: ' do '
+too_may_entrys: |-
+    Wybrane opcje utworzą zbyt wiele rezerwacji.
+    Wybierz inne opcje!
+top_of_page: '^ Początek strony'
+total: Razem
+tous_les_utilisateurs: 'wszyscy użytkownicy'
+traite_moderation: ' rozpatrzył(a) prośbę o rezerwację '
+transfer_err: ' nie mógł zostać przeniesiony do katalogu "temp".'
+trier_par: 'Sortuj według'
+twentyfourhour_format_12: 'Format 12-godzinny'
+twentyfourhour_format_24: 'Format 24-godzinny'
+twentyfourhour_format_area: 'Format wyświetlania czasu'
+type: Typ
+type_affichage_reservation: 'Przy nowej rezerwacji lub modyfikacji rezerwacji użytkownik podaje datę/godzinę rozpoczęcia rezerwacji oraz'
+type_apercu: Podgląd
+type_area: 'Wiele wierszy (tekst)'
+type_checkbox: 'Pola wyboru'
+type_color: Kolor
+type_color_actuel: 'Obecny kolor'
+type_color_fond: 'Wybór koloru tła w zapisie szesnastkowym'
+type_color_icone: 'Wybór koloru ikon w zapisie szesnastkowym'
+type_color_predefinie: 'Wybór koloru tła spośród kolorów predefiniowanych'
+type_color_text: 'Szesnastkowy kolor tekstu'
+type_color_texte: 'Wybór koloru tekstu w zapisie szesnastkowym'
+type_de_creneaux: 'Konfiguracja typu przedziałów'
+type_list: Lista
+type_name: 'Nazwa typu'
+type_num: Identyfikator
+type_numeric: 'Jeden wiersz (liczba)'
+type_order: 'Kolejność wyświetlania'
+type_par_defaut: 'Typ wybierany domyślnie przy nowej rezerwacji'
+type_resa_manquant_msg: 'Jeden lub więcej typów jest obecnie używanych w rezerwacjach, ale nie ma ich w tabeli typów. Może to powodować komunikaty o błędach. Musisz więc poniżej zdefiniować brakujący typ lub typy. Chodzi o następujące typy: '
+type_resa_manquant_titre: 'UWAGA: tabela typów rezerwacji nie jest aktualna!'
+type_resa_vide_msg: 'Co najmniej jedna rezerwacja ma nieokreślony typ. Sprawdź i popraw tabelę rezerwacji.'
+type_text: 'Jeden wiersz (tekst)'
+type_valide_domaine: 'Typ prawidłowy dla obszaru'
+typeAcces: 'Typ dostępu'
+typeAccesExpl: 'Jeśli serwer LDAP nie akceptuje dostępu anonimowego, podaj identyfikator (na przykład « cn=jean, o=lycée, c=fr »). W razie wątpliwości pozostaw poniższe pola puste, aby uzyskać dostęp anonimowy.'
+un_email_envoye: 'Wiadomość e-mail informująca o opóźnieniu została wysłana na adres '
+uncheck_all_: 'Odznacz wszystko'
+uncheck_all_the: 'Odznacz wszystkie '
+unknown_area: 'Nieznany obszar'
+unknown_room: 'Nieznany zasób'
+update_area_failed: 'Aktualizacja obszaru nie powiodła się: '
+update_pwd_failed: 'Błąd podczas aktualizacji hasła!'
+update_pwd_succeed: 'Hasło zostało zmienione!'
+update_room_failed: 'Aktualizacja zasobu nie powiodła się: '
+update_type_failed: 'Aktualizacja typu rezerwacji nie powiodła się: '
+Url_de_deconnexion: 'Adres URL wylogowania'
+Url_de_deconnexion_explain: 'Gdy użytkownik się wyloguje, po zamknięciu sesji przeglądarka zostaje przekierowana na stronę, której adres URL podano poniżej.'
+Url_de_deconnexion_explain2: 'Jeśli pole jest puste, w zależności od ustawień dostępu do GRR użytkownik zostaje przekierowany na stronę główną lub na stronę wylogowania.'
+url_disconnect_save_err: 'Błąd podczas zapisywania url_disconnect!'
+Url_portail_sso_explain: 'Możesz poniżej podać link (http://...), aby w górnym nagłówku wyświetlić link "Portal startowy" prowadzący pod ten adres.'
+use_fckeditor0: 'Nie używaj modułu formatowania "wysiwyg"'
+use_fckeditor1: 'Używaj modułu formatowania "wysiwyg"'
+use_fckeditor_explain: 'Moduł "ckEditor" umożliwia formatowanie "wysiwyg" (jak w edytorze tekstu). Jeśli moduł jest włączony, masz dostęp do tego narzędzia w panelu administracyjnym przy wypełnianiu niektórych pól, takich jak karta opisu zasobu.'
+use_fckeditor_msg: 'Moduł "ckEditor"'
+useCert: 'Używaj certyfikatu'
+useful_n-weekly_value: 'prawidłowy odstęp tygodni.'
+user_admin_area_list: 'Lista osób uprawnionych do zarządzania obszarem obok (z wyjątkiem administratorów):'
+user_admin_site_list: 'Lista osób uprawnionych do zarządzania witryną obok (z wyjątkiem administratorów ogólnych)'
+user_area_list: 'Lista osób mających dostęp do tego obszaru (z wyjątkiem administratorów):'
+user_book_room_list: 'Użytkownicy uprawnieni do rezerwowania tego zasobu'
+user_can_book: 'może rezerwować zasoby z ograniczeniami:'
+user_change_pwd_connexion: 'Użytkownik musi zmienić hasło przy następnym logowaniu'
+user_change_pwd_interdit: 'Nie masz uprawnień do zmiany hasła!'
+user_change_pwd_obligatoire: 'Musisz zmienić hasło'
+user_list: 'Lista osób uprawnionych do zarządzania zasobem/zasobami obok (z wyjątkiem administratorów):'
+user_name: 'Imię i nazwisko użytkownika:'
+user_site_list: 'Lista osób mających dostęp do tej witryny (z wyjątkiem administratorów):'
+userName: 'Nazwa użytkownika: '
+userPwd: 'Hasło użytkownika: '
+users_connected: 'Obecnie zalogowani użytkownicy'
+useTLS: 'Używaj TLS'
+UTF8storage: 'Dane (nazwiska, imiona...) są przechowywane w katalogu w UTF-8 (konfiguracja domyślna)'
+utilisateur_doublon: 'Kilku użytkowników ma ten sam login co powyższy użytkownik. Zgłoś ten problem administratorowi.'
+utilisateur_inconnu: 'Nieznany użytkownik (login: '
+utilisateur_inconnu_droits_insuffisants: 'Nieznany użytkownik lub niewystarczające uprawnienia'
+utilisateur_rendu_inactif: 'Uwaga: wybrany powyżej użytkownik został dezaktywowany przez administratora.'
+utilisateur_simple_visiteur: 'Uwaga: wybrany powyżej użytkownik ma status "gość".'
+utilisateur_smtp: 'Użytkownik SMTP'
+utilisateur_supprime: 'Uwaga: obecnie zapisany beneficjent jest użytkownikiem usuniętym z bazy użytkowników. '
+utilisateurs_acces_restreint: 'Następujący użytkownicy mają dostęp do tego zasobu:'
+utilisateurs_acces_restreint_domaine: 'Następujący użytkownicy mają dostęp do tego obszaru:'
+utilisateurs_administrateurs: 'Następujący użytkownicy są administratorami obszaru zawierającego ten zasób:'
+utilisateurs_administrateurs_domaine: 'Następujący użytkownicy są administratorami obszaru:'
+utilisateurs_administrateurs_site: 'Następujący użytkownicy są administratorami witryny:'
+utilisateurs_ayant_privileges: 'Lista użytkowników mających uprawnienia do tego zasobu (z wyjątkiem administratorów ogólnych):'
+utilisateurs_ayant_privileges_sur_domaine: 'Lista użytkowników mających uprawnienia do tego obszaru (z wyjątkiem administratorów ogólnych):'
+utilisateurs_ayant_privileges_sur_site: 'Lista użytkowników mających uprawnienia do tej witryny (z wyjątkiem administratorów ogólnych):'
+utilisateurs_gestionnaires_ressource: 'Następujący użytkownicy są zarządcami tego zasobu:'
+utilisateurs_mail_automatique: 'Następujący użytkownicy są powiadamiani e-mailem:'
+utilisateurs_reservant: 'Zasób ma ograniczenia. Następujący użytkownicy mogą rezerwować ten zasób:'
+vacances_feries_description: 'Zaznaczone dni zostaną wyróżnione w planie, jeśli opcja "Wyświetlaj ferie szkolne" jest ustawiona na TAK.'
+vacances_feries_description2: 'Zaznaczone dni zostaną wyróżnione w planie, jeśli opcja "Wyświetlaj dni świąteczne" jest ustawiona na TAK.'
+vacances_feries_FR: 'Zaznacz francuskie dni świąteczne'
+vacances_FR: 'Zaznacz dni ferii szkolnych strefy '
+valid_time_of_day: 'prawidłową godzinę.'
+validate_cert_explain: ': weryfikuje certyfikaty serwera TLS/SSL (zachowanie domyślne)'
+valide_au_moins_une_des_conditions_suivantes: 'Spełnia co najmniej jeden z następujących warunków'
+valide_toutes_les_conditions_suivantes: 'Spełnia wszystkie następujące warunki'
+valide_toutes_moderation: 'Zatwierdź wszystkie rezerwacje oczekujące na moderację (bez powiadomienia)'
+verif_resa_conflit_gestionnaire: 'Jako zarządca możesz przy zapisie usunąć lub pominąć kolidujące rezerwacje.'
+verif_resa_encours: 'Sprawdzanie dostępności…'
+verif_resa_ok: 'Brak konfliktów: rezerwację można zapisać.'
+verif_reservation_auto0: 'Zadanie automatyczne jest uruchamiane raz dziennie przy logowaniu pierwszego użytkownika'
+verif_reservation_auto1: 'Zadanie automatyczne jest uruchamiane przez wykonanie skryptu « verif_auto_grr.php ». (wymaga możliwości zaplanowania automatycznego i okresowego wykonywania skryptu verif_auto_grr.php)'
+verif_reservation_auto2: 'Hasło używane do wykonania skryptu verif_auto_grr.php (tylko jeśli wybrano 2. opcję)'
+verif_reservation_auto3: 'Pełna ścieżka katalogu instalacyjnego GRR (tylko jeśli wybrano 2. opcję i skrypt verif_auto_grr.php jest używany jako zadanie cron)'
+verif_reservation_auto_mdp_requis: 'Automatyczne usuwanie rezerwacji wymaga hasła: ustawienia nie zostały zapisane.'
+verif_reservation_auto_save_err: 'Błąd podczas zapisywania verif_reservation_auto!'
+version: Wersja
+via_fichier: 'Z pliku'
+view: Zobacz
+viewday: 'Zobacz dzień'
+viewmonth: 'Zobacz miesiąc'
+viewweek: 'Zobacz tydzień'
+viewyear: 'Kilka miesięcy'
+visu_fiche_description0: 'Każdy odwiedzający witrynę, nawet niezalogowany'
+visu_fiche_description1: 'Trzeba być zalogowanym, choćby jako gość.'
+visu_fiche_description2: 'Trzeba być zalogowanym i mieć status "użytkownik" '
+visu_fiche_description3: 'Trzeba być zalogowanym i być co najmniej zarządcą zasobu'
+visu_fiche_description4: 'Trzeba się zalogować i być co najmniej administratorem obszaru'
+visu_fiche_description5: 'Trzeba być zalogowanym i być administratorem witryny'
+visu_fiche_description6: 'Trzeba być zalogowanym i być administratorem ogólnym'
+visu_fiche_description_msg: 'Kto ma dostęp do karty opisu zasobu?'
+voir_details: 'Zobacz szczegóły'
+voir_resa: 'Zobacz rezerwację'
+Vos_coordonnees: 'Twoje dane kontaktowe'
+Votre_message: 'Twoja wiadomość'
+Votre_nom: 'Twoje nazwisko'
+Votre_prenom: 'Twoje imię'
+Vous_avez_modifie: 'Zmodyfikowano '
+Vous_avez_reserve: 'Zarezerwowano '
+Vous_avez_supprime: 'Usunięto '
+warning_exist: 'Użytkownik, którego próbowano dodać, jest już na liście!'
+warning_message_backup: 'Jeśli kilka chwil po uruchomieniu kopii zapasowej pojawi się komunikat typu "Maximum execution time exceeded", oznacza to, że kopia zapasowa nie powiodła się!'
+warning_message_mail: 'Niektórzy dostawcy hostingu wyłączają automatyczne wysyłanie e-maili ze swoich serwerów. W takim przypadku poniższa funkcja nie będzie działać.'
+warning_restore: 'Uwaga! Przywrócenie bazy spowoduje utratę wszystkich danych, które obecnie zawiera. Ponadto wszyscy obecnie zalogowani użytkownicy, łącznie z Tobą, zostaną wylogowani. Zaleca się więc najpierw utworzyć kopię zapasową i upewnić się, że jesteś jedyną zalogowaną osobą.'
+webmaster_email: 'Adres e-mail administratora witryny'
+webmaster_name: 'Imię i nazwisko administratora witryny'
+week: Tydzień
+week_1_of_2: 'co 2 tygodnie'
+week_1_of_3: 'co 3 tygodnie'
+week_1_of_4: 'co 4 tygodnie'
+week_1_of_5: 'co 5 tygodni'
+weekafter: 'Zobacz następny tydzień '
+weekbefore: ' Zobacz poprzedni tydzień'
+weeks: tydzień/tygodnie
+weekstarts_area: 'Początek tygodnia'
+welcome: 'Strona główna'
+welcome_to: 'Witaj '
+who_can_book_explain: 'Jeśli pole jest zaznaczone, tylko uprawnieni użytkownicy mogą rezerwować ten zasób.'
+wrong_old_pwd: 'Stare hasło jest nieprawidłowe!'
+wrong_pwd: 'Nieprawidłowy login lub hasło'
+wrong_pwd2: 'Błąd podczas wprowadzania hasła, spróbuj ponownie!'
+wrong_pwd3: 'Musisz podać hasło inne niż obecne!'
+years: lata
+'YES': TAK
+you_have_not_entered: 'Nie wprowadzono '
+Your_email: 'Twój adres e-mail'
+YourPhoneNr: 'Twój numer telefonu'
+zip_import_err: |
+    Nie udało się zaimportować modułu: jedynym dozwolonym rozszerzeniem jest zip.
+pwa_install_title: 'Zainstaluj GRR na swoim urządzeniu'
+pwa_install_description: 'Dodaj GRR do ekranu głównego lub pulpitu, aby mieć do niego szybszy dostęp.'
+pwa_install_button: Zainstaluj
+pwa_install_later: Później
+pwa_install_instructions: 'Zainstaluj GRR'
+pwa_install_windows_title: 'Windows (Chrome lub Edge)'
+pwa_install_windows_steps: 'W Edge otwórz menu ⋯, a następnie « Aplikacje > Zainstaluj tę witrynę jako aplikację ». W Chrome wybierz ikonę instalacji na pasku adresu. Aby utworzyć zwykły skrót w Chrome: menu ⋮ > « Przesyłaj, zapisz i udostępnij > Utwórz skrót ».'
+pwa_install_android_title: 'Android (Chrome)'
+pwa_install_android_steps: 'Otwórz menu ⋮ w Chrome, a następnie wybierz « Zainstaluj aplikację » lub « Dodaj do ekranu głównego ».'
+pwa_install_close: Zamknij
+proposition_connexion_locale: 'Usługa centralnego uwierzytelniania (CAS) jest niedostępna lub zwróciła błąd. Możesz zalogować się za pomocą lokalnego konta GRR.'
+se_connecter_localement: 'Zaloguj się lokalnie'
+reinit_mdp_lien: 'Nie pamiętasz hasła?'
+reinit_mdp_titre: 'Resetowanie hasła'
+reinit_mdp_explain_login: 'Wprowadź swój login. Link do resetowania zostanie wysłany na adres e-mail powiązany z Twoim kontem.'
+reinit_mdp_explain_login_email: 'Wprowadź swój login lub adres e-mail. Link do resetowania zostanie wysłany na adres e-mail powiązany z Twoim kontem.'
+reinit_mdp_identifiant: Login
+reinit_mdp_identifiant_email: 'Login lub adres e-mail'
+reinit_mdp_envoyer: 'Wyślij link do resetowania'
+reinit_mdp_demande_ok: 'Jeśli istnieje odpowiednie konto, właśnie wysłano wiadomość e-mail z linkiem do resetowania. Link jest ważny przez %duree% min.'
+reinit_mdp_lien_invalide: 'Ten link do resetowania jest nieprawidłowy lub wygasł. Możesz złożyć nową prośbę.'
+reinit_mdp_nouveau: 'Nowe hasło'
+reinit_mdp_confirmation: 'Potwierdź nowe hasło'
+reinit_mdp_valider: 'Zapisz hasło'
+reinit_mdp_ok: 'Twoje hasło zostało zmienione. Możesz się teraz zalogować.'
+reinit_mdp_inactif: 'Błąd: funkcja nieaktywna'
+reinit_mdp_retour_login: 'Powrót do logowania'
+reinit_mdp_admin_explain: 'Pozwól aktywnym użytkownikom lokalnym samodzielnie resetować hasło ze strony logowania. Ograniczony czasowo, jednorazowy link jest wysyłany na adres e-mail ich konta.'
+reinit_mdp_admin_activer: 'Resetowanie hasła przez użytkownika'
+reinit_mdp_admin_avert_mail: 'Wysyłanie wiadomości e-mail jest wyłączone: funkcja nie będzie dostępna, dopóki nie zostanie ono skonfigurowane.'
+reinit_mdp_admin_config_mail: 'Konfiguruj wysyłanie wiadomości e-mail'
+reinit_mdp_admin_avert_url: 'Adres GRR (parametr grr_url) nie jest ustawiony: funkcja nie będzie dostępna, dopóki nie zostanie skonfigurowany.'
+reinit_mdp_admin_mode_login: 'Użytkownik wprowadza swój login. Włącz « Adres e-mail musi być unikalny » (ustawienia kont), aby umożliwić również wprowadzenie adresu e-mail.'
+reinit_mdp_admin_mode_email: 'Użytkownik wprowadza swój login lub adres e-mail (adresy e-mail są unikalne).'
+reinit_mdp_admin_modele: 'Edytuj szablon wiadomości resetowania hasła'
+mail_type_reinit_mdp: 'Nie pamiętam hasła'
+mail_desc_reinit_mdp: 'Wiadomość wysyłana do użytkownika, który prosi o zresetowanie hasła. Dostępne kody: %identifiant%, %nom%, %prenom%, %lienreinit% (link do resetowania), %dureevalidite% (w minutach), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+reinit_mdp_admin_duree: 'Okres ważności linku (w minutach, od 5 do 1440)'
+reinit_mdp_admin_duree_erreur: 'Okres ważności linku musi mieścić się między 5 a 1440 minutami.'
+api_admin_titre: 'API REST'
+api_admin_explain: 'API REST pozwala aplikacjom (aplikacja mobilna, narzędzia wewnętrzne…) przeglądać plany i zarządzać rezerwacjami w imieniu użytkownika, z jego uprawnieniami. Każda aplikacja otrzymuje token przy użyciu loginu i hasła GRR użytkownika.'
+api_admin_activer: 'Włącz API REST'
+api_admin_url: 'Adres API:'
+api_admin_https: 'Używaj API wyłącznie przez HTTPS: dane logowania i tokeny są przesyłane w każdym żądaniu.'
+api_admin_duree: 'Okres ważności tokenów (w dniach, od 1 do 365)'
+api_admin_duree_erreur: 'Okres ważności tokenów musi mieścić się między 1 a 365 dniami.'
+api_admin_nb_jetons: 'Aktywne tokeny:'
+api_admin_revoquer: 'Unieważnij wszystkie tokeny przy zapisie (wszystkie aplikacje będą musiały zalogować się ponownie)'

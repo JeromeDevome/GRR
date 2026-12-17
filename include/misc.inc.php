@@ -130,17 +130,22 @@ $gm_liste_name_themes = array(
 
 # Liste des langues (ordre alphabétique)
 $gm_liste_language = array(
+	"da-dk",
 	"de-de",
 	"el-gr",
 	"en-gb",
 	"es-es",
+	"fi-fi",
 	"fr-be",
 	"fr-ca",
 	"fr-ch",
 	"fr-fr",
 	"fr-lu",
 	"it-it",
-	"pt-pt"
+	"nl-nl",
+	"pl-pl",
+	"pt-pt",
+	"sv-se"
 	);
 
 # Liste des noms des variables de config

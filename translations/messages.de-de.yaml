@@ -1245,17 +1245,22 @@ javascript_info_disabled_save_err: 'Fehler beim Speichern javascript_info_disabl
 jour_cycle: Tageszyklus
 Journee_du: 'Tag der'
 justifier_decision_moderation: 'Geben Sie nebenstehend den Grund der Entscheidung (fakultativ)'
+langue_da-dk: Dänisch
 langue_de-de: Deutsch
 langue_el-gr: Griechisch
 langue_en-gb: Englisch
 langue_es-es: Spanisch
+langue_fi-fi: Finnisch
 langue_fr-be: 'Französisch (Belgien)'
 langue_fr-ca: 'Französisch (Kanada)'
 langue_fr-ch: 'Französisch (Schweiz)'
 langue_fr-fr: Französisch
 langue_fr-lu: 'Französisch (Luxemburg)'
 langue_it-it: Italienisch
+langue_nl-nl: Niederländisch
+langue_pl-pl: Polnisch
 langue_pt-pt: Portugiesisch
+langue_sv-se: Schwedisch
 lasso_already_federated: 'Sie sind bereits föderiert.'
 lasso_defederate_this_account: 'Dieses Konto von Lasso trennen'
 lasso_defederated: 'Sie sind deföderiert.'

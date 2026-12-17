@@ -420,6 +420,7 @@ $lang_map_windows = array
 	'cz-cz' => 'csy',
 	'da' => 'dan',
 	'da-da' => 'dan',
+	'da-dk' => 'dan',
 	'de' => 'deu',
 	'de-at' => 'dea',
 	'de-ch' => 'des',

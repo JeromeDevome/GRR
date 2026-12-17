@@ -1,0 +1,2219 @@
+# Svenska (Sverige) : traduction complète de messages.fr-fr.yaml.
+# Toute clé absente ici est lue dans messages.fr-fr.yaml (langue de repli).
+a_acces_au_domaine: 'Den här användaren har åtkomst till detta begränsade område.'
+a_acces_au_site: 'Den här användaren har åtkomst till denna begränsade webbplats.'
+accepter_resa: 'Godkänn bokningen'
+accepter_resa_serie: 'Godkänn bokningen och alla tillhörande återkommande bokningar som ännu inte har modererats.'
+acces_config_msg: 'Vem har åtkomst till redigeringssidan för en resurs?'
+acces_fiche_reservation_msg: 'Vem har åtkomst till den detaljerade bokningssidan för en resurs?'
+accesAnonyme: 'Anonym åtkomst.'
+accesLdapNonConfigure: 'Åtkomsten till LDAP-katalogen är inte konfigurerad.'
+access: 'Begränsad åtkomst'
+accessdenied: 'Åtkomst nekad'
+accessdeniedtoomanybooking: 'Åtkomst nekad: Din bokningsbegäran har avvisats eftersom den skulle överskrida det högsta tillåtna antalet bokningar!'
+action: Åtgärd
+activ_no_activ: Status
+activ_user: Aktiv
+activation: Aktivering
+active_btn_primary_: 'Aktiva primärknappar'
+active_lcs: 'Aktivera användning av LCS SSO-tjänst'
+Activer: Aktivera
+Activer_export_plus_xml: 'Aktivera funktionen "XML-export +"'
+Activer_export_xml: 'Aktivera funktionen "XML-export"'
+activer_fonctionalite_gestion_cle: 'Aktivera funktionen "nyckelhantering"'
+activer_fonctionalite_participant: 'Vem kan använda funktionen "deltagare" när en bokning skapas'
+activer_fonctionalite_ressource_empruntee_restituee: 'Aktivera funktionen "resurs utlånad/återlämnad"'
+Activer_log_email: 'Aktivera logg för e-post'
+Activer_module_jours_cycles: Cykeldagar
+Activer_module_multisite: 'Flera webbplatser'
+adapter_fichiers_langue: 'Anpassa språkfilerna'
+adapter_fichiers_langue_explain: 'GRR använder språkfiler för visningen. Du kan ersätta de officiella texterna med dina egna. Se hjälpen för mer information.'
+add: 'Lägg till'
+add_multi_user_succeed: 'Användarna har lagts till i listan.'
+add_multiple_user_to_list: 'Lägg till flera användare i listan'
+add_user_succeed: 'En användare har lagts till i listan.'
+add_user_to_list: 'Lägg till en användare i listan:'
+addarea: 'Lägg till ett område'
+addentry: 'Lägg till en bokning'
+addroom: 'Lägg till en resurs'
+addsite: 'Lägg till en webbplats'
+adm_cfg5_err1: 'Fel 1 - Modulen kunde inte importeras: det enda tillåtna filtillägget är zip.'
+adm_cfg5_err2: 'Fel 2 - Modulen kunde inte importeras: det enda tillåtna filtillägget är zip.'
+adm_cfg5_err3d: 'Fel 3 - Modulen kunde inte importeras: överföringsproblem. Filen '
+adm_cfg5_err3f: |4
+     kunde inte överföras till katalogen "temp". Rapportera problemet till serveradministratören.
+adm_cfg5_err5: |
+    Fel 5 - Modulen kunde inte sparas: problem med att skriva till katalogen "temp". Rapportera problemet till serveradministratören.
+adm_cfg5_err6: |
+    Fel 6 - Modulen kunde inte sparas: den valda filen är ogiltig!
+adm_cfg5_err7: |
+    Fel 7 - Modulen kunde inte sparas!
+adm_cfg5_err8: |
+    Fel 8 - Modulen kunde inte installeras
+adm_cfg5_err9: |
+    Fel 9 - Installationen lyckades, men arkivet har inte tagits bort. Detta fel kan ignoreras.
+adm_cfg5_msg0: 'Det går inte att hitta installations- eller informationsfilen!'
+admin: Administration
+admin_access_area: 'Åtkomst till begränsade områden'
+admin_access_site: 'Åtkomst till begränsade webbplatser'
+admin_accueil: Instrumentpanel
+admin_accueil_actualites: 'Nyheter från DEVOME'
+admin_accueil_aucune_anomalie: 'Inga avvikelser'
+admin_accueil_a_moderer: 'bokning(ar) att moderera'
+admin_accueil_dernieres_connexions: 'Senaste inloggningar'
+admin_admin_site: 'Administration av webbplatser'
+admin_admin_site_explain: 'Utöver sina vanliga rättigheter kan en webbplatsadministratör hantera en webbplats helt: skapa, ta bort och ändra områden eller resurser, lägga till och ta bort bokningsansvariga och områdesadministratörer samt hantera automatisk e-post.'
+admin_alerte_dates_bientot: 'Öppningsdatumen för bokningar stängs snart.'
+admin_alerte_dates_fermees: 'Öppningsdatumen för bokningar är för närvarande stängda!'
+admin_alerte_dates_lien: 'Konfigurera datumen'
+admin_alerte_demo: 'Detta är en demonstrationsversion! Vissa alternativ är inaktiverade.'
+admin_alerte_https: 'Anslutningen är inte säker!'
+admin_alerte_https_lien: 'Konfigurera HTTPS'
+admin_alerte_installation: 'Installationskatalogen måste tas bort för en säker installation!'
+admin_alerte_sauvegarde: 'Den senaste säkerhetskopian av databasen är mer än en månad gammal!'
+admin_alerte_sauvegarde_lien: 'Gör en säkerhetskopia'
+admin_alerte_version_dev: 'Utvecklingsversion, använd inte i produktion!'
+admin_alerte_version_dev_lien: 'Hitta en annan version'
+admin_application_interne: 'Intern applikation'
+admin_appliquer: Tillämpa
+admin_avertissement: 'Varning:'
+admin_backup_recommande: 'Vi rekommenderar att du först gör en säkerhetskopia av databasen'
+admin_book_room: 'Åtkomst till bokning av begränsade resurser'
+admin_reservation_bloc: 'Bokning/borttagning i block'
+admin_reservation_bloc_expl: 'Med denna procedur kan du på en gång boka eller frigöra tidsluckor för flera resurser i flera områden enligt en kalender. Till exempel blockera helger, lov eller helgdagar för hela året.'
+admin_reservation_bloc_avertissement: 'Befintliga bokningar som krockar tas bort permanent. Mottagarna meddelas endast om automatisk e-post är aktiverad.'
+admin_reservation_bloc_etape1: 'Åtgärd och områden'
+admin_reservation_bloc_etape2: Resurser
+admin_reservation_bloc_etape3: 'Datum och tider'
+admin_reservation_bloc_etape4: Resultat
+admin_reservation_bloc_action: 'Typ av åtgärd'
+admin_reservation_bloc_action_resa: 'Boka tidsluckor'
+admin_reservation_bloc_action_suppression: 'Frigör tidsluckor (ta bort bokningarna)'
+admin_reservation_bloc_domaines: 'Berörda områden'
+admin_reservation_bloc_tout_cocher: 'Markera alla'
+admin_reservation_bloc_beneficiaire: 'Bokning i namnet'
+admin_reservation_bloc_aucune_ressource: 'Inga tillgängliga resurser i dessa områden'
+admin_reservation_bloc_horaire: Tid
+admin_reservation_bloc_debut: Början
+admin_reservation_bloc_fin: Slut
+admin_reservation_bloc_journee_entiere: 'De valda resurserna tillhör områden av olika typ: hela dagar bokas eller frigörs.'
+admin_reservation_bloc_jours: 'Snabbval av dagar'
+admin_reservation_bloc_precedent: Föregående
+admin_reservation_bloc_valider_resa: Boka
+admin_reservation_bloc_valider_suppression: 'Ta bort'
+admin_reservation_bloc_confirmer: 'Befintliga bokningar som krockar tas bort permanent. Fortsätta?'
+admin_reservation_bloc_resultat_creees: 'Skapade bokningar'
+admin_reservation_bloc_resultat_non_creees: 'Bokningar som inte skapades (kvarstående krock)'
+admin_reservation_bloc_resultat_supprimees: 'Borttagna bokningar'
+admin_reservation_bloc_nouvelle: 'Ny åtgärd'
+admin_reservation_bloc_aucun_domaine: 'Välj minst ett område'
+admin_reservation_bloc_aucun_jour: 'Markera minst en dag'
+admin_reservation_bloc_horaire_invalide: 'Slutet måste ligga efter början'
+admin_reservation_bloc_nom_trop_long: 'Den korta beskrivningen får inte överstiga 80 tecken'
+admin_delete_entry: 'Ta bort bokningar efter datum'
+admin_delete_entry_expl: 'Bokningarna i de markerade områdena som motsvarar valet nedan tas bort permanent, tillsammans med deras deltagare, deras modereringshistorik och serier som blir tomma. De valda datumen ingår; en bokning som sträcker sig över ett gränsdatum tas inte bort.'
+admin_delete_entry_sauvegarde: 'Det rekommenderas att säkerhetskopiera databasen före borttagningen'
+admin_delete_entry_mode: 'Bokningar att ta bort'
+admin_delete_entry_mode_avant: 'Avslutade före ett datum'
+admin_delete_entry_mode_apres: 'Som börjar efter ett datum'
+admin_delete_entry_mode_entre: 'Mellan två datum'
+admin_delete_entry_debut: 'Som börjar från och med'
+admin_delete_entry_fin: 'Avslutade senast'
+admin_delete_entry_periode_entre: 'Från %debut% till %fin%'
+admin_delete_entry_domaines: 'Berörda områden'
+admin_delete_entry_tout_cocher: 'Markera alla'
+admin_delete_entry_verifier: 'Kontrollera före borttagning'
+admin_delete_entry_confirmer: 'Bokningar som kommer att tas bort'
+admin_delete_entry_domaine: Område
+admin_delete_entry_nb: Bokningar
+admin_delete_entry_total: Totalt
+admin_delete_entry_supprimer: 'Ta bort permanent'
+admin_delete_entry_resultat: '%nb% bokning(ar) borttagna'
+admin_delete_entry_date_invalide: 'Ogiltigt datum'
+admin_delete_entry_plage_invalide: 'Slutdatumet måste vara senare än eller lika med startdatumet'
+admin_delete_entry_aucun_domaine: 'Välj minst ett område'
+admin_delete_entry_erreur: 'Fel vid borttagning av bokningarna'
+admin_calend_feries: 'Kalender över helgdagar'
+admin_calend_feries_activer: 'Klicka här för att aktivera visning av helgdagar'
+admin_calend_feries_inactif: 'Visning av helgdagar måste vara aktiverad för att fortsätta.'
+admin_calend_ignore: 'Kalender utan bokningar'
+admin_calend_ignore_feries: 'Markera alla helgdagar '
+admin_calend_ignore_vacances: 'Markera alla lovdagar '
+admin_calend_jour_cycle1: 'Kalender för "cykeldagar"'
+admin_calend_vacances: Lovkalender
+admin_calend_vacances_feries: 'Lov och helgdagar'
+admin_cgu: Användarvillkor
+admin_cgu_accueil: Startsidan
+admin_cgu_accueil_explain: 'Om en startsida definieras omdirigeras användarna till den här sidan när de loggar in eller vid en omdirigering.'
+admin_cgu_cgu: 'Sidan med användarvillkor'
+admin_cgu_choix: 'Välj den sida som ska redigeras'
+admin_cgu_h2: 'Hantering av sidorna för användarvillkor och startsida'
+admin_cgu_h3_accueil: 'Redigering av startsidan'
+admin_cgu_record_error: 'Fel när sidan skulle sparas'
+admin_clean_accounts_desc: 'Åtgärden nedan rensar alla kopplingstabeller för användarkonton. Det är en underhållsåtgärd som normalt är onödig och utan konsekvenser för GRR:s funktion. Gör för säkerhets skull en säkerhetskopia av databasen först'
+admin_config: 'Allmän konfiguration'
+admin_config1: Innehåll
+admin_config11.php: Startsida
+admin_config12.php: Visning
+admin_config2: 'Åtkomst och rättigheter'
+admin_config3: Interaktivitet
+admin_config4: 'Säkerhet / Anslutningar'
+admin_config5: Moduler
+admin_config6: Utseende
+admin_config7: Funktioner
+admin_calend_jour_cycle_debut_invalide: 'Numret på den första dagen måste ligga mellan 1 och antalet dagar i cykeln.'
+admin_calend_jour_cycle_regeneration: 'Den nuvarande kalendern för cykeldagar ersätts helt, inklusive manuella ändringar.'
+admin_calend_jour_cycle_titre_invalide: 'Rubriken måste börja med en bokstav och ha högst 20 tecken (bokstäver, siffror, mellanslag, . _ -).'
+admin_calend_jour_cycle_tout_cocher: 'Markera alla'
+admin_calend_jour_cycle_titre: 'Kalender för "cykeldagar"'
+admin_calend_vacances_activer: 'Klicka här för att aktivera visning av lov'
+admin_calend_vacances_inactif: 'Visning av lov måste vara aktiverad för att fortsätta.'
+admin_champ_titre: Rubrik
+admin_config_calend1: Kalenderinställningar
+admin_config_calend2: 'Skapa/återskapa kalendern "cykeldagar"'
+admin_config_calend3: 'Ändra/visa kalendern "cykeldagar"'
+admin_config_imap: IMAP-konfiguration
+admin_config_imap_pop: 'Konfiguration av IMAP/POP-autentisering'
+admin_config_imap_alerte: Varning
+admin_config_imap_cert: Certifikat
+admin_config_imap_chaine_testee: 'Testad anslutningssträng:'
+admin_config_imap_connexion_echouee: 'Anslutningen misslyckades.'
+admin_config_imap_connexion_reussie: 'Anslutningen lyckades.'
+admin_config_imap_erreur: Fel
+admin_config_imap_novalidate_cert_explain: 'Validera inte TLS/SSL-serverns certifikat. Nödvändigt om servern använder självsignerade certifikat.'
+admin_config_imap_pop3s_port: 'Säker POP3, standardport: 995'
+admin_config_imap_port: Portnummer
+admin_config_imap_port_invalide: 'Portnumret måste ligga mellan 1 och 65535.'
+admin_config_imap_remarques: Anmärkningar
+admin_config_imap_ssl_explain: 'Använder Secure Socket Layer för att kryptera sessionen.'
+admin_config_imap_ssl_non: 'Använd inte SSL'
+admin_config_imap_ssl_oui: 'Använd SSL'
+admin_config_imap_statut_defaut: 'Standardstatus för importerade användare'
+admin_config_imap_tester: Testa
+admin_config_imap_tls_explain: 'Tvingar användning av STARTTLS för att kryptera sessionen och avvisar servrar som inte stöder det.'
+admin_config_imap_type: 'IMAP eller POP'
+admin_config_imap_validate_cert_explain: 'Validerar TLS/SSL-serverns certifikat (standardbeteende).'
+admin_config_ldap: LDAP-konfiguration
+admin_config_ldap_acces_anonyme: 'Anonym åtkomst'
+admin_config_ldap_adresse_invalide: 'Katalogens adress måste börja med ldap:// eller ldaps://.'
+admin_config_ldap_autre_chemin: 'Annan sökväg:'
+admin_config_ldap_champ_recherche: 'Attribut som används för sökning i katalogen'
+admin_config_ldap_chemin_filtre_invalide: 'Sökvägen och/eller det extra filtret verkar inte giltiga.'
+admin_config_ldap_chemin_filtre_vide: 'Sökvägen och det extra filtret verkar giltiga, men sökningen ger inga resultat.'
+admin_config_ldap_chemin_invalide: 'Sökvägen verkar inte giltig.'
+admin_config_ldap_chemin_vide: 'Sökvägen verkar giltig, men sökningen ger inga resultat.'
+admin_config_ldap_choix_chemin: 'Välj sökvägen i katalogen:'
+admin_config_ldap_cliquer_enregistrer: 'Klicka på « Spara konfigurationen » för att skriva filen.'
+admin_config_ldap_config_actuelle: 'Åtkomst till katalogen '
+admin_config_ldap_diagnostic: 'Läget « diagnostik »: vid anslutningsfel är GRR:s meddelanden mer detaljerade, för att hjälpa till att hitta orsaken till problemet.'
+admin_config_ldap_enregistrement: 'Sparar konfigurationen'
+admin_config_ldap_enregistrer: 'Spara konfigurationen'
+admin_config_ldap_erreur_connexion: 'Det går inte att upprätta anslutningen.'
+admin_config_ldap_erreur_identification: 'Anslutningen har upprättats men identifieringen mot servern misslyckades.'
+admin_config_ldap_erreur_tls: 'Det går inte att använda TLS.'
+admin_config_ldap_etape: Steg
+admin_config_ldap_fichier_creation: 'Det går inte att skapa filen %s. Kontrollera behörigheterna för katalogen personnalisation.'
+admin_config_ldap_fichier_ecriture: 'Det går inte att spara filen %s.'
+admin_config_ldap_fichier_suppression: 'Det går inte att ersätta den befintliga filen %s. Ändra behörigheterna för filen och försök igen.'
+admin_config_ldap_non: Nej
+admin_config_ldap_oui: Ja
+admin_config_ldap_port: Portnummer
+admin_config_ldap_pwd_inchange: 'Lämna tomt för att behålla det nuvarande lösenordet'
+admin_config_ldap_se3: 'Tillåtna SE3-grupper'
+admin_config_ldap_session_expiree: 'Anslutningsuppgifterna har gått ut. Börja om konfigurationen.'
+admin_config_ldap_terminer: Slutför
+admin_config_ldap_test_chemin: 'Sökning med den angivna sökvägen'
+admin_config_ldap_test_connexion: 'Anslutning till katalogen'
+admin_config_ldap_tls: 'Använd TLS'
+admin_config_ldap_utf8: 'Uppgifterna (efternamn, förnamn...) lagras i UTF-8 i katalogen (standardkonfiguration)'
+admin_config_ldap_verifier: 'Gå tillbaka till föregående steg och kontrollera de inmatade uppgifterna.'
+admin_config_lemon.php: 'Lemonldap-konfiguration (SSO)'
+admin_config_sso: SSO-konfiguration
+admin_change_date_bookings_nb: 'bokning(ar) kommer att tas bort permanent.'
+admin_configurer: Konfigurera
+admin_confirm_change_date_bookings: 'Bekräftelse av ändring av start- och slutdatum för bokningarna'
+admin_connexion_demande_compte_explain: 'Tillåt personer som inte är inloggade att begära att ett konto skapas. Användaren anger en gång sitt efternamn, förnamn, e-post och lösenord. Användaransvarig eller administratören kan godkänna eller avslå begäran genom att tilldela en inloggning och en status.'
+admin_connexion_demande_compte_mail: 'Det rekommenderas att aktivera e-postutskick: annars kan användaren inte få sin inloggning.'
+admin_connexion_format_email: E-post
+admin_connexion_format_identifiant: 'Som standard har inloggningen formatet:'
+admin_connexion_statut_defaut: 'Standardstatus:'
+admin_connexion_template: 'Mall för inloggningssidan:'
+admin_connexion_template_centre: Centrerad
+admin_connexion_template_centre_explain: 'GRR:s klassiska stil, enkel och avskalad.'
+admin_connexion_template_droite: 'Till höger'
+admin_connexion_template_droite_explain: 'Modern och professionell stil.'
+admin_corresp_statut: SSO-mappningar
+admin_corresp_statut_existe: 'Det finns redan en mappning för denna profilidentifierare.'
+admin_corresp_statut_trop_long: 'Identifieraren är begränsad till 30 tecken och benämningen till 200.'
+admin_corresp_statut_desc: 'På den här sidan kan administratören definiera mappningarna mellan användarens profil i LDAP-katalogen (hens funktion) och den status hen tilldelas i GRR vid första inloggningen. För att funktionen ska fungera måste du också konfigurera din CAS-server och GRR:s fil config_CAS.inc.php. Obs: denna åtgärd påverkar inte användare som redan finns i GRR-databasen (se dokumentationen)'
+admin_couleurs: Färghantering
+admin_couleurs_css_avertissement: 'Observera: det du matar in kontrolleras inte!'
+admin_couleurs_css_perso: 'Egen CSS-kod'
+admin_couleurs_explications: |-
+    På den här sidan kan du definiera ett antal färger som ändrar den egna stilen.
+    Andra stiländringar kan göras genom att redigera stilfilen personnalisation/css/perso.css
+    De ursprungliga färgerna motsvarar standardmallen.
+admin_domaine_droit_consulter_fichiers: 'Rätt att visa filerna'
+admin_domaine_droit_televerser_fichiers: 'Rätt att ladda upp filerna'
+admin_domaine_fonctionnalites_avancees: 'Avancerade funktioner'
+admin_domaine_restrictions: Begränsningar
+admin_dual_ajouter_selection: 'Lägg till markerade'
+admin_dual_filtre: Filtrerad
+admin_dual_filtrer: Filtrera
+admin_dual_groupes_dispo: 'Tillgängliga grupper'
+admin_dual_groupes_select: 'Valda grupper'
+admin_dual_info: '{0} element'
+admin_dual_info_filtre: '{0} av {1}'
+admin_dual_retirer_selection: 'Ta bort markerade'
+admin_dual_tout_afficher: 'visa alla'
+admin_dual_tout_ajouter: 'Lägg till alla'
+admin_dual_tout_retirer: 'Ta bort alla'
+admin_dual_utilisateurs_dispo: 'Tillgängliga användare'
+admin_dual_utilisateurs_select: 'Valda användare'
+admin_dual_vide: 'Tom lista'
+admin_recherche_aucun: 'Inga resultat'
+admin_recherche_placeholder: 'Sök efter en inställning…'
+admin_edit_ressource_confidentiel: 'Konfidentiella bokningar'
+admin_edit_ressource_img_droits: 'Bilden kunde inte tas bort: skrivproblem i katalogen. Rapportera problemet till serveradministratören.'
+admin_edit_ressource_photo_principale: Huvudfoto
+admin_edit_ressource_inscription_participant: 'Vem kan anmäla sig som deltagare'
+admin_edit_ressource_nb_participant_defaut: 'Standardantal deltagare'
+admin_edit_ressource_reservations: Bokningar
+admin_edit_ressource_voir_fiche: 'Visa presentationsbladet'
+admin_email_manager: 'Automatisk e-post'
+admin_email_manager_mail_hebdo: 'Veckovis e-post'
+admin_email_manager_mail_resa: 'E-post vid varje bokning'
+admin_email_manager_utilisateur_invalide: 'Denna användare kan inte läggas till i listan (inaktivt konto, ingen e-post eller ingen åtkomst till området)'
+admin_fermer: Stäng
+admin_generale_https_avertissement: 'Observera: innan du aktiverar HTTPS-omdirigering måste servern vara konfigurerad för att acceptera den.'
+admin_generale_langues_dispo: 'Tillgängliga språk'
+admin_groupe: Grupper
+admin_import: Importera
+admin_import_titre_etape1: Importera
+admin_import_format_csv: 'Filen måste följa CSV-formatet'
+admin_import_sauvegarde: 'Det rekommenderas att säkerhetskopiera databasen före importen.'
+admin_import_quoi: 'Vad vill du importera?'
+admin_import_type_groupes: Grupper
+admin_import_type_reservations: Bokningar
+admin_import_type_types: Bokningstyper
+admin_import_type_utilisateurs: Användare
+admin_import_quel_format: 'Vilket importformat?'
+admin_import_format_grr_standard: GRR-standard
+admin_import_periode_explication: 'Varje rad i schemat blir en veckobokning under denna period. Befintliga bokningar som krockar tas bort.'
+admin_import_date_debut: 'Startdag för importen'
+admin_import_date_fin: 'Slutdag för importen'
+admin_import_separateur: Fältavgränsare
+admin_import_separateur_multiples: 'Avgränsare för fält med flera värden'
+admin_import_exemple: 'Exempel:'
+admin_import_ignorer_premiere_ligne: 'Ignorera första raden'
+admin_import_ignorer_premiere_ligne_aide: 'Raden visas i nästa steg och ignoreras vid importen.'
+admin_import_titre_etape2: 'Kontrollera kolumnerna'
+admin_import_fichier_illisible: 'Det går inte att läsa den valda filen.'
+admin_import_fichier_apercu: 'Fil: %fichier%. De första 10 raderna visas för att kontrollera kolumnerna.'
+admin_import_colonne: 'Kolumn %n%'
+admin_import_ignorer_colonne: 'Ignorera denna kolumn'
+admin_import_continuer: Fortsätt
+admin_import_titre_etape3: 'Kontroll före import'
+admin_import_aucune_ligne: 'Inga rader att kontrollera.'
+admin_import_aucune_colonne: 'Ingen kolumn har kopplats till ett fält. Gå tillbaka till föregående steg för att koppla kolumnerna.'
+admin_import_periode_rappel: 'Importperiod: %periode%. Varje giltig rad blir en veckobokning; på varandra följande tidsluckor för samma lektion slås samman och befintliga bokningar som krockar tas bort.'
+admin_import_total: 'Totalt: %n% rad(er) att importera.'
+admin_import_total_hors_entete: 'Totalt: %n% rad(er) att importera, exklusive första raden.'
+admin_import_toutes_lignes: 'Alla rader i filen visas med de kopplade kolumnerna.'
+admin_import_action: Åtgärd
+admin_import_ligne_invalide: 'Denna rad importeras inte eftersom den innehåller ett ogiltigt värde.'
+admin_import_modification: Ändring
+admin_import_creation: Skapande
+admin_import_importer_valides: 'Importera de giltiga raderna (%n% / %total%)'
+admin_import_titre_etape4: 'Importen är klar'
+admin_import_resultat_series: '%series% veckoserie(r) skapade, dvs. %reservations% bokning(ar), från %lignes% giltig(a) rad(er).'
+admin_import_resultat_supprimees: '%n% befintlig(a) bokning(ar) som krockade har tagits bort.'
+admin_import_resultat_creneaux_echecs: '%n% tidslucka/tidsluckor importerades inte.'
+admin_import_resultat_importees: '%n% rad(er) importerade eller uppdaterade av %total% rad(er).'
+admin_import_resultat_ignorees: '%n% ogiltig(a) rad(er) ignorerade.'
+admin_import_resultat_echecs: '%n% rad(er) kunde inte sparas.'
+admin_import_ligne_n: 'Rad %n%'
+admin_import_erreur_sql: 'Okänt SQL-fel'
+admin_import_champs_disponibles: 'Tillgängliga fält'
+admin_import_colonnes_attendues: 'Förväntade kolumner'
+admin_import_udt_colonnes_ignorees: 'Följande kolumner i UnDeuxTemps-exporten ignoreras'
+admin_import_udt_horaire_aide: '8h00 eller 8h00-9h30'
+admin_import_identifiant_aide: 'Högst 40 tecken. Det kan vara en valfri följd av bokstäver och/eller siffror utan mellanslag. Tecknet _ är också tillåtet.'
+admin_import_note_obligatoire: 'Obligatoriska fält'
+admin_import_note_unique: 'Unikt fält, får inte förekomma flera gånger. Om det redan finns i GRR ersätts befintliga uppgifter med uppgifterna från den importerade filen.'
+admin_import_note_multiples: 'Kan innehålla flera värden åtskilda av avgränsaren för fält med flera värden.'
+admin_import_exemple_csv: CSV-exempel
+admin_import_champ_udt_jour: Veckodag
+admin_import_champ_udt_horaire: Tid
+admin_import_champ_udt_classe: 'Klass eller avdelning'
+admin_import_champ_udt_discipline: Ämne
+admin_import_champ_udt_enseignant: Lärare
+admin_import_champ_udt_salle: Sal
+admin_import_champ_resa_date_debut: Startdatum
+admin_import_champ_resa_heure_debut: Starttid
+admin_import_champ_resa_date_fin: Slutdatum
+admin_import_champ_resa_heure_fin: Sluttid
+admin_import_champ_resa_ressource: Resurs
+admin_import_champ_resa_description: Beskrivning
+admin_import_champ_resa_type: Bokningstyp
+admin_import_champ_user_identifiant: Inloggning
+admin_import_champ_user_nom: Efternamn
+admin_import_champ_user_prenom: Förnamn
+admin_import_champ_user_statut: Status
+admin_import_champ_user_email: E-post
+admin_import_champ_user_mot_de_passe: Lösenord
+admin_import_champ_user_authentification: Autentiseringstyp
+admin_import_champ_user_actif: Aktiv
+admin_import_champ_user_changement_mdp: 'Måste byta lösenord'
+admin_import_champ_user_groupes: Grupp(er)
+admin_import_champ_user_desactiver_mails: 'Inaktivera e-post'
+admin_import_champ_user_commentaire: Kommentar
+admin_import_champ_gr_nom: Namn
+admin_import_champ_gr_description: Beskrivning
+admin_import_champ_gr_archiver: Arkivera
+admin_import_champ_type_identifiant: Identifierare
+admin_import_champ_type_nom: Namn
+admin_import_champ_type_ordre: Ordning
+admin_import_champ_type_couleur_fond: Bakgrundsfärg
+admin_import_champ_type_couleur_texte: Textfärg
+admin_import_champ_type_couleur_icones: Ikonfärg
+admin_import_champ_type_disponible: 'Tillgänglig för'
+admin_import_type_inconnu: 'Den valda importtypen är okänd.'
+admin_import_periode_invalide: 'Ogiltig importperiod.'
+admin_import_periode_ordre: 'Importens slutdag måste ligga efter startdagen.'
+admin_import_periode_plage: 'Importperioden måste ligga mellan %debut% och %fin%.'
+admin_import_periode_absente: 'Importperiod saknas: börja om importen.'
+admin_import_err_obligatoire: 'Obligatoriskt värde'
+admin_import_err_max: 'Högst %n% tecken'
+admin_import_err_trop_long: 'För lång text'
+admin_import_err_valeur_attendue: 'Förväntat värde: %valeurs%'
+admin_import_err_identifiant: 'Ogiltig inloggning (högst 40 tecken, utan mellanslag)'
+admin_import_err_statut: 'Okänd status'
+admin_import_err_email: 'Ogiltig eller för lång e-postadress'
+admin_import_err_mot_de_passe: 'Lösenordet uppfyller inte komplexitetskraven'
+admin_import_err_groupe: 'Gruppen finns inte'
+admin_import_err_identifiant_type: 'Ogiltig typidentifierare'
+admin_import_err_entier: 'Heltal förväntas'
+admin_import_err_couleur: 'Färg förväntas i formatet #RRGGBB'
+admin_import_err_date: 'Ogiltigt datum (förväntat format: ÅÅÅÅ-MM-DD)'
+admin_import_err_heure: 'Ogiltig tid (förväntat format: TT:MM)'
+admin_import_err_ressource: 'Resursen finns inte'
+admin_import_err_type_reservation: 'Bokningstypen finns inte'
+admin_import_err_jour: 'Ogiltig dag (förväntat: lundi, mardi...)'
+admin_import_err_horaire: 'Ogiltig tid (förväntat: 8h00 eller 8h00-9h30)'
+admin_import_err_salle_absente: 'Sal saknas'
+admin_import_err_repas: 'Måltid: raden ignoreras'
+admin_import_err_plage: 'Ogiltigt tidsintervall'
+admin_import_err_occupe: 'Tidsluckan är redan upptagen'
+admin_import_err_groupe_introuvable: 'Gruppen hittades inte: %nom%'
+admin_import_err_aucune_date: 'Inget datum i perioden'
+admin_import_err_serie: 'Fel när serien skapades'
+admin_import_entries_csv_direct.php: 'Importera en bokningsfil i CSV-format'
+admin_import_users_csv0: 'CSV-fil att importera: '
+admin_import_users_csv1: 'Filen som ska importeras har en första rubrikrad som ska ignoreras'
+admin_import_users_csv10: 'Importen misslyckades!'
+admin_import_users_csv11: 'Ingen fil har valts!'
+admin_import_users_csv12: 'Användaren har skapats!'
+admin_import_users_csv2: |
+
+    Importfilen måste vara i csv-format (avgränsare: semikolon, teckenkodning: UTF-8)<br>
+    Filen måste innehålla följande fält:<br>
+    --> Inloggning: användarens inloggning<br>
+    --> Efternamn<br>
+    --> Förnamn<br>
+    --> Lösenord<br>
+    --> E-postadress<br>
+    --> Användartyp: tre tillåtna värden: "visiteur", "utilisateur", "administrateur"<br>
+    --> Status: två tillåtna värden: "actif" eller "inactif"<br>
+    --> Autentiseringstyp: två tillåtna värden: "local" eller "ext"<br>
+    --> Byte av lösenord vid nästa inloggning: två tillåtna värden: "0" = nej eller "1" = ja<br>
+admin_import_users_csv3: |+
+
+    NÅGRA FÖRTYDLIGANDEN:<br>
+    <br>
+    Inloggning<br>
+    Högst 40 tecken. Det kan vara en valfri följd av bokstäver och/eller siffror utan mellanslag. Tecknet _ är också tillåtet. Om formatet inte följs visas teckenföljden ??? i stället för inloggningen. Inloggningar som visas i rött motsvarar användarnamn som redan finns i GRR-databasen. De befintliga uppgifterna skrivs då över med uppgifterna i den importerade filen!<br>
+    <br>
+    Efternamn<br>
+    Användarens efternamn. Högst 30 tecken. Det kan vara en valfri följd av bokstäver och/eller siffror, eventuellt med mellanslag och apostrofer.<br>
+    <br>
+    Förnamn<br>
+    Användarens förnamn. Samma anmärkning som för efternamnet. Efternamn och förnamn som visas i blått motsvarar användare som finns i GRR-databasen med samma efternamn och förnamn.<br>
+    <br>
+    Lösenord<br>
+    Lämna tomt om autentiseringstypen är "ext". Annars minst %pass_leng% och högst 30 tecken.<br>
+    <br>
+    E-postadress<br>
+    Högst 100 tecken. Ange symbolen "-" om e-postadress saknas<br>
+    <br>
+    Autentiseringstyp<br>
+    Ange "local" i normalfallet och "ext" för en användare som loggar in via en LDAP-katalog eller ett autentiseringssystem (CAS, LemonLdap, ...)
+
+admin_import_users_csv4: 'Det går inte att öppna CSV-filen'
+admin_import_users_csv5: 'Importens första fas: '
+admin_import_users_csv6: 'poster hittades!'
+admin_import_users_csv7: 'Inloggningar som visas i orange finns redan i GRR-databasen. Befintliga data skrivs därför över med data från filen som ska importeras!'
+admin_import_users_csv8: |+
+
+    OBSERVERA: namn och förnamn som visas i blått motsvarar användare som redan finns i GRR-databasen med samma namn och förnamn.
+
+admin_import_users_csv9: 'Symbolerna ??? betyder att fältet i fråga är ogiltigt. Dataimporten kan inte fortsätta normalt. Korrigera filen som ska importeras.'
+admin_import_users_fichier: 'Importera en användarfil'
+admin_infos: 'Information om GRR och servern'
+admin_infos_copier: 'Kopiera informationen för support'
+admin_infos_date_heure_php: 'PHP-datum och -tid (dag-månad-år)'
+admin_infos_date_heure_sql: 'SQL-serverns datum och tid'
+admin_infos_dossiers: 'Mappar:'
+admin_infos_dossier_absent: Saknas
+admin_infos_dossier_installation: 'Förekomst av mappen "installation"'
+admin_infos_dossier_present: 'Finns - vi rekommenderar att den tas bort'
+admin_infos_droits_dossier: 'Behörigheter för mappen'
+admin_infos_ecriture: Skrivning
+admin_infos_fuseau: 'Tidszon (date_default_timezone_set)'
+admin_infos_onglet_config: Konfigurationsfil
+admin_infos_onglet_grr: GRR-info
+admin_infos_onglet_php: PHP-info
+admin_infos_onglet_serveur: Server
+admin_infos_support: Supportinfo
+admin_infos_support_explain: '(bifogas vid varje begäran om hjälp)'
+admin_infos_temps: 'Tid:'
+admin_infos_time: 'Tidsstämpel (time)'
+admin_infos_version_bdd: Databasversion
+admin_infos_version_php: PHP-version
+admin_layout_connexions_desactivees: 'Inloggning är inaktiverad'
+admin_layout_grr_nom: 'Hantering och bokning av resurser'
+admin_layout_journaux: Loggar
+admin_layout_raccourcis: Genvägar
+admin_logo: Logotyp
+admin_log_resa_cle: Nyckel
+admin_log_resa_cle_empruntee: Utlånad
+admin_log_resa_cle_non_empruntee: 'Inte utlånad'
+admin_log_resa_debut: 'Bokningens början'
+admin_log_resa_detail: Detaljer
+admin_log_resa_empruntee: 'Resurs utlånad'
+admin_log_resa_empruntee_retard: 'Resurs utlånad och försenad'
+admin_log_resa_liste: Bokningslogg
+admin_log_resa_numero: 'Bokning nr'
+admin_log_resa_restituee: 'Resursen har lämnats tillbaka'
+admin_mail_serveur: E-postservrar
+admin_mails: 'Anpassning av e-post'
+admin_maj: 'Version och uppdatering'
+admin_menu_apparence: Utseende
+admin_menu_arearoom: 'Områden och resurser'
+admin_menu_auth: 'Autentisering och LDAP'
+admin_menu_book_room: 'Begränsade resurser'
+admin_menu_calendriers: Kalendrar
+admin_menu_calend_feries: Helgdagar
+admin_menu_calend_ignore: 'Utanför bokning'
+admin_menu_calend_jour_cycle1: Cykeldagar
+admin_menu_calend_vacances: Lov
+admin_menu_connexion_externe: Autentisering
+admin_menu_droits: Åtkomsträttigheter
+admin_menu_general: Allmänt
+admin_menu_mail: Aviseringar
+admin_menu_page: Inställningar
+admin_menu_page_compte: Kontoinställningar
+admin_menu_page_connexion: Inställningar
+admin_menu_page_generale: 'Allmänna inställningar'
+admin_menu_page_reservation: Inställningar
+admin_menu_page_stat: 'Sökning och rapporter'
+admin_menu_resa: Bokningar
+admin_menu_resa_bloc: 'I block'
+admin_menu_resa_suppr: 'Borttagning efter datum'
+admin_menu_right: Resursansvariga
+admin_menu_site_area_room: 'Webbplatser, områden och resurser'
+admin_menu_structure: Struktur
+admin_menu_systeme: System
+admin_menu_user: Användare
+admin_menu_various: Diverse
+admin_module: Moduler
+admin_msg_creneau_libre: 'Ledig tidslucka'
+admin_msg_creneau_occupe: 'Upptagen tidslucka'
+admin_msg_css_interdit: 'CSS-innehållet innehåller otillåten kod (JavaScript, PHP, SQL eller andra skript)'
+admin_msg_demande_introuvable: 'Begäran hittades inte!'
+admin_msg_erreur_chargement_pages: 'Fel vid inläsning av sidorna'
+admin_msg_erreur_chargement_settings: 'Fel vid inläsning av inställningarna'
+admin_msg_exception: 'Undantag mottaget:'
+admin_msg_groupe_synchro: 'Synkroniseringen av gruppen är klar'
+admin_msg_image_import_erreur: 'Bilden kunde inte importeras:'
+admin_msg_image_suppr_erreur: 'Bilden kunde inte tas bort: skrivproblem i katalogen. Rapportera problemet till serveradministratören.'
+admin_msg_ip_autorise_format: 'Tillåtna IP-adresser: felaktigt format!'
+admin_msg_logo_import_erreur: 'Logotypen kunde inte importeras:'
+admin_msg_mail_modele_sans_defaut: 'Inget standardvärde för mallen'
+admin_msg_mail_reinit_erreur: 'Fel vid återställning av'
+admin_msg_mail_test_erreur: 'Fel vid sändning av test-e-postmeddelandet:'
+admin_msg_mail_test_ok: 'Test-e-postmeddelandet har skickats'
+admin_msg_maj_bdd_aucune: Ingen
+admin_msg_maj_bdd_lien: 'Klicka här för att uppdatera den.'
+admin_msg_module_illisible: 'Det går inte att läsa filen'
+admin_msg_sites_erreur_comptage: 'Ett fel uppstod vid räkningen av webbplatserna.'
+admin_msg_sites_erreur_requete_comptage: 'Ett fel uppstod när frågan för att räkna webbplatserna förbereddes.'
+admin_msg_sites_erreur_requete_lecture: 'Ett fel uppstod när frågan för att läsa webbplatserna förbereddes.'
+admin_msg_suppr_ok: 'Borttagningen har genomförts.'
+admin_msg_types_fusionnes: 'Typerna har slagits samman.'
+admin_msg_types_fusion_erreur: 'Fel vid sammanslagning av typerna.'
+admin_msg_types_fusion_identiques: 'Fel: du måste välja två olika typer.'
+admin_msg_types_tries: 'Typerna har sorterats.'
+admin_msg_type_defaut_invalide: 'Standardvärdet måste vara en giltig typ för området!'
+admin_msg_type_lettre_existe: 'Det går inte att spara: en typ med samma bokstav finns redan.'
+admin_msg_type_suppr_impossible: 'Det går inte att ta bort: det finns bokningar registrerade med denna typ.'
+admin_nettoyage_bdd: 'Rensning av databasen'
+admin_nettoyage_bdd_bloc: 'Hantering av databasen'
+admin_nettoyage_date_invalide: 'Ogiltigt datum: ange ett datum i formatet dd/mm/åååå'
+admin_nettoyage_resa: Bokningar
+admin_open_mysql_aucune_attente: 'Ingen väntande återställning: skicka säkerhetskopian igen.'
+admin_open_mysql_avec_erreurs: '%nb% fel:'
+admin_open_mysql_bdd: Databas
+admin_open_mysql_desactive: 'Återställning av databasen är inaktiverad ($restaureBBD i include/config.inc.php).'
+admin_open_mysql_extension: 'Filen måste vara i SQL-format (.sql).'
+admin_open_mysql_lecture: 'Det går inte att läsa den skickade filen.'
+admin_open_mysql_pas_grr: 'Detta är inte en säkerhetskopia från GRR.'
+admin_open_mysql_sans_erreur: 'Inga fel.'
+admin_open_mysql_termine: 'Återställningen är klar: %nb% frågor körda.'
+admin_open_mysql_type: 'Filtypen är inte tillåten.'
+admin_overload: 'Extra fält'
+admin_overload_ajout: 'Lägg till ett extrafält'
+admin_overload_aucun: 'Inga extrafält i detta område.'
+admin_overload_options: Alternativ
+admin_overload_introuvable: 'Extrafältet eller området hittades inte'
+admin_overload_nom_existe: 'Ett extrafält med detta namn finns redan i området'
+admin_overload_nom_obligatoire: 'Fältets namn är obligatoriskt'
+admin_page: 'Diverse sidor'
+admin_page_champs_obligatoires: 'Text och länk är obligatoriska'
+admin_page_lien_introuvable: 'Länken hittades inte'
+admin_page_lien_invalide: 'Länken avvisades: endast relativa länkar eller länkar med http, https, mailto och tel accepteras'
+admin_page_login: Inloggningssida
+admin_page_menu: 'Meny uppe till höger'
+admin_page_nouvel_onglet: 'Ny flik'
+admin_page_compte: Användarkonto
+admin_page_connexion: Inloggning
+admin_page_generale: Allmänt
+admin_page_reservation: Bokning
+admin_page_reservation_calcul_mois: 'Beräkning av lediga tidsluckor i månadsvy'
+admin_page_reservation_calcul_mois_all: 'Beräkning av lediga tidsluckor i månadsvy (alla resurser)'
+admin_page_reservation_calcul_semaine_all: 'Beräkning av lediga tidsluckor i veckovy (alla resurser)'
+admin_page_reservation_feries: 'Visa helgdagar'
+admin_page_reservation_layout: 'Formulärets layout'
+admin_page_reservation_layout_centre: 'Centrerat formulär staplat vertikalt'
+admin_page_reservation_layout_explain: 'Den centrerade layouten ger en bättre upplevelse på mobilen och gör gränssnittet modernare.'
+admin_page_reservation_layout_standard: 'Standard (2 kolumner sida vid sida)'
+admin_page_reservation_performance: Prestanda
+admin_page_reservation_plannings_divers: 'Visning av scheman'
+admin_page_reservation_quotas: Kvoter
+admin_page_reservation_sync_affichage: 'Tillämpa den sparade visningstypen på alla användare?'
+admin_page_reservation_sync_defaut: 'Tillämpa den sparade standardwebbplatsen, standardområdet och standardresursen på alla användare?'
+admin_page_reservation_sync_terminee: 'Synkroniseringen är klar.'
+admin_page_reservation_synchronisation: 'Tillämpa på alla användare'
+admin_page_reservation_texte_formulaire: 'Text som visas före formuläret'
+admin_page_stat: Statistik
+admin_purge_accounts: 'Rensning av konton och tillhörande bokningar'
+admin_purge_accounts_confirm: 'OBSERVERA: Denna åtgärd tar bort alla användare som är externa i förhållande till GRR (utom huvudadministratörer) och deras behörigheter. Bokningar som hör till dessa konton tas inte bort. Är du säker på att du vill utföra denna åtgärd?'
+admin_purge_accounts_confirm2: 'OBSERVERA: Denna åtgärd tar bort alla användare som är externa i förhållande till GRR (utom huvudadministratörer) och deras behörigheter, samt alla tillhörande bokningar (tidigare och kommande). Är du säker på att du vill utföra denna åtgärd?'
+admin_purge_accounts_confirm4: 'OBSERVERA: Denna åtgärd tar bort alla användare som är externa i förhållande till GRR, utom huvudadministratörer och användare med behörigheter. Bokningar som hör till dessa konton tas inte bort. Är du säker på att du vill utföra denna åtgärd?'
+admin_purge_accounts_desc: |-
+    Med åtgärderna nedan kan du ta bort alla användarkonton som har lagts till via en källa utanför GRR och som inte är huvudadministratörer, samt, beroende på valt alternativ, alla tillhörande bokningar.
+    Observera att dessa åtgärder inte kan ångras, var säker på att du vill utföra borttagningen. Gör en säkerhetskopia av databasen först
+
+    Obs: utför denna åtgärd när ingen användare är inloggad i GRR (förutom administratören).
+    Påminnelse: du kan tillfälligt inaktivera inloggningar till GRR (menyn "allmän konfiguration").
+admin_purge_accounts_sauf_privileges: 'Rensa endast externa konton utan behörigheter'
+admin_purge_accounts_with_bookings: 'Rensa externa konton och tillhörande bokningar'
+admin_purge_resultat: Resultat
+admin_purge_tables_confirm: 'Denna åtgärd rensar användarnas kopplingstabeller. Bekräftar du åtgärden?'
+admin_purge_tables_liaison: 'Rensning av kopplingstabeller'
+admin_right: Resurshantering
+admin_right_admin: 'Administration av områden'
+admin_right_admin_explain: 'Utöver sina vanliga rättigheter kan en områdesadministratör hantera ett område helt: skapa, ta bort och ändra resurser, lägga till och ta bort bokningsansvariga samt hantera automatisk e-post.'
+admin_right_explain: 'Utöver sina vanliga rättigheter kan den ansvarige för en resurs ändra eller ta bort vilken bokning som helst av resursen. Dessutom gäller inte begränsningarna för högsta antal bokningar av resursen.'
+admin_room: 'Områden och resurser'
+admin_room_capacite_max: max.
+admin_room_deplier_tout: 'Expandera alla'
+admin_room_replier_tout: 'Fäll ihop alla'
+admin_site: Webbplatser
+admin_site_err1: 'Ett fel uppstod vid räkningen av webbplatser.'
+admin_site_err2: 'Ett fel uppstod vid förberedelsen av frågan för räkning av webbplatser.'
+admin_site_err3: 'Ett fel uppstod vid förberedelsen av frågan för läsning av webbplatser.'
+admin_site_explications: 'En webbplats motsvarar ett områdes geografiska placering;'
+admin_synchronisation: Synkronisering
+admin_titre_config_imap: IMAP-server
+admin_titre_config_ldap: LDAP-katalog
+admin_titre_config_sso: 'Enkel inloggning (SSO)'
+admin_titre_corresp_statut: 'Mappning av SSO-profiler och statusar'
+admin_titre_page_connexion: Inloggningsinställningar
+admin_type: Bokningstyper
+admin_type_area: 'Områdets bokningstyper'
+admin_type_explications: 'Som standard är en nyskapad bokningstyp gemensam för alla områden. Du kan sedan ange för varje område vilka typer som är giltiga.'
+admin_type_fusionner: 'Slå samman'
+admin_type_fusion_avec: 'med identifieraren'
+admin_type_fusion_de: 'Slå samman identifieraren'
+admin_type_fusion_explain: 'Den första tas bort och alla dess bokningar kopplas till den andra.'
+admin_type_fusion_titre: 'Slå samman typer:'
+admin_type_modify_create: 'Lägga till en ny bokningstyp'
+admin_type_modify_modify: 'Ändra en bokningstyp'
+admin_type_msg1: 'Borttagning omöjlig: bokningar har registrerats med denna typ.'
+admin_type_msg2: 'OBSERVERA: din tabell över bokningstyper är inte uppdaterad!'
+admin_type_msg3: 'En eller flera typer används för närvarande i bokningar men finns inte i tabellen över typer. Detta kan ge felmeddelanden. '
+admin_type_msg4: 'Det gäller följande typ(er): '
+admin_type_msg5: 'Du måste därför definiera den eller de saknade typerna ovan.'
+admin_type_msg6: 'Minst en bokning saknar typ.'
+admin_type_msg7: 'Du bör kontrollera och korrigera din bokningstabell.'
+admin_type_msg8: 'Korrigera bokning nr'
+admin_user: Användare
+admin_user1: 'Användarnas allmänna rättigheter'
+admin_user_action_groupee: Gruppåtgärd...
+admin_user_commentaire: 'Kommentar (endast synlig för användaransvariga och administratörer):'
+admin_user_demandes: Förfrågningar
+admin_user_demandes_telephone: Telefon
+admin_user_demandes_titre: 'Begäranden om att skapa konton'
+admin_user_demandes_commentaire: Kommentar
+admin_user_demandes_date: 'Datum för begäran'
+admin_user_demandes_accepter: 'Godkänn och skapa kontot'
+admin_user_demandes_refuser: 'Avslå begäran'
+admin_user_demandes_refuser_confirm: 'Avslå denna kontobegäran? Ett e-postmeddelande skickas till den sökande.'
+admin_user_envoi_mail_creation: 'Skicka ett e-postmeddelande om kontots skapande till användaren'
+admin_user_mail_creation_envoye: 'E-postmeddelande om kontots skapande skickat till'
+admin_user_mail_creation_erreur: 'E-postmeddelandet om kontots skapande kunde inte skickas'
+admin_user_mail_creation_sans_email: 'Ingen e-postadress: e-postmeddelandet om kontots skapande har inte skickats.'
+admin_user_mdp_caracteres: 'tecken minst'
+admin_user_mdp_conditions: 'Krav på lösenordet'
+admin_user_mdp_courant: 'Får inte vara bland de vanligaste lösenorden (kontrolleras när det sparas)'
+admin_user_mdp_facile: 'Användare med ett enkelt lösenord'
+admin_user_mdp_facile_description: 'Vi betraktar följande som enkla lösenord: användarnamn som lösenord, azerty, tomt, 123456, 12345678, 000000, 00000000... . Andra lösenord kan dock också vara enkla: det är upp till dig att göra användarna medvetna om det.'
+admin_user_mdp_identiques: 'De två lösenorden är identiska'
+admin_user_modify_create: 'Lägga till en ny användare'
+admin_user_modify_modify: 'Ändra en befintlig användare'
+admin_user_parametres_affichage: Visningsinställningar
+admin_user_parametres_base: Grundinställningar
+admin_user_rendre_actif: 'Gör aktiv'
+admin_user_rendre_inactif: 'Gör inaktiv'
+admin_user_tout_selectionner: 'Markera alla användare'
+admin_view_connexions: Inloggningslogg
+admin_view_emails: 'Uppföljning av e-post'
+administrateur_du_domaine: Områdesadministratör
+administrateur_du_site: Webbplatsadministratör
+administrateur_general: Huvudadministratör
+administration1: 'Hantering av resursen:'
+administration2: 'Hantering av följande resurser:'
+administration_domaine: 'Administration av området:'
+administration_site: 'Administration av webbplatsen'
+administrator_contact: 'Kontakta administratören'
+adresseServeurImap: 'IMAP/POP-serverns adress'
+advanced_search: 'Avancerad sökning'
+affichage_calendriers: 'Visning av kalendrar'
+affichage_calendriers_msg: 'Antal kalendrar som ska visas på varje schema'
+affichage_pdf: 'Visning av knappen "Skapa pdf"'
+affichage_reservation_date_heure: 'bokningens slutdatum/-tid'
+affichage_reservation_duree: ' bokningens längd'
+affichage_type: 'Visning av bokningstyp i dag-, vecko- och månadsvyerna.'
+affichages_divers: 'Diverse visningar'
+affichages_divers_explain: 'Markera för att aktivera alternativen'
+affiche_dans_les_mails: 'Visa innehållet i den automatiska e-posten'
+affiche_dans_les_vues: 'Visa innehållet i dag-, vecko- och månadsvyerna'
+Afficher_description_complete_dans_titre_plannings: 'Visa hela beskrivningen i schemats rubrik.'
+afficher_non: 'Visa inte'
+afficher_oui: Visa
+afficher_popup: Verktygstips
+ajout_correspondance_profil_statut: 'Lägg till en mappning Profil / Status'
+ajout_fichier_joint: 'Konfiguration av funktionen "Bifogad fil"'
+ajout_fichier_joint_explain: |-
+    Funktionen "Bifogad fil" gör det möjligt för behöriga användare att ladda upp filer som bifogas en bokning och för behöriga användare att visa de bifogade filerna, enligt de rättigheter som definieras nedan.
+    Uppladdning och visning sker från visningssidan för en bokning.
+all: Alla
+all_areas: 'Alla bokningar'
+all_but_visitors: 'Alla (utom besökare)'
+all_day: 'Hela dagen'
+all_day2: '=========='
+all_entries_in_conflict: 'Alla förfrågningar krockar: ingen bokning är möjlig'
+all_rooms: 'Alla resurser'
+all_rooms_of_area: 'För alla resurser i området'
+allday: Dag
+allow_action_in_past: 'Tillåt bokningar bakåt i tiden samt ändring/borttagning av tidigare bokningar.'
+allow_action_in_past_explain: 'Om rutan inte är markerad kan en användare (inte ens en ansvarig eller en begränsad administratör) göra en bokning bakåt i tiden eller ändra eller ta bort en tidigare bokning. Endast huvudadministratören har den möjligheten.'
+allow_gestionnaire_modify_del0: 'En resursansvarig kan inte ta bort eller ändra bokningar som gjorts på resursen, utom de som hen själv har skapat.'
+allow_gestionnaire_modify_del1: 'En resursansvarig kan ta bort eller ändra vilken bokning som helst som gjorts på resursen'
+allow_search_level0: 'Alla som besöker webbplatsen har åtkomst till sökverktyget, även utan att vara inloggade'
+allow_search_level1: 'Inloggning krävs för att få åtkomst till sökverktyget'
+allow_search_level2: 'Inloggning och statusen "användare" krävs för att få åtkomst till sökverktyget'
+allow_search_level5: 'Inloggning som huvudadministratör krävs för att få åtkomst till sökverktyget.'
+allow_search_level_msg: 'Åtkomst till sök- och statistikverktyget '
+allow_user_delete_after_beginning0: 'En användare kan inte ta bort eller ändra en pågående bokning eller skapa en bokning på en "påbörjad" tidslucka.'
+allow_user_delete_after_beginning1: 'En användare kan under vissa villkor ta bort eller ändra en pågående bokning (som hen är mottagare av) och skapa en bokning på en "påbörjad" tidslucka'
+allow_user_delete_after_beginning2: 'En användare kan under vissa villkor ändra en pågående bokning (som hen är mottagare av), men kan inte skapa eller ta bort en bokning på en "påbörjad" tidslucka'
+allow_user_delete_after_beginning_msg: 'Borttagning/ändring av bokningar'
+Alphanumericeric: 'Alfanumeriskt värde'
+alterseries: 'Om du ändrar en serie bokningar som deltagare har anmält sig till annulleras anmälningarna!'
+annee: 'År:'
+any_area: 'Alla områden'
+any_day: ' valfria dagar'
+archive_not_deleted: |
+    Installationen lyckades, men arkivet har inte tagits bort. Detta fel kan ignoreras.
+archiver: Arkivera
+areas: 'Områden:'
+attention: Observera
+attention_mail_automatique_desactive: 'OBSERVERA: utskick av automatisk e-post är för närvarande inaktiverat. Gå till panelen för allmän konfiguration för att aktivera det.'
+attention_mail_desactive: 'OBSERVERA: servern för utskick av e-post är för närvarande inaktiverad. Konfigurera'
+aucun_utilisateur: 'Ingen användare har behörigheter'
+aucun_utilisateur_reservant: 'Ingen användare utan behörigheter kan boka.'
+aucune_correspondance: 'Ingen mappning profil / GRR-status är registrerad för närvarande'
+aucune_periodicite_associe: 'Ingen återkommande period är kopplad till denna bokning.'
+auteur: Författare
+authentification: Autentisering
+authentification_base_externe: 'Extern (SSO, LDAP, ...)'
+authentification_base_locale: 'Lokal (GRR-databas)'
+authentification_CAS: 'Logga in via CAS SSO'
+authentification_http: 'Logga in via HTTP mot servern'
+authentification_lasso: 'Logga in hos identitetsleverantören Lasso'
+authentification_lcs: 'Logga in direkt på ditt personliga LCS-utrymme'
+authentification_lemon: 'Logga in hos autentiseringstjänsten LemonLdap'
+authentification_locale: 'Eller logga in i GRR nedan med ett lokalt konto'
+authentification_obli0: 'Även om inloggning inte krävs för att se bokningarna är inloggning fortfarande obligatorisk för att boka eller ändra.'
+authentification_obli1: 'Inloggning krävs för att få åtkomst till webbplatsen'
+authentification_obli_msg: 'Åtkomst till GRR'
+automatic_mail_save_err: 'Fel när automatic_mail skulle sparas!'
+autor_contact: 'Kontakta författaren'
+autres_parametres_sso: 'Diverse inställningar'
+avertissement_actions_irreverssibles: 'OBSERVERA: åtgärder som utförs på den här sidan kan inte ångras!'
+avertissement_change_type: 'OBSERVERA: de två konfigurationstyperna för tidsluckor är inte förenliga med varandra: en ändring av typ av tidsluckor medför därför, efter bekräftelse, att alla bokningar i detta område tas bort.'
+avertissement_effacement: 'Är du säker på att du vill skapa eller återskapa kalendern? Alla manuella ändringar som du eventuellt har gjort raderas.'
+avertissement_reservation_a_confirmer: '(obekräftade bokningar tas bort automatiskt)'
+avertissement_suppression_champ_additionnel: 'Borttagning av ett extra fält är permanent och medför att motsvarande data i redan gjorda bokningar tas bort.'
+back: Tillbaka
+backup_pwd_save_err: 'Fel när motdepasse_backup skulle sparas!'
+bdd_informations: 'Information om databasen'
+bdd_nom_table: Tabellnamn
+bdd_nombre_enregistrement: 'Antal poster'
+begin_bookings: 'Startdatum för bokningar: '
+begin_bookings_explain: 'Ingen bokning är möjlig utanför dessa datum. Dessutom tas redan gjorda bokningar utanför dessa datum bort från databasen.'
+begining_of_session: 'Sessionens början'
+bgcolor: Bakgrund
+booking_in_past: 'Bokning före dagens datum'
+booking_in_past_explain: 'Startdatumet för den nya bokningen har passerat. Välj ett startdatum för bokningen efter dagens datum:'
+booking_in_past_explain_with_periodicity: |-
+    En eller flera bokningar är problematiska eftersom de ligger bakåt i tiden.
+    Välj slutdatum för bokningarna efter dagens datum:
+booking_range: 'Omfång (i dagar) för begränsningen av max. antal bokningar per användare'
+booking_room_out: 'Bokning omöjlig'
+bookingsfor: 'Bokning för'
+bordcolor: Kantlinje
+brief_description: 'den korta beskrivningen.'
+btn_primary_: Primärknappar
+cacher_page_login: |-
+    Nedan kan du ange en länk (http://...) för att förhindra åtkomst till inloggningssidan genom att skicka oautentiserade användare till den angivna adressen.
+    Obs: det kommer alltid att vara möjligt att nå inloggningssidan via en adress av typen http://.../grr/login.php?local :
+cal_cell: 'Cell (kalender)'
+cal_cellhover: 'Cell (hovring)'
+cal_current_day_: 'Aktuell dag (kalender)'
+cal_jours: 'Dagar (kalender)'
+cal_sem: 'Veckor (kalender)'
+cal_semhovercolor: 'Vecka (hovring)'
+cal_titre: Kalenderrubrik
+cal_week: 'Vald vecka (kalender)'
+calendrier_des_jours_hors_reservation: 'Kalender över dagar utan bokningar'
+calendrier_feries: 'Kalender över helgdagar'
+calendrier_jours/cycles: 'Kalender "cykeldagar"'
+calendrier_vacances: Lovkalender
+calendriers: Kalendrar
+cancel: Avbryt
+cant_create: 'Det går inte att skapa filen'
+cant_record: 'Det går inte att spara filen'
+cantDeleteFile: 'Det går inte att ta bort den befintliga filen'
+cantDeleteFileComm: |-
+    .
+    Du måste ändra behörigheterna för filen och sedan ladda om sidan.
+capacity: 'Högsta tillåtna antal personer i salen (0 om det inte är en sal)'
+capacity_2: 'Kapacitet: '
+captcha_incorrect: 'Felaktig captcha!'
+captcha_utiliser: 'Använd captcha'
+cas_code_fonction: Funktionskod
+cas_fonctionnalite_mail_actif: 'Om funktionen mail/smtp är aktiverad.'
+cas_language: Språk
+cas_libelle_fonction: Funktionsbenämning
+cas_logout: 'Om du har aktiverat CAS-tjänsten och anger en omdirigeringsadress nedan loggar utloggning från GRR även ut från CAS-portalen (Single-Sign-Out).'
+cas_logout2: 'Omdirigeringsadress efter Single-Sign-Out-utloggning:'
+cas_port: Port
+cas_proxy_explain: 'Om servern som kör GRR finns bakom en proxy kan det vara nödvändigt att fylla i följande värden: '
+cas_proxy_port: Port
+cas_proxy_server: 'Proxyserverns IP-adress'
+cas_racine: Rot
+cas_serveur: CAS-server
+CAS_SSO_explain: 'Om du har en CAS-miljö (Central Authentification Service) kan du aktivera GRR:s användning av tjänsten nedan. Se GRR:s dokumentation för mer information.'
+cas_version: 'Version av CAS-protokollet'
+causes_possibles: 'Möjliga orsaker:'
+Cette_journee_ne_correspond_pas_a_un_jour_cycle: 'Denna dag motsvarar inte en cykeldag'
+cgu: Användarvillkor
+cgu_grr: 'Du kan ändra sidan med användarvillkor. Du ansvarar för innehållet. Juridisk information om GRR: varken GRR eller utvecklarna ansvarar för innehållet. GRR är programvara med öppen källkod under GPL-licensen. Utgivaren hämtar inga data från ditt GRR. Användarnas lösenord är krypterade. Användarnas personuppgifter är begränsade till efternamn, förnamn och e-postadress, som kan visas på sidan "Hantera mitt konto"'
+cgu_titre: 'Användarvillkor: Allmänna användarvillkor'
+champ_confidentiel: 'Konfidentiellt fält'
+champ_obligatoire: 'Obligatoriskt fält'
+champ_vide_mot_de_passe_inchange: 'Om du lämnar fälten nedan tomma ändras inte lösenordet.'
+champNonVide: 'Fältet nedan får inte vara tomt.'
+champs_non_remplis: 'Alla fält har inte fyllts i.'
+change: Ändra
+change_pwd: 'Byt lösenord'
+change_view: 'Byt visningsläge'
+changer_statut_lorsque_ressource_restituee: 'När resursen har återlämnats, gå till följande adress för att ändra bokningens status'
+check_all_the: 'Markera alla '
+check_right: 'Du vill kontrollera rättigheterna för inloggningen:'
+cheminFiltreOKetResultatKO: 'Problem: Den valda sökvägen och det extra filtret verkar giltiga, men sökningen i denna sökväg ger inga resultat.'
+cheminNonValide: 'Problem: Den valda sökvägen verkar inte giltig'
+cheminOKetResultatKO: 'Problem: Den valda sökvägen verkar giltig, men sökningen i denna sökväg ger inga resultat.'
+cheminOuFiltreNonValide: 'Problem: Den valda sökvägen och/eller det extra filtret verkar inte giltiga'
+choisir_image_login: 'Välj en bild som ska visas på inloggningssidan (endast mall 2)'
+choisir_image_logo: 'Välj en logotyp som ska visas i vänstra hörnet av den övre listen (endast png, jpg och gif).'
+choisir_image_ressource: 'Lägg till en eller flera bilder av resursen för presentationsbladet (endast png, jpg, gif och webp).'
+choix_statut_CAS_SSO: 'Aktivera CAS-tjänsten genom att nedan välja den status som tilldelas personer när de loggar in i GRR för första gången via CAS-tjänsten. Du kan senare ändra värdet för varje användare.'
+choix_statut_http_SSO: 'Aktivera HTTP-autentiseringstjänsten genom att välja den status som tilldelas personer när de loggar in i GRR för första gången via denna tjänst. Du kan senare ändra värdet för varje användare.'
+choix_statut_lasso_SSO: 'Aktivera Lasso-tjänsten genom att nedan välja den status som tilldelas personer när de loggar in i GRR för första gången via Lasso-tjänsten. Du kan senare ändra värdet för varje användare.'
+choix_statut_lcs_SSO: 'Aktivera LCS SSO-tjänst och välj nedan den status som tilldelas personer när de loggar in i GRR för första gången via CAS-tjänsten. Du kan senare ändra värdet för varje användare.'
+choix_statut_lemon_SSO: 'Aktivera Lemonldap-tjänsten genom att välja den status som tilldelas personer när de loggar in i GRR för första gången via lemonldap-tjänsten. Du kan senare ändra värdet för varje användare.'
+choixStatutDefaut: 'Välj den status som tilldelas personer i LDAP-katalogen när de loggar in för första gången. Du kan senare ändra värdet för varje användare.'
+choose: (välj)
+Choose: Välj
+choose_a_day: 'Välj minst en veckodag.'
+choose_a_room: 'Du måste välja minst en resurs.'
+choose_a_site: '(Välj en webbplats)'
+choose_a_type: 'Du måste välja en bokningstyp.'
+choose_an_area: '(Välj ett område)'
+choose_css: 'Välj i listan bredvid: '
+choose_date: 'Välj datum'
+choose_language: 'Val av standardspråk'
+choose_room: 'Välj en resurs eller klicka på denna '
+cleaning_log: 'Rensning av loggen'
+clef: 'Nyckel utlånad'
+click_here_for_series_close: 'Klicka här för att stänga alternativen för upprepning'
+click_here_for_series_open: 'Klicka här för att öppna alternativen för upprepning'
+click_here_to_hide_connexions: 'Klicka här för att dölja inloggningshistoriken'
+click_here_to_modify_pwd: '>>>Klicka här för att ändra ditt lösenord<<<'
+click_here_to_see_connexions: 'Klicka här för att se din inloggningshistorik'
+clickToSave: 'Klicka på knappen för att spara informationen'
+cliquez_pour_effectuer_une_reservation: 'Klicka för att göra en bokning'
+cocher_jours_a_afficher: |-
+    Markera de dagar som ska visas i de olika schemana.
+    Obs: bokningar är omöjliga för dagar som inte är markerade.
+code_fonction: 'LDAP-profilens identifierare'
+company: 'Institutionens namn'
+compte_ancien_mdp_requis: 'Ange ditt nuvarande lösenord för att ändra det'
+compte_choix_admin: 'Administratörens val'
+compte_coordonnees: Kontaktuppgifter
+compte_identite: Identitet
+compte_langue: Språk
+compte_preferences: Visningsinställningar
+compte_theme: Tema
+config_cas_attributs: 'CAS-attribut som ska hämtas och mappas mot fälten i GRR-databasen (för att CAS-tjänsten ska fungera måste du också konfigurera din CAS-server):'
+config_cas_title: 'Användning av en CAS-miljö (SSO)'
+config_http_title: 'Användning av HTTP-autentisering'
+config_lasso_title: 'Användning av en Lasso-miljö (SSO)'
+config_lcs_title: 'Användning av en SSO-miljö från en LCS-server'
+config_lemon_title: 'Användning av en Lemonldap-miljö (SSO)'
+configuration_liens_adresses: 'Konfiguration av e-postlänkar'
+configuration_plages_horaires: 'Konfiguration av visningen av scheman för resurserna i detta område'
+configuration_ressource: 'Konfiguration av funktioner'
+configurationActuelle: 'Aktuell konfiguration'
+configureImap: 'Konfigurera IMAP/POP'
+configureLdap: 'Konfigurera LDAP'
+'Configurer la ressource': 'Konfigurera resursen'
+configurerLdap: 'Konfiguration av åtkomst till LDAP'
+confirm_del: 'Bekräfta borttagningen'
+confirm_pwd: 'Lösenord (bekräfta)'
+confirmdel: 'Är du säker på att du vill utföra följande åtgärd?'
+confirmer: Bekräfta
+confirmer_reservation: 'Markera rutan för att bekräfta bokningen'
+conflict: 'Den nya bokningen krockar med följande bokning(ar):'
+conn: 'Mina inloggningar'
+connect: 'Logga in'
+connect_local: 'Logga in lokalt'
+connexion_a_grr_ip: 'IP-adressen är inte tillåten.'
+connexion_a_grr_non_autorisee: 'Du har inte behörighet att använda detta program.'
+connexionTest: 'Anslutningstest:'
+connKO: 'Det går inte att upprätta anslutningen'
+connOK_idKO: 'Anslutningen har upprättats men identifieringen mot servern misslyckades'
+contient: innehåller
+copie_cachee: 'Lägg mottagarna som dold kopia när ett meddelande skickas till flera personer.'
+copy_clipboard: 'Kopiera till urklipp'
+copyentry: 'Kopiera denna bokning'
+courrier: Post
+courrier_msg: 'Visa hantering av salar via post'
+crea_compte_inscrivez: 'Registrera dig'
+created_by: 'Bokning gjord av '
+created_by_you: ' som du hade gjort.'
+createdby: 'Skapad av:'
+creation_booking: ' har bokat '
+creation_booking_for_you: ' har bokat åt dig '
+Creneau_initial: 'Ursprunglig tidslucka'
+creneaux_de_reservation_pre_definis: 'Bokningsluckorna baseras på fördefinierade benämningar.'
+creneaux_de_reservation_temps: 'Bokningsluckorna baseras på tid.'
+ctrl_click: 'CTRL + musklick för att välja mer än en resurs'
+ctrl_click_area: 'CTRL + musklick för att välja mer än ett område'
+cycle_cplt: 'Välj alla dagar i cykeln'
+'dans les champs suivants :': 'I följande fält: '
+database: 'Databas: '
+date: 'Bokningens början'
+Date: ' Datum'
+date2: Datum
+date_invalide: 'Ogiltigt datum'
+datefin: 'Bokningens slut'
+dayafter: 'Visa nästa dag '
+daybefore: ' Visa föregående dag'
+days: dag(ar)
+debut_Jours_Cycles: 'Numret på den dag som inleder den första dagcykeln'
+declarer_ressource_indisponible: 'Markera denna resurs som tillfälligt otillgänglig. Bokningar är då omöjliga.'
+deconnect_changing_pwd: 'Logga ut vid byte av lösenord'
+def_type_non_valide: 'Du måste definiera minst en giltig typ!'
+default: Standardvärden
+default_area: 'Standardområde: '
+default_parameter_values_title: 'Val av standardinställningar för visning'
+default_report_days_explain: 'Standardvärde för tidsintervallet mellan sökningens start- och slutdatum (i antal dagar)'
+default_report_days_msg: 'Inställningar för verktyget "Sökning & statistik"'
+default_room: 'Visad(e) resurs(er): '
+default_room_all: "Alla resurser (visning 'dag')"
+default_room_month_all: "Alla resurser (visning 'månad')"
+default_room_month_all_bis: "Alla resurser (visning 'månad' bis)"
+default_room_week_all: "Alla resurser (visning 'vecka')"
+default_site: Standardwebbplats
+Definir: Definiera
+definir_par_defaut: 'Ange som standard'
+del: Radera
+del_entry_in_conflict: 'Ta bort bokningen/bokningarna ovan för att bekräfta den nya bokningen.'
+del_group_succeed: 'Gruppen har tagits bort.'
+del_user_succeed: 'En användare har tagits bort från listan.'
+delais_max_resa_room: 'Maximalt antal dagar efter vilket användaren inte kan boka eller ändra en bokning (-1 om ingen begränsning)'
+delais_max_resa_room_exemple: 'Ett värde på 30 innebär att en användare kan boka en resurs högst 30 dagar i förväg.'
+delais_max_resa_room_2: 'Högsta antal dagar utöver vilket användaren inte kan boka eller ändra en bokning:'
+delais_min_resa_room: 'Tid i minuter under vilken användaren inte kan boka eller ändra en bokning (0 om ingen begränsning)'
+delais_min_resa_room_exemple: 'Ett värde på 60 innebär att en användare inte kan boka en resurs eller ändra en bokning mindre än 60 minuter före bokningens början.'
+delais_resa_room_exception: 'Denna begränsning gäller inte resursens ansvariga eller områdets administratörer.'
+delais_min_resa_room_2: 'Tid i minuter inom vilken användaren inte kan boka eller ändra en bokning:'
+delarea: 'Du måste ta bort alla resurser i detta område innan du kan ta bort det.'
+delete: 'Ta bort'
+delete_booking: ' har tagit bort bokningen av '
+delete_up_to: 'Radera till och med'
+deleteentry: 'Radera denna bokning'
+deletefollowing: 'Du kommer att ta bort följande bokningar'
+deleteseries: 'Radera återkommande bokning (och alla tillhörande bokningar)'
+deleteseriesafter: 'Radera återkommande bokning efter '
+deleteseriesposterieure: 'Radera alla tillhörande bokningar efter detta datum'
+demo_info_cache: '**DEMO**'
+depot_grr_officiel: 'Officiellt GRR-arkiv på Github'
+derniere_version_publiee: 'Senast publicerade version'
+desactiverLDAPauth: 'Inaktivera LDAP-autentisering'
+description: Beskrivning
+description_complete: 'Fullständig beskrivning (visas på presentationssidan)'
+description_complete2: ' Du kan använda HTML-taggar'
+deux_points: ': '
+dirURI: 'Katalogens URI'
+dirURIexpl: |-
+    Behåll «ldap://localhost» om katalogen är installerad på samma maskin som GRR. Ange annars serverns adress.
+    Använd protokollet ldaps:// om det gäller dig.
+dirURIPort: 'Katalogens portnummer'
+dirURIPortExpl: |-
+    Behåll standardvärdet om du är osäker: 389
+    (3268 för AD global catalog-server, 636 för ldaps (LDAP over SSH)
+disable_login_off: 'Aktivera inloggningar'
+disable_login_on: 'Inaktivera inloggningar'
+disable_login_save_err: 'Fel när disable_login skulle sparas!'
+disconnect: 'Logga ut'
+disconnect2: 'Logga ut'
+Display: Visa
+display_add_site: 'Lägg till en webbplats'
+display_add_type: 'Lägg till en bokningstyp'
+display_add_user: 'Lägg till en användare'
+display_add_user_list_csv: 'Importera en användarfil till GRR (CSV-format)'
+display_all_user.php: 'alla användare'
+display_file: 'Tillåt uppladdning av filer '
+display_file1: 'Tillåt att filer kopplas till bokningar '
+display_file2: 'Uppladdning av filer är tillåten '
+display_file3: 'Uppladdning av filer är inte tillåten '
+display_full_description0: 'den fullständiga beskrivningen visas inte'
+display_full_description1: 'den fullständiga beskrivningen visas'
+display_full_description_msg: 'Visning av bokningens fullständiga beskrivning i dag-, vecko- och månadsvyerna.'
+display_info_bulle_msg: 'Visning och innehåll i "verktygstips" vid hovring över cellerna i schemana'
+display_level_email_msg1: 'Visning av e-postlänkar på de detaljerade bokningssidorna'
+display_level_email_msg2: |-
+    På de detaljerade bokningssidorna gör "e-postlänkar" det möjligt att kontakta bokningens författare via e-post.
+    Ange nedan vem som får använda denna funktion.
+display_level_view_entry: 'Visning av bokningsinformation i ett popup-fönster.'
+display_level_view_entry_0: 'Visning som popup.'
+display_level_view_entry_1: 'Visning som sida.'
+display_mail_destinataire: 'Mottagarens e-postadress:'
+display_mail_etat_destinataire: 'Kontaktformulär för bokning'
+display_mail_etat_destinataire_1: 'Välj om kontaktformuläret för bokningsförfrågningar ska vara tillgängligt för besökare.'
+display_mail_etat_destinataire_2: 'Kontaktformuläret för bokning är inaktiverat'
+display_mail_etat_destinataire_3: 'Kontaktformuläret för bokning är aktiverat för personer som inte är inloggade och för statusen besökare'
+display_mail_etat_destinataire_4: 'Kontaktformuläret för bokning är aktiverat för statusen besökare (inloggade)'
+display_mail_etat_destinataire_5: 'Kontaktformuläret för bokning är aktiverat och tillgängligt från inloggningssidan'
+display_menu: 'Visning av menyn'
+display_menu_1: 'Visning av menyn (kalender, områden och resurser)'
+display_menu_2: 'Menyn visas inte'
+display_menu_3: 'Menyn visas till vänster '
+display_menu_4: 'Menyn visas högst upp'
+display_planning_resa: 'Visning av information om bokningarna i dag-, vecko- och månadsvyerna'
+display_planning_resa_msg: 'Om ingen information har valts visas bokningsnumret.'
+display_short_description0: 'den korta beskrivningen visas inte'
+display_short_description1: 'den korta beskrivningen visas'
+display_short_description_msg: 'Visning av bokningens korta beskrivning i dag-, vecko- och månadsvyerna.'
+display_type_order_identifiant: 'Sortera efter identifierare'
+display_type_order_nom: 'Sortera efter namn'
+display_user_off.php: 'de inaktiva användarna'
+display_user_on.php: 'de aktiva användarna'
+display_week: "(visning 'vecka')"
+disponible_pour: 'Tillgänglig för'
+dlcsv2: CSV2-fil
+dlcsv2_explain: 'CSV2-filformatet motsvarar importformatet för bokningar.'
+dlrapportcsv: 'CSV-fil med bokningarna'
+dlresumecsv: 'CSV-fil med sammanfattningen'
+donner_droits: 'och ge hen tillräckliga rättigheter.'
+dont_allow_modify: 'Tillåt inte användare (förutom ansvariga och administratörer) att ändra eller ta bort sina egna bokningar.'
+dontDisplay: 'Visa inte'
+drag_drop: 'Dra och släpp bokningar'
+droits_insuffisants_pour_voir_ressources: 'Du har inte tillräckliga rättigheter för att få åtkomst till resurserna i detta område.'
+duplicate_field: 'Ett extra fält med samma namn finns redan i området'
+duplicate_sitecode_name: 'Webbplatsens kod och namn måste vara unika'
+duplique_domaine: 'Duplicera området'
+duplique_ressource: 'Duplicera resursen'
+duration: Längd
+duree_heures: 'Längd i timmar'
+duree_max_periodicite: 'Maximal längd för en upprepning, i dagar (-1 om ingen begränsning)'
+duree_max_periodicite_2: 'Maximal längd för en upprepning i detta område:'
+duree_max_periodicite_exemple: 'Ett värde på 90 innebär att en återkommande bokning inte kan sträcka sig över mer än 90 dagar mellan första och sista tillfället, för alla resurser i området. 0 = ingen upprepning.'
+duree_max_resa_aera: 'Den begärda bokningen är för lång'
+duree_max_resa_area: 'Maximal längd i minuter (en dag = 1440 minuter) för en bokning (-1 om ingen begränsning).'
+duree_max_resa_area2: 'Maximal längd i dagar för en bokning (-1 om ingen begränsning).'
+duree_par_defaut_reservation_area: 'Standardlängd för en bokning, i sekunder (måste vara en multipel av föregående värde)'
+Désactiver: Inaktivera
+'E-mail pour la reponse': 'E-post för svar'
+Echec: Misslyckades
+echec_authentification_cas: 'CAS-autentiseringen misslyckades.'
+echec_authentification_horaire: 'Inloggning är tillåten mellan'
+echec_authentification_imap: 'IMAP-autentiseringen misslyckades'
+echec_authentification_ip: 'Autentiseringen misslyckades, IP-adressen är inte tillåten'
+echec_authentification_ldap: 'LDAP-autentiseringen misslyckades'
+echec_connexion_GRR: 'Inloggningen i GRR misslyckades.'
+edit: Ändra
+editarea: 'Ändra området'
+editentry: 'Ändra denna bokning'
+editroom: 'Ändra resursen'
+editseries: 'Ändra återkommande bokning (och alla tillhörande bokningar)'
+edittype: Bokningstyper
+email: 'Användarens e-post'
+email_beneficiaire: 'Mottagarens e-post'
+Email_expediteur_messages_automatiques: 'Avsändaradress för automatisk e-post'
+Email_pour_la_reponse: 'Din e-postadress'
+en: i
+en_attente_moderation: 'Väntar på godkännande'
+end_bookings: 'Slutdatum för bokningar: '
+end_bookings_explain: 'Ingen bokning är möjlig efter detta datum. Dessutom tas redan gjorda bokningar efter detta datum bort från databasen.'
+end_date: 'Slutdatum:'
+end_of_session: 'Sessionens slut'
+end_time: Sluttid
+enregistrerConfig: 'Sparar konfigurationen.'
+entres_supprimees: ' post(er) borttagna'
+entries_found: 'bokningar hittades'
+entry: Bokning
+entry_found: 'bokning hittades'
+entryid: 'Bokning nr '
+Envoi_d_un_courriel: 'Skicka ett e-postmeddelande'
+envoie_mail_spec_exp: 'Om fältet är ifyllt eller skilt från noll skickas ett e-postmeddelande till den angivna mottagaren.'
+envoie_mail_specifique: 'Skickar ett specifikt e-postmeddelande'
+'envoyer maintenant mail retard': 'Skicka omedelbart ett e-postmeddelande om försening (ej återlämnad i tid)'
+Envoyer_demande: 'Skicka bokningsförfrågan'
+envoyer_email_avec_formulaire_non: 'Använd "mailto"-taggar: i så fall öppnar ett klick på en "e-postlänk" standardprogrammet för e-post på klientens dator och förbereder ett nytt meddelande där mottagarfältet fylls i automatiskt (observera att även om e-postadresserna visas i klartext i GRR förhindrar en kodningsmekanism att de samlas in av spamrobotar).'
+envoyer_email_avec_formulaire_oui: 'Använd formuläret för att skicka e-post: i så fall visar ett klick på en "e-postlänk" ett formulär som gör det möjligt att skicka e-post till mottagaren/mottagarna utan att avslöja deras e-postadress.'
+envoyer_email_avec_formulaire_save_err: 'Fel när envoyer_email_avec_formulaire skulle sparas!'
+envoyer_maintenant_mail_retard: 'Skicka omedelbart ett e-postmeddelande om försening (ej återlämnad i tid)'
+erase_log: 'Loggposter före datumet nedan raderas.'
+errCorruptedFile: 'Bilden kunde inte sparas: filen är skadad.'
+erreur_caract_login: 'Inloggningen får endast innehålla följande tecken: A-Z a-z 0-9 _ @ . - (mellanslag inte tillåtet)'
+erreur_choix_statut: 'Du har inte tillräckliga rättigheter för att ändra eller skapa en användare med status som administratör eller användaransvarig.'
+Erreur_lecture: Läsfel
+errImgTransfer: 'Bilden kunde inte sparas: överföringsproblem. Filen kunde inte överföras till katalogen IMAGES. Rapportera problemet till serveradministratören.'
+errInvalidFile: 'Bilden kunde inte sparas: den valda bildfilen är ogiltig!'
+error: Fel
+error_area: 'Fel: område '
+error_begin_end_date: 'Fel i bokningens start- eller slutdatum'
+error_chevauchement: 'Observera, bokning omöjlig: bokningsluckorna och den återkommande perioden är sådana att vissa luckor överlappar varandra.'
+error_date_confirm_reservation: 'Du måste välja ett bekräftelsedatum som ligger före bokningens startdatum.'
+error_delais_max_resa_room: 'Du har inte behörighet att boka denna resurs så långt i förväg.'
+error_delais_min_resa_room: 'Du har inte behörighet att boka denna resurs eller göra denna ändring: den minsta bokningsfristen för denna resurs har överskridits.'
+error_duree_max_periodicite: 'Upprepningen överskrider den maximala längd som tillåts för denna resurs.'
+error_duree_max_resa_area: |-
+    Du har inte behörighet att boka denna resurs så länge. Förkorta bokningens längd eller kontakta administratören.
+
+    Bokningens högsta längd: 
+error_end_date: 'Fel i bokningens slutdatum'
+error_exist_login: 'Det finns redan en användare med samma inloggning. Det går inte att spara!'
+error_heure_debut_fin: 'Observera, bokning omöjlig: bokningens start- eller sluttid ligger utanför de tillåtna tidsluckorna.'
+error_qui_peut_reserver_pour: 'Observera, bokning omöjlig: Du försöker boka en resurs i någon annans namn utan att ha tillräckliga rättigheter.'
+error_room: 'Fel: resurs '
+error_settings_load: 'Fel vid inläsning av inställningar'
+errRecLogo: 'Fel när logotypen skulle sparas!'
+errRecMimeLogo: 'Bilden kunde inte sparas: inkompatibel MIME-typ.'
+errSuppLogo: 'Bilden kunde inte tas bort: skrivproblem i katalogen. Rapportera problemet till serveradministratören.'
+errTempLogo: 'Fel när logotypen skulle sparas! (borttagning av den tillfälliga filen)'
+errTypeLogo: 'Bilden kunde inte sparas: de enda tillåtna filtilläggen är gif, png och jpg.'
+est_prevenu_par_mail: 'Denna användare meddelas automatiskt via e-post för följande resurs(er).'
+et: och
+etape_n: 'Steg nr '
+eveningends_area: 'Dagens sluttid (senare än dagens starttid)'
+eveningends_minutes_area: 'Antal minuter som läggs till dagens sluttid för att få dagens verkliga slut.'
+every_week: 'varje vecka'
+exclude_type_in_views_all: 'Här kan du välja en befintlig bokningstyp som ska uteslutas från vyerna per område (week_all, month_all, month_all2, year och year_all).'
+execution_automatique_backup: 'Automatisk körning av säkerhetskopiering'
+execution_automatique_backup_explications: |-
+    En automatisk säkerhetskopiering kan startas genom att köra skriptet « admin_save_mysql.php », till exempel genom att schemalägga det med ett « cron »-jobb.
+    För att aktivera denna funktion måste du ange ett lösenord nedan.
+    Om lösenordet till exempel är jamesbond007 startar en URL som: http://mon-site.fr/grr/admin/admin_save_mysql.php?p_mdp=jamesbond007 säkerhetskopieringen.
+    Det rekommenderas starkt att välja ett komplext lösenord med bokstäver, siffror och specialtecken!
+execution_automatique_backup_mdp: 'Lösenord som används för att köra skriptet « admin_save_mysql.php »'
+explain_area_list_format: 'Visningstyp för listorna över områden och resurser'
+explain_automatic_mail: 'I ett antal fall (skapande av en bokning, borttagning/ändring, moderering, ...) kan GRR automatiskt skicka e-post till vissa användare. Se hjälpen för mer information om detta.'
+explain_automatic_mail1: 'När en användare bokar en resurs eller ändrar eller tar bort en bokning för sig själv (som hen är mottagare av), markera rutan bredvid för att alltid skicka en bekräftelse via e-post.'
+explain_automatic_mail2: 'Dessutom kan vissa användare meddelas via e-post när en användare bokar en resurs eller ändrar eller tar bort en bokning. För varje resurs kan du utse en eller flera användare som ska meddelas:'
+explain_automatic_mail3: 'När en användare bokar en resurs eller ändrar eller tar bort en bokning i en annan användares namn meddelas den senare (om e-postfältet har fyllts i) automatiskt via e-post.'
+explain_backup: 'Skapande av en fullständig säkerhetskopia av GRR-databasen. Vid problem med GRR-databasen, använd funktionen "Återställ säkerhetskopian".'
+explain_champs_recherche: |-
+    Vid HTTP-autentisering är det möjligt att försöka hämta användarnas efternamn, förnamn och e-postadresser med hjälp av informationen i arrayen $_SERVER som överförs av autentiseringssystemet.
+
+    Om till exempel $_SERVER["sn"] innehåller användarens efternamn, ange "sn" i det första fältet nedan. Ange på samma sätt "givenName" på andra raden om $_SERVER["givenName"] innehåller förnamnet och ange "mail" på tredje raden om $_SERVER["mail"] innehåller e-postadressen.
+explain_css: 'Val av stil/tema'
+explain_default_area_and_room: 'Standardområde och -resurs'
+explain_default_area_and_room_and_site: 'Standardwebbplats, -område och -resurs'
+explain_default_parameter: 'Välj i detta avsnitt startsidans standardvisning. Det är de inställningar som gäller om användaren inte själv har valt standardinställningar för visning.'
+explain_disable_login: 'Genom att inaktivera inloggningar gör du det omöjligt för användare, förutom administratörer, att logga in på webbplatsen. Dessutom loggas för närvarande inloggade användare ut automatiskt. Om inloggning inte krävs för att visa webbplatsen är dock denna åtkomst fortfarande möjlig.'
+explain_horaire_autorise: 'Du kan begränsa inloggning i GRR till vissa tider. Lämna tomt för att inte begränsa inloggning till tider eller ange det tillåtna tidsintervallet (format HH:MM). Administratörer påverkas inte av denna begränsning.'
+explain_ip_autorise: 'Begränsar användarnas inloggning till vissa IP-adresser (utom administratörer). Om GRR körs hos ett webbhotell, ange en offentlig IP-adress, annars de interna IP-adresserna. Separera IP-adresserna med semikolon.'
+explain_max_booking: 'Begränsningen gäller inte resursens ansvariga.'
+explain_multisite: 'Gör det möjligt att hantera en extra nivå. Områdena är kopplade till webbplatser.'
+explain_restore: 'Vid dataförlust eller problem med GRR-databasen gör denna funktion det möjligt att återställa det tidigare tillståndet från en säkerhetskopia. Du måste välja en fil som skapats med funktionen "Starta en säkerhetskopiering".'
+explain_session_max_length: 'Denna tid anger den längsta inaktivitetstid efter vilken en användare loggas ut automatiskt.'
+explication_champs_additionnels: 'På den här sidan kan du för varje område definiera valfria extra fält som visas i formulären för inmatning av bokningar som ytterligare fält.'
+explication_debut_Jours_Cycles: 'Vid skapande av kalendern "cykeldagar": numret på den första dagen för det första giltiga datumet.'
+explication_Jours_Cycles1: 'Följande inställningar används när kalendern för "cykeldagar" skapas eller återskapas. Om du ändrar inställningar på denna sida tillämpas de alltså först när du skapar eller återskapar kalendern "cykeldagar".'
+explication_Jours_Cycles2: 'När kalendern har genererats kan du manuellt ändra tilldelningen av cykeldagar för varje datum i kalendern'
+explication_Jours_Cycles3: 'I kalendern nedan står numret på motsvarande "cykeldag" under varje datum. Genom att klicka på länken kan du ta bort eller ändra tilldelningen av en "cykeldag". Du kan också tilldela en text i stället för ett nummer.'
+explication_Jours_Cycles4: 'På föregående flik kan du också snabbt skapa eller återskapa en kalender för "cykeldagar" och sedan manuellt ändra de genererade "cykeldagarna".'
+explications_active_type: 'Obs: när en typ avmarkeras erbjuds den inte längre till användare som gör eller ändrar en bokning, men redan gjorda bokningar fortsätter att visas i schemana med denna typ, trots att den är inaktiverad.'
+Explications_des_Parametres_configuration_envoi_automatique_mails: |-
+    GRR använder PHPMailer för att skicka e-post. Med PHPMailer finns det två metoder för att skicka e-post:
+    1) Metoden "smtp" som ansluter till en fjärransluten e-postserver;
+    2) Metoden "mail" när e-postservern är lokal.
+    Metoden "smtp" kan också användas med en lokal server, men med en lokal server är det bättre att använda metoden "mail" eftersom den är snabbare.
+Explications_methode_mail_1: E-postserver
+Explications_methode_smtp_1: SMTP-server
+Explications_methode_smtp_2: 'Om metoden "smtp" har valts och servern kräver autentisering, ange användarnamn och lösenord.'
+explications_signaler_reservation_en_cours: 'Det är möjligt att ange att en resurs är utlånad. Genom att markera det 2:a eller 3:e alternativet anger den ansvarige att resursen är utlånad och alltså inte återlämnad.'
+Explications_suppression_automatique_des_reservations: |-
+    Aktivering av vissa funktioner i GRR kräver möjlighet att köra uppgifter automatiskt.
+    Till exempel automatisk borttagning av vissa bokningar vid « preliminära bokningar », eller utskick av ett meddelande om försening om en resurs inte återlämnas.
+    För att utföra dessa automatiska borttagningsuppgifter finns det två möjliga konfigurationer, var och en med sina för- och nackdelar. Se hjälpen för mer information.
+failed_connect_db: 'Allvarligt fel: Anslutningen till databasen misslyckades'
+failed_to_acquire: 'Fel, det går inte att få exklusiv åtkomst till databasen'
+familyName: 'Efternamn: '
+fermer: Stäng
+fiche_ressource: 'Resursens presentationssida'
+fichier_joint: 'Bifogad fil'
+fichier_joint_aide: 'Välj den fil som du vill bifoga till denna bokning.'
+fichier_joint_nom: Filnamn
+fichier_joint_parcourir: Bläddra…
+fieldname: 'Fältets benämning'
+fieldtype: Fälttyp
+filtreLdapSupp: 'Extra LDAP-filter'
+fin_reservation: 'Bokningens slut'
+first_name: Förnamn
+firstofmonth: '1:a'
+fiveofmonth: '5:e'
+focus_btn_primary_: 'Primärknappar (hovring)'
+following_year: 'Nästa år'
+format_identifiant_incorrect: 'Inloggningen innehåller otillåtna tecken.'
+formulaire_reservation: Bokningsformulär
+fouthofmonth: '4:e'
+from: 'från och med'
+From_: 'Från '
+fulldescription: 'Fullständig beskrivning'
+fuseau_horaire: Tidszon
+fuseau_horaire_aide: 'GRR:s aktuella tid:'
+fuseau_horaire_config: 'Den i config.inc.php'
+fuseau_horaire_invalide: 'Ogiltig tidszon'
+Generer_pdf: 'Skapa en PDF'
+'Gestion lien aide bandeau superieur': 'Hantering av hjälplänken i den övre listen'
+gestionnaire_des_ressources_suivantes: 'Ansvarig för följande resurs(er):'
+gestionnaires_et_administrateurs: 'Ansvariga och administratörer'
+goBackVerify: 'Gå tillbaka till föregående sida och kontrollera den angivna informationen.'
+goto: ' Visa'
+gototoday: 'I dag'
+groupe_add: 'Lägg till en grupp'
+groupe_exist: 'Det finns redan en grupp med detta namn!'
+groupe_membre_inactif: inaktiv
+groupe_membres: 'Gruppens medlemmar'
+groupe_membres_explain: 'Välj de användare som är medlemmar i denna grupp. När du sparar uppdateras gruppens rättigheter (webbplatser, områden, resurser) för dess medlemmar.'
+groupe_modifier: 'Ändra en grupp'
+groupe_utilisateurs_disponibles: 'Tillgängliga användare'
+groupes: Grupper
+grr_mail_Bcc_save_err: 'Fel när grr_mail_Bcc skulle sparas!'
+grr_mail_from_save_err: 'Fel när grr_mail_from skulle sparas!'
+grr_mail_fromname_save_err: 'Fel när grr_mail_fromname skulle sparas!'
+grr_mail_method_save_err: 'Fel när grr_mail_method skulle sparas!'
+grr_mail_Password_save_err: 'Fel när grr_mail_Password skulle sparas!'
+grr_mail_sender: 'Skicka alltid e-post från SMTP-kontot'
+grr_mail_sender_explain: 'Vissa e-postservrar vägrar vidarebefordra meddelanden vars avsändare är okänd. I så fall måste du markera rutan nedan så att e-posten skickas från det SMTP-konto som angetts ovan.'
+grr_mail_smtp_save_err: 'Fel när grr_mail_smtp skulle sparas!'
+grr_mail_Username_save_err: 'Fel när grr_mail_Username skulle sparas!'
+grr_url: 'Exakt adress (URL) till GRR'
+grr_url_explain: 'Använd adressen ovan för vissa länkar, särskilt länkarna "utskriftsvänligt format". Om du inte markerar rutan, eller om fältet ovan är tomt, försöker GRR själv avgöra webbplatsens adress.'
+grr_version: 'Version '
+help: Hjälp
+heure_invalide: 'Tiden måste ligga mellan 00:00 och 23:59.'
+hide_left_menu: 'Dölj menyn till vänster'
+hide_header: 'Dölj sidhuvudet'
+holidays: ' helgdagar'
+Holidays: Helgdagar
+holidays_msg: 'Visa lov'
+holidays_zone_msg: 'Val av skollovszon (Frankrike)'
+horaires: Tider
+hours: timme/timmar
+hover_text: Hovring
+http_domaine_particulier: Domännamn
+http_explain_statut_domaine: 'Om du har fyllt i fältet "E-post" ovan kan du nedan ange ett domännamn (exempel "mon-domaine.fr") och en status. Nya användare vars e-postadress tillhör domänen nedan (exempel "f.dupont@mon-domaine.fr") tilldelas den status som anges nedan.'
+http_SSO_explain: 'Om du autentiserar dina användare via HTTP kan du nedan aktivera GRR:s stöd för autentiseringssystemet. Se GRR:s dokumentation för mer information.'
+icons_color: Ikonfärg
+identification: Identifiering
+Image_de_la_ressource: 'Bild av resursen '
+imap_record_success: 'Uppgifterna om åtkomst till IMAP/POP-katalogen har nu sparats i filen '
+imapActive: 'IMAP/POP-autentisering är aktiverad.'
+imapActiverExplain: 'Aktivera IMAP/POP-autentisering genom att välja den status som ska tilldelas personer i IMAP/POP-katalogen när de loggar in för första gången. Du kan sedan ändra detta värde för varje användare.'
+imapDesactiver: 'Inaktivera IMAP/POP-autentisering'
+imapImpossible: 'IMAP/POP-konfiguration är därför för närvarande inte möjlig.'
+imapInactive: 'IMAP/POP-autentisering är inte aktiverad.'
+imapNonConfigure: 'Åtkomsten till IMAP/POP-katalogen är inte konfigurerad.'
+imapPort: 'IMAP, standardport: 143'
+imapSPort: 'Säker IMAP, standardport 993'
+importation_impossible: 'Identifieringen är korrekt men profilen kan inte importeras. Rapportera problemet till GRR-administratören'
+Impossible: Omöjligt
+imprimante_msg: 'Visning av skrivaren'
+in: 'av:'
+include: 'Presentation av resultaten'
+incomplete_date: 'Ofullständigt datum'
+incomplete_end_date: 'Ofullständigt slutdatum'
+index_msg1: 'Anslutningen till %dbsys%-servern är upprättad men vissa tabeller saknas i databasen %dbDb%.'
+index_msg2: 'Anslutningen till %dbsys%-servern är upprättad men det går inte att välja databasen som innehåller GRR-tabellerna.'
+index_msg3: 'Fel vid anslutning till %dbsys%-servern. Filen "connect.inc.php" innehåller kanske inte rätt anslutningsuppgifter.'
+index_msg4: 'Filen "connect.inc.php" med anslutningsuppgifterna hittades inte.'
+index_msg5: 'Antingen uppdaterar du till en ny version av GRR. I så fall måste du uppdatera MySql-databasen.'
+index_msg6: 'Uppdatera MySql-databasen'
+index_msg7: 'Eller så är installationen av GRR kanske inte slutförd. Du kan installera/installera om databasen.'
+index_msg8: 'Installera %dbsys%-databasen'
+index_msg9: 'Okänd orsak.'
+info_bulle0: 'Ingen inforuta'
+info_bulle1: 'Visning av bokningsmottagarens efternamn och förnamn'
+info_bulle2: 'Visning av bokningens fullständiga beskrivning'
+infosinFile: 'Information i filen'
+Installer: Installera
+intitule_creneau: 'Benämning för tidslucka nr '
+invalid_entry_id: 'Ogiltigt bokningsnummer: det kan vara en bokning som har tagits bort.'
+invalid_file: |
+    Den valda filen är inte giltig!
+invalid_owner_email_address: 'Felaktig e-postadress för mottagaren'
+invalid_parameters: 'Felaktiga uppgifter'
+invalid_search: 'Ogiltig sökning.'
+invalid_test_mail_address: 'E-postadressen för testet är inte giltig'
+ip_adr: 'Standardområde för följande klient-IP-adress'
+ip_adr_explain: |-
+    Anmärkningar om klientens IP-adress:
+    1) Adressintervall av typen 192.168.1.0/24 accepteras.
+    2) Om klientdatorns IP-adress motsvarar denna adress blir detta område standardområdet.
+    Det förutsätter dessutom att:
+    - administratören inte har angett ett standardområde på sidan för allmän konfiguration,
+    - användaren inte har angett ett eget standardområde på sidan för hantering av sitt konto.
+ip_adress: IP-adress
+ip_autorise_save_err: 'Fel när ip_autorise sparades!'
+is_not_numeric: 'du måste ange ett tal.'
+item_area_list_format: 'Visning i form av knappar'
+javascript_info_admin_disabled0: ' Aktivera JavaScript-meddelanden'
+javascript_info_admin_disabled1: ' Inaktivera JavaScript-meddelanden'
+javascript_info_admin_disabled_msg: 'Visning av bekräftelse-"popup" i administrationsmenyerna'
+javascript_info_admin_disabled_save_err: 'Fel när javascript_info_admin_disabled sparades!'
+javascript_info_disabled0: 'Aktivera JavaScript-meddelanden'
+javascript_info_disabled1: 'Inaktivera JavaScript-meddelanden'
+javascript_info_disabled_msg: 'Visning av bekräftelse-"popup" efter att en bokning skapats/ändrats/tagits bort.'
+javascript_info_disabled_save_err: 'Fel när javascript_info_disabled sparades!'
+jour_cycle: cykeldag
+Journee_du: 'Dagen '
+justifier_decision_moderation: 'Ange bredvid skälet till beslutet (valfritt)'
+langue_da-dk: Danska
+langue_de-de: Tyska
+langue_el-gr: Grekiska
+langue_en-gb: Engelska
+langue_es-es: Spanska
+langue_fi-fi: Finska
+langue_fr-be: 'Franska (Belgien)'
+langue_fr-ca: 'Franska (Kanada)'
+langue_fr-ch: 'Franska (Schweiz)'
+langue_fr-fr: Franska
+langue_fr-lu: 'Franska (Luxemburg)'
+langue_it-it: Italienska
+langue_nl-nl: Nederländska
+langue_pl-pl: Polska
+langue_pt-pt: Portugisiska
+langue_sv-se: Svenska
+lasso_already_federated: 'Du är redan federerad.'
+lasso_defederate_this_account: 'Avfederera detta konto från Lasso'
+lasso_defederated: 'Du är avfedererad.'
+lasso_federate_this_account: 'Federera detta konto med Lasso'
+lasso_federated: 'Du är federerad.'
+lasso_local_user: 'Lokal användare'
+lasso_nameid_for_idp: 'NameID för identitetsleverantören'
+lasso_please_connect: 'Logga in i GRR.'
+lasso_SSO_explain: 'Om du har en Lasso-miljö (ID-FF 1.2 eller SAML 2.0) kan du nedan aktivera GRR:s stöd för denna tjänst. Se GRR:s dokumentation för mer information.'
+last_name: Efternamn
+lastofmonth: sista
+lastupdate: 'Senaste uppdatering'
+lcs_SSO_explain: 'Om du installerar GRR på en LCS-server kan du nedan aktivera GRR:s stöd för autentiseringssystemet. Se GRR:s dokumentation för mer information.'
+lcs_SSO_explain_2: 'Anmärkning: inställningarna ovan gäller endast vid första inloggningen och därmed endast för användare vars profil ännu inte har importerats till GRR-databasen.'
+lcs_SSO_explain_3: 'I fältet nedan kan du ange listan över LCS-grupper som har åtkomst till GRR. Om fältet lämnas tomt finns ingen begränsning. Annars får endast användare som tillhör minst en av de listade grupperna åtkomst till GRR. (Skriv grupperna åtskilda av semikolon: "grupp1;grupp1;grupp3").'
+ldap_chemin_invalide: 'Sökningen i katalogen misslyckades (problem med filter eller sökväg). Kontakta administratören för att rapportera problemet.'
+ldap_doublon_identifiant: 'Sökningen i katalogen med den inloggning du använde gav flera resultat. Kontakta administratören för att rapportera problemet.'
+ldap_recherche_identifiant_aucun_resultats: 'Sökningen i katalogen med den inloggning du använde gav inga resultat. Kontakta administratören för att rapportera problemet.'
+ldap_record_success: 'Uppgifterna om åtkomst till LDAP-katalogen har nu sparats i filen'
+ldapAddFilter: 'Ytterligare LDAP-filter (valfritt):'
+LDAPadresse: 'LDAP-katalogens adress '
+LDAPauthActive: 'LDAP-autentisering är aktiverad.'
+ldapAuthImpossible: 'LDAP-autentisering är därför för närvarande inte möjlig.'
+ldapAuthInactive: 'LDAP-autentisering är inte aktiverad.'
+ldapConnectSuccess: 'LDAP-anslutningen lyckades.'
+ldapConnexion: 'Anslutning till LDAP-katalogen.'
+ldapConnFailed: 'Anslutningen till LDAP-servern misslyckades.'
+ldapConnInfo: 'Anslutningsuppgifter för LDAP-katalogen.'
+ldapFieldExpl: |-
+    Värdet som ska anges ovan varierar beroende på vilken typ av katalog som används och dess konfiguration
+    Exempel på fält som vanligen används för LDAP-kataloger: "uid", "cn", "sn".
+    Exempel på fält som vanligen används för Active Directory: "samaccountname", "userprincipalname".
+    Även om det inte rekommenderas kan du ange flera attribut åtskilda av tecknet | (exempel: uid|sn|cn). 
+LDAPimpossible: 'LDAP-konfiguration är därför för närvarande inte möjlig.'
+LDAPinactive: 'Observera: funktionerna för LDAP-autentisering är inte aktiverade på din PHP-server.'
+ldapLogin: 'Konto för åtkomst'
+ldapPath: 'Sökväg i katalogen'
+LDAPpossible: 'Om du har tillgång till en LDAP-katalog kan du konfigurera GRR så att katalogen används för att automatiskt importera användare.'
+ldapPwdWarning: 'Anmärkning: problem med lösenord som innehåller ett eller flera tecken med accent har redan observerats.'
+ldapSE3Expl: 'Specialfall för SE3-servrar: i fältet nedan kan du ange listan över SE3-grupper som har åtkomst till GRR. Om fältet lämnas tomt finns inga begränsningar. Annars får endast användare som tillhör minst en av de listade grupperna åtkomst till GRR. Skriv grupperna åtskilda av semikolon, till exempel: "Profs;Administratifs". Endast grupper av typen "posixGroup" stöds (grupper av typen "groupOfNames" stöds inte).'
+LDAPstatutExpl: ' Aktivera LDAP-autentisering genom att välja den status som ska tilldelas personer i LDAP-katalogen när de loggar in för första gången. Du kan sedan ändra detta värde för varje användare.'
+LDAPV3impossible: 'Det går inte att använda LDAP V3-standarden'
+le: ' den '
+legend_msg: 'Visning av teckenförklaringen'
+lemon_SSO_explain: 'Om du har en Lemonldap-miljö kan du nedan aktivera GRR:s stöd för denna tjänst. Se GRR:s dokumentation för mer information.'
+les_administrateurs_restreints: 'endast begränsade administratörer'
+les_gestionnaires_de_la_ressource: 'resursens ansvariga'
+les_journees_cochees_sont_ignorees: 'De markerade dagarna är dagar då det inte går att boka. För återkommande bokningar ignoreras dessa dagar när bokningen bekräftas.'
+les_journees_cochees_sont_ignorees_warning: 'Om bokningar redan har registrerats på de markerade dagarna tas de bort automatiskt och oåterkalleligt. Dessutom meddelas de berörda personerna inte via e-post.'
+les_journees_cochees_sont_valides: 'De markerade dagarna är dagar för vilka vi vill skapa en kalender med "cykeldagar" enligt följande inställningar (som kan ändras på den första fliken på denna sida)'
+les_jours_feries: ' helgdagarna'
+les_vacances: ' loven'
+liaisonsGrrLdap: 'Kopplingar GRR/LDAP'
+libelle_fonction: 'Benämning på LDAP-profilen'
+licence: Licens
+'lien aide pointe vers adresse perso': 'Länken "hjälp" i det övre sidhuvudet pekar på adressen bredvid'
+'lien aide pointe vers documentation officielle site GRR': 'Länken "hjälp" i det övre sidhuvudet pekar på den officiella dokumentationen på GRR:s webbplats'
+link: Länk
+liste_area_list_format: 'Visning i form av ett träd'
+Liste_des_champs: 'Lista över möjliga val åtskilda av tecknet | och standardvalet föregånget av tecknet & (exempel: val1|&val2|val3)'
+liste_nouveaux_utilisateurs: 'Lista över nya användare som lagts in i den lokala databasen: '
+liste_pb_insertion: 'Problem: följande användare kunde inte läggas in i den lokala databasen: '
+liste_pb_update: 'Problem: följande användare kunde inte uppdateras i den lokala databasen: '
+liste_privileges: 'Lista över användarens behörigheter '
+liste_utilisateurs_modifie: 'Lista över användare som uppdaterats i den lokala databasen: '
+log: 'Inloggningslogg sedan '
+log_mail: 'Logg över e-postutskick sedan '
+login: Inloggning
+login_name: Inloggningsnamn
+logo_msg: 'Val av logotyp'
+logs_number: 'Antal poster som för närvarande finns i inloggningsloggen: '
+longueur_liste_ressources: 'Maximal höjd för resursernas rullgardinslista'
+mail_a: Till
+mail_admin_off: 'Aktivera inte automatiska e-postutskick'
+mail_admin_on: 'Aktivera automatiska e-postutskick'
+mail_compte_mdp_externe: 'lösenordet till ditt vanliga konto (extern autentisering)'
+mail_de: Från
+mail_demandeur: 'Sökandens e-post'
+mail_desc_admin_test: 'Test-e-post skickad från GRR:s administration.'
+mail_desc_compte_creation_admin: 'E-post som skickas till användaren när en administratör skapar användarens konto och markerar alternativet för utskick. Tillgängliga koder: %identifiant%, %nom%, %prenom%, %email%, %motdepasse% (angivet lösenord, skickas i klartext), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+mail_modele_vide_repli: 'Tom mall: e-postmeddelandet skickas med huvudspråkets mall (t.ex. fr-fr för fr-ca), annars med mallen för webbplatsens standardspråk.'
+mail_reinit: 'Återställ denna mall'
+mail_reinit_confirm: 'Återställa denna e-postmall till standardvärdet? Den nuvarande texten går förlorad.'
+mail_reinit_tous_confirm: 'Återställa alla e-postmallar, på alla språk, till standardvärdena? De nuvarande texterna går förlorade.'
+mail_desc_compte_creation: 'E-post till den sökande och användaransvariga vid en begäran om att skapa ett konto.'
+mail_desc_compte_decision1: 'E-post till mottagaren vid ett positivt svar på begäran.'
+mail_desc_compte_decision2: 'E-post till mottagaren vid ett negativt svar på begäran.'
+mail_desc_dest_adm: 'E-post till personer som meddelas via administrationen och/eller ett extrafält.'
+mail_desc_dest_beneficiaire: 'E-post till bokningens mottagare.'
+mail_desc_dest_gestionnaire: 'E-post till resursens ansvarige'
+mail_desc_dest_supauto: 'E-post om automatisk borttagning till mottagaren och personer som meddelas via administrationen och/eller ett extrafält.'
+mail_message: Meddelande
+mail_not_sent: 'Ditt meddelande kunde inte skickas!'
+mail_raison_1: 'Du får detta e-postmeddelande eftersom du är resursens ansvarige.'
+mail_raison_2: 'Du får detta e-postmeddelande eftersom du är administratör för området och ingen resursansvarig med e-postadress har angetts.'
+mail_raison_3: 'Du får detta e-postmeddelande eftersom du är administratör för webbplatsen och ingen resurs- eller områdesansvarig med e-postadress har angetts.'
+mail_raison_4: 'Du får detta e-postmeddelande eftersom du är administratör och ingen ansvarig med e-postadress har angetts.'
+mail_raison_5: 'Du får detta e-postmeddelande eftersom din adress har angetts i ett extrafält eller av administratören.'
+mail_raison_6: 'Du får detta e-postmeddelande eftersom du är mottagare av bokningen.'
+mail_sending_impossible: 'Det går inte att skicka meddelanden eftersom mottagarens e-postadress inte har angetts.'
+mail_sent: 'Ditt meddelande har skickats!'
+mail_sujet: Ämne
+mail_test: Test-e-post
+mail_type_adm_test: Test
+mail_type_compte_creation: 'Skapande av konto'
+mail_type_compte_demande: Kontobegäran
+mail_type_resa_creation: 'Skapande av bokning'
+mail_type_resa_moderation: 'Bokning & moderering'
+mail_type_resa_moderation_decision: Modereringsbeslut
+mail_type_resa_modif: 'Ändring av bokning'
+mail_type_resa_resultat: Resultat
+mail_type_resa_retard: Försening
+mail_type_resa_sup: 'Borttagning av bokning'
+mail_type_resa_sup_auto: 'Automatisk borttagning av bokning'
+mail_user: E-post
+mail_user_destinataire: 'Skicka en kopia till användaren'
+mail_user_list: 'Lista över användare som meddelas via e-post:'
+mail_user_obligatoire: 'E-postadressen är obligatorisk i användarkontot'
+mail_user_unique: 'E-postadressen måste vara unik'
+mail_user_unique_error: 'E-postadressen används redan'
+mail_user_unique_error_admin: 'En eller flera e-postadresser förekommer flera gånger, korrigera dem.'
+maj_base_locale: 'Rensning av den lokala databasen'
+maj_bdd: 'Uppdatering av databasen'
+maj_bdd_not_update: 'OBSERVERA: Din databas verkar inte vara uppdaterad.'
+maj_dispo: 'En uppdatering är tillgänglig.'
+maj_dispo_aucune: 'Ingen uppdatering är tillgänglig.'
+maj_do_update: 'Klicka på följande knapp för att uppdatera till version '
+maj_go_www: 'Besök GRR:s webbplats för att se den senaste versionen: '
+maj_good: 'Uppdateringen är genomförd (läs resultatet av uppdateringen längst ner på sidan noggrant).'
+maj_impossible_rechercher: 'Det går inte att söka efter uppdateringar.'
+maj_no_update_to_do: 'Du behöver inte uppdatera databasen.'
+maj_recherche_desactive: 'Sökning efter uppdateringar är inaktiverad.'
+maj_recherche_grr: 'Sök efter uppdateringar på GRR:s officiella server'
+maj_submit_update: Uppdatera
+maj_version_bdd: 'Databasens versionsnummer: '
+manage_my_account: 'Hantera mitt konto'
+match_area: Område
+match_descr: 'Fullständig beskrivning '
+match_entry: ''
+match_login: 'Mottagare (inloggning)'
+match_room: ''
+match_site: Webbplats
+max_booking: 'Max. antal bokningar per användare (-1 om ingen begränsning)'
+max_booking_on_range: 'Max. antal bokningar per användare under det antal dagar som anges nedan (-1 om ingen begränsning)'
+max_resa_affiche: 'Max. antal bokningar som visas'
+max_resa_affiche_explain: 'Därutöver visas "..." i vissa vyer av schemat '
+mdp_taille: 'Lösenordets längd måste vara lika med eller större än '
+mentions_legal_connexion: 'Genom att logga in godkänner du användarvillkoren och att en cookie skapas för identifiering.'
+menuG: 'Vänstermeny (schemasida)'
+mess2_maj_base_locale: 'Följande användare har tagits bort från den lokala databasen eftersom de inte längre fanns i LCS-databasen:'
+mess3_maj_base_locale: 'Det finns inga användare att ta bort från den lokala databasen.'
+mess_avertissement_config: 'Anmärkning: utöver inställningarna nedan finns andra konfigurationsinställningar för GRR i filen « config.inc.php » (se GRR:s dokumentation).'
+mess_maj_base_locale: 'Sökning efter och borttagning från GRR:s lokala databas av LCS-användare som inte längre finns i LCS-databasen. Klicka på OK för att fortsätta.'
+mess_synchro_base_locale: 'Uppdatering av användarna i GRR:s lokala databas utifrån uppgifterna i LCS-databasen och tillägg i GRR:s lokala databas av LCS-användare som inte finns lokalt. Klicka på OK för att fortsätta (detta kan ta lång tid!).'
+message_home_page: 'Varningsmeddelande på inloggningssidan'
+message_mail_retard: 'Följande resurs har inte lämnats tillbaka'
+message_perso: 'Eget meddelande'
+message_perso_explain: 'Meddelandet nedan visas direkt under det övre sidhuvudet.'
+Message_poste_par: 'Meddelande publicerat av'
+message_records: 'Ändringarna har sparats!'
+message_records_error: 'Fel när uppgifterna sparades'
+methode_mail: 'Använd metoden "mail" (lokal e-postserver)'
+methode_mail_bloque: 'E-postutskick är inaktiverat'
+methode_mail_desactive: 'Metoden "mail" är inaktiverad på servern, använd SMTP-metoden'
+methode_smtp: 'Använd metoden "smtp" (extern e-postserver)'
+minutes: minut(er)
+miscellaneous: 'Diverse uppgifter'
+missing_end_period: 'parameter för sluttidslucka saknas'
+missing_period: 'parameter för tidslucka saknas'
+modeDiagnostic: 'Aktivera läget "diagnostik": vid anslutningsfel är meddelandena från GRR tydligare. På så sätt kan det bli lättare att hitta orsaken till problemet.'
+moderate_entry: 'Moderera en bokning'
+moderation: Moderering
+moderation_acceptee: 'Begäran har godkänts.'
+moderation_acceptee_par: 'Begäran godkänd av'
+moderation_refusee: 'Begäran har avslagits.'
+modification_mdp: 'Användare som får ändra sitt lösenord'
+modification_parametre_affichage: 'Användare som får ändra sin visning'
+modification_parametre_domaine: 'Användare som får ändra sitt standardområde och sin standardresurs'
+modification_parametre_email: 'Användare som får ändra sin e-postadress'
+modification_parametre_telephone: 'Användare som får ändra sitt telefonnummer (mobil och fast)'
+modification_parametre_langue: 'Användare som får ändra sitt språk'
+modification_parametre_theme: 'Användare som får ändra sitt tema'
+modification_parametres_personnels: 'Användare som får ändra sitt efternamn och förnamn'
+modifier_droits: 'Du måste ändra behörigheterna för katalogen include.'
+modifier_site: 'Ändra en webbplats'
+modify_booking: ' har ändrat bokningen av '
+modify_succeed: 'Ändringarna har sparats.'
+Module_Ext_Gestion: 'Hantering av externa moduler'
+Module_Ext_Import: 'Import av en extern modul'
+Module_Ext_Import_Description: 'Du kan importera en modul, men vi kan inte garantera kompatibiliteten med GRR eller konsekvenserna av installationen (långsamhet, intrång, buggar...), var försiktig. Välj en fil:'
+module_info_missing: |
+    Det går inte att hitta installations- eller infofilen!
+Module_Int_Gestion: 'Hantering av interna moduler'
+module_not_installed: |
+    Modulen kunde inte installeras
+module_not_recorded: 'Modulen kunde inte sparas!'
+module_transfer_err: 'Modulen kunde inte importeras: överföringsproblem.'
+moi: 'Mina kontaktuppgifter'
+month: Månad
+monthafter: 'Visa nästa månad'
+monthbefore: 'Visa föregående månad'
+montrer_fiche_presentation_ressource: 'Gör resursens presentationsblad synligt i det publika gränssnittet.'
+morningstarts_area: 'Dagens starttid'
+motif: Anledning
+mrbs: 'GRR (Hantering och bokning av resurser)'
+msg_booking_range: 'Det maximala antalet bokningar av denna resurs per användare är begränsat under en period på '
+msg_clef: 'Markera om nyckeln är utlånad'
+msg_courrier: 'Markera om bekräftelsebrev har skickats'
+msg_del_bookings: 'Observera: de ändringar du har gjort av bokningarnas start- och slutdatum leder till att bokningar som redan gjorts utanför de nya tillåtna datumen tas bort permanent! Är du säker på att du vill fortsätta?'
+msg_explain_log: 'Datum som visas i rött markerar användare som loggats ut automatiskt efter för lång inaktivitet. Rader som visas i grönt markerar användare som för närvarande är inloggade.'
+msg_login1: |-
+    GRR omfattas av GPL-licensen och bygger på MRBS.
+    För all information om GRR: 
+msg_login3: 'Webbplatsen är tillfälligt otillgänglig. Vi ber om ursäkt för besväret!'
+msg_login_created: 'Du har skapat en ny användare. Som standard betraktas denna användare som aktiv.'
+msg_login_created_error: 'Ett problem uppstod när en ny användare skulle skapas! Kontakta teknisk support.'
+msg_logout1: 'Du har avslutat din GRR-session.'
+msg_logout2: 'Din GRR-session har gått ut, du har loggats ut eller så var du inte inloggad.'
+msg_logout3: 'Logga in'
+msg_max_booking: 'Maximalt antal bokningar av denna resurs per användare'
+msg_max_booking_all: 'Det maximala antalet bokningar per användare, för alla resurser och områden sammantaget, har fastställts till'
+msg_max_booking_area: 'Det maximala antalet bokningar i detta område per användare har fastställts till'
+msg_moderation_reservation: 'Moderera bokningarna av denna resurs: en bokning gäller först efter godkännande av en administratör för området eller en ansvarig för resursen.'
+msg_no_email: 'Om du inte längre vill få dessa automatiska meddelanden, skriv till GRR:s ansvarige: '
+msg_option_de_reservation: 'Göra "preliminära" bokningar: ange ett annat värde än 0 för att aktivera denna funktion. Värdet bredvid anger det maximala antal dagar som den som bokar har på sig att bekräfta en bokning.'
+msg_ressource_empruntee: 'Markera om resursen är utlånad'
+msg_type_created: 'Du har skapat en ny bokningstyp.'
+my_data: 'Mina uppgifter'
+name: Namn
+namebooker: 'Kort beskrivning'
+names: 'Efternamn och förnamn'
+navigator: Webbläsare
+nb_max_resa_form: 'Maximalt antal väntande bokningar per formulär (-1 om ingen begränsning):'
+nb_participant_max: 'Max. antal deltagare'
+nb_participant_zero: '(0 = aktivera inte alternativet)'
+ne_contient_pas: 'innehåller inte'
+Ne_pas_activer_Service_sso: 'Aktivera inte stöd för SSO.'
+necessite_fonction_mail_automatique: 'kräver att funktionen för automatiska e-postutskick är aktiverad och att låntagarens fält "email" är ifyllt.'
+new_pwd1: 'Nytt lösenord'
+new_pwd2: 'Nytt lösenord (bekräfta)'
+newImapConfig: 'Du kan göra en ny IMAP/POP-konfiguration.'
+newLdapConfig: 'Du kan göra en ny LDAP-konfiguration.'
+next: Nästa
+'NO': NEJ
+no_activ_user: 'Inte aktiv'
+no_admin: 'För närvarande får ingen utom administratörerna hantera resursen bredvid!'
+no_admin_all: 'För närvarande får ingen utom administratörerna hantera alla resurser bredvid!'
+no_admin_this_area: 'För närvarande får ingen utom administratörerna administrera området bredvid!'
+no_admin_this_site: 'För närvarande får ingen utom huvudadministratörerna administrera webbplatsen bredvid!'
+no_area: 'Inget område har valts.'
+no_compatibility_n-weekly_value: 'Du kan inte ange ett veckointervall om du väljer denna typ av upprepning.'
+no_compatibility_with_repeat_type: 'Den valda upprepningstypen är inte förenlig med valet: dag (för n veckor).'
+no_entry_deleted: 'Ingen bokning har tagits bort.'
+no_mail_user_list: 'Det finns för närvarande ingen användare i listan!'
+no_restricted_area: 'Inget område med begränsad åtkomst har angetts.'
+no_restricted_room: 'Ingen begränsad resurs har angetts'
+no_room: 'Ingen resurs har valts i detta område.'
+no_room_selected: 'Ingen resurs har valts'
+no_rooms_for_area: 'Inga resurser har angetts för detta område.'
+no_site: 'Ingen webbplats har valts.'
+no_user_area: 'För närvarande har ingen utom administratörerna åtkomst till detta område!'
+no_userbook_room: 'Ingen användare kan boka denna resurs'
+no_validate_cert_explain: ': validera inte TLS/SSL-serverns certifikat, nödvändigt om servern använder självsignerade certifikat'
+noAdminRestrict: 'Begränsningarna gäller inte områdets administratörer och resursansvariga.'
+noareas: 'Inget område'
+nobody: (ingen)
+nobookings: 'Ingen bokning möjlig för datumet:'
+noImapOnPhp: 'Observera: funktionerna för IMAP/POP-autentisering är inte aktiverade på din PHP-server.'
+nom_beneficiaire: 'Mottagarens namn'
+nom_complet_demandeur: 'Sökandens efternamn och förnamn'
+nom_emprunteur: 'Låntagarens namn'
+Nom_expediteur_messages_automatiques: 'Avsändarnamn för automatisk e-post'
+nom_prenom_valides: 'Fältet "efternamn" eller fältet "förnamn" är inte ifyllt. Dessa fält är obligatoriska.'
+nombre_de_creneaux: 'Antal tidsluckor'
+nombre_jours_Jours_Cycles: 'Antal dagar i en cykel'
+nomDomaineImap: IMAP/POP-domännamn
+nomDomaineImapComm: '(Används för att komplettera e-postadressen)'
+Nommer_journee_par_le_titre_suivant: 'Namnge dagen med följande rubrik (måste börja med en bokstav)'
+non_precise: 'inte angivet'
+nonActive: 'Aktivera inte'
+noreservation: 'Den bokning du begär finns inte. Den har troligen tagits bort.'
+norights: 'Du har inte tillräckliga rättigheter för att utföra denna åtgärd.'
+norooms: 'Inga resurser har skapats för detta område.'
+noSSL: 'Använd inte SSL'
+not_found: ' hittades inte'
+not_php: |
+
+    OBSERVERA: Denna applikation kanske inte fungerar korrekt med en äldre version än PHP 8.3
+not_writable_and_reload: |4-
+     är inte skrivbar.
+    Du måste ändra behörigheterna för filen och sedan ladda om sidan.
+nothing_found: 'Ingen bokning hittades.'
+nouveau_jour_cycle: '"cykeldag" nr '
+num_version: 'Versionsnummer för GRR-filerna: '
+num_version_title: Information
+num_versionbdd: 'Versionsnummer för GRR-databasen: '
+number_max: ' person max.'
+number_max2: ' personer max.'
+Objet_du_message: 'Meddelandets ämne'
+of: ' av '
+ofmonth: 'i månaden.'
+OK: Bekräfta
+old_pwd: 'Gammalt lösenord'
+older_date_log: 'Loggen innehåller för närvarande historiken sedan '
+one_connected: ' inloggad'
+only_administrators: 'Endast administratörer'
+only_letters_and_numbers: 'Användarens inloggning får endast bestå av bokstäver och siffror!'
+optionsConnexion: 'Anslutningsalternativ:'
+order_display: Visningsordning
+OU: ELLER
+Ou_bien: Eller
+page_header: Sidhuvud
+page_header_hover: 'Sidhuvud (hovring)'
+pagePrecedente: 'Föregående sida'
+param: 'Mina inställningar'
+Parametres_configuration_envoi_automatique_mails: 'Inställningar för e-postservern'
+participant_annulation: 'Jag avbokar mitt deltagande'
+participant_confirm_annulation: 'Är du säker på att du vill dra tillbaka ditt deltagande?'
+participant_confirm_validation: 'Är du säker på att du vill delta?'
+participant_inscrit: 'Anmälda deltagare'
+participant_list: Deltagarlista
+participant_list_hide: 'Dölj listan'
+participant_register_form: 'Anmäl deltagare'
+participant_register_form_hide: 'Stäng formuläret'
+participant_validation: 'Jag anmäler mig'
+participants: Deltagare
+pas_de_privileges: 'Inga behörigheter'
+Pas_image_disponible: 'Ingen bild tillgänglig'
+pass_change_conditions: 'Om en av reglerna inte följs måste användaren byta lösenord.'
+pass_faciles: 'Förbjud enkla lösenord.'
+pass_leng_error: 'Lösenordets minimilängd är för kort enligt kriterierna!'
+pass_leng_explain: 'Lösenordets minimilängd'
+pass_leng_save_err: 'Fel när pass_leng sparades!'
+pass_nb_ch: 'Minsta antal siffror'
+pass_nb_maj: 'Minsta antal versaler'
+pass_nb_min: 'Minsta antal gemener'
+pass_nb_sp: 'Minsta antal specialtecken'
+pass_x_ch: siffra
+pass_x_chs: siffror
+pass_x_maj: versal
+pass_x_majs: versaler
+pass_x_min: gemen
+pass_x_mins: gemener
+pass_x_sp: specialtecken
+pass_x_sps: specialtecken
+passwd_error: 'Fel vid inmatning av lösenordet, försök igen!'
+period: Tidslucka
+periodicite_associe: 'Denna bokning är kopplad till en upprepning'
+periodicite_msg: 'Tillåt upprepning i bokningar'
+periodicite_msg1: 'Markera för att aktivera upprepning'
+periodicite_option_feries: 'Alternativet « Utom helgdagar »'
+periodicite_option_vacances: 'Alternativet « Utom skollov »'
+periodicite_titre: Upprepning
+periods: tidslucka/tidsluckor
+personne: person
+personne_exterieure: '(extern person)'
+pl2_cell: Schemacell
+pl2_entete: Schemahuvud
+pl2_titre: Schemarubrik
+please_contact: 'Kontakta '
+please_enter_name: 'Ange ett efternamn och förnamn för användaren!'
+please_go_to_admin_maj: 'Det rekommenderas starkt att uppdatera databasen via delen HANTERING.'
+plusieurs_adresses_separees_points_virgules: 'Du kan ange flera adresser åtskilda av semikolon'
+pop3Port: 'POP3, standardport 110'
+pop3SPort: 'Säker POP3, standardport'
+Portail_accueil: Startportal
+portNo: Portnummer
+portUtilise: 'Använd port'
+ppreview: 'Utskriftsvänligt format'
+preciserChemin: 'Ange sökvägen: '
+prefixe: Prefix
+previous: Föregående
+previous_year: 'Föregående år'
+previsualisation: Förhandsgranskning
+privileges: Behörigheter
+pview_new_windows0: 'Öppna inte sidorna i ett nytt webbläsarfönster'
+pview_new_windows1: 'Öppna sidorna i ett nytt webbläsarfönster'
+pview_new_windows_msg: 'Öppna utskriftsvänliga sidor i ett nytt webbläsarfönster.'
+pwd: Lösenord
+pwd_change: 'Byte av lösenord'
+pwd_msg_warning: 'Observera: lösenordet måste innehålla minst %pass_leng% tecken (bokstäver, siffror, ...). Det rekommenderas starkt att inte välja ett för enkelt lösenord.'
+pwd_msg_warning2: 'Av säkerhetsskäl, använd modulen "Hantera mitt konto" som nås från startsidan för att byta lösenord!'
+pwd_strength: 'Lösenordets styrka'
+pwd_too_short: 'Lösenord (minst %pass_leng% tecken)'
+pwd_toot_short: 'Minst: 8 tecken '
+qui_peut_reserver_pour_autre_utilisateur: 'Ange bredvid vilka typer av användare, utöver administratörerna, som har rätt att göra bokningar i andra användares namn.'
+qui_peut_voir_ressource: 'Vem kan se denna resurs (och eventuellt boka enligt tilldelade rättigheter)?'
+rappel_de_la_demande: 'Påminnelse om begäran'
+recherche_choix_r: 'Sök efter en ledig resurs'
+recherche_choix_s: 'Sök bland bokningarna'
+recherche_res1: 'Från '
+recherche_res2: ' till '
+recherche_res3: ' lediga resurser av '
+recherche_res4: 'upptagen till '
+recherche_res5: 'senaste bokning'
+recherche_titre: 'Sökning efter lediga resurser'
+records: 'Poster '
+Redigez_votre_message_ci_dessous: 'Skriv ditt meddelande nedan'
+redirection_https: 'Omdirigera användarna till https'
+refer_to_admin: |4
+     Rapportera problemet till serveradministratören.
+referer: Ursprung
+refuser_resa: 'Avslå och ta bort bokningen'
+refuser_resa_serie: 'Avslå och ta bort bokningen och alla bokningar i samma upprepning som ännu inte har modererats.'
+Remarques: Anmärkningar
+remplissage_description_breve0: 'Att fylla i fältet "kort beskrivning" är valfritt'
+remplissage_description_breve1: 'Att fylla i fältet "kort beskrivning" är obligatoriskt'
+remplissage_description_breve2: 'Fältet "kort beskrivning" innehåller som standard användarens namn'
+remplissage_description_breve_msg: 'Ifyllnad av fältet "kort beskrivning" i bokningsformuläret'
+remplissage_description_complete0: 'Att fylla i fältet "fullständig beskrivning" är valfritt'
+remplissage_description_complete1: 'Att fylla i fältet "fullständig beskrivning" är obligatoriskt'
+remplissage_description_complete2: 'Fältet "fullständig beskrivning" är dolt'
+remplissage_description_complete_msg: 'Ifyllnad av fältet "fullständig beskrivning" i bokningsformuläret'
+renommer: 'Du kan byta namn på filen manuellt'
+rep_end_date: 'Slutdatum för upprepning:'
+rep_hors_feries: 'Utom helgdagar'
+rep_hors_vacances: 'Utom skollov'
+rep_freq: 'Frekvens:'
+rep_rep_day: 'Dag för upprepningen:'
+rep_rep_days: 'Dagar för upprepningen:'
+rep_type: 'Typ av upprepning:'
+rep_type_0: Ingen
+rep_type_1: 'Varje dag'
+rep_type_2: 'Varje vecka'
+rep_type_3: 'Varje månad, samma datum'
+rep_type_4: 'Varje år, samma datum'
+rep_type_5: 'Varje månad, samma veckodag'
+rep_type_6: Cykeldagar
+rep_type_7: 'X Y i månaden'
+repeat_id: 'upprepning nr '
+report: 'Sökning & statistik'
+report_and_summary: 'Bokningsdetaljer och sammanfattning'
+report_end: 'Slutdatum för sökningen'
+report_only: Bokningsdetaljer
+report_start: 'Startdatum för sökningen'
+required: 'Fält markerade med * är obligatoriska.'
+resa: 'Mina bokningar'
+resa_menu_explain: 'Lista över bokningar där du är mottagare.'
+resas_a_venir: 'kommande bokningar.'
+resas_toutes: 'alla bokningar, '
+resasToModerate: ' bokningar att moderera'
+resaToModerate: ' bokning att moderera'
+'Reservation confirmee': 'Bokning bekräftad'
+reservation_a_confirmer_au_plus_tard_le: 'Bokningen ska bekräftas senast:'
+reservation_au_nom_de: 'Bokning i namnet '
+reservation_confirmee: 'Bokning bekräftad'
+reservation_en_attente_de_moderation: 'Följande bokning väntar på moderering för '
+reservation_en_cours: 'Resurs utlånad.'
+reservation_impossible: 'Bokning inte möjlig'
+reservations_et_logs: 'Bokningar & bokningsloggar'
+reservations_moderees: 'Modererade bokningar'
+reservations_supprimes: 'Borttagna bokningar'
+reservee_au_nom_de: 'Bokning i namnet '
+reserver: Boka
+reset: Standardvärden
+resolution_area: 'Minsta bokningsbara block, i sekunder (1800 sekunder = 1/2 timme)'
+ressource_actuellement_empruntee: 'Resursen är för närvarande utlånad.'
+ressource_empruntee_non_restituee: 'Om inget fel har uppstått har följande resurs som du lånat inte lämnats tillbaka. Om det är ett misstag kan du bortse från detta meddelande.'
+ressource_ou_domaine_non_defini: 'Resurs eller område har inte angetts'
+ressource_temporairement_indisponible: 'Tillfälligt otillgänglig'
+Restauration_de_la_base_GRR: 'Återställning av GRR-databasen'
+Restaurer_la_sauvegarde: 'Återställ säkerhetskopian'
+restricted: begränsad
+retour_planning: 'Tillbaka till schemat'
+returnprev: 'Tillbaka till föregående sida'
+room: Resurs
+rooms: Resurser
+save: Spara
+save_and_back: 'Spara och tillbaka'
+save_err: 'Fel när följande sparades: '
+saveInfos: 'Spara uppgifterna'
+saveInfosLDAPWarning: 'Anmärkning: för tillfället har inga ändringar gjorts i konfigurationsfilen "config_ldap.inc.php".'
+saveInfosLDAPWarning2: 'Uppgifterna sparas först i slutet av konfigurationsproceduren.'
+sched_conflict: 'Krock mellan bokningar '
+School_holidays: Skollov
+school_holidays: ' lovdagar'
+search_button: Sök
+search_for: Sök
+search_report_stats: 'Sökning - Rapporter - Statistik'
+search_results: 'Sökresultat för:'
+searchAttr: 'Attribut som används för sökning i katalogen'
+secondofmonth: '2:a'
+seconds: sekund(er)
+see_all_the_rooms_for_several_months: 'Visa bokningar över flera månader för alla resurser i området'
+see_all_the_rooms_for_the_day: 'Visa alla resurser i området för denna dag'
+see_all_the_rooms_for_the_month: 'Visa månadens bokningar för alla resurser'
+see_connexions_explain: 'En pågående anslutning visas i grönt, en anslutning som stängts på grund av tidsgräns visas i rött'
+see_day_for_this_room: 'Visa dagens bokningar för denna resurs'
+see_month_for_this_room: 'Visa månadens bokningar för denna resurs'
+see_week_for_this_area: 'Visa veckans bokningar för alla resurser'
+see_week_for_this_room: 'Visa veckans bokningar för denna resurs'
+select: (Välj)
+select_all: (alla)
+SELECT_AREA: 'VÄLJ ETT OMRÅDE'
+select_area_list_format: 'Visning som rullgardinslista'
+select_date_directe: 'Direkt val av datum'
+select_fichier: 'Välj en fil'
+SELECT_ROOM: 'VÄLJ EN RESURS'
+select_specific_days: 'Välj specifika dagar'
+selectLdapPath: 'Välj sökvägen i katalogen nedan:'
+semaine: V.
+send_a_mail: 'Skicka e-post'
+session_max_length: 'Maximal inaktivitetstid (i minuter):'
+sessionMaxLength_save_err: 'Fel när sessionMaxLength sparades!'
+several_connected: ' inloggade'
+show_all_rooms: 'Visa alla resurser i alla områden'
+show_color_key: 'Teckenförklaring för bokningar'
+show_left_menu: 'Visa menyn till vänster'
+show_header: 'Visa sidhuvudet'
+signaler_reservation_en_cours: 'Ange att resursen är utlånad'
+signaler_reservation_en_cours_option_0: |-
+    Resursen har lämnats tillbaka.
+    (Välj även detta alternativ om du inte använder denna funktion)
+signaler_reservation_en_cours_option_1: 'Ange att resursen är utlånad inom ramen för denna bokning.'
+signaler_reservation_en_cours_option_2: 'Ange att resursen är utlånad inom ramen för denna bokning och skicka dagligen ett e-postmeddelande om förseningen.'
+site: Webbplats
+site_access: 'Begränsad åtkomst'
+site_adresse_ligne1: Adress
+site_adresse_ligne2: Adress
+site_adresse_ligne3: Adress
+site_code: Kod
+site_cp: Postnummer
+site_fax: Fax
+site_id: Identifierare
+site_name: Namn
+site_pays: Land
+site_tel: Tel.
+site_ville: Ort
+sites: Webbplatser
+skip_entry_in_conflict: 'Lägg in de nya bokningarna utom de som krockar'
+skip_holidays: ' arbetsdagar'
+skip_school_holidays: ' dagar utanför lov'
+smtp_allow_self_signed: 'Tillåt självsignerade certifikat (standard false)'
+smtp_auth: 'SMTP-autentisering (SMTP-AUTH)'
+smtp_param_sup: 'Nedan finns ytterligare inställningar som är avsedda för erfarna användare.'
+smtp_port: 'SMTP-serverns port'
+smtp_port_save_err: 'Fel när smtp_port sparades!'
+smtp_secure: 'Krypterad anslutning (tom, ssl, tls)'
+smtp_secure_save_err: 'Fel när smtp_secure sparades!'
+smtp_verify_depth: 'Kedjans djup (standard 3)'
+smtp_verify_peer: 'Kontroll av motpartens namn (standard true)'
+smtp_verify_peer_name: 'Kontroll av det använda SSL-certifikatet (standard true)'
+SSL: 'Använd SSL'
+SSLexplain: 'SSL: använder Secure Socket Layer för att kryptera sessionen'
+ssmenuadm_actif: 'Aktivt undermenyalternativ'
+sso_actif_cacher_lien_deconnecter: 'Du har aktiverat stöd för SSO. Markera rutan bredvid om länken "Logga ut" i det övre sidhuvudet inte ska visas för personer som autentiserats i GRR via SSO.'
+sso_active_correspondance_profil_statut: 'Visa gränssnittet för mappning ldap <--> status i GRR.'
+sso_active_correspondance_profil_statut_text: 'Du kan också nedan aktivera visning i vänstermenyn av ett alternativ som gör det möjligt att koppla en användarprofil som definieras av ett LDAP-attribut (användarens funktion) till statusen i GRR. Du måste då också konfigurera din CAS-server och GRR:s fil config_CAS.inc.php (se dokumentationen).'
+sso_environnement: SSO-miljö
+sso_IsNotAllowedModify: 'Externa användare kan inte ändra sitt efternamn, förnamn och sin e-post i GRR.'
+sso_redirection_accueil_grr_text1: 'Om du har aktiverat stöd för CAS-tjänsten kan du, genom att markera rutan nedan, omdirigera en icke autentiserad användare till GRR:s startsida i stället för till CAS-autentiseringsportalen.'
+sso_redirection_accueil_grr_text2: 'Omdirigera en användare som inte är autentiserad via CAS till GRR:s startsida.'
+start_date: Startdatum
+start_history: 'Historikens början'
+start_of_the_booking: 'Bokningens början: '
+start_time: Starttid
+status_clef: 'Nyckelns status'
+status_courrier: Bekräftelsebrev
+statut: Status
+statut_administrator: Administratör
+statut_eleve: 'Elevernas status'
+statut_grr: GRR-status
+statut_grr_modif: 'Ändring av status'
+statut_non_connecte: 'Inte inloggad'
+statut_non_eleve: 'Status för övriga användare (inte elever)'
+Statut_par_defaut_utilisateurs_importes: 'Aktivering och standardstatus för importerade användare'
+Statut_pour_domaine_particulier: 'Tilldela en status till ett domännamn'
+statut_user: Användare
+statut_user_administrator: Användaransvarig
+statut_user_gestionnaire: Ansvarig
+statut_visitor: Besökare
+statutDefaut: 'Standardstatus för importerade användare: '
+subject_a_moderer: 'En bokningsbegäran ska modereras:'
+subject_mail1: 'GRR: avisering '
+subject_mail_creation: ' - Ny bokning'
+subject_mail_decision_moderation: ' - Behandling av en bokning som väntar på moderering'
+subject_mail_delete: ' - Borttagning av en bokning'
+subject_mail_moderation: ' - Bokning väntar på moderering'
+subject_mail_modify: ' - Ändring av en bokning'
+subject_mail_retard: ' - Meddelande om försening'
+submit: Skicka
+submit_backup: 'Starta en säkerhetskopiering'
+Sujet: Ämne
+sum_by_creator: Mottagare
+sum_by_descrip: 'Kort beskrivning'
+summarize_by: 'Sammanfattning per '
+summarize_by_precisions: '(gäller endast sammanfattningarna)'
+summary_header: 'Sammanställning av bokade timmar'
+summary_header_per: 'Sammanställning av bokade tidsluckor'
+summary_header_resa: 'Sammanställning av bokningar'
+summary_only: 'Statistisk sammanfattning'
+suppression_automatique: 'Tidsfristen för att bekräfta bokningen har passerats. Automatisk borttagning av bokningen av '
+suppression_automatique_des_reservations: 'Metod för automatisk körning av uppgifter'
+supprimer_avant_date: 'Ta bort före ett datum'
+supprimer_image_ressource: 'Ta bort denna bild'
+supprimer_logo: 'Ta bort den nuvarande logotypen'
+supprimer_site: 'Ta bort en webbplats'
+supprimer_tout: 'Ta bort allt'
+sure: 'Är du säker?'
+swap_entry: 'Byt plats på två bokningar'
+swap_entry_choose: |-
+    Markera i tabellen nedan den rad som motsvarar den bokning du vill byta med den aktuella bokningen
+    och bekräfta, eller avbryt för att återgå till schemat.
+swap_entry_confirm: ' Är du säker på att du vill byta bokningen '
+swap_entry_confirm1: ' mot bokningen '
+swapentry: 'Byt plats på två bokningar'
+synchro_base_locale: 'Uppdatering av den lokala databasen'
+system: 'Operativsystem: '
+table_utilisateurs: Användartabell
+tables_liaison: Kopplingstabeller
+tables_reservations: Bokningstabeller
+technical_contact: 'Kontakta teknisk support'
+technical_support_email: 'Teknisk supports e-postadress'
+telephone_fixe: 'Fast telefon'
+telephone_mobile: Mobiltelefon
+temp_access: ' Skrivproblem i katalogen "temp".'
+tentative_reservation_ressource_indisponible: 'PROBLEM: Du har försökt boka en otillåten eller tillfälligt otillgänglig resurs!'
+Terminer: Slutför
+Test: Test
+testConnAnnuaire: 'Test av anslutning till katalogen'
+testConnChemAnnErr1: 'Problem: Den valda sökvägen verkar inte giltig.'
+testConnChemAnnErr1bis: 'Problem: Den valda sökvägen och/eller det extra filtret verkar inte giltiga.'
+testConnChemAnnErr2: 'Problem: Den valda sökvägen verkar giltig, men sökningen i denna sökväg ger inga resultat.'
+testConnChemAnnErr2bis: 'Problem: Den valda sökvägen och det extra filtret verkar giltiga, men sökningen i denna sökväg ger inga resultat.'
+testRechChemAnn: 'Test av sökning i katalogen med den angivna sökvägen'
+text: Text
+texte_en_attente_de_moderation: 'Din begäran väntar på moderering. Du meddelas så snart resursens ansvarige har fattat ett beslut.'
+the_file: 'Filen '
+the_room: 'resursen: '
+the_user: 'Användaren '
+theme_perso: 'Egna färger'
+thirdofmonth: '3:e'
+through: ' till '
+time: Tid
+title_automatic_mail: 'Automatiska e-postutskick'
+title_backup: 'Säkerhetskopiering av GRR-databasen'
+title_begin_end_bookings: 'Bokningarnas början och slut'
+title_disable_login: 'Aktivering/inaktivering av inloggning'
+title_home_page: 'Huvudrubrik på inloggningssidan'
+title_horaire_autorise: 'Inloggningstid från'
+title_ip_autorise: 'Begränsning av inloggning via IP'
+title_mail: 'Automatiskt meddelande från GRR-webbplatsen: '
+title_mail_creation: 'En bokning i GRR har registrerats: '
+title_mail_delete: 'En bokning i GRR har tagits bort: '
+title_mail_modify: 'En bokning i GRR har ändrats: '
+title_session_max_length: 'En sessions längd'
+titre_config_Jours_Cycles: 'Konfiguration av "cykeldagar"'
+titreLdap: 'Konfiguration av LDAP-autentisering'
+TLSexplain: 'TLS: tvingar användning av start-TLS för att kryptera sessionen och avvisar anslutningar till servrar som inte stöder det.'
+TLSimpossible: 'Det går inte att använda TLS'
+to: ' till '
+too_may_entrys: |-
+    De valda alternativen skapar för många bokningar.
+    Välj andra alternativ!
+top_of_page: '^ Till början av sidan'
+total: Totalt
+tous_les_utilisateurs: 'alla användare'
+traite_moderation: ' har behandlat bokningsbegäran från '
+transfer_err: ' kunde inte överföras till katalogen "temp".'
+trier_par: 'Sortera efter'
+twentyfourhour_format_12: 12-timmarsvisning
+twentyfourhour_format_24: 24-timmarsvisning
+twentyfourhour_format_area: 'Visningsformat för tid'
+type: Typ
+type_affichage_reservation: 'Vid en ny bokning eller ändring av en bokning anger användaren bokningens startdatum/-tid och'
+type_apercu: Förhandsvisning
+type_area: 'Flera rader (text)'
+type_checkbox: Kryssrutor
+type_color: Färg
+type_color_actuel: 'Nuvarande färg'
+type_color_fond: 'Val av bakgrundsfärg i hexadecimalt'
+type_color_icone: 'Val av färg för ikonerna i hexadecimalt'
+type_color_predefinie: 'Val av bakgrundsfärg bland fördefinierade färger'
+type_color_text: 'Textens hexadecimala färg'
+type_color_texte: 'Val av textfärg i hexadecimalt'
+type_de_creneaux: 'Konfiguration av typ av tidsluckor'
+type_list: Lista
+type_name: 'Typens namn'
+type_num: Identifierare
+type_numeric: 'En rad (numerisk)'
+type_order: Visningsordning
+type_par_defaut: 'Typ som väljs som standard vid en ny bokning'
+type_resa_manquant_msg: 'En eller flera typer används för närvarande i bokningarna men finns inte i typtabellen. Det kan ge upphov till felmeddelanden. Du måste därför definiera den eller de saknade typerna nedan. Det gäller följande typ(er): '
+type_resa_manquant_titre: 'OBSERVERA: din tabell över bokningstyper är inte uppdaterad!'
+type_resa_vide_msg: 'Minst en bokning saknar angiven typ. Du bör kontrollera och korrigera din bokningstabell.'
+type_text: 'En rad (text)'
+type_valide_domaine: 'Giltig typ för området'
+typeAcces: Åtkomsttyp
+typeAccesExpl: 'Om LDAP-servern inte accepterar anonym åtkomst, ange en identifierare (till exempel « cn=jean, o=lycée, c=fr »). Om du är osäker, lämna följande fält tomma för anonym åtkomst.'
+un_email_envoye: 'Ett e-postmeddelande om förseningen har skickats till adressen '
+uncheck_all_: 'Avmarkera alla'
+uncheck_all_the: 'Avmarkera alla '
+unknown_area: 'Okänt område'
+unknown_room: 'Okänd resurs'
+update_area_failed: 'Uppdateringen av området misslyckades: '
+update_pwd_failed: 'Fel vid uppdatering av lösenordet!'
+update_pwd_succeed: 'Lösenordet har ändrats!'
+update_room_failed: 'Uppdateringen av resursen misslyckades: '
+update_type_failed: 'Uppdateringen av bokningstypen misslyckades: '
+Url_de_deconnexion: Utloggnings-URL
+Url_de_deconnexion_explain: 'När en användare loggar ut omdirigeras webbläsaren, efter att sessionen stängts, till den sida vars URL anges nedan.'
+Url_de_deconnexion_explain2: 'Om fältet är tomt skickas användaren, beroende på inställningarna för åtkomst till GRR, antingen till startsidan eller till utloggningssidan.'
+url_disconnect_save_err: 'Fel när url_disconnect sparades!'
+Url_portail_sso_explain: 'Du kan nedan ange en länk (http://...) för att visa en länk "Startportal" till denna adress i det övre sidhuvudet.'
+use_fckeditor0: 'Använd inte formateringsmodulen "wysiwyg"'
+use_fckeditor1: 'Använd formateringsmodulen "wysiwyg"'
+use_fckeditor_explain: 'Modulen "ckEditor" möjliggör "wysiwyg"-formatering (som i en ordbehandlare). Om modulen är aktiverad har du tillgång till verktyget i administrationen när du fyller i vissa fält, till exempel en resurs beskrivningsblad.'
+use_fckeditor_msg: 'Modulen "ckEditor"'
+useCert: 'Använd certifikat'
+useful_n-weekly_value: 'ett giltigt veckointervall.'
+user_admin_area_list: 'Lista över personer som får hantera området bredvid (utom administratörer):'
+user_admin_site_list: 'Lista över personer som får hantera webbplatsen bredvid (utom huvudadministratörer)'
+user_area_list: 'Lista över personer med åtkomst till detta område (utom administratörer):'
+user_book_room_list: 'Användare som får boka denna resurs'
+user_can_book: 'kan boka de begränsade resurserna:'
+user_change_pwd_connexion: 'Användaren måste byta lösenord vid nästa inloggning'
+user_change_pwd_interdit: 'Du har inte behörighet att byta ditt lösenord!'
+user_change_pwd_obligatoire: 'Du måste byta ditt lösenord'
+user_list: 'Lista över personer som får hantera resursen/resurserna bredvid (utom administratörer):'
+user_name: 'Användarens efternamn och förnamn:'
+user_site_list: 'Lista över personer med åtkomst till denna webbplats (utom administratörer):'
+userName: 'Användarnamn: '
+userPwd: 'Användarens lösenord: '
+users_connected: 'Användare som för närvarande är inloggade'
+useTLS: 'Använd TLS'
+UTF8storage: 'Uppgifterna (efternamn, förnamn...) lagras i UTF-8 i katalogen (standardkonfiguration)'
+utilisateur_doublon: 'Flera användare har samma inloggning som användaren ovan. Rapportera problemet till administratören.'
+utilisateur_inconnu: 'Okänd användare (inloggning: '
+utilisateur_inconnu_droits_insuffisants: 'Okänd användare eller otillräckliga rättigheter'
+utilisateur_rendu_inactif: 'Observera: den användare som valts ovan har inaktiverats av administratören.'
+utilisateur_simple_visiteur: 'Observera: den användare som valts ovan har statusen "besökare".'
+utilisateur_smtp: SMTP-användare
+utilisateur_supprime: 'Observera: den mottagare som för närvarande är registrerad är en användare som har tagits bort från användardatabasen. '
+utilisateurs_acces_restreint: 'Följande användare har åtkomst till denna resurs:'
+utilisateurs_acces_restreint_domaine: 'Följande användare har åtkomst till detta område:'
+utilisateurs_administrateurs: 'Följande användare är administratörer för det område som innehåller denna resurs:'
+utilisateurs_administrateurs_domaine: 'Följande användare är administratörer för området:'
+utilisateurs_administrateurs_site: 'Följande användare är administratörer för webbplatsen:'
+utilisateurs_ayant_privileges: 'Lista över användare med behörigheter för denna resurs (utom huvudadministratörer):'
+utilisateurs_ayant_privileges_sur_domaine: 'Lista över användare med behörigheter för detta område (utom huvudadministratörer):'
+utilisateurs_ayant_privileges_sur_site: 'Lista över användare med behörigheter för denna webbplats (utom huvudadministratörer):'
+utilisateurs_gestionnaires_ressource: 'Följande användare är ansvariga för denna resurs:'
+utilisateurs_mail_automatique: 'Följande användare meddelas via e-post:'
+utilisateurs_reservant: 'Resursen är begränsad. Följande användare kan boka denna resurs:'
+vacances_feries_description: 'De markerade dagarna framhävs i schemat om alternativet "Visa skollov" är satt till JA.'
+vacances_feries_description2: 'De markerade dagarna framhävs i schemat om alternativet "Visa helgdagar" är satt till JA.'
+vacances_feries_FR: 'Markera de franska helgdagarna'
+vacances_FR: 'Markera skollovsdagarna för zon '
+valid_time_of_day: 'en giltig tid.'
+validate_cert_explain: ': validerar TLS/SSL-serverns certifikat (standardbeteende)'
+valide_au_moins_une_des_conditions_suivantes: 'Uppfyller minst ett av följande villkor'
+valide_toutes_les_conditions_suivantes: 'Uppfyller alla följande villkor'
+valide_toutes_moderation: 'Godkänn alla bokningar som väntar på moderering (utan avisering)'
+verif_resa_conflit_gestionnaire: 'Som ansvarig kan du ta bort eller ignorera bokningar som krockar när du sparar.'
+verif_resa_encours: 'Kontrollerar tillgänglighet…'
+verif_resa_ok: 'Ingen krock: bokningen kan sparas.'
+verif_reservation_auto0: 'Den automatiska uppgiften startas en gång per dag när den första användaren loggar in'
+verif_reservation_auto1: 'Den automatiska uppgiften startas genom att skriptet « verif_auto_grr.php » körs. (kräver möjlighet att schemalägga automatisk och periodisk körning av skriptet verif_auto_grr.php)'
+verif_reservation_auto2: 'Lösenord som används för att köra skriptet verif_auto_grr.php (endast om du har valt det 2:a alternativet)'
+verif_reservation_auto3: 'Fullständig sökväg till GRR:s installationsmapp (endast om du har valt det 2:a alternativet och använder skriptet verif_auto_grr.php som cron-jobb)'
+verif_reservation_auto_mdp_requis: 'Automatisk borttagning av bokningar kräver ett lösenord: inställningarna har inte sparats.'
+verif_reservation_auto_save_err: 'Fel när verif_reservation_auto sparades!'
+version: Version
+via_fichier: 'Via en fil'
+view: Visa
+viewday: 'Visa dagen'
+viewmonth: 'Visa månaden'
+viewweek: 'Visa veckan'
+viewyear: 'Flera månader'
+visu_fiche_description0: 'Vem som helst som besöker webbplatsen, även utan att vara inloggad'
+visu_fiche_description1: 'Man måste vara inloggad, även som vanlig besökare.'
+visu_fiche_description2: 'Man måste vara inloggad och ha statusen "användare" '
+visu_fiche_description3: 'Man måste vara inloggad och vara minst ansvarig för en resurs'
+visu_fiche_description4: 'Man måste logga in och vara minst administratör för området'
+visu_fiche_description5: 'Man måste vara inloggad och vara webbplatsadministratör'
+visu_fiche_description6: 'Man måste vara inloggad och vara huvudadministratör'
+visu_fiche_description_msg: 'Vem har åtkomst till en resurs beskrivningsblad?'
+voir_details: 'Visa detaljer'
+voir_resa: 'Visa bokningen'
+Vos_coordonnees: 'Dina kontaktuppgifter'
+Votre_message: 'Ditt meddelande'
+Votre_nom: 'Ditt efternamn'
+Votre_prenom: 'Ditt förnamn'
+Vous_avez_modifie: 'Du har ändrat '
+Vous_avez_reserve: 'Du har bokat '
+Vous_avez_supprime: 'Du har tagit bort '
+warning_exist: 'Användaren som du försökte lägga till finns redan i listan!'
+warning_message_backup: 'Om ett meddelande av typen "Maximum execution time exceeded" visas en stund efter att säkerhetskopieringen startats betyder det att säkerhetskopieringen har misslyckats!'
+warning_message_mail: 'Vissa webbhotell inaktiverar automatiska e-postutskick från sina servrar. I så fall fungerar inte följande funktion.'
+warning_restore: 'Observera! Om du återställer databasen förlorar du alla uppgifter som den för närvarande innehåller. Dessutom loggas alla användare som för närvarande är inloggade, inklusive du själv, ut. Det rekommenderas därför att först skapa en säkerhetskopia och försäkra dig om att du är den enda som är inloggad.'
+webmaster_email: 'Webbplatsansvarigs e-postadress'
+webmaster_name: 'Webbplatsansvarigs efternamn och förnamn'
+week: Vecka
+week_1_of_2: 'varannan vecka'
+week_1_of_3: 'var 3:e vecka'
+week_1_of_4: 'var 4:e vecka'
+week_1_of_5: 'var 5:e vecka'
+weekafter: 'Visa nästa vecka '
+weekbefore: ' Visa föregående vecka'
+weeks: vecka/veckor
+weekstarts_area: 'Veckans början'
+welcome: Start
+welcome_to: 'Välkommen '
+who_can_book_explain: 'Om rutan är markerad kan endast behöriga användare boka denna resurs.'
+wrong_old_pwd: 'Det gamla lösenordet är felaktigt!'
+wrong_pwd: 'Felaktig inloggning eller lösenord'
+wrong_pwd2: 'Fel vid inmatning av lösenordet, försök igen!'
+wrong_pwd3: 'Du måste ange ett annat lösenord än det nuvarande!'
+years: år
+'YES': JA
+you_have_not_entered: 'Du har inte angett '
+Your_email: 'Din e-postadress'
+YourPhoneNr: 'Ditt telefonnummer'
+zip_import_err: |
+    Modulen kunde inte importeras: det enda tillåtna filtillägget är zip.
+pwa_install_title: 'Installera GRR på din enhet'
+pwa_install_description: 'Lägg till GRR på din hemskärm eller ditt skrivbord för snabbare åtkomst.'
+pwa_install_button: Installera
+pwa_install_later: Senare
+pwa_install_instructions: 'Installera GRR'
+pwa_install_windows_title: 'Windows (Chrome eller Edge)'
+pwa_install_windows_steps: 'I Edge öppnar du menyn ⋯ och sedan « Appar > Installera den här webbplatsen som en app ». I Chrome väljer du installationsikonen i adressfältet. För en vanlig genväg i Chrome: menyn ⋮ > « Casta, spara och dela > Skapa genväg ».'
+pwa_install_android_title: 'Android (Chrome)'
+pwa_install_android_steps: 'Öppna Chromes meny ⋮ och välj sedan « Installera appen » eller « Lägg till på startskärmen ».'
+pwa_install_close: Stäng
+proposition_connexion_locale: 'Den centrala autentiseringstjänsten (CAS) är inte tillgänglig eller returnerade ett fel. Du kan logga in med ett lokalt GRR-konto.'
+se_connecter_localement: 'Logga in lokalt'
+reinit_mdp_lien: 'Glömt lösenordet?'
+reinit_mdp_titre: 'Återställning av lösenord'
+reinit_mdp_explain_login: 'Ange din inloggning. En återställningslänk skickas till den e-postadress som är kopplad till ditt konto.'
+reinit_mdp_explain_login_email: 'Ange din inloggning eller din e-postadress. En återställningslänk skickas till den e-postadress som är kopplad till ditt konto.'
+reinit_mdp_identifiant: Inloggning
+reinit_mdp_identifiant_email: 'Inloggning eller e-postadress'
+reinit_mdp_envoyer: 'Skicka återställningslänken'
+reinit_mdp_demande_ok: 'Om ett motsvarande konto finns har ett e-postmeddelande med en återställningslänk just skickats. Länken är giltig i %duree% minuter.'
+reinit_mdp_lien_invalide: 'Denna återställningslänk är ogiltig eller har gått ut. Du kan göra en ny begäran.'
+reinit_mdp_nouveau: 'Nytt lösenord'
+reinit_mdp_confirmation: 'Bekräfta det nya lösenordet'
+reinit_mdp_valider: 'Spara lösenordet'
+reinit_mdp_ok: 'Ditt lösenord har ändrats. Du kan nu logga in.'
+reinit_mdp_inactif: 'Fel: funktionen är inte aktiv'
+reinit_mdp_retour_login: 'Tillbaka till inloggningen'
+reinit_mdp_admin_explain: 'Tillåt aktiva lokala användare att själva återställa sitt lösenord från inloggningssidan. En tidsbegränsad länk som bara kan användas en gång skickas till kontots e-postadress.'
+reinit_mdp_admin_activer: 'Återställning av lösenord av användaren'
+reinit_mdp_admin_avert_mail: 'E-postutskick är inaktiverat: funktionen erbjuds inte förrän det har konfigurerats.'
+reinit_mdp_admin_config_mail: 'Konfigurera e-postutskick'
+reinit_mdp_admin_avert_url: 'GRR:s adress (parametern grr_url) har inte angetts: funktionen erbjuds inte förrän den har konfigurerats.'
+reinit_mdp_admin_mode_login: 'Användaren anger sin inloggning. Aktivera « E-postadressen måste vara unik » (kontoinställningar) för att även tillåta inmatning av e-postadressen.'
+reinit_mdp_admin_mode_email: 'Användaren anger sin inloggning eller sin e-postadress (e-postadresserna är unika).'
+reinit_mdp_admin_modele: 'Ändra mallen för återställningsmeddelandet'
+mail_type_reinit_mdp: 'Glömt lösenord'
+mail_desc_reinit_mdp: 'E-post som skickas till den användare som begär återställning av sitt lösenord. Tillgängliga koder: %identifiant%, %nom%, %prenom%, %lienreinit% (återställningslänk), %dureevalidite% (i minuter), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+reinit_mdp_admin_duree: 'Länkens giltighetstid (i minuter, från 5 till 1440)'
+reinit_mdp_admin_duree_erreur: 'Länkens giltighetstid måste ligga mellan 5 och 1440 minuter.'
+api_admin_titre: REST-API
+api_admin_explain: 'REST-API:et gör det möjligt för applikationer (mobilapp, interna verktyg…) att visa scheman och hantera bokningar för en användares räkning, med användarens rättigheter. Varje applikation får en token med användarens GRR-inloggning och -lösenord.'
+api_admin_activer: 'Aktivera REST-API:et'
+api_admin_url: 'API:ets adress:'
+api_admin_https: 'Använd endast API:et via HTTPS: inloggningsuppgifter och token skickas med varje begäran.'
+api_admin_duree: 'Tokens giltighetstid (i dagar, från 1 till 365)'
+api_admin_duree_erreur: 'Tokens giltighetstid måste ligga mellan 1 och 365 dagar.'
+api_admin_nb_jetons: 'Aktiva token:'
+api_admin_revoquer: 'Återkalla alla token när du sparar (alla applikationer måste logga in igen)'

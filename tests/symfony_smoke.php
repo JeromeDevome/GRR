@@ -25,6 +25,11 @@ foreach ([
     'it-it' => 'Risorse',
     'pt-pt' => 'Recursos',
     'el-gr' => 'Πόροι',
+    'pl-pl' => 'Zasoby',
+    'nl-nl' => 'Middelen',
+    'da-dk' => 'Ressourcer',
+    'fi-fi' => 'Resurssit',
+    'sv-se' => 'Resurser',
 ] as $locale => $expectedTranslation) {
     if ($translator->trans('rooms', [], 'messages', $locale) !== $expectedTranslation) {
         throw new RuntimeException(sprintf('Symfony did not load the expected "rooms" translation for locale "%s".', $locale));
@@ -50,7 +55,7 @@ if ($translator->trans('deux_points', [], 'messages', 'fr-fr') !== ' : '
 ) {
     throw new RuntimeException('Symfony did not load the expected legacy-backed translation catalogues.');
 }
-foreach (['fr-fr', 'en-gb', 'de-de', 'es-es', 'it-it', 'pt-pt', 'el-gr'] as $locale) {
+foreach (['fr-fr', 'en-gb', 'de-de', 'es-es', 'it-it', 'pt-pt', 'el-gr', 'pl-pl', 'nl-nl', 'da-dk', 'fi-fi', 'sv-se'] as $locale) {
     if ($translator->trans('pwa_install_title', [], 'messages', $locale) === 'pwa_install_title') {
         throw new RuntimeException(sprintf('Symfony did not load the installation prompt translation for "%s".', $locale));
     }
