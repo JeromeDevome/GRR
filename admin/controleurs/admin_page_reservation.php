@@ -28,7 +28,7 @@ if (!Pages::load()) {
 }
 
 // Zones de vacances scolaires (France) disponibles
-$zonesVacances = array();
+/*$zonesVacances = array();
 $vacances = simplexml_load_file('../include/vacances.xml');
 if ($vacances !== false) {
 	foreach ($vacances->academies->children() as $academie) {
@@ -37,7 +37,7 @@ if ($vacances !== false) {
 			$zonesVacances[] = $zone;
 	}
 	sort($zonesVacances);
-}
+}*/
 
 // Réglages enregistrés par la page : paramètre => array(nom du réglage, type, valeurs admises)
 // Les valeurs admises sont une liste, ou array('min' => x) pour un nombre. Une valeur non admise garde le réglage actuel.
@@ -212,7 +212,7 @@ if (Settings::get('module_multisite') == 1) {
 			$d['sites'][] = array('id' => (int) $ligne[0], 'nom' => $ligne[1]);
 }
 
-$d['zonesVacances']   = $zonesVacances;
+//$d['zonesVacances']   = $zonesVacances;
 $d['infosPlanning']   = $infosPlanning;
 $d['statutsPlanning'] = $statutsPlanning;
 

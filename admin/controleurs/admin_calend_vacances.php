@@ -56,7 +56,7 @@ if($end_bookings > $dernier_jour_annee){
 
 /** Actions **/
 	/* Enregistrement */
-	if ((Settings::get("show_holidays") == 1) && ($p_submitCalend == 1))
+	if ($p_submitCalend == 1)
 	{
 		// On met de côté toutes les dates
 		$day_old = array();
@@ -98,8 +98,8 @@ if($end_bookings > $dernier_jour_annee){
 	}
 
 /** Affichage de la page **/
-	if (Settings::get("show_holidays") == 1)
-	{
+//	if (Settings::get("show_holidays") == 1)
+//	{
 		$d['cocheVacances']	= "";
 		$d['calendrier'] 	= "";
 
@@ -107,7 +107,7 @@ if($end_bookings > $dernier_jour_annee){
 		$n		= $begin_bookings;
 
 		// Génération du code javascript pour cocher les jours de vacances
-		$zone = Settings::get("holidays_zone"); // en principe la zone est définie, au moins par défaut à A
+/*		$zone = Settings::get("holidays_zone"); // en principe la zone est définie, au moins par défaut à A
 		$schoolHoliday = array();
 		$vacances = simplexml_load_file('../include/vacances.xml');
 		$libelle = $vacances->libelles->children();
@@ -139,7 +139,7 @@ if($end_bookings > $dernier_jour_annee){
 			$d['cocheVacances'] .= "setCheckboxesGrrName(document.getElementById('formulaireV'), true, 'p_jours[{$value}]'); ";
 		}
 		unset($schoolHoliday);
-
+*/
 		// Affichage des calendriers
 		while ($n <= $end_bookings)
 		{
@@ -149,7 +149,7 @@ if($end_bookings > $dernier_jour_annee){
 			$month++;
 			$n = mktime(0,0,0,$month,1,$annee);
 		}
-	}
+//	}
 
 echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 ?>
