@@ -901,7 +901,7 @@ final class ReservationEditSubmitController
                     // drag&drop caller wants a simple response, not a redirect
                     if (isset($_REQUEST['dragdrop'])) {
                         if (isset($d['err_type']) && $d['err_type'] !== '') {
-                            echo $d['err_type'];
+                            echo $this->translator->trans($d['err_type']);
                         } else {
                             echo 'ok';
                         }
@@ -1014,8 +1014,12 @@ final class ReservationEditSubmitController
                 return;
             }
             if (isset($_REQUEST['dragdrop'])) {
-                if (isset($d['err_type']) && $d['err_type'] !== '') {
-                    echo $d['err_type'];
+                if (isset($ex) && ($ex == 'conflit' || $ex == 'serie_vide')) {
+                    echo 'conflit';
+                } elseif (isset($d['err_type']) && $d['err_type'] !== '') {
+                    echo $this->translator->trans($d['err_type']);
+                } elseif (isset($ex) && $ex !== '') {
+                    echo $this->translator->trans('error');
                 } else {
                     echo 'ok';
                 }

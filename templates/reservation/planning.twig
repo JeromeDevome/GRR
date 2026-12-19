@@ -197,3 +197,114 @@
         </script>
 	{% endif %}
 {% endmacro %}
+
+{% macro etirerResa(settings, d) %}
+	{% if settings.fct_drag_drop == 1 and d.levelUser >= 2 %} <!-- Étirement d'une réservation (vues jour et semaine) -->
+		<style>
+			table.jour td.resadrag, table.semaine td.resadrag { position: relative; }
+			.resa-resize-handle { position: absolute; left: 0; right: 0; height: 8px; cursor: ns-resize; z-index: 3; touch-action: none; }
+			.resa-resize-handle.bord-debut { top: 0; }
+			.resa-resize-handle.bord-fin { bottom: 0; }
+			.resa-resize-handle::after { content: ""; position: absolute; left: 50%; width: 24px; margin-left: -12px; border-top: 3px double rgba(0,0,0,.45); opacity: 0; transition: opacity .15s; }
+			.resa-resize-handle.bord-debut::after { top: 2px; }
+			.resa-resize-handle.bord-fin::after { bottom: 2px; }
+			td.resadrag:hover .resa-resize-handle::after { opacity: 1; }
+			.resa-resize-preview { position: absolute; z-index: 1000; border: 2px dashed #337ab7; background: rgba(51,122,183,.18); pointer-events: none; box-sizing: border-box; }
+			.resa-resize-preview span { position: absolute; right: 2px; padding: 1px 4px; font-size: 11px; background: #337ab7; color: #fff; border-radius: 3px; }
+			.resa-resize-preview.bord-debut span { top: 2px; }
+			.resa-resize-preview.bord-fin span { bottom: 2px; }
+			body.resa-resizing, body.resa-resizing * { cursor: ns-resize !important; user-select: none; }
+		</style>
+		<script type="text/javascript">
+		$(function(){
+			var usePeriode = {{ d.usePeriode == "y" ? 'true' : 'false' }};
+
+			function heureCreneau($ligne){
+				var $c = $ligne.children('td[data-slot-hour]').first();
+				return $c.length ? {h: parseInt($c.data('slot-hour'), 10), m: parseInt($c.data('slot-minute'), 10), libelle: $.trim($c.text())} : null;
+			}
+			function deuxChiffres(n){ return (n < 10 ? '0' : '') + n; }
+
+			$('table.jour td.resadrag, table.semaine td.resadrag').each(function(){
+				var $td = $(this);
+				$('<div class="resa-resize-handle bord-debut" data-bord="debut"></div>').attr('title', '{{ 'etirer_reservation_debut'|trans|e('js') }}').appendTo($td);
+				$('<div class="resa-resize-handle bord-fin" data-bord="fin"></div>').attr('title', '{{ 'etirer_reservation'|trans|e('js') }}').appendTo($td);
+				if ($td.hasClass('ui-draggable')) // la poignée ne doit pas déclencher le déplacement
+					$td.draggable('option', 'cancel', '.resa-resize-handle, input, textarea, button, select, option');
+			});
+
+			$(document).on('pointerdown', '.resa-resize-handle', function(e){
+				if (e.button !== undefined && e.button !== 0) return;
+				e.preventDefault();
+				e.stopPropagation();
+
+				var bord = $(this).data('bord'); // 'debut' ou 'fin'
+				var $td = $(this).closest('td.resadrag');
+				var $lignes = $td.closest('tbody').children('tr');
+				var debut = $lignes.index($td.closest('tr'));
+				var fin = Math.min(debut + (parseInt($td.attr('rowspan'), 10) || 1) - 1, $lignes.length - 1);
+				var depart = (bord === 'debut') ? debut : fin; // ligne du bord saisi
+				var cible = depart;
+
+				// durée d'un créneau en secondes, déduite des deux premières lignes
+				var c0 = heureCreneau($lignes.eq(0)), c1 = heureCreneau($lignes.eq(1));
+				var resolution = (c0 && c1) ? ((c1.h * 60 + c1.m) - (c0.h * 60 + c0.m)) * 60 : 0;
+				if (usePeriode || resolution <= 0) resolution = usePeriode ? 60 : 1800;
+
+				var rectTd = $td[0].getBoundingClientRect();
+				var $apercu = $('<div class="resa-resize-preview"><span></span></div>').addClass('bord-' + bord).appendTo('body').css({
+					left: rectTd.left + window.scrollX, width: rectTd.width
+				});
+				$('body').addClass('resa-resizing');
+
+				// heure de la borne correspondant à la ligne index : début du créneau (bord début) ou fin du créneau (bord fin)
+				function borneCreneau(index){
+					var c = heureCreneau($lignes.eq(index));
+					if (!c) return null;
+					var dt = new Date($td.data('year'), $td.data('month') - 1, $td.data('day'), c.h, c.m, 0);
+					if (bord === 'fin') dt.setSeconds(dt.getSeconds() + resolution);
+					return {date: dt, libelle: usePeriode ? c.libelle : deuxChiffres(dt.getHours()) + ':' + deuxChiffres(dt.getMinutes())};
+				}
+				function majApercu(){
+					var haut = $lignes[bord === 'debut' ? cible : debut].getBoundingClientRect().top;
+					var bas = $lignes[bord === 'debut' ? fin : cible].getBoundingClientRect().bottom;
+					$apercu.css({top: haut + window.scrollY, height: bas - haut});
+					var b = borneCreneau(cible);
+					$apercu.find('span').text(b ? (bord === 'debut' ? b.libelle + ' →' : '→ ' + b.libelle) : '');
+				}
+				majApercu();
+
+				function deplacer(ev){
+					var y = ev.clientY, n = $lignes.length, i;
+					for (i = 0; i < n - 1; i++)
+						if (y <= $lignes[i].getBoundingClientRect().bottom) break;
+					// le début ne peut pas dépasser la fin, ni la fin précéder le début
+					var nouvelle = (bord === 'debut') ? Math.min(i, fin) : Math.max(i, debut);
+					if (nouvelle !== cible) { cible = nouvelle; majApercu(); }
+				}
+				function terminer(ev){
+					$(document).off('pointermove.etirer pointerup.etirer pointercancel.etirer');
+					$('body').removeClass('resa-resizing');
+					$apercu.remove();
+					if (ev.type === 'pointercancel' || cible === depart) return;
+					var b = borneCreneau(cible);
+					if (!b) return;
+					var dt = b.date;
+					$.ajax({
+						url: 'dragdrop',
+						data: {mode: 'resize', bord: bord, id: $td.data('resa-id'), day: dt.getDate(), month: dt.getMonth() + 1, year: dt.getFullYear(), hour: dt.getHours(), minute: dt.getMinutes()},
+						success: function(res){
+							var msg = $.trim(res);
+							if (msg == 'ok') location.reload();
+							else if (msg == 'conflit') alert('{{ 'reservation_impossible'|trans|e('js') }}');
+							else alert(msg);
+						},
+						error: function(xhr){ alert($.trim(xhr.responseText) || '{{ 'reservation_impossible'|trans|e('js') }}'); }
+					});
+				}
+				$(document).on('pointermove.etirer', deplacer).on('pointerup.etirer pointercancel.etirer', terminer);
+			});
+		});
+		</script>
+	{% endif %}
+{% endmacro %}

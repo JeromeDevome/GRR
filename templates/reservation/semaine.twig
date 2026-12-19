@@ -83,7 +83,7 @@
 		<tbody>
 			{% for ligne in lignesHoraires %}
 			<tr>
-				<td class="{{ligne.classHoraire}}">{{ligne.horairePeriode}}</td>
+				<td class="{{ligne.classHoraire}}" data-slot-hour="{{ligne.heure}}" data-slot-minute="{{ligne.minute}}">{{ligne.horairePeriode}}</td>
 				{% for cellule in ligne.cellulesJours %}
 					{% if cellule.statut == 0 and cellule.class != ''%}
 						<td >
@@ -158,6 +158,7 @@
 		{{ planning.erreurMailAuto(settings, d.sessionMessageErreur) }}
 		{{ planning.boutonRetourHaut() }}
 		{{ planning.dragAndDrop(settings, d) }}
+		{{ planning.etirerResa(settings, d) }}
 	{% endif %}
 	{% if d.popupMessage %}
 		{{ planning.popupMsg(settings, d.popupMessage, d.popupAffiche) }}

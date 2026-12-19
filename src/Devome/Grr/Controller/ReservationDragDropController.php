@@ -89,19 +89,39 @@ final class ReservationDragDropController
             return new Response('Hors période de réservation', Response::HTTP_BAD_REQUEST, $bootstrap['headers']);
         }
 
-        $room = $resource !== 0 ? $resource : $roomFromEntry;
-        $hour = $newHour !== -1 && $newMinute !== -1 ? $newHour : (int) date('G', $start);
-        $minute = $newHour !== -1 && $newMinute !== -1 ? $newMinute : (int) date('i', $start);
-        $newStart = mktime($hour, $minute, (int) date('s', $start), $month, $day, $year);
-        $newEnd = $newStart + ($end - $start);
+        if ($request->query->get('mode') === 'resize') {
+            // Étirement : la ressource et l'un des deux bords sont conservés ;
+            // day/month/year/hour/minute = nouvelle fin (bord=fin, défaut) ou nouveau début (bord=debut)
+            if ($newHour < 0 || $newHour > 24 || $newMinute < 0 || $newMinute > 59) {
+                return new Response('Paramètres manquants', Response::HTTP_BAD_REQUEST, $bootstrap['headers']);
+            }
+            $room = $roomFromEntry;
+            $nouvelleBorne = mktime($newHour, $newMinute, 0, $month, $day, $year);
+            if ($request->query->get('bord') === 'debut') {
+                $newStart = $nouvelleBorne;
+                $newEnd = $end;
+            } else {
+                $newStart = $start;
+                $newEnd = $nouvelleBorne;
+            }
+            if ($newEnd <= $newStart) {
+                return new Response('Heure de fin antérieure au début', Response::HTTP_BAD_REQUEST, $bootstrap['headers']);
+            }
+        } else {
+            $room = $resource !== 0 ? $resource : $roomFromEntry;
+            $hour = $newHour !== -1 && $newMinute !== -1 ? $newHour : (int) date('G', $start);
+            $minute = $newHour !== -1 && $newMinute !== -1 ? $newMinute : (int) date('i', $start);
+            $newStart = mktime($hour, $minute, (int) date('s', $start), $month, $day, $year);
+            $newEnd = $newStart + ($end - $start);
+        }
 
         $parameters = array_merge($request->query->all(), $request->request->all(), [
             'id' => $id,
             'room' => $room,
             'rooms' => [$room],
-            'start_day' => $day,
-            'start_month' => $month,
-            'start_year' => $year,
+            'start_day' => (int) date('j', $newStart),
+            'start_month' => (int) date('n', $newStart),
+            'start_year' => (int) date('Y', $newStart),
             'end_day' => (int) date('j', $newEnd),
             'end_month' => (int) date('n', $newEnd),
             'end_year' => (int) date('Y', $newEnd),
