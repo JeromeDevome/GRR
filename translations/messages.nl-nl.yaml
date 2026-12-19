@@ -573,6 +573,7 @@ admin_msg_types_tries: 'Types succesvol gesorteerd.'
 admin_msg_type_defaut_invalide: 'De standaardwaarde moet een geldig type voor het domein zijn!'
 admin_msg_type_lettre_existe: 'Opslaan onmogelijk: er bestaat al een type met dezelfde letter.'
 admin_msg_type_suppr_impossible: 'Verwijderen onmogelijk: er zijn reserveringen met dit type opgeslagen.'
+admin_msg_type_suppr_dernier: 'Verwijderen niet mogelijk: GRR heeft minstens één reserveringstype nodig.'
 admin_nettoyage_bdd: 'Database opschonen'
 admin_nettoyage_bdd_bloc: Databasebeheer
 admin_nettoyage_date_invalide: 'Ongeldige datum: voer een datum in het formaat dd/mm/jjjj in'

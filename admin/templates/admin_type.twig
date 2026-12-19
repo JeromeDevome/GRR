@@ -56,7 +56,12 @@
 					<td>
 						<div class="btn-group btn-group-md" role="group">
 							<a href="?p=admin_type_modify&amp;p_id_type={{type.id}}" class="btn btn-primary"><i class="icon fa fa-edit"></i></a> 
-							<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal-warning" data-texte="{{trad.confirm_del}} : {{type.type_letter}}" data-idsup="{{type.id}}"><i class="icon fa fa-trash"></i></button>
+							{% if d.nbTypes > 1 %}
+								<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal-warning" data-texte="{{trad.confirm_del}} : {{type.type_letter}}" data-idsup="{{type.id}}"><i class="icon fa fa-trash"></i></button>
+							{% else %}
+								{# GRR a besoin d'au moins un type : le dernier ne peut pas être supprimé #}
+								<span class="d-inline-block" tabindex="0" title="{{trad.admin_msg_type_suppr_dernier}}"><button type="button" class="btn btn-danger" disabled style="pointer-events:none;"><i class="icon fa fa-trash"></i></button></span>
+							{% endif %}
 						</div>
 					</td>
 				</tr>

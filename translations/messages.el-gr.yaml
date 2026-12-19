@@ -528,6 +528,7 @@ admin_msg_types_tries: 'Οι τύποι ταξινομήθηκαν με επιτ
 admin_msg_type_defaut_invalide: 'Η προεπιλεγμένη τιμή πρέπει να είναι έγκυρος τύπος για τον τομέα!'
 admin_msg_type_lettre_existe: 'Αδύνατη η αποθήκευση: υπάρχει ήδη τύπος με το ίδιο γράμμα.'
 admin_msg_type_suppr_impossible: 'Αδύνατη η διαγραφή: υπάρχουν κρατήσεις καταχωρισμένες με αυτόν τον τύπο.'
+admin_msg_type_suppr_dernier: 'Η διαγραφή δεν είναι δυνατή: το GRR χρειάζεται τουλάχιστον έναν τύπο κράτησης.'
 admin_nettoyage_bdd: 'Καθαρισμός βάσης δεδομένων'
 admin_nettoyage_bdd_bloc: 'Διαχείριση της βάσης δεδομένων'
 admin_nettoyage_date_invalide: 'Μη έγκυρη ημερομηνία: εισαγάγετε ημερομηνία σε μορφή ηη/μμ/εεεε'

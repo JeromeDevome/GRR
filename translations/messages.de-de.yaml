@@ -526,6 +526,7 @@ admin_msg_types_tries: 'Arten erfolgreich sortiert.'
 admin_msg_type_defaut_invalide: 'Der Standardwert muss eine gültige Art für den Bereich sein!'
 admin_msg_type_lettre_existe: 'Speichern nicht möglich: Eine Art mit demselben Buchstaben existiert bereits.'
 admin_msg_type_suppr_impossible: 'Löschen nicht möglich: Mit dieser Art wurden Reservierungen angelegt.'
+admin_msg_type_suppr_dernier: 'Löschen nicht möglich: GRR benötigt mindestens einen Reservierungstyp.'
 admin_nettoyage_bdd: Datenbankbereinigung
 admin_nettoyage_bdd_bloc: 'Datenbankverwaltung'
 admin_nettoyage_date_invalide: 'Ungültiges Datum: bitte im Format TT/MM/JJJJ eingeben'

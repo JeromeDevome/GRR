@@ -69,7 +69,14 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 		$type_id = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type_del."'");
 		$test1 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE type= '".$type_id."'");
 		$test2 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_repeat WHERE type= '".$type_id."'");
-		if (($test1 != 0) || ($test2 != 0))
+		// GRR a besoin d'au moins un type de réservation : le dernier ne peut pas être supprimé
+		$nbTypes = (int)grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area");
+		if ($nbTypes <= 1)
+		{
+			$d['enregistrement'] = 3;
+			$d['enregistrement_msg'] = get_vocab('admin_msg_type_suppr_dernier');
+		}
+		elseif (($test1 != 0) || ($test2 != 0))
 		{
 			$d['enregistrement'] = 3;
 			$d['enregistrement_msg'] = get_vocab('admin_msg_type_suppr_impossible');
@@ -145,6 +152,7 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 	// Chargement des types de réservation
 	$sql = "SELECT id, type_name, order_display, couleurhexa, couleurtexte, type_letter, disponible FROM ".TABLE_PREFIX."_type_area ORDER BY order_display,type_letter";
 	$typesResa = grr_sql_query($sql);
+	$d['nbTypes'] = $typesResa ? mysqli_num_rows($typesResa) : 0; // le dernier type ne peut pas être supprimé
 
 	echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'types' => $typesResa, 'listeManquant' => $listeManquant));
 
