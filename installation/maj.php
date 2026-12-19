@@ -46,7 +46,8 @@ $force		= false;
 // Définition depuis quelle version on met à jour
 if (isset($_POST["version_depart"])) // Etape 2
 {
-	$version_depart = $_POST["version_depart"];
+	// même filtrage que ?forcemaj= : la valeur est ensuite écrite en base (previousversion)
+	$version_depart = preg_replace('/[^0-9.]/', '', (string) $_POST["version_depart"]);
 }
 elseif (isset($_GET["forcemaj"]) && $gc_forcer_MAJ == 1) // On force la MaJ en passant le numéro de la version de départ en paramètre  
 {
@@ -92,7 +93,8 @@ if(!$majscript)
 		echo get_vocab("maj_do_update")."<b>".$gm_version_bdd."</b></p>";
 		echo "<input type=\"submit\" value=\"".get_vocab("maj_submit_update")."\" />";
 		echo "<input type=\"hidden\" name=\"maj\" value=\"yes\" />";
-//		echo "<input type=\"hidden\" name=\"version_depart\" value=\"$version_depart\" />";
+		// Version de départ (forcée par ?forcemaj=) transmise à l'étape 2, sinon la MaJ repartirait de la version enregistrée en base
+		echo "<input type=\"hidden\" name=\"version_depart\" value=\"".htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8')."\" />";
 		echo "<input type=\"hidden\" name=\"valid\" value=\"".htmlspecialchars($valid, ENT_QUOTES, 'UTF-8')."\" />";
 		echo "</form>";
 	}
