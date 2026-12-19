@@ -3,7 +3,7 @@
  * admin_email_manager.php
  * Interface de gestion des mails automatiques
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 18:13$
+ * Dernière modification : $Date: 2026-12-16 16:42$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -173,7 +173,8 @@ else{
 grr_sql_free($res);
 // code HTML
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -184,7 +185,7 @@ if (Settings::get("automatic_mail") != 'yes')
 	echo "<h3 class=\"avertissement\">".get_vocab("attention_mail_automatique_désactive")."</h3>";
 echo get_vocab("explain_automatic_mail3")."<br /><hr />\n";
 echo "<form action=\"admin_email_manager.php\" method=\"post\">\n";
-echo "<input type=\"checkbox\" name=\"send_always_mail_to_creator\" value=\"y\" ";
+echo "<input type=\"checkbox\" class='form-check-input' name=\"send_always_mail_to_creator\" value=\"y\" ";
 if (Settings::get('send_always_mail_to_creator')=='1')
 	echo ' checked ';
 echo ' />'."\n";
@@ -296,6 +297,7 @@ echo '<input type="submit" value="Enregistrer" />';
 echo '</form>';
 echo '</p>';
 // fin de l'affichage de la colonne de droite
+echo "</div>";
 echo "</div>";
 end_page();
 ?>

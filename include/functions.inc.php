@@ -2,7 +2,7 @@
 /**
  * include/functions.inc.php
  * fichier Bibliothèque de fonctions de GRR
- * Dernière modification : $Date: 2026-12-14 11:08$
+ * Dernière modification : $Date: 2026-12-19 11:57$
  * @author    JeromeB & Laurent Delineau & Marc-Henri PAMISEUX & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -2129,7 +2129,12 @@ function pageHeader2($day = '', $month = '', $year = '', $type_session = 'with_s
     $parametres_url = '';
     if (isset($_SERVER['QUERY_STRING']) && ($_SERVER['QUERY_STRING'] != ''))
         $parametres_url = htmlspecialchars($_SERVER['QUERY_STRING']);
-
+  if(!isset($racine)){
+    if($adm == 0)
+      $racine = "./";
+    elseif($adm == 1)
+      $racine = "../";
+  }
   Hook::Appel("hookHeader2");
   // Si nous ne sommes pas dans un format imprimable
   if ((!isset($_GET['pview'])) || ($_GET['pview'] != 1))

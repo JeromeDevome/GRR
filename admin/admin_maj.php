@@ -3,10 +3,10 @@
  * admin_maj.php
  * interface permettant la mise à jour de la base de données
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2025-06-18 16:19$
+ * Dernière modification : $Date: 2026-12-19 11:55$
  * @author    JeromeB & Laurent Delineau & Yan Naessens
  * @author    Arnaud Fornerot pour l'intégation au portail Envole https://envole.ac-dijon.fr/presentation/grr/
- * @copyright Copyright 2003-2025 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -189,7 +189,7 @@ if ( (!@grr_resumeSession()) && $valid!='yes' && $connexionAdminMAJ == 1)
                     <link REL="stylesheet" href="themes/default/css/style.css" type="text/css">
                     <TITLE>GRR</TITLE>
                     <LINK REL="SHORTCUT ICON" href="./favicon.ico">
-                        <script type="text/javascript" src="../js/functions.js" ></script>
+                    <script type="text/javascript" src="../js/functions.js" ></script>
                 </head>
             <body>';
     echo '<form action="admin_maj.php" method="post" >';
@@ -228,7 +228,8 @@ if ((authGetUserLevel(getUserName(),-1) < 6) && ($valid != 'yes') && $connexionA
 if ($valid == 'no')
 {
     # print the page header
-    start_page_w_header("", "", "", $type="with_session");
+    start_page_w_header("", "", "", $type="with_session",1);
+    echo "<div class='row'>";
     // Affichage de la colonne de gauche
     include "admin_col_gauche2.php";
 }
@@ -1240,5 +1241,6 @@ if(!$majscript) {
     echo "return false;";
     echo "} );";
     echo "</script>";
+    echo "</div>";
     end_page();
 }

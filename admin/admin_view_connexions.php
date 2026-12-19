@@ -3,7 +3,7 @@
  * admin_view_connexions.php
  * Interface de gestion des connexions
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-05-18 11:22$
+ * Dernière modification : $Date: 2026-12-16 17:09$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -82,7 +82,8 @@ if ($res){
 else
   fatal_error(0,grr_sql_error().get_vocab("failed_to_acquire"));
 // début de page
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 include "admin_col_gauche2.php";
 echo "<div class='col-md-9 col-sm-8 col-xs-12'>";
 echo "<h2>".get_vocab('admin_view_connexions')."</h2>";
@@ -136,13 +137,13 @@ echo '<th class="col">'.get_vocab("referer").'</th>';
 echo '</tr>'.PHP_EOL;
 
 foreach($hist as list($n,$m,$s,$e,$a,$b,$r,$c)){
-  echo "<tr style='color:".$c."'>".PHP_EOL;
+  echo "<tr>".PHP_EOL;
   echo "<td class=\"col\"><a href=\"mailto:" .$m. "\">".$n."</a></td>\n";
-  echo "<td class=\"col\">".$s."</td>";
-  echo "<td class=\"col\">".$e."</td>";
-  echo "<td class=\"col\">".$a."</td>";
-  echo "<td class=\"col\">".$b."</td>";
-  echo "<td class=\"col\">".$r."</td>";
+  echo "<td class=\"col\" style='color:".$c."'>".$s."</td>";
+  echo "<td class=\"col\" style='color:".$c."'>".$e."</td>";
+  echo "<td class=\"col\" style='color:".$c."'>".$a."</td>";
+  echo "<td class=\"col\" style='color:".$c."'>".$b."</td>";
+  echo "<td class=\"col\" style='color:".$c."'>".$r."</td>";
   echo "</tr>".PHP_EOL;
 }
 echo '</table>';
@@ -189,6 +190,7 @@ echo '<div class="center"><input class="btn btn-primary" type="submit" value="'.
 echo '</fieldset>';
 echo '</form>';
 echo '</div>';
+echo "</div>";
 echo "</div>";
 end_page();
 ?>

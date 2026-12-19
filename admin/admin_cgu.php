@@ -3,9 +3,9 @@
  * admin_cgu.php
  * Interface permettant à l'administrateur de paramétrer les pages personnalisables : conditions générales d'utilisation, page d'accueil
  * Ce script fait partie de l'application GRR.
- * Dernière modification : $Date: 2024-10-10 11:32$
+ * Dernière modification : $Date: 2026-12-16 17:31$
  * @author    JeromeB & Yan Naessens
- * @copyright Copyright 2003-2024 Team DEVOME - JeromeB
+ * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
  *
  * This file is part of GRR.
@@ -55,7 +55,8 @@ else {
     $msg = '';
 }
 // début de la page
-start_page_w_header('', '', '', $type = 'with_session');
+start_page_w_header('', '', '', $type = 'with_session',1);
+echo "<div class='row'>";
 affiche_pop_up($msg, 'admin');
 // Affichage de la colonne de gauche
 include 'admin_col_gauche2.php';
@@ -74,8 +75,8 @@ elseif(isset($_POST['page'])&&($_POST['page']=='accueil')){
 else{
   echo "<form action='./admin_cgu.php' id='choix' method='POST'>".PHP_EOL;
   echo "<p>".get_vocab('admin_cgu_choix').get_vocab('deux_points')."&nbsp;";
-  echo "<label><input type='radio' name='page' value='CGU'/>".get_vocab('admin_cgu_cgu')."</label>&nbsp;";
-  echo "<label><input type='radio' name='page' value='accueil'/>".get_vocab('admin_cgu_accueil')."</label>";
+  echo "<label><input type='radio' class='form-check-input' name='page' value='CGU'/>".get_vocab('admin_cgu_cgu')."</label>&nbsp;";
+  echo "<label><input type='radio' class='form-check-input' name='page' value='accueil'/>".get_vocab('admin_cgu_accueil')."</label>";
   echo "</p>";
   echo "<p class='center'><input type='submit' value='".get_vocab('OK')."'></p>";
   echo "</form>";
@@ -92,7 +93,8 @@ if(isset($_POST['page'])&&(($_POST['page']=='CGU')||($_POST['page']=='accueil'))
     echo '<textarea class="ckeditor" id="editor1" name="CGU" rows="20" cols="120">'.PHP_EOL;
   else
     echo "\n<textarea name=\"CGU\" rows=\"8\" cols=\"120\">";
-  echo htmlspecialchars(Pages::get($_POST['page']));
+  if(Pages::get($_POST['page']) != '')
+    echo htmlspecialchars(Pages::get($_POST['page']));
   echo "</textarea>\n";
   echo "<input type='hidden' name='page' value='".$_POST['page']."'/>";
   echo '<div class="center">'.PHP_EOL;
@@ -102,6 +104,7 @@ if(isset($_POST['page'])&&(($_POST['page']=='CGU')||($_POST['page']=='accueil'))
 
 }
 // fin de l'affichage de la colonne de droite
+echo '</div>';
 echo '</div>';
 end_page();
 ?>
