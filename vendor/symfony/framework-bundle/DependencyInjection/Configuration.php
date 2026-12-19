@@ -1112,7 +1112,11 @@ class Configuration implements ConfigurationInterface
                             ->normalizeKeys(false)
                             ->useAttributeAsKey('name')
                             ->arrayPrototype()
-                                ->acceptAndWrap(['string'], 'value')
+                                ->acceptAndWrap(['string', 'int'], 'value')
+                                ->beforeNormalization()
+                                    ->ifTrue(\is_float(...))
+                                    ->then(static fn ($v) => ['value' => $v])
+                                ->end()
                                 ->children()
                                     ->variableNode('value')->end()
                                     ->stringNode('message')->end()
@@ -2304,6 +2308,8 @@ class Configuration implements ConfigurationInterface
                                         } else {
                                             $list[] = ['code' => $key, 'methods' => $val];
                                         }
+                                    } elseif (\is_string($val)) {
+                                        $list[] = ['code' => $key, 'methods' => $val];
                                     } elseif (true === $val || null === $val) {
                                         $list[] = ['code' => $key];
                                     }
@@ -2388,6 +2394,8 @@ class Configuration implements ConfigurationInterface
                             ->useAttributeAsKey('name')
                             ->prototype('array')
                                 ->normalizeKeys(false)
+                                ->treatNullLike(null)
+                                ->treatTrueLike(true)
                                 ->acceptAndWrap(['string'], 'value')
                                 ->beforeNormalization()
                                     ->ifArray()
