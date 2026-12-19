@@ -566,7 +566,7 @@ final class ReservationViewController
                     $d['lienModifier'] = "editentree?id=$id&amp;day=$day&amp;month=$month&amp;year=$year&amp;page=$page&amp;room_back=$room_back";
                 if ($can_copy)
                     $d['lienCopier'] = "editentree?id=$id&amp;day=$day&amp;month=$month&amp;year=$year&amp;page=$page&amp;room_back=$room_back&amp;copier=copier";
-               if ($can_book)
+               if ($can_book && ($row[10] > time())) // pas d'échange pour une réservation commencée ou passée
                     $d['lienEchanger'] = "echangeresa?id=$id&amp;page=$page&amp;room_back=$room_back";
                if (($can_delete_or_create == "y")&& $can_book)
                 {

@@ -12,6 +12,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class ReservationExchangeController
 {
+    /** @var array<int, mixed> mode de créneaux (enable_periods) du domaine de chaque ressource */
+    private array $enablePeriodsCache = [];
+
+    /** @var array<int, bool> droits de l'utilisateur courant sur chaque ressource */
+    private array $roomRightsCache = [];
+
     public function __construct(
         private readonly GrrApplicationContext $applicationContext,
         private readonly LegacyControllerResponse $response,
@@ -41,7 +47,7 @@ final class ReservationExchangeController
              * echangeresa.php
              * Interface d'échange d'une réservation avec une autre, à choisir
              * Ce script fait partie de l'application GRR
-             * Dernière modification : $Date: 2024-04-27 17:20$
+             * Dernière modification : $Date: 2026-12-15 10:00$
              * @author    Laurent Delineau & JeromeB & Yan Naessens
              * @copyright Since 2003 Team DEVOME - JeromeB
              * @link      http://www.gnu.org/licenses/licenses.html
@@ -53,7 +59,7 @@ final class ReservationExchangeController
              * the Free Software Foundation; either version 2 of the License, or
              * (at your option) any later version.
              */
-             
+
             $grr_script_name = "echangeresa.php";
 
 
@@ -72,12 +78,12 @@ final class ReservationExchangeController
             	$id = intval($_GET["id"]);
             else {
                 header("Location: ./jour");
-            	return;    
+            	return;
             }
 
             if (Settings::get("fct_echange_resa") != 1){
                 header("Location: ./jour");
-            	return;    
+            	return;
             }
 
 
@@ -90,180 +96,123 @@ final class ReservationExchangeController
             $resaDispo  = array(); // resa pouvant être échangé
             $resa2      = array(); // resa sélectionné pour échange
 
-            if (isset($idAlt)){ // les paramètres sont connus
-                $entryToExchange = mrbsGetEntryInfo($id);
-                $entryAlternative = mrbsGetEntryInfo($idAlt);
-                if (
-                    !$entryToExchange
-                    || !$entryAlternative
-                    || $entryToExchange['start_time'] != $entryAlternative['start_time']
-                    || $entryToExchange['end_time'] != $entryAlternative['end_time']
-                    || SecuAccess::UserLevel($current_user, -1) < 1
-                    || !SecuAccess::IsAllowedToModifyResa($entryToExchange['beneficiaire'], $id)
-                ) {
-                    showAccessDenied(page_accueil());
-                    return;
-                }
+            // Contrôle des droits sur la réservation de base, à chaque étape
+            $resa1 = mrbsGetEntryInfo($id);
+            if (!$resa1)
+            {
+                showAccessDenied(page_accueil()); // l'utilisateur ne peut accéder à cette réservation... on le renvoie vers la page d'accueil
+                return;
+            }
+            $back = (isset($_SERVER['HTTP_REFERER']))? htmlspecialchars_decode($_SERVER['HTTP_REFERER'], ENT_QUOTES) : page_accueil() ;
+            $day   = date("d", $resa1["start_time"]);
+            $month = date("m", $resa1["start_time"]);
+            $year  = date("Y", $resa1["start_time"]);
+            $area  = mrbsGetRoomArea($resa1["room_id"]);
+            if (SecuAccess::UserLevel($current_user, -1) < 1)
+            {
+                showAccessDenied($back);
+                return;
+            }
+            if (!SecuAccess::IsAllowedToModifyResa($current_user, $id)) // droits de l'utilisateur connecté (et non du bénéficiaire)
+            {
+                showAccessDenied($back);
+                return;
+            }
+            if (SecuAccess::UserArea($current_user, $area) == 0)
+            {
+                showAccessDenied($back);
+                return;
+            }
+            // est-il encore temps, ou l'utilisateur peut-il modifier la réservation ?
+            $room_id = $resa1["room_id"];
+            $date_now = time();
+            get_planning_area_values($area);
+            if ((!(verif_booking_date($current_user, $id, $room_id, -1, $date_now, $enable_periods))) || ($can_delete_or_create != "y"))
+            {
+                showAccessDenied($back);
+                return;
+            }
 
-                $primaryRoom = (int) $entryToExchange['room_id'];
-                $primaryArea = (int) mrbsGetRoomArea($primaryRoom);
-                if (SecuAccess::UserArea($current_user, $primaryArea) == 0) {
-                    showAccessDenied(page_accueil());
-                    return;
+            if ($resa1['start_time'] <= time()){ // pas d'échange dans le passé, y compris pour un administrateur
+                $d['etape'] = 5;
+                $_SESSION['ret_page'] = $back;
+            }
+            elseif (isset($idAlt)){ // les paramètres sont connus
+                $resa2 = mrbsGetEntryInfo($idAlt);
+                // l'échange est-il (toujours) possible ? les paramètres viennent de l'URL et le planning a pu changer depuis l'étape 1
+                if (!$this->isExchangeable($current_user, $id, $resa1, $idAlt, $resa2))
+                {
+                    $d['etape'] = 4; // échange impossible
                 }
-                get_planning_area_values($primaryArea);
-                if (
-                    !verif_booking_date($current_user, $id, $primaryRoom, -1, time(), $enable_periods)
-                    || $can_delete_or_create !== 'y'
-                ) {
-                    showAccessDenied(page_accueil());
-                    return;
-                }
-
-                $alternativeRoom = (int) $entryAlternative['room_id'];
-                $alternativeArea = (int) mrbsGetRoomArea($alternativeRoom);
-                $whoCanBook = grr_sql_query1(
-                    'SELECT who_can_book FROM '.TABLE_PREFIX.'_room WHERE id='.$alternativeRoom
-                );
-                if (
-                    SecuAccess::UserArea($current_user, $alternativeArea) == 0
-                    || !SecuAccess::UserResource($current_user, $alternativeRoom)
-                    || !SecuAccess::UserSheetReservation($current_user, $alternativeRoom)
-                    || !($whoCanBook || SecuAccess::UserBookingResourceRestrict($current_user, $alternativeRoom))
-                    || !UserRoomMaxBooking($current_user, $alternativeRoom, 1)
-                ) {
-                    showAccessDenied(page_accueil());
-                    return;
-                }
-
-                if (isset($_GET['choix'])){ // Etape 3: la demande d'échange est confirmée
-                    $sql1 = "SELECT * FROM ".TABLE_PREFIX."_entry WHERE id=".$id;
-                    $res1 = grr_sql_query($sql1);
-                    if ($res1){
-                        $data1 = grr_sql_row($res1,0);
-                        $sql2 = "SELECT * FROM ".TABLE_PREFIX."_entry WHERE id=".$idAlt;
-                        $res2 = grr_sql_query($sql2);
-                        if ($res2){
-                            $data2 = grr_sql_row($res2,0);
-                            $sql3 = " UPDATE ".TABLE_PREFIX."_entry SET ";
-                            $sql3 .= "room_id = '".$data1[5]."' ";
-                            $sql3 .= "WHERE id = ".$data2[0]; 
-                            $res3 = grr_sql_query($sql3);
-                            if ($res3){                    
-                                $sql4 = " UPDATE ".TABLE_PREFIX."_entry SET ";
-                                $sql4 .= "room_id = '".$data2[5]."' ";//"', ";
-                                $sql4 .= "WHERE id = ".$data1[0]; 
-                                $res4 = grr_sql_query($sql4);
-                                if ($res4){
-                                    $d['etape'] = 3; // échange réussi, envoyer un mail si programmé
-                                    if (Settings::get("automatic_mail") == 1){
-                                        $_SESSION['session_message_error'] = send_mail($data1[0],2,$dformat,array(),$data1[5], array());
-                                        $_SESSION['session_message_error'] = send_mail($data2[0],2,$dformat,array(),$data2[5], array());
-                                    }
-                                    hook_reservation($data1[0], 2);
-                                    hook_reservation($data2[0], 2);
-                                }
+                elseif (isset($_GET['choix'])){ // Etape 3: la demande d'échange est confirmée
+                    VerifyModeDemo();
+                    // chaque réservation prend la ressource et les horaires de l'autre
+                    $nouv1 = $this->newPosition($resa1, $resa2);
+                    $nouv2 = $this->newPosition($resa2, $resa1);
+                    $res3 = $this->moveEntry($idAlt, $resa2, $nouv2);
+                    $res4 = -1;
+                    if ($res3 >= 0){
+                        $res4 = $this->moveEntry($id, $resa1, $nouv1);
+                        if ($res4 >= 0){
+                            // historique des deux réservations
+                            $this->logExchange($idAlt, $resa2, $nouv2, $id, $resa1);
+                            $this->logExchange($id, $resa1, $nouv1, $idAlt, $resa2);
+                            $d['etape'] = 3; // échange réussi, envoyer un mail si programmé
+                            if (Settings::get("automatic_mail") == 1){
+                                $_SESSION['session_message_error'] = send_mail($id,2,$dformat,array(),$resa1['room_id'], array());
+                                $_SESSION['session_message_error'] = send_mail($idAlt,2,$dformat,array(),$resa2['room_id'], array());
                             }
+                            hook_reservation($id, 2);
+                            hook_reservation($idAlt, 2);
                         }
                     }
-                    if (!$res1 || !$res2 || !$res3 || !$res4){
+                    if ($res3 < 0 || $res4 < 0){
                         $_SESSION['session_message_error'] = grr_sql_error();
                     }
                 }
                 else { // Etape 2: on demande confirmation
                     $d['etape'] = 2;
-                    $resa1 = mrbsGetEntryInfo($id);
-                    $resa1['resaId'] = $id;
-                    $resa1['resaDebut'] = time_date_string($resa1['start_time'],$dformat);
-                    $resa1['resaFin'] = time_date_string($resa1['end_time'],$dformat);
-                    $resa1['resaRessource'] = $this->roomDescription($resa1['room_id']);
-                    $resa1['resaType'] = $this->reservationType($resa1['type']);
-
-                    $resa2 = mrbsGetEntryInfo($idAlt);
-                    $resa2['resaId'] = $idAlt;
-                    $resa2['resaDebut'] = time_date_string($resa2['start_time'],$dformat);
-                    $resa2['resaFin'] = time_date_string($resa2['end_time'],$dformat);
-                    $resa2['resaRessource'] = $this->roomDescription($resa2['room_id']);
-                    $resa2['resaType'] = $this->reservationType($resa2['type']);
+                    // horaires après l'échange (chaque réservation garde sa durée)
+                    $nouv1 = $this->newPosition($resa1, $resa2);
+                    $nouv2 = $this->newPosition($resa2, $resa1);
+                    $resa1 = $this->displayEntry($id, $resa1);
+                    $resa2 = $this->displayEntry($idAlt, $resa2);
+                    $resa1['apresDebut'] = time_date_string($nouv1['start_time'],$dformat);
+                    $resa1['apresFin'] = time_date_string($nouv1['end_time'],$dformat);
+                    $resa1['apresRessource'] = $this->roomDescription($nouv1['room_id']);
+                    $resa2['apresDebut'] = time_date_string($nouv2['start_time'],$dformat);
+                    $resa2['apresFin'] = time_date_string($nouv2['end_time'],$dformat);
+                    $resa2['apresRessource'] = $this->roomDescription($nouv2['room_id']);
                 }
             }
             else { // Etape 1: on connaît $id de la réservation à échanger, on va en chercher une autre pour l'échange
-                $back = page_accueil();
-                if ($resa1 = mrbsGetEntryInfo($id))
-                {
-                    $back = (isset($_SERVER['HTTP_REFERER']))? htmlspecialchars_decode($_SERVER['HTTP_REFERER'], ENT_QUOTES) : page_accueil() ;
-                    $day   = date("d", $resa1["start_time"]);
-                    $month = date("m", $resa1["start_time"]);
-                    $year  = date("Y", $resa1["start_time"]);
-                    $area  = mrbsGetRoomArea($resa1["room_id"]);
-                    $beneficiaire = $resa1['beneficiaire'];
-                    // on commence par vérifier les droits d'accès
-                    if (SecuAccess::UserLevel($current_user, -1) < 1)
-                    {
-                        showAccessDenied($back);
-                        return;
-                    }
-                    if (!SecuAccess::IsAllowedToModifyResa($beneficiaire, $id))
-                    {
-                        showAccessDenied($back);
-                        return;
-                    }
-                    if (SecuAccess::UserArea($current_user, $area) == 0)
-                    {
-                        showAccessDenied($back);
-                        return;
-                    }
-                    // est-il encore temps, ou l'utilisateur peut-il modifier la réservation ?
-                    $room_id = $resa1["room_id"];
-                    $date_now = time();
-                    get_planning_area_values($area);
-                    if ((!(verif_booking_date($current_user, $id, $room_id, -1, $date_now, $enable_periods))) || ((verif_booking_date($current_user, $id, $room_id, -1, $date_now, $enable_periods)) && ($can_delete_or_create != "y")))
-                    {
-                        showAccessDenied($back);
-                        return;
-                    }
-                    // définit l'adresse de retour, à passer à swap_entry et à cancel
-                    $room_back = isset($_GET['room_back'])? $_GET['room_back'] : $room_id ;
-                    $_SESSION['ret_page'] = $page."?year=".$year."&amp;month=".$month."&amp;day=".$day."&amp;area=".$area;
-                    if ((!strpos($page,"all"))&&($room_back != '0')){
-                       $_SESSION['ret_page'] .= "&amp;room=".$room_back;
-                    }
-                    // recherche les réservations qui ont les mêmes heures de début et de fin
-                    $sql = "SELECT id FROM ".TABLE_PREFIX."_entry WHERE (start_time = '".$resa1['start_time']."' AND end_time = '".$resa1['end_time']."' AND id != '".$id."' AND supprimer = 0)";
-                    $reps = grr_sql_query($sql);
-                    if (!$reps)
-                        grr_sql_error($reps);
-                    // déterminer quelles réservations sont modifiables par l'utilisateur
-                    // on parcourt les résultats de la requête
-                    foreach($reps as $a){
-                        $resaPossible = mrbsGetEntryInfo($a['id']);
-                        $who_can_book = grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id='".$resaPossible['room_id']."' ");
-                        $user_can_book = $who_can_book || (SecuAccess::UserBookingResourceRestrict($current_user,$resaPossible['room_id']));
-                        if (SecuAccess::UserResource($current_user,$resaPossible['room_id']) 
-                            && SecuAccess::UserSheetReservation($current_user,$resaPossible['room_id']) 
-                            && $user_can_book
-                            && UserRoomMaxBooking($current_user,$resaPossible['room_id'],1)){ // si l'utilisateur peut accéder à la ressource et la modifier, on l'affiche
-
-                                $resaPossible['resaId'] = $a['id'];
-                                $resaPossible['resaDebut'] = time_date_string($resaPossible['start_time'],$dformat);
-                                $resaPossible['resaFin'] = time_date_string($resaPossible['end_time'],$dformat);
-                                $resaPossible['resaRessource'] = $this->roomDescription($resaPossible['room_id']);
-                                $resaPossible['resaType'] = $this->reservationType($resaPossible['type']);
-
-                                $resaDispo[] = $resaPossible;
-                            }
-                    }
-
-                    $resa1['resaId'] = $id;
-                    $resa1['resaDebut'] = time_date_string($resa1['start_time'],$dformat);
-                    $resa1['resaFin'] = time_date_string($resa1['end_time'],$dformat);
-                    $resa1['resaRessource'] = $this->roomDescription($resa1['room_id']);
-                    $resa1['resaType'] = $this->reservationType($resa1['type']);
-
-                    $d['etape'] = 1;
+                // définit l'adresse de retour, à passer à swap_entry et à cancel
+                $room_back = isset($_GET['room_back'])? $_GET['room_back'] : $room_id ;
+                $_SESSION['ret_page'] = $page."?year=".$year."&amp;month=".$month."&amp;day=".$day."&amp;area=".$area;
+                if ((!strpos($page,"all"))&&($room_back != '0')){
+                   $_SESSION['ret_page'] .= "&amp;room=".intval($room_back);
                 }
-                else 
-                    showAccessDenied(page_accueil()); // l'utilisateur ne peut accéder à cette réservation... on le renvoie vers la page d'accueil
+                // recherche les réservations à venir, sur n'importe quelle ressource (y compris la même) et à n'importe quel horaire
+                // pas d'échange dans le passé : seules les réservations qui n'ont pas encore commencé sont proposées
+                $sql = "SELECT id, room_id FROM ".TABLE_PREFIX."_entry WHERE (start_time > '".time()."' AND id != '".$id."' AND supprimer = 0) ORDER BY start_time, room_id";
+                $reps = grr_sql_query($sql);
+                if (!$reps)
+                    grr_sql_error($reps);
+                else {
+                    // on ne garde que les réservations que l'utilisateur peut échanger, et sans conflit après l'échange
+                    foreach($reps as $a){
+                        // filtre rapide sur les droits de la ressource (en cache) avant de charger la réservation
+                        if (!$this->canUseRoom($current_user, (int) $a['room_id']))
+                            continue;
+                        $resaPossible = mrbsGetEntryInfo($a['id']);
+                        if ($this->isExchangeable($current_user, $id, $resa1, (int) $a['id'], $resaPossible))
+                            $resaDispo[] = $this->displayEntry((int) $a['id'], $resaPossible);
+                    }
+                }
+
+                $resa1 = $this->displayEntry($id, $resa1);
+
+                $d['etape'] = 1;
             }
 
             if(isset($_SESSION['ret_page']))
@@ -272,6 +221,187 @@ final class ReservationExchangeController
             echo $twig->render('echangeresa.twig', array('d' => $d, 'settings' => $AllSettings, 'resa1' => $resa1, 'resa2' => $resa2, 'resaDispo' => $resaDispo));
 
         });
+    }
+
+    /* Mode de créneaux (heures ou intitulés) du domaine d'une ressource, mis en cache */
+    private function roomEnablePeriods(int $roomId): mixed
+    {
+        if (!array_key_exists($roomId, $this->enablePeriodsCache)) {
+            $this->enablePeriodsCache[$roomId] = grr_sql_query1(
+                'SELECT a.enable_periods FROM '.TABLE_PREFIX.'_area a JOIN '.TABLE_PREFIX.'_room r ON r.area_id = a.id WHERE r.id = '.$roomId
+            );
+        }
+
+        return $this->enablePeriodsCache[$roomId];
+    }
+
+    /* Droits de $user sur la ressource (accès, fiche de réservation, ressource restreinte), mis en cache */
+    private function canUseRoom(string $user, int $roomId): bool
+    {
+        if (!array_key_exists($roomId, $this->roomRightsCache)) {
+            $whoCanBook = grr_sql_query1('SELECT who_can_book FROM '.TABLE_PREFIX.'_room WHERE id='.$roomId);
+            $userCanBook = $whoCanBook || SecuAccess::UserBookingResourceRestrict($user, $roomId);
+            $this->roomRightsCache[$roomId] = SecuAccess::UserArea($user, (int) mrbsGetRoomArea($roomId)) != 0
+                && SecuAccess::UserResource($user, $roomId)
+                && SecuAccess::UserSheetReservation($user, $roomId)
+                && $userCanBook;
+        }
+
+        return $this->roomRightsCache[$roomId];
+    }
+
+    /* Vérifie qu'une réservation peut être placée sur $roomId de $start à $end :
+     * - aucun conflit avec une autre réservation que les deux réservations échangées ($id1, $id2)
+     * - délais minimum / maximum de réservation, durée maximale, réservation dans le passé
+     * - heures d'ouverture et jours affichés du domaine
+     */
+    private function canPlace(string $user, int $roomId, int $start, int $end, int $id1, int $id2): bool
+    {
+        $nb = grr_sql_query1(
+            'SELECT COUNT(*) FROM '.TABLE_PREFIX.'_entry WHERE room_id = '.$roomId
+            .' AND start_time < '.$end.' AND end_time > '.$start
+            .' AND supprimer = 0 AND id NOT IN ('.$id1.','.$id2.')'
+        );
+        if ($nb != 0) {
+            return false;
+        }
+        $enablePeriods = $this->roomEnablePeriods($roomId);
+        if (!verif_booking_date($user, -1, $roomId, $start, time(), $enablePeriods)) {
+            return false;
+        }
+        if (!verif_delais_max_resa_room($user, $roomId, $start)) {
+            return false;
+        }
+        if (!verif_delais_min_resa_room($user, $roomId, $start, $enablePeriods)) {
+            return false;
+        }
+        if (!verif_duree_max_resa_area($user, $roomId, $start, $end)) {
+            return false;
+        }
+        // mêmes contrôles que la soumission d'une réservation :
+        // la réservation conservant sa durée, sa nouvelle fin peut dépasser l'heure de fin du domaine
+        $areaId = mrbsGetRoomArea($roomId);
+        if (resa_est_hors_reservation2($start, $end, $areaId)) {
+            return false;
+        }
+        if (!verif_heure_debut_fin($start, $end, $areaId)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /* Nouvelle position d'une réservation après l'échange :
+     * elle prend la ressource et l'heure de début de $target, et conserve sa propre durée
+     */
+    private function newPosition(array $entry, array $target): array
+    {
+        return [
+            'room_id' => (int) $target['room_id'],
+            'start_time' => (int) $target['start_time'],
+            'end_time' => (int) $target['start_time'] + ((int) $entry['end_time'] - (int) $entry['start_time']),
+        ];
+    }
+
+    /* Détermine si la réservation $resa2 peut être échangée avec $resa1 par $user.
+     * L'échange donne à chaque réservation la ressource ET l'heure de début de l'autre,
+     * chaque réservation conservant sa durée initiale.
+     * Les deux réservations peuvent être sur la même ressource (échange des créneaux) ou non.
+     */
+    private function isExchangeable(string $user, int $id1, array $resa1, int $id2, mixed $resa2): bool
+    {
+        if (empty($resa2) || $id1 == $id2) {
+            return false;
+        }
+        // pas d'échange dans le passé, y compris pour un administrateur : les deux réservations ne doivent pas avoir commencé
+        if ($resa1['start_time'] <= time() || $resa2['start_time'] <= time()) {
+            return false;
+        }
+        $room1 = (int) $resa1['room_id'];
+        $room2 = (int) $resa2['room_id'];
+        $sameRoom = ($room1 === $room2);
+        // rien à échanger si même ressource et même heure de début
+        if ($sameRoom && $resa1['start_time'] == $resa2['start_time']) {
+            return false;
+        }
+        // on ne mélange pas un domaine en heures et un domaine en créneaux nommés
+        if ($this->roomEnablePeriods($room1) != $this->roomEnablePeriods($room2)) {
+            return false;
+        }
+
+        // droits sur la ressource de la candidate
+        if (!$this->canUseRoom($user, $room2)) {
+            return false;
+        }
+        // l'utilisateur doit avoir le droit de modifier la candidate (sa réservation, ou droits de gestionnaire)
+        if (!SecuAccess::IsAllowedToModifyResa($user, $id2)) {
+            return false;
+        }
+        // la candidate doit encore être modifiable (pas dans le passé)
+        if (!verif_booking_date($user, $id2, $room2, -1, time(), $this->roomEnablePeriods($room2))) {
+            return false;
+        }
+        // nombre maximum de réservations : seulement si la réservation de base change de ressource
+        if (!$sameRoom && !UserRoomMaxBooking($user, $room2, 1)) {
+            return false;
+        }
+
+        // nouvelles positions : chaque réservation garde sa durée
+        $new1 = $this->newPosition($resa1, $resa2);
+        $new2 = $this->newPosition($resa2, $resa1);
+
+        // sur la même ressource, les deux nouveaux créneaux ne doivent pas se chevaucher
+        if ($sameRoom && $new1['start_time'] < $new2['end_time'] && $new2['start_time'] < $new1['end_time']) {
+            return false;
+        }
+
+        // $resa1 prend la place de $resa2, et inversement (chacune avec sa propre durée)
+        return $this->canPlace($user, $new1['room_id'], $new1['start_time'], $new1['end_time'], $id1, $id2)
+            && $this->canPlace($user, $new2['room_id'], $new2['start_time'], $new2['end_time'], $id1, $id2);
+    }
+
+    /* Place la réservation $id à la position $new calculée par newPosition()
+     * Une occurrence de périodicité dont les horaires changent devient une occurrence modifiée (entry_type = 2), comme à la soumission d'une réservation
+     */
+    private function moveEntry(int $id, array $entry, array $new): int
+    {
+        $sql = 'UPDATE '.TABLE_PREFIX.'_entry SET room_id = '.$new['room_id']
+            .', start_time = '.$new['start_time'].', end_time = '.$new['end_time'];
+        if ($entry['repeat_id'] > 0 && ($entry['start_time'] != $new['start_time'] || $entry['end_time'] != $new['end_time'])) {
+            $sql .= ', entry_type = 2';
+        }
+        $sql .= ' WHERE id = '.$id;
+
+        return (int) grr_sql_command($sql);
+    }
+
+    /* Historique de la réservation $id (table log_resa, action 9 = échange) :
+     * réservation avec laquelle elle a été échangée, position avant et après
+     */
+    private function logExchange(int $id, array $entry, array $new, int $otherId, array $otherEntry): void
+    {
+        global $dformat;
+
+        $infos = get_vocab('swap_entry_log').$otherId.' ('.htmlspecialchars($otherEntry['name']).')<br>'
+            .get_vocab('swap_entry_avant').' : '.htmlspecialchars($this->roomDescription((int) $entry['room_id'])).', '
+            .time_date_string($entry['start_time'], $dformat).' - '.time_date_string($entry['end_time'], $dformat).'<br>'
+            .get_vocab('swap_entry_apres').' : '.htmlspecialchars($this->roomDescription($new['room_id'])).', '
+            .time_date_string($new['start_time'], $dformat).' - '.time_date_string($new['end_time'], $dformat);
+        insertLogResa($id, 9, SecuChaine::ProtectDataSql($infos));
+    }
+
+    /* Complète les informations affichées dans le tableau */
+    private function displayEntry(int $id, array $entry): array
+    {
+        global $dformat;
+
+        $entry['resaId'] = $id;
+        $entry['resaDebut'] = time_date_string($entry['start_time'], $dformat);
+        $entry['resaFin'] = time_date_string($entry['end_time'], $dformat);
+        $entry['resaRessource'] = $this->roomDescription((int) $entry['room_id']);
+        $entry['resaType'] = $this->reservationType($entry['type']);
+
+        return $entry;
     }
 
     private function reservationType(string $type): string

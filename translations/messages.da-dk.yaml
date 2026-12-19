@@ -2023,6 +2023,13 @@ swap_entry_choose: |-
     og bekræft, eller annullér for at vende tilbage til planen.
 swap_entry_confirm: ' Er du sikker på, at du vil bytte reservationen '
 swap_entry_confirm1: ' med reservationen '
+swap_entry_apres: 'Efter ombytningen'
+swap_entry_avant: 'Før ombytningen'
+swap_entry_explain: 'Hver reservation overtager den andens ressource og starttidspunkt og beholder sin egen varighed.'
+swap_entry_impossible: 'Denne ombytning er ikke mulig: den ville skabe en konflikt med en anden reservation, eller du har ikke de nødvendige rettigheder til en af ressourcerne.'
+swap_entry_log: 'Byttet med reservation nr. '
+swap_entry_none: 'Ingen reservation kan byttes med denne: hver ombytning ville skabe en konflikt, ikke overholde reservationsreglerne eller vedrøre en ressource, som du ikke kan reservere.'
+swap_entry_passe: 'Denne reservation er allerede begyndt eller overstået: den kan ikke længere byttes.'
 swapentry: 'Byt om på to reservationer'
 synchro_base_locale: 'Opdatering af den lokale database'
 system: 'Operativsystem: '

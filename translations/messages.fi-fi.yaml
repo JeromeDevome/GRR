@@ -2023,6 +2023,13 @@ swap_entry_choose: |-
     ja vahvista, tai peruuta palataksesi aikatauluun.
 swap_entry_confirm: ' Haluatko varmasti vaihtaa varauksen '
 swap_entry_confirm1: ' varauksen kanssa '
+swap_entry_apres: 'Vaihdon jälkeen'
+swap_entry_avant: 'Ennen vaihtoa'
+swap_entry_explain: 'Kumpikin varaus saa toisen resurssin ja alkamisajan, ja sen oma kesto säilyy.'
+swap_entry_impossible: 'Tämä vaihto ei ole mahdollinen: se aiheuttaisi päällekkäisyyden toisen varauksen kanssa, tai sinulla ei ole tarvittavia oikeuksia johonkin resursseista.'
+swap_entry_log: 'Vaihdettu varauksen nro '
+swap_entry_none: 'Mitään varausta ei voi vaihtaa tämän kanssa: jokainen vaihto aiheuttaisi päällekkäisyyden, rikkoisi varaussääntöjä tai koskee resurssia, jota et voi varata.'
+swap_entry_passe: 'Tämä varaus on jo alkanut tai päättynyt: sitä ei voi enää vaihtaa.'
 swapentry: 'Vaihda kaksi varausta keskenään'
 synchro_base_locale: 'Paikallisen tietokannan päivitys'
 system: 'Käyttöjärjestelmä: '

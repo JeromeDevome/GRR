@@ -2023,6 +2023,13 @@ swap_entry_choose: |-
     och bekräfta, eller avbryt för att återgå till schemat.
 swap_entry_confirm: ' Är du säker på att du vill byta bokningen '
 swap_entry_confirm1: ' mot bokningen '
+swap_entry_apres: 'Efter bytet'
+swap_entry_avant: 'Före bytet'
+swap_entry_explain: 'Varje bokning tar över den andras resurs och starttid och behåller sin egen längd.'
+swap_entry_impossible: 'Detta byte är inte möjligt: det skulle skapa en konflikt med en annan bokning, eller så saknar du nödvändiga rättigheter för någon av resurserna.'
+swap_entry_log: 'Bytt mot bokning nr '
+swap_entry_none: 'Ingen bokning kan bytas mot denna: varje byte skulle skapa en konflikt, bryta mot bokningsreglerna eller gäller en resurs som du inte kan boka.'
+swap_entry_passe: 'Denna bokning har redan börjat eller är avslutad: den kan inte längre bytas.'
 swapentry: 'Byt plats på två bokningar'
 synchro_base_locale: 'Uppdatering av den lokala databasen'
 system: 'Operativsystem: '

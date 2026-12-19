@@ -56,7 +56,7 @@ final class AccessRightsController
         $domainUsers = [];
         if ($domain['access'] === 'r') {
             $domainUsers = $this->loadUsers(
-                'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
+                'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
                 .'LEFT JOIN '.TABLE_PREFIX.'_j_user_area j ON u.login=j.login '
                 .'WHERE j.id_area='.$areaId.' ORDER BY u.nom, u.prenom'
             );
@@ -122,7 +122,7 @@ final class AccessRightsController
         $domainUsers = [];
         if ($d['area_access'] === 'r') {
             $domainUsers = $this->loadUsers(
-                'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
+                'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
                 .'LEFT JOIN '.TABLE_PREFIX.'_j_user_area j ON u.login=j.login '
                 .'WHERE j.id_area='.(int) $areaId.' ORDER BY u.nom, u.prenom'
             );
@@ -131,7 +131,7 @@ final class AccessRightsController
         $resourceUsers = [];
         if ((int) $resource['who_can_book'] === 0) {
             $resourceUsers = $this->loadUsers(
-                'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
+                'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
                 .'LEFT JOIN '.TABLE_PREFIX.'_j_userbook_room j ON u.login=j.login '
                 .'WHERE j.id_room='.$roomId.' ORDER BY u.nom, u.prenom'
             );

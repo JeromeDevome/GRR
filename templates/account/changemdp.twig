@@ -4,35 +4,112 @@
 {% import '@account/champs.twig' as form %}
 
 {% block css %}
+	<style>
+		#page-changemdp { margin-top: 1rem; max-width: 640px; }
+		#page-changemdp .card-header { font-weight: 600; }
+		#page-changemdp .card-header i { width: 1.25em; }
+		#page-changemdp .card .row > .col-form-label { font-weight: normal; }
+		#mdp_conditions li { margin: .15rem 0; }
+		#mdp_conditions i { width: 1.25em; }
+	</style>
 {% endblock %}
 
 {% block content %}
 
-<form action="./account?pc=changemdp" method="post">
-	<input type="hidden" name="valid" value="yes" />
-	<table>
-		<tr><td><b>{{'login'|trans}} {{'deux_points'|trans}}</b> {{d.gNomUser}}</td></tr>
+<div id="page-changemdp">
+	{% if d.droitChanger == 1 and d.obligatoirement == 1 %}
+		<div class="alert alert-warning">{{ 'user_change_pwd_obligatoire'|trans }}</div>
+	{% endif %}
+
+	<form id="form_changemdp" action="./account?pc=changemdp" method="post">
+		<input type="hidden" name="valid" value="yes" />
+		<div class="card">
+			<div class="card-header"><i class="fa-solid fa-key"></i> {{ 'pwd_change'|trans }}</div>
+			<div class="card-body">
+				<div class="row mb-2">
+					<label class="col-sm-5 col-form-label" for="login">{{ 'login'|trans }}</label>
+					<div class="col-sm-7"><input class="form-control" id="login" type="text" value="{{ d.gNomUser }}" autocomplete="username" readonly></div>
+				</div>
+
+				{% if d.droitChanger == 1 %}
+					<div class="row mb-2">
+						<label class="col-sm-5 col-form-label" for="opwd">{{ 'old_pwd'|trans }}</label>
+						<div class="col-sm-7"><input class="form-control" id="opwd" type="password" name="reg_password_a" autocomplete="current-password" required></div>
+					</div>
+					<div class="row mb-2">
+						<label class="col-sm-5 col-form-label" for="pwd1">{{ 'new_pwd1'|trans({'%pass_leng%': settings.pass_leng}) }}</label>
+						<div class="col-sm-7"><input class="form-control" id="pwd1" type="password" name="reg_password1" autocomplete="new-password" required></div>
+					</div>
+					<div class="row mb-2">
+						<label class="col-sm-5 col-form-label" for="pwd2">{{ 'new_pwd2'|trans }}</label>
+						<div class="col-sm-7"><input class="form-control" id="pwd2" type="password" name="reg_password2" autocomplete="new-password" required></div>
+					</div>
+					{# Conditions du mot de passe, cochées au fil de la saisie (comme moncompte) #}
+					<div class="mt-3">
+						<strong>{{ 'admin_user_mdp_conditions'|trans }}</strong>
+						<ul class="list-unstyled mb-0" id="mdp_conditions">
+							<li data-regle="longueur" data-min="{{ settings.pass_leng }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_leng }} {{ 'admin_user_mdp_caracteres'|trans }}</li>
+							{% if settings.pass_nb_min > 0 %}<li data-regle="minuscules" data-min="{{ settings.pass_nb_min }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_min }} {{ (settings.pass_nb_min > 1 ? 'pass_x_mins' : 'pass_x_min')|trans }}</li>{% endif %}
+							{% if settings.pass_nb_maj > 0 %}<li data-regle="majuscules" data-min="{{ settings.pass_nb_maj }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_maj }} {{ (settings.pass_nb_maj > 1 ? 'pass_x_majs' : 'pass_x_maj')|trans }}</li>{% endif %}
+							{% if settings.pass_nb_ch > 0 %}<li data-regle="chiffres" data-min="{{ settings.pass_nb_ch }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_ch }} {{ (settings.pass_nb_ch > 1 ? 'pass_x_chs' : 'pass_x_ch')|trans }}</li>{% endif %}
+							{% if settings.pass_nb_sp > 0 %}<li data-regle="speciaux" data-min="{{ settings.pass_nb_sp }}"><i class="fa-regular fa-circle text-muted"></i> {{ settings.pass_nb_sp }} {{ (settings.pass_nb_sp > 1 ? 'pass_x_sps' : 'pass_x_sp')|trans }}</li>{% endif %}
+							<li data-regle="identiques" data-min="1"><i class="fa-regular fa-circle text-muted"></i> {{ 'admin_user_mdp_identiques'|trans }}</li>
+							{% if settings.pass_simple == 1 %}<li><i class="fa-solid fa-circle-info text-muted"></i> {{ 'admin_user_mdp_courant'|trans }}</li>{% endif %}
+						</ul>
+					</div>
+				{% else %}
+					<p class="mb-0 mt-2">{{ 'user_change_pwd_interdit'|trans }}</p>
+				{% endif %}
+			</div>
+		</div>
 
 		{% if d.droitChanger == 1 %}
-			{% if d.obligatoirement == 1 %}
-				<h2><span class='avertissement'>{{'user_change_pwd_obligatoire'|trans}}</span></h2>
-			{% endif %}
-
-			<tr>
-				<td>
-					<p>{{'pwd_msg_warning'|trans}}</p>{{'old_pwd'|trans}}{{'deux_points'|trans}}
-					<input type="password" name="reg_password_a" size="20" required />
-					<br />{{'new_pwd1'|trans}}{{'deux_points'|trans}}
-					<input type="password" name="reg_password1" size="20" required />
-					<br />{{'new_pwd1'|trans}}{{'deux_points'|trans}}
-					<input type="password" name="reg_password2" size="20" required />
-				</td>
-			</tr>
+			<div class="mt-3 mb-4">
+				<button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> {{ 'save'|trans }}</button>
+			</div>
 		{% endif %}
-	</table>
-	<input class="btn btn-primary" type="submit" value="{{'save'|trans}}" />
-</form>
+	</form>
+</div>
 {% endblock %}
 
 {% block javascript %}
+	{% if d.droitChanger == 1 %}
+	<script type="text/javascript">
+		// Conditions du mot de passe cochées au fil de la saisie (comme moncompte)
+		function etatMotDePasse() {
+			var mdp = $('#pwd1').val(), mdp2 = $('#pwd2').val();
+			var compte = {
+				longueur: mdp.length,
+				minuscules: (mdp.match(/[a-z]/g) || []).length,
+				majuscules: (mdp.match(/[A-Z]/g) || []).length,
+				chiffres: (mdp.match(/[0-9]/g) || []).length,
+				speciaux: (mdp.match(/[\W_]/g) || []).length,
+				identiques: (mdp !== '' && mdp === mdp2) ? 1 : 0
+			};
+			var valide = true;
+			$('#mdp_conditions li[data-regle]').each(function() {
+				var ok = compte[$(this).data('regle')] >= parseInt($(this).data('min'), 10);
+				if (!ok) valide = false;
+				var classe = 'fa-regular fa-circle text-muted';
+				if (mdp !== '')
+					classe = ok ? 'fa-solid fa-check text-success' : 'fa-solid fa-xmark text-danger';
+				$(this).find('i').attr('class', classe);
+			});
+			return valide;
+		}
+		$('#pwd1, #pwd2').on('input', function() {
+			etatMotDePasse();
+			$('#pwd1, #pwd2').removeClass('is-invalid');
+		});
+		etatMotDePasse();
+
+		$('#form_changemdp').on('submit', function(e) {
+			if (!etatMotDePasse()) {
+				e.preventDefault();
+				$('#pwd1, #pwd2').addClass('is-invalid');
+				$('#pwd1').trigger('focus');
+			}
+		});
+	</script>
+	{% endif %}
 {% endblock %}

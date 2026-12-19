@@ -2023,6 +2023,13 @@ swap_entry_choose: |-
     a następnie zatwierdź lub anuluj, aby wrócić do planu.
 swap_entry_confirm: ' Czy na pewno chcesz zamienić rezerwację '
 swap_entry_confirm1: ' z rezerwacją '
+swap_entry_apres: 'Po zamianie'
+swap_entry_avant: 'Przed zamianą'
+swap_entry_explain: 'Każda rezerwacja przejmie zasób i godzinę rozpoczęcia drugiej, zachowując swój czas trwania.'
+swap_entry_impossible: 'Ta zamiana jest niemożliwa: spowodowałaby konflikt z inną rezerwacją lub nie masz wymaganych uprawnień do jednego z zasobów.'
+swap_entry_log: 'Zamieniono z rezerwacją nr '
+swap_entry_none: 'Żadnej rezerwacji nie można zamienić z tą: każda zamiana spowodowałaby konflikt, naruszyłaby zasady rezerwacji lub dotyczy zasobu, którego nie możesz zarezerwować.'
+swap_entry_passe: 'Ta rezerwacja już się rozpoczęła lub minęła: nie można jej już zamienić.'
 swapentry: 'Zamień dwie rezerwacje'
 synchro_base_locale: 'Aktualizacja lokalnej bazy'
 system: 'System operacyjny: '

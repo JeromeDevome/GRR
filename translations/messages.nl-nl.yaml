@@ -2023,6 +2023,13 @@ swap_entry_choose: |-
     en bevestig, of annuleer om terug te keren naar de planning.
 swap_entry_confirm: ' Weet u zeker dat u de reservering wilt omwisselen '
 swap_entry_confirm1: ' met de reservering '
+swap_entry_apres: 'Na de omwisseling'
+swap_entry_avant: 'Vóór de omwisseling'
+swap_entry_explain: 'Elke reservering neemt de ruimte en de begintijd van de andere over en behoudt haar eigen duur.'
+swap_entry_impossible: 'Deze omwisseling is niet mogelijk: ze zou een conflict veroorzaken met een andere reservering, of u hebt niet de vereiste rechten op een van de ruimtes.'
+swap_entry_log: 'Omgewisseld met reservering nr. '
+swap_entry_none: 'Geen enkele reservering kan met deze worden omgewisseld: elke omwisseling zou een conflict veroorzaken, de reserveringsregels niet naleven of betreft een ruimte die u niet kunt reserveren.'
+swap_entry_passe: 'Deze reservering is al begonnen of voorbij: ze kan niet meer worden omgewisseld.'
 swapentry: 'Twee reserveringen omwisselen'
 synchro_base_locale: 'Bijwerken van de lokale database'
 system: 'Besturingssysteem: '
