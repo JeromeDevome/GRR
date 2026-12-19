@@ -28,10 +28,35 @@ function formatresult($echo,$dbt,$fin) {
 	return $formatresultat;
 }
 
-function traiteRequete($requete = "")
+/* Exécute une requête de mise à jour de la base.
+ * $types / $params : requête préparée si fournis (ex. "s", [$valeur]), requête directe sinon (DDL sans valeur variable)
+ */
+function traiteRequete($requete = "", $types = null, $params = null)
 {
-	mysqli_query($GLOBALS['db_c'], $requete);
-	$erreur_no = mysqli_errno($GLOBALS['db_c']);
+	$db = $GLOBALS['db_c'];
+	if (($types !== null) && ($params !== null))
+	{
+		$stmt = mysqli_prepare($db, $requete);
+		if ($stmt === false)
+		{
+			$erreur_no = mysqli_errno($db);
+			$erreur_msg = mysqli_error($db);
+		}
+		else
+		{
+			$stmt->bind_param($types, ...$params);
+			$stmt->execute();
+			$erreur_no = $stmt->errno;
+			$erreur_msg = $stmt->error;
+			$stmt->close();
+		}
+	}
+	else
+	{
+		mysqli_query($db, $requete);
+		$erreur_no = mysqli_errno($db);
+		$erreur_msg = mysqli_error($db);
+	}
 	if (!$erreur_no)
 		$retour = "";
 	else
@@ -48,7 +73,7 @@ function traiteRequete($requete = "")
 			break;
 			case "1062":
 			// Présence d'un doublon : création de la cléf impossible
-			$retour = "<span style=\"color:#FF0000;\">Erreur (<b>non critique</b>) sur la requête : <i>".$requete."</i> (".mysqli_errno($GLOBALS['db_c'])." : ".mysqli_error($GLOBALS['db_c']).")</span><br />\n";
+			$retour = "<span style=\"color:#FF0000;\">Erreur (<b>non critique</b>) sur la requête : <i>".$requete."</i> (".$erreur_no." : ".$erreur_msg.")</span><br />\n";
 			break;
 			case "1068":
 			// Des clefs existent déjà : pas de problème
@@ -59,7 +84,7 @@ function traiteRequete($requete = "")
 			$retour = "";
 			break;
 			default:
-			$retour = "<span style=\"color:#FF0000;\">Erreur sur la requête : <i>".$requete."</i> (".mysqli_errno($GLOBALS['db_c'])." : ".mysqli_error($GLOBALS['db_c']).")</span><br />\n";
+			$retour = "<span style=\"color:#FF0000;\">Erreur sur la requête : <i>".$requete."</i> (".$erreur_no." : ".$erreur_msg.")</span><br />\n";
 			break;
 		}
 	}
@@ -69,9 +94,9 @@ function traiteRequete($requete = "")
 function Setting0or1($settingName)
 {
 	if ( Settings::get($settingName) == '1' || strtoupper(Settings::get($settingName) ?? '') == 'Y' || strtoupper(Settings::get($settingName) ?? '') == 'YES' || strtoupper(Settings::get($settingName) ?? '') == 'ON' || strtoupper(Settings::get($settingName) ?? '') == 'OUI')
-		return traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='1' WHERE NAME='".$settingName."';");
+		return traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='1' WHERE NAME=?;", "s", [(string)$settingName]);
 	else
-		return traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='0' WHERE NAME='".$settingName."';");
+		return traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='0' WHERE NAME=?;", "s", [(string)$settingName]);
 }
 
 function execute_maj3($version_old, $gm_version_grr)
@@ -286,7 +311,7 @@ function execute_maj3($version_old, $gm_version_grr)
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='url_disconnect_lemon'");
 		if (($req != -1) && (($req != "")))
 		{
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('url_disconnect', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('url_disconnect', ?);", "s", [(string)$req]);
 			$del = traiteRequete("DELETE from ".TABLE_PREFIX."_setting where NAME='url_disconnect_lemon'");
 		}
 		// Mise à jour de cas_statut
@@ -851,7 +876,7 @@ function execute_maj3($version_old, $gm_version_grr)
 			}
 			// On met à jour le champ
 			if ($nouvelle_chaine != '')
-				$up = grr_sql_query("UPDATE ".TABLE_PREFIX."_entry set overload_desc = '".$nouvelle_chaine."' where id='".$row[1]."'");
+				$up = grr_sql_command("UPDATE ".TABLE_PREFIX."_entry set overload_desc = ? where id = ?", "si", [$nouvelle_chaine, (int)$row[1]]);
 		}
 		// on inscrit le résultat dans la table ".TABLE_PREFIX."_settings
 		grr_sql_query("DELETE from ".TABLE_PREFIX."_setting where NAME = 'maj194_champs_additionnels'");
@@ -873,9 +898,9 @@ function execute_maj3($version_old, $gm_version_grr)
 	// Mise à jour du numéro de version
 	$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='version'");
 	if ($req == -1)
-		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', '".$gm_version_grr."');");
+		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', ?);", "s", [(string)$gm_version_grr]);
 	else
-		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$gm_version_grr."' WHERE NAME='version';");
+		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE=? WHERE NAME='version';", "s", [(string)$gm_version_grr]);
 
 	$result .= $result_inter;
 
@@ -1089,11 +1114,11 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='display_beneficiaire'");
 		if (($req != -1) && (($req != "")))
 		{
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_nc', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_vi', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_us', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_gr', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_ad', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_nc', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_vi', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_us', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_gr', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_beneficiaire_ad', ?);", "s", [(string)$req]);
 			$del = traiteRequete("DELETE FROM ".TABLE_PREFIX."_setting where NAME='display_beneficiaire'");
 		}
 		else{
@@ -1107,11 +1132,11 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='display_horaires'");
 		if (($req != -1) && (($req != "")))
 		{
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_nc', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_vi', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_us', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_gr', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_ad', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_nc', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_vi', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_us', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_gr', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_horaires_ad', ?);", "s", [(string)$req]);
 			$del = traiteRequete("DELETE FROM ".TABLE_PREFIX."_setting where NAME='display_horaires'");
 		}
 		else
@@ -1126,11 +1151,11 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='display_short_description'");
 		if (($req != -1) && (($req != "")))
 		{
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_nc', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_vi', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_us', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_gr', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_ad', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_nc', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_vi', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_us', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_gr', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_short_description_ad', ?);", "s", [(string)$req]);
 			$del = traiteRequete("DELETE FROM ".TABLE_PREFIX."_setting where NAME='display_short_description'");
 		}
 		else
@@ -1145,11 +1170,11 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='display_full_description'");
 		if (($req != -1) && (($req != "")))
 		{
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_nc', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_vi', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_us', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_gr', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_ad', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_nc', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_vi', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_us', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_gr', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_full_description_ad', ?);", "s", [(string)$req]);
 			$del = traiteRequete("DELETE FROM ".TABLE_PREFIX."_setting where NAME='display_full_description'");
 		}
 		else
@@ -1164,11 +1189,11 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='display_type'");
 		if (($req != -1) && (($req != "")))
 		{
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_nc', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_vi', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_us', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_gr', '".$req."');");
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_ad', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_nc', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_vi', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_us', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_gr', ?);", "s", [(string)$req]);
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('display_type_ad', ?);", "s", [(string)$req]);
 			$del = traiteRequete("DELETE FROM ".TABLE_PREFIX."_setting where NAME='display_type'");
 		}
 		else
@@ -1326,7 +1351,7 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 
 		$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='webmaster_email'");
 		if ($req == -1)
-			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('mail_serveur_from', '".$req."');");
+			$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('mail_serveur_from', ?);", "s", [(string)$req]);
 
 		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_page SET nom = 'mails_resa_1_1_fr-fr' WHERE nom = 'mails_resacreation_fr-fr';");
 		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_page SET nom = 'mails_resa_1_1_de-de' WHERE nom = 'mails_resacreation_de-de';");
@@ -1543,16 +1568,16 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 	// Mise à jour du numéro de version BDD précédent
 	$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='previousversion'");
 	if ($req == -1)
-		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('previousversion', '".$version_old_bdd."');");
+		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('previousversion', ?);", "s", [(string)$version_old_bdd]);
 	else
-		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$version_old_bdd."' WHERE NAME='previousversion';");
+		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE=? WHERE NAME='previousversion';", "s", [(string)$version_old_bdd]);
 
 	// Mise à jour du numéro de version
 	$req = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='version'");
 	if ($req == -1)
-		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', '".$gm_version_grr_bdd."');");
+		$result_inter .= traiteRequete("INSERT INTO ".TABLE_PREFIX."_setting VALUES ('version', ?);", "s", [(string)$gm_version_grr_bdd]);
 	else
-		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE='".$gm_version_grr_bdd."' WHERE NAME='version';");
+		$result_inter .= traiteRequete("UPDATE ".TABLE_PREFIX."_setting SET VALUE=? WHERE NAME='version';", "s", [(string)$gm_version_grr_bdd]);
 
 
 

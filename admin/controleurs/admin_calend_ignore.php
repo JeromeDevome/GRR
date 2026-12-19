@@ -57,15 +57,15 @@ if($end_bookings > $dernier_jour_annee){
 	{
 		// On met de côté toutes les dates
 		$day_old = array();
-		$res_old = grr_sql_query("SELECT day FROM ".TABLE_PREFIX."_calendar WHERE DAY >= '".$begin_bookings."' AND DAY <= '".$end_bookings."'");
+		$res_old = grr_sql_query("SELECT day FROM ".TABLE_PREFIX."_calendar WHERE DAY >= ? AND DAY <= ?", "ii", [(int)$begin_bookings, (int)$end_bookings]);
 		if ($res_old)
 		{
 			for ($i = 0; ($row_old = grr_sql_row($res_old, $i)); $i++)
 				$day_old[$i] = $row_old[0];
 		}
 		// On supprime de la table ".TABLE_PREFIX."_calendar
-		$sql = "DELETE FROM ".TABLE_PREFIX."_calendar WHERE DAY >= '".$begin_bookings."' AND DAY <= '".$end_bookings."'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_calendar WHERE DAY >= ? AND DAY <= ?";
+		if (grr_sql_command($sql, "ii", [(int)$begin_bookings, (int)$end_bookings]) < 0)
 			fatal_error(0, "<p>" . grr_sql_error());
 		$result = 0;
 
@@ -103,8 +103,8 @@ if($end_bookings > $dernier_jour_annee){
 						}
 					}
 					// On enregistre la valeur dans ".TABLE_PREFIX."_calendar
-					$sql = "INSERT INTO ".TABLE_PREFIX."_calendar set DAY='".$n."'";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_calendar set DAY=?";
+					if (grr_sql_command($sql, "i", [(int)$n]) < 0)
 						fatal_error(0, "<p>" . grr_sql_error());
 				}
 				$day++;

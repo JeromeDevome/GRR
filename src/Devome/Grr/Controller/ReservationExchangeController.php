@@ -243,8 +243,8 @@ final class ReservationExchangeController
                 }
                 // recherche les réservations à venir, sur n'importe quelle ressource (y compris la même) et à n'importe quel horaire
                 // pas d'échange dans le passé : seules les réservations qui n'ont pas encore commencé sont proposées
-                $sql = "SELECT id, room_id FROM ".TABLE_PREFIX."_entry WHERE (start_time > '".time()."' AND id != '".$id."' AND supprimer = 0) ORDER BY start_time, room_id";
-                $reps = grr_sql_query($sql);
+                $sql = "SELECT id, room_id FROM ".TABLE_PREFIX."_entry WHERE (start_time > ? AND id != ? AND supprimer = 0) ORDER BY start_time, room_id";
+                $reps = grr_sql_query($sql, "ii", [time(), (int)$id]);
                 if (!$reps)
                     grr_sql_error($reps);
                 else {
@@ -277,7 +277,7 @@ final class ReservationExchangeController
     {
         if (!array_key_exists($roomId, $this->enablePeriodsCache)) {
             $this->enablePeriodsCache[$roomId] = grr_sql_query1(
-                'SELECT a.enable_periods FROM '.TABLE_PREFIX.'_area a JOIN '.TABLE_PREFIX.'_room r ON r.area_id = a.id WHERE r.id = '.$roomId
+                'SELECT a.enable_periods FROM '.TABLE_PREFIX.'_area a JOIN '.TABLE_PREFIX.'_room r ON r.area_id = a.id WHERE r.id = ?', 'i', [$roomId]
             );
         }
 
@@ -288,7 +288,7 @@ final class ReservationExchangeController
     private function canUseRoom(string $user, int $roomId): bool
     {
         if (!array_key_exists($roomId, $this->roomRightsCache)) {
-            $whoCanBook = grr_sql_query1('SELECT who_can_book FROM '.TABLE_PREFIX.'_room WHERE id='.$roomId);
+            $whoCanBook = grr_sql_query1('SELECT who_can_book FROM '.TABLE_PREFIX.'_room WHERE id=?', 'i', [(int) $roomId]);
             $userCanBook = $whoCanBook || SecuAccess::UserBookingResourceRestrict($user, $roomId);
             $this->roomRightsCache[$roomId] = SecuAccess::UserArea($user, (int) mrbsGetRoomArea($roomId)) != 0
                 && SecuAccess::UserResource($user, $roomId)
@@ -307,9 +307,10 @@ final class ReservationExchangeController
     private function canPlace(string $user, int $roomId, int $start, int $end, int $id1, int $id2): bool
     {
         $nb = grr_sql_query1(
-            'SELECT COUNT(*) FROM '.TABLE_PREFIX.'_entry WHERE room_id = '.$roomId
-            .' AND start_time < '.$end.' AND end_time > '.$start
-            .' AND supprimer = 0 AND id NOT IN ('.$id1.','.$id2.')'
+            'SELECT COUNT(*) FROM '.TABLE_PREFIX.'_entry WHERE room_id = ?'
+            .' AND start_time < ? AND end_time > ?'
+            .' AND supprimer = 0 AND id NOT IN (?, ?)',
+            'iiiii', [$roomId, $end, $start, $id1, $id2]
         );
         if ($nb != 0) {
             return false;
@@ -414,14 +415,13 @@ final class ReservationExchangeController
      */
     private function moveEntry(int $id, array $entry, array $new): int
     {
-        $sql = 'UPDATE '.TABLE_PREFIX.'_entry SET room_id = '.$new['room_id']
-            .', start_time = '.$new['start_time'].', end_time = '.$new['end_time'];
+        $sql = 'UPDATE '.TABLE_PREFIX.'_entry SET room_id = ?, start_time = ?, end_time = ?';
         if ($entry['repeat_id'] > 0 && ($entry['start_time'] != $new['start_time'] || $entry['end_time'] != $new['end_time'])) {
             $sql .= ', entry_type = 2';
         }
-        $sql .= ' WHERE id = '.$id;
+        $sql .= ' WHERE id = ?';
 
-        return (int) grr_sql_command($sql);
+        return (int) grr_sql_command($sql, 'iiii', [(int) $new['room_id'], (int) $new['start_time'], (int) $new['end_time'], $id]);
     }
 
     /* Historique de la réservation $id (table log_resa, action 9 = échange) :
@@ -436,7 +436,7 @@ final class ReservationExchangeController
             .time_date_string($entry['start_time'], $dformat).' - '.time_date_string($entry['end_time'], $dformat).'<br>'
             .get_vocab('swap_entry_apres').' : '.htmlspecialchars($this->roomDescription($new['room_id'])).', '
             .time_date_string($new['start_time'], $dformat).' - '.time_date_string($new['end_time'], $dformat);
-        insertLogResa($id, 9, SecuChaine::ProtectDataSql($infos));
+        insertLogResa($id, 9, $infos);
     }
 
     /* Complète les informations affichées dans le tableau */
@@ -456,7 +456,8 @@ final class ReservationExchangeController
     private function reservationType(string $type): string
     {
         $result = grr_sql_query(
-            'SELECT type_name FROM '.TABLE_PREFIX.'_type_area WHERE type_letter=\''.SecuChaine::ProtectDataSql($type).'\''
+            'SELECT type_name FROM '.TABLE_PREFIX.'_type_area WHERE type_letter=?',
+            's', [$type]
         );
         if (!$result) {
             throw new \RuntimeException('Unable to load the reservation type.');
@@ -471,7 +472,7 @@ final class ReservationExchangeController
     private function roomDescription(int $roomId): string
     {
         $result = grr_sql_query(
-            'SELECT room_name, description FROM '.TABLE_PREFIX.'_room WHERE id='.(int) $roomId
+            'SELECT room_name, description FROM '.TABLE_PREFIX.'_room WHERE id=?', 'i', [(int) $roomId]
         );
         if (!$result) {
             throw new \RuntimeException('Unable to load the resource description.');

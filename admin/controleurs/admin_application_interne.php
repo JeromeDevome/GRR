@@ -89,7 +89,7 @@ foreach (array('p_motdepasse_verif_auto_grr', 'p_motdepasse_backup') as $var)
             $settings_results[] = Settings::set2("motdepasse_backup", '', true);
     }
 
-    $d['apiNbJetons'] =max(0, (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_api_token WHERE date_expiration > ".time()));
+    $d['apiNbJetons'] =max(0, (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_api_token WHERE date_expiration > ?", "i", [(int)time()]));
     $d['apiUrl'] = rtrim((string) Settings::get('grr_url'), '/').'/api/v1/';
 
 /** Résultat de l'enregistrement **/

@@ -23,9 +23,9 @@ if ($area > 0) {
     // Récupérer les paramètres du domaine
     $sql = "SELECT description_breve, description_complete 
             FROM " . TABLE_PREFIX . "_area 
-            WHERE id = " . $area;
+            WHERE id = ?";
     
-    $res = grr_sql_query($sql);
+    $res = grr_sql_query($sql, "i", [(int)$area]);
     if ($res && grr_sql_count($res) > 0) {
         $row = grr_sql_row_keyed($res, 0);
         $description_breve = isset($row['description_breve']) ? intval($row['description_breve']) : 0;

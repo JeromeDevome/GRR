@@ -158,8 +158,9 @@ final class AccountController
                     VerifyModeDemo();
                     $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
                     $this->execute(
-                        'UPDATE '.TABLE_PREFIX.'_utilisateurs SET password=\''.SecuChaine::ProtectDataSql($passwordHash).'\' WHERE login=\''.SecuChaine::ProtectDataSql($login).'\'',
+                        'UPDATE '.TABLE_PREFIX.'_utilisateurs SET password=? WHERE login=?',
                         'Unable to update the account password.',
+                        'ss', [$passwordHash, $login],
                     );
                     $_SESSION['password'] = $passwordHash;
                     $message = $this->translator->trans('update_pwd_succeed');
@@ -172,14 +173,17 @@ final class AccountController
         $firstName = $this->postString($request, 'reg_prenom', $profile['prenom']);
         $missingName = trim($lastName) === '' || trim($firstName) === '';
         $updates = [];
+        $values = [];
 
         if (SecuAccess::IsAllowedToModifyProfil()) {
             if (trim($lastName) !== '') {
-                $updates[] = "nom='".SecuChaine::ProtectDataSql($lastName)."'";
+                $updates[] = 'nom=?';
+                $values[] = $lastName;
                 $_SESSION['nom'] = htmlspecialchars($lastName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
             }
             if (trim($firstName) !== '') {
-                $updates[] = "prenom='".SecuChaine::ProtectDataSql($firstName)."'";
+                $updates[] = 'prenom=?';
+                $values[] = $firstName;
                 $_SESSION['prenom'] = htmlspecialchars($firstName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
             }
         }
@@ -188,7 +192,8 @@ final class AccountController
             $unique = true;
             if (Settings::get('mail_user_unique') == 1) {
                 $count = grr_sql_query1(
-                    'SELECT COUNT(*) FROM '.TABLE_PREFIX.'_utilisateurs WHERE email=\''.SecuChaine::ProtectDataSql($email).'\' AND login<>\''.SecuChaine::ProtectDataSql($login).'\''
+                    'SELECT COUNT(*) FROM '.TABLE_PREFIX.'_utilisateurs WHERE email=? AND login<>?',
+                    'ss', [$email, $login]
                 );
                 if ($count < 0) {
                     throw new \RuntimeException('Unable to verify that the account email address is unique: '.grr_sql_error());
@@ -198,7 +203,8 @@ final class AccountController
             if (!$unique) {
                 $message = $this->translator->trans('mail_user_unique_error');
             } elseif (Settings::get('mail_user_obligatoire') != 1 || $email !== '') {
-                $updates[] = "email='".SecuChaine::ProtectDataSql($email)."'";
+                $updates[] = 'email=?';
+                $values[] = $email;
             } else {
                 $message = $this->translator->trans('mail_user_obligatoire');
             }
@@ -208,14 +214,16 @@ final class AccountController
             // Un seul paramètre pour les deux numéros (mobile et fixe)
             foreach (['telephone_mobile' => 'reg_telephone_mobile', 'telephone_fixe' => 'reg_telephone_fixe'] as $column => $field) {
                 $phone = mb_substr(trim($this->postString($request, $field, $profile[$column])), 0, 20);
-                $updates[] = $column."='".SecuChaine::ProtectDataSql($phone)."'";
+                $updates[] = $column.'=?';
+                $values[] = $phone;
             }
         }
 
         if ($updates !== []) {
             $this->execute(
-                'UPDATE '.TABLE_PREFIX.'_utilisateurs SET '.implode(', ', $updates).' WHERE login=\''.SecuChaine::ProtectDataSql($login).'\'',
+                'UPDATE '.TABLE_PREFIX.'_utilisateurs SET '.implode(', ', $updates).' WHERE login=?',
                 'Unable to update the account profile.',
+                str_repeat('s', count($values) + 1), array_merge($values, [$login]),
             );
             $message .= "\n".$this->translator->trans('message_records');
         }
@@ -231,6 +239,7 @@ final class AccountController
         $login = getUserName();
         $level = SecuAccess::UserLevel($login, -1);
         $updates = [];
+        $values = [];
         $site = $this->postString($request, 'p_id_site');
         $area = $this->postString($request, 'p_id_area');
         $room = $this->postString($request, 'p_id_room');
@@ -241,24 +250,29 @@ final class AccountController
         if ($level >= Settings::get('allow_users_modify_domaine')) {
             foreach (['default_site' => $site, 'default_area' => $area, 'default_room' => $room] as $column => $value) {
                 if ($value !== '') {
-                    $updates[] = $column.'=\''.SecuChaine::ProtectDataSql($value).'\'';
+                    $updates[] = $column.'=?';
+                    $values[] = $value;
                 }
             }
         }
         if ($level >= Settings::get('allow_users_modify_theme') && $style !== '') {
-            $updates[] = "default_style='".SecuChaine::ProtectDataSql($style)."'";
+            $updates[] = 'default_style=?';
+            $values[] = $style;
         }
         if ($level >= Settings::get('allow_users_modify_affichage') && $listType !== '') {
-            $updates[] = "default_list_type='".SecuChaine::ProtectDataSql($listType)."'";
+            $updates[] = 'default_list_type=?';
+            $values[] = $listType;
         }
         if ($level >= Settings::get('allow_users_modify_langue') && $language !== '') {
-            $updates[] = "default_language='".SecuChaine::ProtectDataSql($language)."'";
+            $updates[] = 'default_language=?';
+            $values[] = $language;
         }
 
         if ($updates !== []) {
             $this->execute(
-                'UPDATE '.TABLE_PREFIX.'_utilisateurs SET '.implode(', ', $updates).' WHERE login=\''.SecuChaine::ProtectDataSql($login).'\'',
+                'UPDATE '.TABLE_PREFIX.'_utilisateurs SET '.implode(', ', $updates).' WHERE login=?',
                 'Unable to update account preferences.',
+                str_repeat('s', count($values) + 1), array_merge($values, [$login]),
             );
         }
 
@@ -310,8 +324,9 @@ final class AccountController
                     VerifyModeDemo();
                     $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
                     $this->execute(
-                        'UPDATE '.TABLE_PREFIX.'_utilisateurs SET password=\''.SecuChaine::ProtectDataSql($passwordHash).'\', changepwd=\'0\' WHERE login=\''.SecuChaine::ProtectDataSql(getUserName()).'\'',
+                        'UPDATE '.TABLE_PREFIX.'_utilisateurs SET password=?, changepwd=\'0\' WHERE login=?',
                         'Unable to update the account password.',
+                        'ss', [$passwordHash, (string) getUserName()],
                     );
                     $_SESSION['password'] = $passwordHash;
                     $_SESSION['changepwd'] = 0;
@@ -387,7 +402,8 @@ final class AccountController
         $d = $context['d'] ?? [];
         $vocab = $context['vocab'] ?? [];
         $result = grr_sql_query(
-            'SELECT START, SESSION_ID, REMOTE_ADDR, USER_AGENT, REFERER, AUTOCLOSE, END FROM '.TABLE_PREFIX.'_log WHERE LOGIN=\''.SecuChaine::ProtectDataSql(getUserName()).'\' ORDER BY START DESC'
+            'SELECT START, SESSION_ID, REMOTE_ADDR, USER_AGENT, REFERER, AUTOCLOSE, END FROM '.TABLE_PREFIX.'_log WHERE LOGIN=? ORDER BY START DESC',
+            's', [(string) getUserName()]
         );
         if (!$result) {
             throw new \RuntimeException('Unable to load account connection history: '.grr_sql_error());
@@ -481,16 +497,18 @@ final class AccountController
     private function buildDomainOptions(int $site, int $defaultArea, int $useSite, string $targetLogin): string
     {
         if ($useSite === 1 && $site !== -1) {
-            $sql = 'SELECT a.id, a.area_name, a.access FROM '.TABLE_PREFIX.'_area a, '.TABLE_PREFIX.'_j_site_area j WHERE a.id=j.id_area AND j.id_site='.$site.' ORDER BY a.order_display, a.area_name';
+            $sql = 'SELECT a.id, a.area_name, a.access FROM '.TABLE_PREFIX.'_area a, '.TABLE_PREFIX.'_j_site_area j WHERE a.id=j.id_area AND j.id_site=? ORDER BY a.order_display, a.area_name';
+            $params = [$site];
         } elseif ($useSite === 0) {
             $sql = 'SELECT id, area_name, access FROM '.TABLE_PREFIX.'_area ORDER BY order_display, area_name';
+            $params = [];
         } else {
             $sql = '';
         }
 
         $html = '<div class="row mb-2"><label class="col-sm-5 col-form-label" for="p_id_area">'.htmlspecialchars($this->translator->trans('default_area'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</label><div class="col-sm-7"><select class="form-select" id="p_id_area" name="p_id_area" onchange="modifier_liste_ressources(1)"><option value="-1">'.htmlspecialchars($this->translator->trans('choose_an_area'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</option>';
         if ($sql !== '') {
-            $result = grr_sql_query($sql);
+            $result = $params === [] ? grr_sql_query($sql) : grr_sql_query($sql, 'i', $params);
             if (!$result) {
                 throw new \RuntimeException('Unable to load account areas: '.grr_sql_error());
             }
@@ -532,11 +550,13 @@ final class AccountController
     private function buildRoomOptions(int $area, int $defaultRoom): string
     {
         $label = htmlspecialchars($this->translator->trans('default_room'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $sql = 'SELECT id, room_name FROM '.TABLE_PREFIX.'_room WHERE area_id='.$area;
+        $sql = 'SELECT id, room_name FROM '.TABLE_PREFIX.'_room WHERE area_id=?';
+        $params = [$area];
         foreach (SecuAccess::UserResource(getUserName(), 'all') as $roomId) {
-            $sql .= ' AND id <> '.(int) $roomId;
+            $sql .= ' AND id <> ?';
+            $params[] = (int) $roomId;
         }
-        $result = grr_sql_query($sql.' ORDER BY order_display, room_name');
+        $result = grr_sql_query($sql.' ORDER BY order_display, room_name', str_repeat('i', count($params)), $params);
         if (!$result) {
             throw new \RuntimeException('Unable to load account rooms: '.grr_sql_error());
         }
@@ -558,7 +578,8 @@ final class AccountController
     private function loadProfile(string $login): array
     {
         $result = grr_sql_query(
-            'SELECT nom, prenom, statut, email, default_site, default_area, default_room, default_style, default_list_type, default_language, source, telephone_mobile, telephone_fixe FROM '.TABLE_PREFIX.'_utilisateurs WHERE login=\''.SecuChaine::ProtectDataSql($login).'\''
+            'SELECT nom, prenom, statut, email, default_site, default_area, default_room, default_style, default_list_type, default_language, source, telephone_mobile, telephone_fixe FROM '.TABLE_PREFIX.'_utilisateurs WHERE login=?',
+            's', [$login]
         );
         if (!$result) {
             throw new \RuntimeException('Unable to load account profile: '.grr_sql_error());
@@ -714,9 +735,9 @@ final class AccountController
         return $headers;
     }
 
-    private function execute(string $sql, string $message): void
+    private function execute(string $sql, string $message, ?string $types = null, ?array $params = null): void
     {
-        if (grr_sql_command($sql) < 0) {
+        if (grr_sql_command($sql, $types, $params) < 0) {
             throw new \RuntimeException($message.' '.grr_sql_error());
         }
     }

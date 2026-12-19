@@ -49,7 +49,7 @@ final class ParticipationController
         $participationLevel = grr_sql_query1(
             'SELECT '.TABLE_PREFIX.'_room.inscription_participant FROM '.TABLE_PREFIX.'_entry '
             .'JOIN '.TABLE_PREFIX.'_room ON '.TABLE_PREFIX.'_entry.room_id='.TABLE_PREFIX.'_room.id '
-            .'WHERE '.TABLE_PREFIX.'_entry.id='.$entryId
+            .'WHERE '.TABLE_PREFIX.'_entry.id=?', 'i', [(int) $entryId]
         );
         if ($participationLevel < 1 || $userLevel < $participationLevel) {
             throw new AccessDeniedHttpException();
@@ -59,7 +59,8 @@ final class ParticipationController
         }
 
         $roomId = (int) grr_sql_query1(
-            'SELECT room_id FROM '.TABLE_PREFIX.'_entry WHERE id='.$entryId
+            'SELECT room_id FROM '.TABLE_PREFIX.'_entry WHERE id=?',
+            'i', [(int) $entryId]
         );
         get_planning_area_values($areaId);
         $dateAllowed = verif_participation_date($username, $entryId, $roomId, -1, time(), $enable_periods);
@@ -67,10 +68,9 @@ final class ParticipationController
             throw new AccessDeniedHttpException();
         }
 
-        $login = SecuChaine::ProtectDataSql($username);
         $participantResult = grr_sql_query(
-            'SELECT id_participation FROM '.TABLE_PREFIX.'_participants '
-            .'WHERE idresa='.$entryId." AND beneficiaire='".$login."'"
+            'SELECT id_participation FROM '.TABLE_PREFIX.'_participants WHERE idresa=? AND beneficiaire=?',
+            'is', [(int) $entryId, (string) $username]
         );
         if (!$participantResult) {
             throw new \RuntimeException('Unable to load reservation participants.');
@@ -81,7 +81,8 @@ final class ParticipationController
         } else {
             grr_sql_free($participantResult);
             $participants = grr_sql_query(
-                'SELECT beneficiaire FROM '.TABLE_PREFIX.'_participants WHERE idresa='.$entryId
+                'SELECT beneficiaire FROM '.TABLE_PREFIX.'_participants WHERE idresa=?',
+                'i', [(int) $entryId]
             );
             if (!$participants) {
                 throw new \RuntimeException('Unable to load reservation participants.');
@@ -90,7 +91,8 @@ final class ParticipationController
             $participantCount = grr_sql_count($participants);
             grr_sql_free($participants);
             $maxParticipants = grr_sql_query1(
-                'SELECT nbparticipantmax FROM '.TABLE_PREFIX.'_entry WHERE id='.$entryId
+                'SELECT nbparticipantmax FROM '.TABLE_PREFIX.'_entry WHERE id=?',
+                'i', [(int) $entryId]
             );
             if ($participantCount >= $maxParticipants) {
                 throw new AccessDeniedHttpException('The reservation has reached its participant limit.');

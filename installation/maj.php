@@ -139,16 +139,11 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 	
 	foreach ($gm_liste_settings as $param_name => $param_value) {
 		// Vérifier si le paramètre existe dans la table settings
-		$sql_check = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_setting WHERE name = '".SecuChaine::ProtectDataSql($param_name)."'";
-		$count = grr_sql_query1($sql_check);
-		
+		$count = grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_setting WHERE name = ?", "s", [(string)$param_name]);
+
 		if ($count == 0) {
 			// Le paramètre n'existe pas, on l'ajoute
-			$sql_insert = "INSERT INTO ".TABLE_PREFIX."_setting (name, value) VALUES (
-				'".SecuChaine::ProtectDataSql($param_name)."',
-				'".SecuChaine::ProtectDataSql($param_value)."'
-			)";
-			$res_insert = grr_sql_command($sql_insert);
+			$res_insert = grr_sql_command("INSERT INTO ".TABLE_PREFIX."_setting (name, value) VALUES (?, ?)", "ss", [(string)$param_name, (string)$param_value]);
 			if ($res_insert >= 0) {
 				$resultats_settings .= "<li>✓ Paramètre <b>".$param_name."</b> ajouté avec la valeur: <i>".$param_value."</i></li>";
 				$params_ajoutes++;
@@ -189,8 +184,7 @@ if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
 	$texte_popup = "Votre GRR a été mis à jour vers la version ".$gm_version_grr.". N'oubliez pas de vérifier les nouvelles options disponibles dans la documentation.";
 
 
-	$sql = "UPDATE ".TABLE_PREFIX."_page set valeur = '" . SecuChaine::ProtectDataSql($texte_popup) . "' where nom = 'popup'";
-	$res = grr_sql_query($sql);
+	$res = grr_sql_command("UPDATE ".TABLE_PREFIX."_page set valeur = ? where nom = 'popup'", "s", [$texte_popup]);
 
 
 }
@@ -205,7 +199,7 @@ if (version_compare($gm_version_grr, '1.9.1', '<'))
 		$liste = "";
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		{
-			$test = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE type_letter='".$row[0]."'");
+			$test = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE type_letter = ?", "s", [(string)$row[0]]);
 			if ($test == -1) $liste .= $row[0]." ";
 		}
 		if ($liste != "")

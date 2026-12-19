@@ -61,8 +61,8 @@ foreach($form_vars as $var => $params)
 	FROM ".TABLE_PREFIX."_entry, ".TABLE_PREFIX."_room, ".TABLE_PREFIX."_area
 	WHERE ".TABLE_PREFIX."_entry.room_id = ".TABLE_PREFIX."_room.id
 	AND ".TABLE_PREFIX."_room.area_id = ".TABLE_PREFIX."_area.id
-	AND ".TABLE_PREFIX."_entry.id='".$p_idresa."'";
-	$res = grr_sql_query($sql);
+	AND ".TABLE_PREFIX."_entry.id=?";
+	$res = grr_sql_query($sql, "i", [(int)$p_idresa]);
 	if (!$res)
 		fatal_error(0, grr_sql_error());
 
@@ -71,8 +71,8 @@ foreach($form_vars as $var => $params)
 
 
 	// Historique de la réservation
-	$sql = "SELECT idlogresa, date, identifiant, action, infoscomp FROM ".TABLE_PREFIX."_log_resa WHERE idresa = '".$p_idresa."' ORDER BY date ASC";
-	$res = grr_sql_query($sql);
+	$sql = "SELECT idlogresa, date, identifiant, action, infoscomp FROM ".TABLE_PREFIX."_log_resa WHERE idresa = ? ORDER BY date ASC";
+	$res = grr_sql_query($sql, "i", [(int)$p_idresa]);
 
 	$logsResa = array ();
 
@@ -85,8 +85,8 @@ foreach($form_vars as $var => $params)
 	}
 
 	// Historique des notifications liées à la réservation
-	$sql = "SELECT date, sujet, type, erreur, idlogmail FROM ".TABLE_PREFIX."_log_mail WHERE idresa = '".$p_idresa."' ORDER BY date ASC";
-	$res2 = grr_sql_query($sql);
+	$sql = "SELECT date, sujet, type, erreur, idlogmail FROM ".TABLE_PREFIX."_log_mail WHERE idresa = ? ORDER BY date ASC";
+	$res2 = grr_sql_query($sql, "i", [(int)$p_idresa]);
 
 
 	if ($res2)

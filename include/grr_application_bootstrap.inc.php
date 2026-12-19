@@ -138,6 +138,6 @@ if (($GLOBALS['grr_symfony_twig'] ?? null) instanceof \Twig\Environment) {
 if (strpos($back, 'login') !== false && $userConnecte === 'with_session') {
     $valeurPopup = grr_sql_query1("SELECT valeur FROM ".TABLE_PREFIX."_page WHERE nom = 'popup'");
     if ($valeurPopup != '' && $valeurPopup != -1) {
-        $d['gPopup'] = grr_sql_query1("SELECT popup FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".getUserName()."'");
+        $d['gPopup'] = grr_sql_query1("SELECT popup FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)getUserName()]);
     }
 }

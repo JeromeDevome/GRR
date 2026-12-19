@@ -171,8 +171,8 @@ foreach($form_vars as $var => $params)
         else
             $d['enregistrement'] = get_vocab('admin_page_reservation_sync_terminee')."<br />";
     } elseif ($p_sync == 2) {
-        $sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET default_language='".Settings::get('default_language')."'";
-        if (grr_sql_command($sql) < 0)
+        $sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET default_language=?";
+        if (grr_sql_command($sql, "s", [(string)Settings::get('default_language')]) < 0)
             fatal_error(0, grr_sql_error());
         else
             $d['enregistrement'] = get_vocab('admin_page_reservation_sync_terminee')."<br />";

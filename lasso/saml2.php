@@ -100,9 +100,9 @@ class EndpointExemple extends LassoSPKitSaml2Endpoint {
 
 	      // See admin_view_connexions.php:67
 	      $sql = "SELECT session_id FROM ".TABLE_PREFIX."_log
-                      WHERE login = '" . SecuChaine::ProtectDataSql($id) . "'
+                      WHERE login = ?
                       AND end > NOW()";
-	      $res = grr_sql_query($sql);
+	      $res = grr_sql_query($sql, "s", [(string)$id]);
 	      if ($res) {
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		  {

@@ -55,8 +55,8 @@ if($p_id_site != -1)
 	if($p_action == 1 && $p_id_site != -1) // Mise à jour des utilisateurs
 	{
 		// On efface tout les utilisateurs ayant les droits sur le site avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE id_site = '$p_id_site' AND idgroupes = 0";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE id_site = ? AND idgroupes = 0";
+		if (grr_sql_command($sql, "i", [(int)$p_id_site]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -64,15 +64,15 @@ if($p_id_site != -1)
 
 			foreach ($selectedUsers as $selectedUser)
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_user_site WHERE (login = '".$selectedUser."' and id_site = '$p_id_site')";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_user_site WHERE (login = ? and id_site = ?)";
+				$res = grr_sql_query($sql, "si", [(string)$selectedUser, (int)$p_id_site]);
 				$test = grr_sql_count($res);
 				if ($test == 0)
 				{
 					if ($selectedUser != '')
 					{
-						$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_site SET login= '$selectedUser', id_site = '$p_id_site'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_site SET login= ?, id_site = ?";
+						if (grr_sql_command($sql, "si", [(string)$selectedUser, (int)$p_id_site]) < 0)
 							fatal_error(1, "<p>" . grr_sql_error());
 						else
 						{
@@ -87,12 +87,12 @@ if($p_id_site != -1)
 	elseif($p_action == 2 && $p_id_site != -1) // Mise à jour des groupes
 	{
 		// On efface tout les utilisateurs ayant les droits sur le site VIA UN GROUPE avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_site WHERE id_site = '$p_id_site'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_site WHERE id_site = ?";
+		if (grr_sql_command($sql, "i", [(int)$p_id_site]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE id_site = '$p_id_site' AND idgroupes <> 0";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE id_site = ? AND idgroupes <> 0";
+		if (grr_sql_command($sql, "i", [(int)$p_id_site]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -102,8 +102,8 @@ if($p_id_site != -1)
 			{
 				if($selectGroup != '')
 				{
-					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_site SET idgroupes= '$selectGroup', id_site = '$p_id_site'";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_site SET idgroupes= ?, id_site = ?";
+					if (grr_sql_command($sql, "ii", [(int)$selectGroup, (int)$p_id_site]) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());
 					else
 					{
@@ -145,8 +145,8 @@ if($p_id_site != -1)
 	if ($p_id_site != -1)
 	{
 		// Utilisateurs ayant accès au site restreint
-		$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, p.nom FROM ".TABLE_PREFIX."_utilisateurs u INNER JOIN ".TABLE_PREFIX."_j_user_site j ON u.login = j.login LEFT JOIN ".TABLE_PREFIX."_groupes p ON j.idgroupes = p.idgroupes WHERE j.id_site = '$p_id_site' ORDER BY u.nom, u.prenom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, p.nom FROM ".TABLE_PREFIX."_utilisateurs u INNER JOIN ".TABLE_PREFIX."_j_user_site j ON u.login = j.login LEFT JOIN ".TABLE_PREFIX."_groupes p ON j.idgroupes = p.idgroupes WHERE j.id_site = ? ORDER BY u.nom, u.prenom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_site]);
 		$nombre = grr_sql_count($res);
 		if ($res)
 			for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
@@ -155,15 +155,15 @@ if($p_id_site != -1)
 			}
 
 		// Utilisateurs pouvant être ajouté
-		$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif' and (statut='utilisateur' or statut='visiteur' or statut='gestionnaire_utilisateur')) AND login NOT IN (SELECT login FROM ".TABLE_PREFIX."_j_user_site WHERE id_site = '$p_id_site') ORDER BY nom, prenom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif' and (statut='utilisateur' or statut='visiteur' or statut='gestionnaire_utilisateur')) AND login NOT IN (SELECT login FROM ".TABLE_PREFIX."_j_user_site WHERE id_site = ?) ORDER BY nom, prenom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_site]);
 		if ($res)
 			for ($i = 0; ($row3 = grr_sql_row($res, $i)); $i++)
 				$utilisateursAjoutable[] = array('login' => $row3[0], 'nom' => $row3[1], 'prenom' => $row3[2]);
 
 		// Groupes ayant accès au site restreint
-		$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_site j WHERE (j.id_site='$p_id_site' and g.idgroupes=j.idgroupes) ORDER BY g.nom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_site j WHERE (j.id_site=? and g.idgroupes=j.idgroupes) ORDER BY g.nom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_site]);
 		$nombre = grr_sql_count($res);
 
 		if ($res)
@@ -173,8 +173,8 @@ if($p_id_site != -1)
 			}
 
 		// Groupes pouvant être ajouté
-		$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_site WHERE id_site = '$p_id_site') ORDER BY nom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_site WHERE id_site = ?) ORDER BY nom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_site]);
 		if ($res)
 			for ($i = 0; ($row3 = grr_sql_row($res, $i)); $i++)
 				$groupesAjoutable[] = array('idgroupe' => $row3[0], 'nom' => $row3[1]);

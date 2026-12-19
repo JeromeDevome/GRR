@@ -62,10 +62,10 @@ $d['area'] = $area;
 $d['id_site'] = $id_site;
 
 // contrôle des paramètres $room et $area
-$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE id=$room");
+$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$room]);
 if($test == -1) // $room ne définit pas une ressource
 {
-  $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_area WHERE id=$area");
+  $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$area]);
   if($test == -1) // $area ne définit pas un domaine
   {
     $lien = page_accueil();

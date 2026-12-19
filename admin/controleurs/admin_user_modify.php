@@ -62,7 +62,7 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 // Un gestionnaire d'utilisateurs ne peut pas modifier un administrateur général ou un gestionnaire d'utilisateurs
 if (isset($p_user_login) && (SecuAccess::UserLevel(getUserName(),-1,'user') ==  1))
 {
-	$test_statut = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".$p_user_login."'");
+	$test_statut = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$p_user_login]);
 	if (($test_statut == "administrateur") or ($test_statut == "gestionnaire_utilisateur"))
 	{
 		showAccessDenied($back);
@@ -160,8 +160,8 @@ $user_etat = '';
 					}
 
 					if(Settings::get("mail_user_unique") == 1){
-						$nbEmail = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs WHERE email = '".SecuChaine::ProtectDataSql($p_email)."'";
-						if(grr_sql_query1($nbEmail) > 0){
+						$nbEmail = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs WHERE email = ?";
+						if(grr_sql_query1($nbEmail, "s", [(string)$p_email]) > 0){
 							$msg = get_vocab("mail_user_unique_error");
 							$retry = true;
 						}
@@ -179,8 +179,8 @@ $user_etat = '';
 					}
 					else
 					{
-						$sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".$p_user_login."'";
-						$res = grr_sql_query($sql);
+						$sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+						$res = grr_sql_query($sql, "s", [(string)$p_user_login]);
 						$nombreligne = grr_sql_count ($res);
 						if ($nombreligne != 0)
 						{
@@ -190,27 +190,27 @@ $user_etat = '';
 						if($retry == false)
 						{
 							$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs SET
-							nom='".SecuChaine::ProtectDataSql($p_nom)."',
-							prenom='".SecuChaine::ProtectDataSql($p_prenom)."',
-							login='".SecuChaine::ProtectDataSql($p_user_login)."',
-							password='".SecuChaine::ProtectDataSql($p_password_c)."',
-							changepwd='".SecuChaine::ProtectDataSql($p_changepwd)."',
-							statut='".SecuChaine::ProtectDataSql($p_statut)."',
-							email='".SecuChaine::ProtectDataSql($p_email)."',
-							telephone_mobile='".SecuChaine::ProtectDataSql($p_telephone_mobile)."',
-							telephone_fixe='".SecuChaine::ProtectDataSql($p_telephone_fixe)."',
-							etat='".SecuChaine::ProtectDataSql($p_etat)."',
-							source='".SecuChaine::ProtectDataSql($p_source)."',
-							commentaire='".SecuChaine::ProtectDataSql($p_commentaire)."',
-							desactive_mail='".SecuChaine::ProtectDataSql($p_desactive_mail)."',
-							default_site = '".$p_id_site."',
-							default_area = '".$p_id_area."',
-							default_room = '".$p_id_room."',
-							default_style = '".$p_default_css."',
-							default_list_type = '".$p_area_list_format."',
-							default_language = '".$p_default_language."'";
+							nom=?,
+							prenom=?,
+							login=?,
+							password=?,
+							changepwd=?,
+							statut=?,
+							email=?,
+							telephone_mobile=?,
+							telephone_fixe=?,
+							etat=?,
+							source=?,
+							commentaire=?,
+							desactive_mail=?,
+							default_site = ?,
+							default_area = ?,
+							default_room = ?,
+							default_style = ?,
+							default_list_type = ?,
+							default_language = ?";
 
-							if (grr_sql_command($sql) < 0)
+							if (grr_sql_command($sql, "sssssssssssssiiisss", [(string)$p_nom, (string)$p_prenom, (string)$p_user_login, (string)$p_password_c, (string)$p_changepwd, (string)$p_statut, (string)$p_email, (string)$p_telephone_mobile, (string)$p_telephone_fixe, (string)$p_etat, (string)$p_source, (string)$p_commentaire, (string)$p_desactive_mail, (int)$p_id_site, (int)$p_id_area, (int)$p_id_room, (string)$p_default_css, (string)$p_area_list_format, (string)$p_default_language]) < 0)
 							{
 								fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
 							}
@@ -225,8 +225,8 @@ $user_etat = '';
 
 							// Groupes
 							// Normalement la suppression ne sert pas mais en cas de résidut d'un ancien compte comportant ce login...
-							$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$p_user_login'";
-							if (grr_sql_command($sql) < 0)
+							$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login=?";
+							if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 								fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 
 							if(isset($p_groupes) && !empty($p_groupes)){
@@ -234,8 +234,8 @@ $user_etat = '';
 								{
 									if ($valeur != '')
 									{
-										$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= '$p_user_login', idgroupes = '$valeur'";
-										if (grr_sql_command($sql) < 0)
+										$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= ?, idgroupes = ?";
+										if (grr_sql_command($sql, "si", [(string)$p_user_login, (int)$valeur]) < 0)
 											fatal_error(1, "<p>" . grr_sql_error());
 									}
 								}
@@ -257,15 +257,15 @@ $user_etat = '';
 				$test_statut = TRUE;
 				if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 				{
-					$old_statut = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($p_user_login)."'");
+					$old_statut = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$p_user_login]);
 					if (((($old_statut == "administrateur") || ($old_statut == "gestionnaire_utilisateur")) && ($old_statut != $p_statut))
 						|| ((($old_statut == "utilisateur") || ($old_statut == "visiteur")) && (($p_statut == "administrateur") || ($p_statut == "gestionnaire_utilisateur"))))
 						$test_statut = FALSE;
 				}
 
 				if(Settings::get("mail_user_unique") == 1){
-					$nbEmail = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs WHERE email = '".SecuChaine::ProtectDataSql($p_email)."' AND login <> '".SecuChaine::ProtectDataSql($p_user_login)."'";
-					if(grr_sql_query1($nbEmail) > 0){
+					$nbEmail = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs WHERE email = ? AND login <> ?";
+					if(grr_sql_query1($nbEmail, "ss", [(string)$p_email, (string)$p_user_login]) > 0){
 						$msg = get_vocab("mail_user_unique_error");
 						$retry = true;
 					}
@@ -281,7 +281,7 @@ $user_etat = '';
 					// On demande un changement de la source ext->local
 					if (($p_password == '') && ($p_password2 == ''))
 					{
-						$old_mdp = grr_sql_query1("SELECT password FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($p_user_login)."'");
+						$old_mdp = grr_sql_query1("SELECT password FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$p_user_login]);
 						if (($old_mdp == '') || ($old_mdp == -1))
 						{
 							$msg = get_vocab("passwd_error");
@@ -302,33 +302,41 @@ $user_etat = '';
 				}
 				if ($retry == false)
 				{
-					$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET nom='".SecuChaine::ProtectDataSql($p_nom)."',
-					prenom='".SecuChaine::ProtectDataSql($p_prenom)."',
-					statut='".SecuChaine::ProtectDataSql($p_statut)."',
-					changepwd='".SecuChaine::ProtectDataSql($p_changepwd)."',
-					email='".SecuChaine::ProtectDataSql($p_email)."',
-					telephone_mobile='".SecuChaine::ProtectDataSql($p_telephone_mobile)."',
-					telephone_fixe='".SecuChaine::ProtectDataSql($p_telephone_fixe)."',";
+					$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET nom=?,
+					prenom=?,
+					statut=?,
+					changepwd=?,
+					email=?,
+					telephone_mobile=?,
+					telephone_fixe=?,";
+					$types = "sssssss";
+					$params = [(string)$p_nom, (string)$p_prenom, (string)$p_statut, (string)$p_changepwd, (string)$p_email, (string)$p_telephone_mobile, (string)$p_telephone_fixe];
 					if ($p_source=="local")
 					{
 						$sql .= "source='local',";
 						if ($p_password_c!='')
-							$sql .= "password='".SecuChaine::ProtectDataSql($p_password_c)."',";
+						{
+							$sql .= "password=?,";
+							$types .= "s";
+							$params[] = (string)$p_password_c;
+						}
 					}
 					else
 						$sql .= "source='ext',password='',";
-					$sql .= "etat='".SecuChaine::ProtectDataSql($p_etat)."',
-					commentaire='".SecuChaine::ProtectDataSql($p_commentaire)."',
-					desactive_mail='".SecuChaine::ProtectDataSql($p_desactive_mail)."',
-					default_site='".SecuChaine::ProtectDataSql($p_id_site)."',
-					default_area='".SecuChaine::ProtectDataSql($p_id_area)."',
-					default_room='".SecuChaine::ProtectDataSql($p_id_room)."',
-					default_style='".SecuChaine::ProtectDataSql($p_default_css)."',
-					default_list_type='".SecuChaine::ProtectDataSql($p_area_list_format)."',
-					default_language='".SecuChaine::ProtectDataSql($p_default_language)."' 
-					WHERE login='".SecuChaine::ProtectDataSql($p_user_login)."'";
+					$sql .= "etat=?,
+					commentaire=?,
+					desactive_mail=?,
+					default_site=?,
+					default_area=?,
+					default_room=?,
+					default_style=?,
+					default_list_type=?,
+					default_language=? 
+					WHERE login=?";
+					$types .= "ssssssssss";
+					array_push($params, (string)$p_etat, (string)$p_commentaire, (string)$p_desactive_mail, (string)$p_id_site, (string)$p_id_area, (string)$p_id_room, (string)$p_default_css, (string)$p_area_list_format, (string)$p_default_language, (string)$p_user_login);
 
-					if (grr_sql_command($sql) < 0)
+					if (grr_sql_command($sql, $types, $params) < 0)
 					{
 						fatal_error(0, get_vocab("message_records_error") . grr_sql_error());
 					}
@@ -336,72 +344,72 @@ $user_etat = '';
 					// Cas où on a déclaré un utilisateur inactif, on le supprime dans les tables ".TABLE_PREFIX."_j_user_area,  ".TABLE_PREFIX."_j_mailuser_room
 					if ($p_etat != 'actif')
 					{
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 					}
 					// Cas où on a déclaré un utilisateur visiteur, on le supprime dans les tables ".TABLE_PREFIX."_j_user_area, ".TABLE_PREFIX."_j_mailuser_room et ".TABLE_PREFIX."_j_user_room
 					if ($p_statut == 'visiteur')
 					{
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 					}
 					if ($p_statut == 'administrateur')
 					{
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
-						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$p_user_login'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?";
+						if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 							fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 					}
 					/* Groupes */
 					//Supression
-					$sql = "SELECT idgroupes FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$p_user_login'";
-					$res = grr_sql_query($sql);
+					$sql = "SELECT idgroupes FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login=?";
+					$res = grr_sql_query($sql, "s", [(string)$p_user_login]);
 					if ($res)
 					{
 						for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 						{
-							$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$p_user_login'";
-							if (grr_sql_command($sql) < 0)
+							$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login=?";
+							if (grr_sql_command($sql, "s", [(string)$p_user_login]) < 0)
 								fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 
 							synchro_groupe($row[0], 0);
@@ -413,8 +421,8 @@ $user_etat = '';
 						{
 							if ($valeur != '')
 							{
-								$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= '$p_user_login', idgroupes = '$valeur'";
-								if (grr_sql_command($sql) < 0)
+								$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= ?, idgroupes = ?";
+								if (grr_sql_command($sql, "si", [(string)$p_user_login, (int)$valeur]) < 0)
 									fatal_error(1, "<p>" . grr_sql_error());
 								synchro_groupe($valeur, 0);
 							}
@@ -458,7 +466,7 @@ $user_etat = '';
 	// On appelle les informations de l'utilisateur dans le cas d'une modification
 	if ($p_user_login != '')
 	{
-		$res = grr_sql_query("SELECT nom, prenom, statut, etat, email, telephone_mobile, telephone_fixe, source, changepwd, default_site, default_area, default_room, default_style, default_list_type, default_language, commentaire, desactive_mail FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$p_user_login'");
+		$res = grr_sql_query("SELECT nom, prenom, statut, etat, email, telephone_mobile, telephone_fixe, source, changepwd, default_site, default_area, default_room, default_style, default_list_type, default_language, commentaire, desactive_mail FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$p_user_login]);
 		if (!$res)
 			fatal_error(0, get_vocab('message_records_error'));
 		$utilisateur = grr_sql_row_keyed($res, 0);
@@ -532,8 +540,7 @@ $user_etat = '';
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		{
-			$req_ug = "SELECT idutilisateursgroupes FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login = '".$p_user_login."' AND idgroupes = '".$row[0]."'";
-			$req_ug = grr_sql_query($req_ug);
+			$req_ug = grr_sql_query("SELECT idutilisateursgroupes FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login = ? AND idgroupes = ?", "si", [(string)$p_user_login, (int)$row[0]]);
 			if (grr_sql_count($req_ug) > 0) // Il est dans le groupe
 			{
 				$groupespresent[] = array('idgroupes' => $row[0], 'nom' => $row[1] );
@@ -563,7 +570,7 @@ $user_etat = '';
 			{
 				for ($i = 0; ($row_site = grr_sql_row($res_site, $i)); $i++)
 				{
-					$test_admin = grr_sql_query1("SELECT count(id_site) FROM ".TABLE_PREFIX."_j_useradmin_site j where j.login = '".$p_user_login."' and j.id_site='".$row_site[0]."'");
+					$test_admin = grr_sql_query1("SELECT count(id_site) FROM ".TABLE_PREFIX."_j_useradmin_site j where j.login = ? and j.id_site=?", "si", [(string)$p_user_login, (int)$row_site[0]]);
 					if ($test_admin >= 1)
 						$is_admin = 'y';
 					else
@@ -572,14 +579,14 @@ $user_etat = '';
 						left join ".TABLE_PREFIX."_area a on r.area_id=a.id
 						left join ".TABLE_PREFIX."_j_site_area sa on a.id=sa.id_area
 						left join ".TABLE_PREFIX."_site s on sa.id_site=s.id
-						where s.id='".$row_site[0]."'");
+						where s.id=?", "i", [(int)$row_site[0]]);
 					$req_room = "SELECT r.room_name FROM ".TABLE_PREFIX."_room r
 					left join ".TABLE_PREFIX."_j_user_room j on r.id=j.id_room
 					left join ".TABLE_PREFIX."_area a on r.area_id=a.id
 					left join ".TABLE_PREFIX."_j_site_area sa on a.id=sa.id_area
 					left join ".TABLE_PREFIX."_site s on sa.id_site=s.id
-					where j.login = '".$p_user_login."' and s.id='".$row_site[0]."'";
-					$res_room = grr_sql_query($req_room);
+					where j.login = ? and s.id=?";
+					$res_room = grr_sql_query($req_room, "si", [(string)$p_user_login, (int)$row_site[0]]);
 					$is_gestionnaire = '';
 					if ($res_room)
 					{
@@ -598,8 +605,8 @@ $user_etat = '';
 					left join ".TABLE_PREFIX."_area a on r.area_id=a.id
 					left join ".TABLE_PREFIX."_j_site_area sa on a.id=sa.id_area
 					left join ".TABLE_PREFIX."_site s on sa.id_site=s.id
-					where j.login = '".$p_user_login."' and s.id='".$row_site[0]."'";
-					$res_mail = grr_sql_query($req_mail);
+					where j.login = ? and s.id=?";
+					$res_mail = grr_sql_query($req_mail, "si", [(string)$p_user_login, (int)$row_site[0]]);
 					$is_mail = '';
 					if ($res_mail)
 					{
@@ -610,7 +617,7 @@ $user_etat = '';
 					}
 					if ($row_site[2] == 'r')
 					{
-						$test_restreint = grr_sql_query1("SELECT count(id_site) from ".TABLE_PREFIX."_j_user_site j where j.login = '".$p_user_login."' and j.id_site='".$row_site[0]."'");
+						$test_restreint = grr_sql_query1("SELECT count(id_site) from ".TABLE_PREFIX."_j_user_site j where j.login = ? and j.id_site=?", "si", [(string)$p_user_login, (int)$row_site[0]]);
 						if ($test_restreint >= 1)
 							$is_restreint = 'y';
 						else
@@ -658,19 +665,19 @@ $user_etat = '';
 		{
 			for ($i = 0; ($row_area = grr_sql_row($res_area, $i)); $i++)
 			{
-				$test_admin = grr_sql_query1("SELECT count(id_area) FROM ".TABLE_PREFIX."_j_useradmin_area j where j.login = '".$p_user_login."' and j.id_area='".$row_area[0]."'");
+				$test_admin = grr_sql_query1("SELECT count(id_area) FROM ".TABLE_PREFIX."_j_useradmin_area j where j.login = ? and j.id_area=?", "si", [(string)$p_user_login, (int)$row_area[0]]);
 				if ($test_admin >= 1)
 					$is_admin = 'y';
 				else
 					$is_admin = 'n';
 				$nb_room = grr_sql_query1("SELECT count(r.room_name) FROM ".TABLE_PREFIX."_room r
 					left join ".TABLE_PREFIX."_area a on r.area_id=a.id
-					where a.id='".$row_area[0]."'");
+					where a.id=?", "i", [(int)$row_area[0]]);
 				$req_room = "SELECT r.room_name FROM ".TABLE_PREFIX."_room r
 				left join ".TABLE_PREFIX."_j_user_room j on r.id=j.id_room
 				left join ".TABLE_PREFIX."_area a on r.area_id=a.id
-				where j.login = '".$p_user_login."' and a.id='".$row_area[0]."'";
-				$res_room = grr_sql_query($req_room);
+				where j.login = ? and a.id=?";
+				$res_room = grr_sql_query($req_room, "si", [(string)$p_user_login, (int)$row_area[0]]);
 				$is_gestionnaire = '';
 				if ($res_room)
 				{
@@ -687,8 +694,8 @@ $user_etat = '';
 				$req_mail = "SELECT r.room_name from ".TABLE_PREFIX."_room r
 				left join ".TABLE_PREFIX."_j_mailuser_room j on r.id=j.id_room
 				left join ".TABLE_PREFIX."_area a on r.area_id=a.id
-				where j.login = '".$p_user_login."' and a.id='".$row_area[0]."'";
-				$res_mail = grr_sql_query($req_mail);
+				where j.login = ? and a.id=?";
+				$res_mail = grr_sql_query($req_mail, "si", [(string)$p_user_login, (int)$row_area[0]]);
 				$is_mail = '';
 				if ($res_mail)
 				{
@@ -699,7 +706,7 @@ $user_etat = '';
 				}
 				if ($row_area[2] == 'r')
 				{
-					$test_restreint = grr_sql_query1("SELECT count(id_area) from ".TABLE_PREFIX."_j_user_area j where j.login = '".$p_user_login."' and j.id_area='".$row_area[0]."'");
+					$test_restreint = grr_sql_query1("SELECT count(id_area) from ".TABLE_PREFIX."_j_user_area j where j.login = ? and j.id_area=?", "si", [(string)$p_user_login, (int)$row_area[0]]);
 					if ($test_restreint >= 1)
 						$is_restreint = 'y';
 					else
@@ -741,8 +748,8 @@ $user_etat = '';
 		}
 
 		// peut réserver une ressource restreinte ?
-		$req_room = "SELECT DISTINCT r.id, r.room_name FROM ".TABLE_PREFIX."_room r JOIN ".TABLE_PREFIX."_j_userbook_room j ON j.id_room = r.id WHERE j.login = '".$p_user_login."'";
-		$res_room = grr_sql_query($req_room);
+		$req_room = "SELECT DISTINCT r.id, r.room_name FROM ".TABLE_PREFIX."_room r JOIN ".TABLE_PREFIX."_j_userbook_room j ON j.id_room = r.id WHERE j.login = ?";
+		$res_room = grr_sql_query($req_room, "s", [(string)$p_user_login]);
 		if ($res_room && grr_sql_count($res_room)>0){
 			$ressoureceRestreinte = "<h3>".get_vocab('user_can_book')."</h3><ul>";
 			while($room = mysqli_fetch_array($res_room)){

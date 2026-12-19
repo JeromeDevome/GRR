@@ -89,7 +89,7 @@ final class ReservationFileController
         }
 
         $result = grr_sql_query(
-            'SELECT file_name, id_entry FROM '.TABLE_PREFIX.'_files WHERE id='.$fileId
+            'SELECT file_name, id_entry FROM '.TABLE_PREFIX.'_files WHERE id=?', 'i', [(int) $fileId]
         );
         if (!$result) {
             throw new \RuntimeException('Erreur de lecture en base de données.');
@@ -132,7 +132,7 @@ final class ReservationFileController
 
         if ($message === '' || $resolvedFilePath === false) {
             $deleteResult = grr_sql_command(
-                'DELETE FROM '.TABLE_PREFIX.'_files WHERE id='.$fileId.' AND id_entry='.$entryId
+                'DELETE FROM '.TABLE_PREFIX.'_files WHERE id=? AND id_entry=?', 'ii', [(int) $fileId, (int) $entryId]
             );
             if ($deleteResult < 0) {
                 $message .= 'Erreur de suppression dans la base de données.';

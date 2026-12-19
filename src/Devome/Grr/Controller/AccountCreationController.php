@@ -98,14 +98,12 @@ final class AccountCreationController
             if (!$hasError) {
                 $passwordHash = password_hash($values['mdp1'], PASSWORD_DEFAULT);
                 $sql = 'INSERT INTO '.TABLE_PREFIX.'_utilisateurs_demandes SET '
-                    ."nom='".SecuChaine::ProtectDataSql($values['nom'])."', "
-                    ."prenom='".SecuChaine::ProtectDataSql($values['prenom'])."', "
-                    ."email='".SecuChaine::ProtectDataSql($values['email'])."', "
-                    ."telephone='".SecuChaine::ProtectDataSql($values['telephone'])."', "
-                    ."mdp='".SecuChaine::ProtectDataSql($passwordHash)."', "
-                    ."commentaire='".SecuChaine::ProtectDataSql($values['commentaire'])."', "
-                    ."datedemande='".date('Ymd')."'";
-                if (grr_sql_command($sql) < 0) {
+                    .'nom=?, prenom=?, email=?, telephone=?, mdp=?, commentaire=?, datedemande=?';
+                $params = [
+                    (string) $values['nom'], (string) $values['prenom'], (string) $values['email'],
+                    (string) $values['telephone'], $passwordHash, (string) $values['commentaire'], date('Ymd'),
+                ];
+                if (grr_sql_command($sql, 'sssssss', $params) < 0) {
                     throw new \RuntimeException('Unable to create the account request: '.grr_sql_error());
                 }
 

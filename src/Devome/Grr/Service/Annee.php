@@ -36,8 +36,8 @@ final class Annee
         $all_day = preg_replace("/ /", " ", $this->translator->trans("all_day"));
         // un type à exclure ?
         $type_exclu = Settings::get('exclude_type_in_views_all'); // nom du type exclu
-        $sql = "SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE ".TABLE_PREFIX."_type_area.type_name = '".$type_exclu."' ";
-        $res = grr_sql_query($sql);
+        $sql = "SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE ".TABLE_PREFIX."_type_area.type_name = ? ";
+        $res = grr_sql_query($sql, "s", [(string)$type_exclu]);
         $row = grr_sql_row($res,'0');
         $typeExclu = (isset($row[0]))? $row[0]:NULL; // lettre identifiant le type exclu
         grr_sql_free($res);
@@ -45,7 +45,7 @@ final class Annee
         $sql = "SELECT start_time, end_time, ".TABLE_PREFIX."_entry.id, name, beneficiaire, ".TABLE_PREFIX."_room.room_name,type, statut_entry, ".TABLE_PREFIX."_entry.description, ".TABLE_PREFIX."_entry.option_reservation, ".TABLE_PREFIX."_room.delais_option_reservation, ".TABLE_PREFIX."_entry.moderate, beneficiaire_ext, clef, ".TABLE_PREFIX."_entry.courrier, ".TABLE_PREFIX."_type_area.type_name, ".TABLE_PREFIX."_entry.overload_desc, ".TABLE_PREFIX."_entry.room_id, nbparticipantmax, ".TABLE_PREFIX."_room.confidentiel_resa
         FROM (".TABLE_PREFIX."_entry INNER JOIN ".TABLE_PREFIX."_room ON ".TABLE_PREFIX."_entry.room_id=".TABLE_PREFIX."_room.id ) 
           INNER JOIN ".TABLE_PREFIX."_type_area ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter
-        WHERE (start_time <= $month_end AND end_time > $month_start AND area_id='".$area."' AND supprimer = 0)
+        WHERE (start_time <= ? AND end_time > ? AND area_id=? AND supprimer = 0)
         ORDER by ".TABLE_PREFIX."_room.order_display, room_name, start_time, end_time ";
         /* contenu de la réponse si succès :
             $row[0] : start_time
@@ -73,7 +73,7 @@ final class Annee
         //The information is stored as:
         // d[monthday]["id"][] = ID of each entry, for linking.
         // d[monthday]["data"][] = "start-stop" times of each entry.
-        $res = grr_sql_query($sql);
+        $res = grr_sql_query($sql, "iii", [(int)$month_end, (int)$month_start, (int)$area]);
         if (!$res)
             echo grr_sql_error();
         else
@@ -215,7 +215,7 @@ final class Annee
            $cyear = date("Y", $t2);
            $name_day = ucfirst(utf8_strftime("%a<br />%d", $t2)); // On inscrit le quantième du jour dans la deuxième ligne
            $temp = mktime(0,0,0,$cmonth,$cday,$cyear);
-           $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY='$temp'");
+           $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY=?", "i", [(int)$temp]);
            $t2 = mktime(0,0,0,$month_num,$cday+1,$year_num);
            if ($display_day[$cweek] == 1)
            {
@@ -242,8 +242,8 @@ final class Annee
            }
        } // Fin affichage de la première ligne
    
-       $sql = "SELECT room_name, capacity, id, description FROM ".TABLE_PREFIX."_room WHERE area_id=$area ORDER BY order_display,room_name";
-       $res = grr_sql_query($sql);
+       $sql = "SELECT room_name, capacity, id, description FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display,room_name";
+       $res = grr_sql_query($sql, "i", [(int)$area]);
        $li = 0;
        $ressourcesMois = array();
        for ($ir = 0; ($row = grr_sql_row($res, $ir)); $ir++)

@@ -46,8 +46,8 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 	if($p_action == 1 && $p_id_room != -1) // Mise à jour des utilisateurs
 	{
 		// On efface tout les utilisateurs ayant les droits sur la ressource avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room = '$p_id_room' AND idgroupes = 0";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room = ? AND idgroupes = 0";
+		if (grr_sql_command($sql, "i", [(int)$p_id_room]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -55,15 +55,15 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 
 			foreach ($selectedUsers as $selectedUser)
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_userbook_room WHERE (login = '".$selectedUser."' and id_room = '$p_id_room')";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_userbook_room WHERE (login = ? and id_room = ?)";
+				$res = grr_sql_query($sql, "si", [(string)$selectedUser, (int)$p_id_room]);
 				$test = grr_sql_count($res);
 				if ($test == 0)
 				{
 					if ($selectedUser != '')
 					{
-						$sql = "INSERT INTO ".TABLE_PREFIX."_j_userbook_room SET login= '$selectedUser', id_room = '$p_id_room'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "INSERT INTO ".TABLE_PREFIX."_j_userbook_room SET login= ?, id_room = ?";
+						if (grr_sql_command($sql, "si", [(string)$selectedUser, (int)$p_id_room]) < 0)
 							fatal_error(1, "<p>" . grr_sql_error());
 						else
 						{
@@ -78,12 +78,12 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 	elseif($p_action == 2 && $p_id_room != -1) // Mise à jour des groupes
 	{
 		// On efface tout les utilisateurs ayant les droits sur le site VIA UN GROUPE avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_room WHERE id_room = '$p_id_room'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_room WHERE id_room = ?";
+		if (grr_sql_command($sql, "i", [(int)$p_id_room]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room = '$p_id_room' AND idgroupes <> 0";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room = ? AND idgroupes <> 0";
+		if (grr_sql_command($sql, "i", [(int)$p_id_room]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -93,8 +93,8 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 			{
 				if($selectGroup != '')
 				{
-					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_room SET idgroupes= '$selectGroup', id_room = '$p_id_room'";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_room SET idgroupes= ?, id_room = ?";
+					if (grr_sql_command($sql, "ii", [(int)$selectGroup, (int)$p_id_room]) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());
 					else
 					{
@@ -157,8 +157,8 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 	if ($p_id_room != -1)
 	{
 		// Utilisateurs ayant accès à la ressource restreinte
-		$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, p.nom FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_userbook_room j ON u.login=j.login LEFT JOIN ".TABLE_PREFIX."_groupes p ON j.idgroupes = p.idgroupes WHERE j.id_room='".$p_id_room."' ORDER BY u.nom, u.prenom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, p.nom FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_userbook_room j ON u.login=j.login LEFT JOIN ".TABLE_PREFIX."_groupes p ON j.idgroupes = p.idgroupes WHERE j.id_room=? ORDER BY u.nom, u.prenom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_room]);
 		if (!$res)
 			grr_sql_error($res);
 		else {
@@ -171,8 +171,8 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 		}
 
 		// Utilisateurs pouvant être ajouté
-		$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif' and (statut='utilisateur' or statut='visiteur' or statut='gestionnaire_utilisateur')) AND login NOT IN (SELECT DISTINCT login FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room = '".$p_id_room."') order by nom, prenom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif' and (statut='utilisateur' or statut='visiteur' or statut='gestionnaire_utilisateur')) AND login NOT IN (SELECT DISTINCT login FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room = ?) order by nom, prenom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_room]);
 		if ($res)
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++){
 				// on n'affiche que les utilisateurs ayant accès à la ressource
@@ -181,8 +181,8 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 			}
 
 		// Groupes ayant accès a la ressource restreinte
-		$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_room j WHERE (j.id_room='$p_id_room' and g.idgroupes=j.idgroupes)  order by g.nom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_room j WHERE (j.id_room=? and g.idgroupes=j.idgroupes)  order by g.nom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_room]);
 		$nombre = grr_sql_count($res);
 
 		if ($res)
@@ -192,8 +192,8 @@ if (SecuAccess::UserLevel(getUserName(), $p_id_room) < 3)
 			}
 
 		// Groupes pouvant être ajouté
-		$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_room WHERE id_room = '$p_id_room') order by nom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_room WHERE id_room = ?) order by nom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_room]);
 		if ($res)
 			for ($i = 0; ($row3 = grr_sql_row($res, $i)); $i++)
 				$groupesAjoutable[] = array('idgroupe' => $row3[0], 'nom' => $row3[1]);

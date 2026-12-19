@@ -32,13 +32,19 @@ class AccountReservations
 		. ", e.beneficiaire_ext, e.moderate, e.supprimer"
 		. " FROM ".TABLE_PREFIX."_entry e, ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_room r, ".TABLE_PREFIX."_type_area t"
 		. " WHERE e.room_id = r.id AND r.area_id = a.id"
-		. " AND e.beneficiaire = '".$login."' ";
+		. " AND e.beneficiaire = ? ";
+		$types = "s";
+		$params = [(string)$login];
 		if ($span)
-			$sql .= "AND e.end_time >= ".time() ;
+		{
+			$sql .= "AND e.end_time >= ? ";
+			$types .= "i";
+			$params[] = time();
+		}
 		$sql .= " AND  t.type_letter = e.type ";
 		$sql .= "ORDER BY e.start_time ASC ";
 
-		$res = grr_sql_query($sql);
+		$res = grr_sql_query($sql, $types, $params);
 		if (!$res)
 			fatal_error(0, grr_sql_error());
 
@@ -98,7 +104,7 @@ class AccountReservations
 			$descriL = " ";
 
 		//Type de réservation
-		$type = grr_sql_query1("SELECT type_name FROM ".TABLE_PREFIX."_type_area WHERE type_letter='".$row[5]."'");
+		$type = grr_sql_query1("SELECT type_name FROM ".TABLE_PREFIX."_type_area WHERE type_letter=?", "s", [(string)$row[5]]);
 		if ($type == -1)
 			$type = "?".$row[5]."?";
 

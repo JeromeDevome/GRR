@@ -84,7 +84,7 @@ $d['yy'] = date("Y", $i);
 $d['ym'] = date("m", $i);
 $d['yd'] = date("d", $i);
 $i = mktime(0, 0, 0, $month, $day, $year);
-$jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE day='$i'");
+$jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE day=?", "i", [(int)$i]);
 $ind = 1;
 $test = 0;
 while (($test == 0) && ($ind <= 7))
@@ -98,7 +98,7 @@ $d['tm'] = date("m",$i);
 $d['td'] = date("d",$i);
 $am7 = mktime($morningstarts, 0, 0, $month, $day, $year);
 $pm7 = mktime($eveningends, $eveningends_minutes, 0, $month, $day, $year);
-$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id='".SecuChaine::ProtectDataSql($area)."'"); // nom du domaine
+$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]); // nom du domaine
 // les réservations associées à notre recherche, ce jour dans ce domaine
 $sql = "SELECT start_time, end_time, ".TABLE_PREFIX."_entry.id, name, beneficiaire, ".TABLE_PREFIX."_room.room_name, type, statut_entry, ".TABLE_PREFIX."_entry.description, ".TABLE_PREFIX."_entry.option_reservation, ".TABLE_PREFIX."_room.delais_option_reservation, ".TABLE_PREFIX."_entry.moderate, beneficiaire_ext, clef, ".TABLE_PREFIX."_entry.courrier, ".TABLE_PREFIX."_type_area.type_name, ".TABLE_PREFIX."_entry.overload_desc, ".TABLE_PREFIX."_entry.room_id, ".TABLE_PREFIX."_entry.nbparticipantmax,
 COALESCE(participants_count.nbparticipants, 0) AS nbparticipants,
@@ -114,12 +114,13 @@ LEFT JOIN (
 ) AS participants_count ON participants_count.idresa = ".TABLE_PREFIX."_entry.id
 WHERE 1=1";
 if (isset($room) && $room != 0) 
-    $sql .= " AND ".TABLE_PREFIX."_room.id = '".$room."' ";
+    $sql .= " AND ".TABLE_PREFIX."_room.id = ? ";
 else 
-    $sql .= " AND ".TABLE_PREFIX."_room.area_id = '".$area."' ";
+    $sql .= " AND ".TABLE_PREFIX."_room.area_id = ? ";
 $sql .= " AND ".TABLE_PREFIX."_type_area.type_letter = ".TABLE_PREFIX."_entry.type 
-AND start_time < ".($pm7+$resolution)." AND end_time > $am7 AND supprimer = 0 
+AND start_time < ? AND end_time > ? AND supprimer = 0 
 ORDER BY start_time";
+$params_resa = [(isset($room) && $room != 0) ? (int)$room : (int)$area, (int)($pm7+$resolution), (int)$am7];
 /* contenu de la réponse si succès :
     $row[0] : start_time
     $row[1] : end_time
@@ -143,7 +144,7 @@ ORDER BY start_time";
 	$row[19]: nbparticipants
 	$row[20]: confidentiel_resa
 */
-$res = grr_sql_query($sql);
+$res = grr_sql_query($sql, "iii", $params_resa);
 if (!$res)
 	echo grr_sql_error();
 else
@@ -193,14 +194,16 @@ grr_sql_free($res);
 // Détermination des ressources à afficher
 if($room != 0) // Une seul ressrouce
 {
-	$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, who_can_book, show_comment, comment_room, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($room)."' ";
+	$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, who_can_book, show_comment, comment_room, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE id = ? ";
+	$params_ress = [(int)$room];
 }
 else // Toute les ressources du domaine
 {
-	$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, who_can_book, show_comment, comment_room, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE area_id='".SecuChaine::ProtectDataSql($area)."' ORDER BY order_display, room_name";
+	$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, who_can_book, show_comment, comment_room, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display, room_name";
+	$params_ress = [(int)$area];
 }
 $ressRetour = $room;
-$ressources = grr_sql_query($sql);
+$ressources = grr_sql_query($sql, "i", $params_ress);
 if (!$ressources)
 	throw new \RuntimeException(grr_sql_error());
 // Contrôle si il y a une ressource dans le domaine
@@ -525,9 +528,9 @@ if ($enable_periods == 'y')
 	$eveningends = 12;
 	$eveningends_minutes = count($periods_name) - 1;
 }
-$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=$area");
-$sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE id=$room";
-$res = grr_sql_query($sql);
+$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]);
+$sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE id=?";
+$res = grr_sql_query($sql, "i", [(int)$room]);
 if ($res){
     $this_room = grr_sql_row_keyed($res,0);
 }
@@ -569,8 +572,9 @@ LEFT JOIN (
     FROM ".TABLE_PREFIX."_participants
     GROUP BY idresa
 ) AS participants_count ON participants_count.idresa = ".TABLE_PREFIX."_entry.id
-WHERE (start_time <= $month_end AND end_time > $month_start AND room_id='".$room."' AND supprimer = 0)
+WHERE (start_time <= ? AND end_time > ? AND room_id=? AND supprimer = 0)
 ORDER by start_time, end_time ";
+$params_resa = [(int)$month_end, (int)$month_start, (int)$room];
 /* contenu de la réponse si succès :
     $row[0] : start_time
     $row[1] : end_time
@@ -595,7 +599,7 @@ ORDER by start_time, end_time ";
     $row[20]: confidentiel_resa
 */
 
-$res = grr_sql_query($sql);
+$res = grr_sql_query($sql, "iii", $params_resa);
 if (!$res)
 	echo grr_sql_error();
 else
@@ -757,7 +761,7 @@ for ($cday = 1; $cday <= $days_in_month; $cday++)
     $num_week_day = ($weekcol + $weekstarts) % 7;
     $t = mktime(0, 0, 0, $month, $cday,$year);
     $name_day = ucfirst(utf8_strftime("%d", $t));
-    $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY='$t'");
+    $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY=?", "i", [(int)$t]);
 	$autreResa = false;
     $plageLibre = false;
     $reservations = array();
@@ -913,8 +917,8 @@ echo $twig->render('mois.twig', array('d' => $d, 'settings' => $AllSettings, 'jo
  */
 
 // Selection des ressources
-$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, who_can_book, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE area_id='".$area."' ORDER BY order_display, room_name";
-$ressources = grr_sql_query($sql);
+$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, who_can_book, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display, room_name";
+$ressources = grr_sql_query($sql, "i", [(int)$area]);
 
 if (!$ressources)
 	throw new \RuntimeException(grr_sql_error());
@@ -949,7 +953,7 @@ $year_week  = date("Y", $time);
 $date_start = mktime($morningstarts, 0, 0, $month_week, $day_week, $year_week);
 $days_in_month = date("t", $date_start);
 $date_end = mktime($eveningends, $eveningends_minutes, 0, $month_week, $day_week + 6, $year_week);
-$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=$area");
+$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]);
 switch ($dateformat)
 {
 	case "en":
@@ -982,11 +986,12 @@ LEFT JOIN (
     GROUP BY idresa
 ) AS participants_count ON participants_count.idresa = ".TABLE_PREFIX."_entry.id
 WHERE
-".TABLE_PREFIX."_area.id = '".$area."' AND
-start_time <= $date_end AND
-end_time > $date_start AND
+".TABLE_PREFIX."_area.id = ? AND
+start_time <= ? AND
+end_time > ? AND
 supprimer = 0 
 ORDER by start_time, end_time, ".TABLE_PREFIX."_entry.id";
+$params_resa = [(int)$area, (int)$date_end, (int)$date_start];
 /* contenu de la réponse si succès :
     $row[0] : start_time
     $row[1] : end_time
@@ -1009,7 +1014,7 @@ ORDER by start_time, end_time, ".TABLE_PREFIX."_entry.id";
 	$row[18]: nbparticipantmax
 	$row[19]: confidentiel_resa
 */
-$res2 = grr_sql_query($sql);
+$res2 = grr_sql_query($sql, "iii", $params_resa);
 if (!$res2)
 	echo grr_sql_error();
 else
@@ -1147,7 +1152,7 @@ for ($weekcol = 0; $weekcol < 7; $weekcol++)
 	$temp_month2 = utf8_strftime("%b", $t);
 	$temp_year = date('Y', $t);
 	$tt = mktime(0, 0, 0, $temp_month, $num_day, $temp_year);
-	$jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE day='$t'");
+	$jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE day=?", "i", [(int)$t]);
 	$t = mktime(0, 0, 0, $temp_month, $num_day + 1, $temp_year);
 	if ($display_day[$num_week_day] == 1)
 	{
@@ -1363,8 +1368,8 @@ echo $twig->render('semaine_all.twig', array('d' => $d, 'settings' => $AllSettin
  */
 
 // Selection des ressources
-$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE area_id='".$area."' ORDER BY order_display, room_name";
-$ressources = grr_sql_query($sql);
+$sql = "SELECT room_name, capacity, id, description, statut_room, show_fic_room, delais_option_reservation, moderate, confidentiel_resa FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display, room_name";
+$ressources = grr_sql_query($sql, "i", [(int)$area]);
 
 if (!$ressources)
 	throw new \RuntimeException(grr_sql_error());
@@ -1390,7 +1395,7 @@ if ($enable_periods == 'y')
 	$eveningends_minutes = count($periods_name) - 1;
 }
 
-$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=$area");
+$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]);
 $i = mktime(0,0,0,$month - 1, 1, $year);
 $d['yy'] = date("Y",$i);
 $d['ym'] = date("n",$i);
@@ -1410,8 +1415,9 @@ LEFT JOIN (
     FROM ".TABLE_PREFIX."_participants
     GROUP BY idresa
 ) AS participants_count ON participants_count.idresa = ".TABLE_PREFIX."_entry.id
-WHERE (start_time <= $month_end AND end_time > $month_start AND area_id='".$area."' AND supprimer = 0)
+WHERE (start_time <= ? AND end_time > ? AND area_id=? AND supprimer = 0)
 ORDER by ".TABLE_PREFIX."_room.order_display, room_name, start_time, end_time ";
+$params_resa = [(int)$month_end, (int)$month_start, (int)$area];
 /* contenu de la réponse si succès :
     $row[0] : start_time
     $row[1] : end_time
@@ -1436,7 +1442,7 @@ ORDER by ".TABLE_PREFIX."_room.order_display, room_name, start_time, end_time ";
     $row[20]: confidentiel_resa
 */
 
-$res = grr_sql_query($sql);
+$res = grr_sql_query($sql, "iii", $params_resa);
 if (!$res)
 	echo grr_sql_error();
 else  //Build an array of information about each day in the month.
@@ -1596,7 +1602,7 @@ for ($cday = 1; $cday <= $days_in_month; $cday++)
     $num_week_day = ($weekcol + $weekstarts) % 7;
     $t = mktime(0, 0, 0, $month,$cday,$year);
     $name_day = ucfirst(utf8_strftime("%d", $t));
-    $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY='$t'");
+    $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY=?", "i", [(int)$t]);
     $autreResa = false;
     $reservations = array();
 
@@ -1749,8 +1755,8 @@ echo $twig->render('mois_all.twig', array('d' => $d, 'settings' => $AllSettings,
 // cette page est partiellement internationalisée : à compléter
 
 // Selection des ressources
-$sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE area_id='".$area."' ORDER BY order_display, room_name";
-$ressources = grr_sql_query($sql);
+$sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display, room_name";
+$ressources = grr_sql_query($sql, "i", [(int)$area]);
 if (!$ressources)
 	throw new \RuntimeException(grr_sql_error());
 // Contrôle s'il y a une ressource dans le domaine
@@ -1773,7 +1779,7 @@ if ($enable_periods=='y')
 	$eveningends_minutes = count($periods_name)-1;
 }
 $this_room_name = "";
-$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=$area");
+$d['nomDomaine'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]);
 $i = mktime(0,0,0,$month-1,1,$year);
 $d['yy'] = date("Y",$i);
 $d['ym'] = date("n",$i);
@@ -1793,8 +1799,9 @@ LEFT JOIN (
     FROM ".TABLE_PREFIX."_participants
     GROUP BY idresa
 ) AS participants_count ON participants_count.idresa = ".TABLE_PREFIX."_entry.id
-WHERE (start_time <= $month_end AND end_time > $month_start AND area_id='".$area."' AND supprimer = 0)
+WHERE (start_time <= ? AND end_time > ? AND area_id=? AND supprimer = 0)
 ORDER by ".TABLE_PREFIX."_room.order_display, room_name, start_time, end_time ";
+$params_resa = [(int)$month_end, (int)$month_start, (int)$area];
 /* contenu de la réponse si succès :
     $row[0] : start_time
     $row[1] : end_time
@@ -1818,7 +1825,7 @@ ORDER by ".TABLE_PREFIX."_room.order_display, room_name, start_time, end_time ";
     $row[19]: nbparticipants
     $row[20]: confidentiel_resa
 */
-$res = grr_sql_query($sql);
+$res = grr_sql_query($sql, "iii", $params_resa);
 if (!$res)
 	echo grr_sql_error();
 else
@@ -1966,7 +1973,7 @@ for ($k = 1; $k <= $days_in_month; $k++)
 	$cweek = date("w", $t2);
 	$name_day = ucfirst(utf8_strftime("%a %d", $t2));
 	$temp = mktime(0, 0, 0, $month,$cday,$year);
-	$jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY='$temp'");
+	$jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY=?", "i", [(int)$temp]);
     $nomCycle = "";
     if ($display_day[$cweek] == 1)
 	{

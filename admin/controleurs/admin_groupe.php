@@ -43,8 +43,8 @@ foreach($form_vars as $var => $params)
 	{
 		VerifyModeDemo();
 
-		$sql = "DELETE FROM ".TABLE_PREFIX."_groupes WHERE idgroupes='$p_groupe'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_groupes WHERE idgroupes=?";
+		if (grr_sql_command($sql, "i", [(int)$p_groupe]) < 0)
 		{
 			fatal_error(1, "<p>" . grr_sql_error());
 		}

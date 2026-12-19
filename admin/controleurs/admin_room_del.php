@@ -45,13 +45,13 @@ if ($p_type == "room")
 	{
 		//They have confirmed it already, so go blast!
 		//First take out all appointments for this room
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE room_id=$p_room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE room_id=$p_room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room  WHERE id_room=$p_room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room=$p_room");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room=$p_room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE room_id=?", "i", [(int)$p_room]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE room_id=?", "i", [(int)$p_room]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room  WHERE id_room=?", "i", [(int)$p_room]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room=?", "i", [(int)$p_room]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room=?", "i", [(int)$p_room]);
 		//Now take out the room itself
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_room WHERE id=$p_room");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_room WHERE id=?", "i", [(int)$p_room]);
 
 		// Supprimer les images de la ressources
 		$cledDossier = hash('ripemd128', $p_room.Settings::get("tokenprivee"));
@@ -65,8 +65,8 @@ if ($p_type == "room")
 	{
 		//We tell them how bad what theyre about to do is
 		//Find out how many appointments would be deleted
-		$sql = "SELECT name, start_time, end_time FROM ".TABLE_PREFIX."_entry WHERE room_id=$p_room";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT name, start_time, end_time FROM ".TABLE_PREFIX."_entry WHERE room_id=?";
+		$res = grr_sql_query($sql, "i", [(int)$p_room]);
 		if (!$res)
 			echo grr_sql_error();
 		else if (grr_sql_count($res) > 0)
@@ -94,29 +94,29 @@ if ($p_type == "area")
 	}
 	//We are only going to let them delete an area if there are
 	//no rooms. its easier
-	$n = grr_sql_query1("SELECT count(*) FROM ".TABLE_PREFIX."_room WHERE area_id=$p_id_area");
+	$n = grr_sql_query1("SELECT count(*) FROM ".TABLE_PREFIX."_room WHERE area_id=?", "i", [(int)$p_id_area]);
 	if ($n == 0)
 	{
 		// Suppression des champ additionnels
-		$sqlstring = "SELECT id FROM ".TABLE_PREFIX."_overload WHERE id_area='".$p_id_area."'";
-		$result = grr_sql_query($sqlstring);
+		$sqlstring = "SELECT id FROM ".TABLE_PREFIX."_overload WHERE id_area=?";
+		$result = grr_sql_query($sqlstring, "i", [(int)$p_id_area]);
 		for ($i = 0; ($field_row = grr_sql_row($result, $i)); $i++)
 		{
 			$id_overload = $field_row[0];
 			// Suppression des données dans les réservations déjà effectuées
 			grrDelOverloadFromEntries($id_overload);
-			$sql = "DELETE FROM ".TABLE_PREFIX."_overload WHERE id=$id_overload;";
-			grr_sql_command($sql);
+			$sql = "DELETE FROM ".TABLE_PREFIX."_overload WHERE id=?;";
+			grr_sql_command($sql, "i", [(int)$id_overload]);
 		}
 		//OK, nothing there, lets blast it away
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area WHERE id=$p_id_area");
-		grr_sql_command("update ".TABLE_PREFIX."_utilisateurs set default_area = '-1', default_room = '-1' WHERE default_area='".$p_id_area."'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area_periodes WHERE id_area=$p_id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area=$p_id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area=$p_id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area=$p_id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area WHERE id_area=$p_id_area");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area=$p_id_area");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$p_id_area]);
+		grr_sql_command("update ".TABLE_PREFIX."_utilisateurs set default_area = '-1', default_room = '-1' WHERE default_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area_periodes WHERE id_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area WHERE id_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area=?", "i", [(int)$p_id_area]);
 		$test = grr_sql_query1("select VALUE from ".TABLE_PREFIX."_setting WHERE NAME='default_area'");
 		if ($test == $p_id_area)
 		{

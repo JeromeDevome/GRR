@@ -55,8 +55,8 @@ if ($p_choix == 1 || $p_choix == 2)
 
 	VerifyModeDemo();
 
-	$sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs_demandes WHERE idutilisateursdemandes = '".$p_iddemande."' AND etat <> '1'";
-	$resDemande = grr_sql_query($sql);
+	$sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs_demandes WHERE idutilisateursdemandes = ? AND etat <> '1'";
+	$resDemande = grr_sql_query($sql, "i", [(int)$p_iddemande]);
 	$nombreligne = grr_sql_count ($resDemande);
 	if ($nombreligne != 0)
 	{
@@ -86,8 +86,8 @@ if ($p_choix == 1 || $p_choix == 2)
 			$test_login = preg_replace("/([A-Za-z0-9_@.-])/","",$p_login);
 			if($test_login == ""){
 
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".SecuChaine::ProtectDataSql($p_login)."'";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+				$res = grr_sql_query($sql, "s", [(string)$p_login]);
 				$nombreligne = grr_sql_count ($res);
 				if ($nombreligne != 0 || $p_login == "")
 				{
@@ -101,23 +101,23 @@ if ($p_choix == 1 || $p_choix == 2)
 					$defautRessource = intval(Settings::get("default_room"));
 
 					$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs SET
-					nom='".SecuChaine::ProtectDataSql($demande['nom'])."',
-					prenom='".SecuChaine::ProtectDataSql($demande['prenom'])."',
-					login='".SecuChaine::ProtectDataSql($p_login)."',
-					password='".SecuChaine::ProtectDataSql($demande['mdp'])."',
+					nom=?,
+					prenom=?,
+					login=?,
+					password=?,
 					changepwd='0',
-					statut='".SecuChaine::ProtectDataSql($p_statut)."',
-					email='".SecuChaine::ProtectDataSql($demande['email'])."',
+					statut=?,
+					email=?,
 					etat='actif',
-					default_site = '".$defautSite."',
-					default_area = '".$defautDomaine."',
-					default_room = '".$defautRessource."',
-					default_style = '".SecuChaine::ProtectDataSql(Settings::get("default_css"))."',
-					default_list_type = '".SecuChaine::ProtectDataSql(Settings::get("area_list_format"))."',
-					default_language = '".SecuChaine::ProtectDataSql(Settings::get("default_language"))."',
+					default_site = ?,
+					default_area = ?,
+					default_room = ?,
+					default_style = ?,
+					default_list_type = ?,
+					default_language = ?,
 					source='local'";
 
-					if (grr_sql_command($sql) < 0)
+					if (grr_sql_command($sql, "ssssssiiisss", [(string)$demande['nom'], (string)$demande['prenom'], (string)$p_login, (string)$demande['mdp'], (string)$p_statut, (string)$demande['email'], (int)$defautSite, (int)$defautDomaine, (int)$defautRessource, (string)Settings::get("default_css"), (string)Settings::get("area_list_format"), (string)Settings::get("default_language")]) < 0)
 					{
 						fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
 						$erreur = true;
@@ -152,12 +152,9 @@ if ($p_choix == 1 || $p_choix == 2)
 		// Dans tout les cas on met à jour le choix sauf si il y a eu une erreur
 		if($erreur == false)
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs_demandes SET
-			etat='".$p_choix."',
-			gestionnaire='".SecuChaine::ProtectDataSql(getUserName())."',
-			datedemande='".date("Ymd")."'
-			WHERE idutilisateursdemandes='".$p_iddemande."'";
-			if (grr_sql_command($sql) < 0)
+			$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs_demandes SET etat = ?, gestionnaire = ?, datedemande = ?
+			WHERE idutilisateursdemandes = ?";
+			if (grr_sql_command($sql, "sssi", [(string)$p_choix, (string)getUserName(), date("Ymd"), (int)$p_iddemande]) < 0)
 			{
 				fatal_error(0, get_vocab("message_records_error") . grr_sql_error());
 			}

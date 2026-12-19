@@ -37,8 +37,8 @@ foreach($form_vars as $var => $params)
 	if($p_action == 1 && $p_id_area != -1) // Mise à jour des utilisateurs
 	{
 		// On efface tout les utilisateurs ayant les droits sur le site avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area = '$p_id_area'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area = ?";
+		if (grr_sql_command($sql, "i", [(int)$p_id_area]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -46,15 +46,15 @@ foreach($form_vars as $var => $params)
 
 			foreach ($selectedUsers as $selectedUser)
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login = '".$selectedUser."' AND id_area = '$p_id_area')";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login = ? AND id_area = ?)";
+				$res = grr_sql_query($sql, "si", [(string)$selectedUser, (int)$p_id_area]);
 				$test = grr_sql_count($res);
 				if ($test == 0)
 				{
 					if ($selectedUser != '')
 					{
-						$sql = "INSERT INTO ".TABLE_PREFIX."_j_useradmin_area SET login= '$selectedUser', id_area = '$p_id_area'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "INSERT INTO ".TABLE_PREFIX."_j_useradmin_area SET login= ?, id_area = ?";
+						if (grr_sql_command($sql, "si", [(string)$selectedUser, (int)$p_id_area]) < 0)
 							fatal_error(1, "<p>" . grr_sql_error());
 						else
 						{
@@ -95,8 +95,8 @@ foreach($form_vars as $var => $params)
 
 	if ($res) for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
 	{
-		$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (id_area='".$p_id_area."' AND login='".$row2[0]."')";
-		$res3 = grr_sql_query($sql3);
+		$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (id_area=? AND login=?)";
+		$res3 = grr_sql_query($sql3, "is", [(int)$p_id_area, (string)$row2[0]]);
 		$nombre = grr_sql_count($res3);
 		if ($nombre != 0)
 			$utilisateursAdmin[] = array('login' => $row2[0], 'nom' => $row2[1], 'prenom' => $row2[2]);

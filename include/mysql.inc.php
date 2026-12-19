@@ -134,11 +134,13 @@ function grr_sql_query1($sql, $types = NULL, $params = NULL)
                 if (!$stmt->execute())
                     $erreur = $stmt->error;
                 else {
-                    $res = $stmt->get_result()->fetch_all(MYSQLI_NUM);
-                    if((!$res)||(count($res) != 1))
+                    // Mêmes règles que le mode non préparé : exactement une ligne et une colonne,
+                    // une valeur NULL (MIN/MAX sur aucune ligne) ou vide donne -1
+                    $res = $stmt->get_result();
+                    if(!$res || ($res->num_rows != 1) || ($res->field_count != 1)
+                        || (($r = $res->fetch_row()[0]) === null) || ($r === ""))
                       $r = -1;
-                    else
-                      $r = $res[0][0];
+                    if($res) $res->free();
                 }
                 $stmt->close();
             }
@@ -192,6 +194,20 @@ function grr_sql_query($sql, $types = NULL, $params = NULL)
         return 0;
     }
     return($res);
+}
+/* Prépare une clause IN (...) pour une requête préparée.
+ * $valeurs : liste de valeurs ; $type : type mysqli de chacune ('i' par défaut, 's' pour des chaînes)
+ * Retourne [marqueurs, types], par exemple ["?,?,?", "iii"], à utiliser ainsi :
+ *   list($ph, $types) = grr_sql_in($ids);
+ *   grr_sql_query("SELECT ... WHERE id IN ($ph)", $types, array_values($ids));
+ * Liste vide : ["NULL", ""], soit IN (NULL) qui ne correspond à aucune ligne.
+ */
+function grr_sql_in(array $valeurs, $type = 'i')
+{
+	$n = count($valeurs);
+	if ($n == 0)
+		return array('NULL', '');
+	return array(implode(',', array_fill(0, $n, '?')), str_repeat($type, $n));
 }
 //retourne la version de mysql
 function grr_sql_version()
@@ -270,7 +286,7 @@ function grr_sql_error()
 function grr_sql_mutex_lock($name)
 {
 	global $sql_mutex_shutdown_registered, $grr_sql_mutex_unlock_name;
-	if (!grr_sql_query1("SELECT GET_LOCK('$name', 20)"))
+	if (!grr_sql_query1("SELECT GET_LOCK(?, 20)", "s", [(string)$name]))
 		return 0;
 	$grr_sql_mutex_unlock_name = $name;
 	if (empty($sql_mutex_shutdown_registered))
@@ -284,7 +300,7 @@ function grr_sql_mutex_lock($name)
 function grr_sql_mutex_unlock($name)
 {
 	global $grr_sql_mutex_unlock_name;
-	grr_sql_query1("SELECT RELEASE_LOCK('$name')");
+	grr_sql_query1("SELECT RELEASE_LOCK(?)", "s", [(string)$name]);
 	$grr_sql_mutex_unlock_name = "";
 }
 // Shutdown function to clean up a forgotten lock. For internal use only.
@@ -309,6 +325,7 @@ function grr_sql_syntax_timestamp_to_unix($fieldname)
 // in a case insensitive manner. $s is the un-escaped/un-slashed string.
 // In MySQL, REGEXP seems to be case sensitive, so use LIKE instead. But this
 // requires quoting of % and _ in addition to the usual.
+/*
 function grr_sql_syntax_caseless_contains($fieldname, $s, $type_recherche = 1)
 {
 	$s = SecuChaine::ProtectDataSql($s);
@@ -333,4 +350,5 @@ function grr_sql_syntax_caseless_contains_overload($fieldname, $s, $id_overload,
 }
 // Utilisé dans language.inc.php
 $fichier_mysql_inc_est_present = 1;
+*/
 ?>

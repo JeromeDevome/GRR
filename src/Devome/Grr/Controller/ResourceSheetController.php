@@ -50,7 +50,7 @@ final class ResourceSheetController
             throw new AccessDeniedHttpException();
         }
 
-        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_room WHERE id='.$roomId);
+        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_room WHERE id=?', 'i', [(int) $roomId]);
         if (!$result) {
             throw new \RuntimeException('Unable to load the requested resource.');
         }
@@ -62,8 +62,8 @@ final class ResourceSheetController
         }
 
         $areaId = mrbsGetRoomArea($roomId);
-        $d['area_name'] = grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId);
-        $d['area_access'] = grr_sql_query1('SELECT access FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId);
+        $d['area_name'] = grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]);
+        $d['area_access'] = grr_sql_query1('SELECT access FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]);
 
         if (
             SecuAccess::UserLevel(getUserName(), -1) >= Settings::get('visu_fiche_description')
@@ -80,7 +80,7 @@ final class ResourceSheetController
         }
 
         $d['max_booking_per_area'] = grr_sql_query1(
-            'SELECT max_booking FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId
+            'SELECT max_booking FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]
         );
 
         $d['liensImages'] = ResourcePicture::urls($resource, $context['gc_DossierImg'] ?? null);

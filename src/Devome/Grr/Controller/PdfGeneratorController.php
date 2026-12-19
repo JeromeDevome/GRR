@@ -98,7 +98,7 @@ final class PdfGeneratorController
             throw new BadRequestHttpException('The "id" parameter must be a positive integer.');
         }
 
-        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_entry WHERE id='.$id);
+        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_entry WHERE id=?', 'i', [(int) $id]);
         if (!$result) {
             throw new \RuntimeException('Unable to load reservation details: '.grr_sql_error());
         }
@@ -108,7 +108,7 @@ final class PdfGeneratorController
             throw new NotFoundHttpException('The requested reservation does not exist.');
         }
 
-        $roomResult = grr_sql_query('SELECT room_name FROM '.TABLE_PREFIX.'_room WHERE id='.(int) $row[5]);
+        $roomResult = grr_sql_query('SELECT room_name FROM '.TABLE_PREFIX.'_room WHERE id=?', 'i', [(int) $row[5]]);
         if (!$roomResult) {
             throw new \RuntimeException('Unable to load the reservation resource: '.grr_sql_error());
         }
@@ -136,7 +136,7 @@ final class PdfGeneratorController
 
         if ($row[4] != 0) {
             $repeatResult = grr_sql_query(
-                'SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time FROM '.TABLE_PREFIX.'_repeat WHERE id='.(int) $row[4]
+                'SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time FROM '.TABLE_PREFIX.'_repeat WHERE id=?', 'i', [(int) $row[4]]
             );
             if (!$repeatResult) {
                 throw new \RuntimeException('Unable to load reservation recurrence details: '.grr_sql_error());

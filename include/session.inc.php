@@ -19,6 +19,47 @@
 require_once("settings.class.php");
 $settings = new Settings();
 /**
+ * Lit, en requête préparée, les données d'un utilisateur nécessaires à l'ouverture de session.
+ *
+ * @param string $login       Identifiant (valeur liée, jamais concaténée)
+ * @param string $conditions  Conditions SQL supplémentaires : uniquement des constantes écrites dans ce fichier,
+ *                            jamais une donnée venant de l'utilisateur
+ * @return mysqli_result|false|0
+ */
+function grr_session_lire_utilisateur($login, $conditions = "source = 'ext' AND etat != 'inactif'")
+{
+	$sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
+	FROM ".TABLE_PREFIX."_utilisateurs
+	WHERE login = ? AND ".$conditions;
+	return grr_sql_query($sql, "s", [(string)$login]);
+}
+/**
+ * Insère un utilisateur authentifié par une source externe (SSO, LDAP, IMAP), en requête préparée.
+ * default_style et default_language ne sont écrits que s'ils sont renseignés.
+ *
+ * @return int nombre de lignes insérées, -1 en cas d'erreur (comme grr_sql_command)
+ */
+function grr_session_inserer_utilisateur_ext($login, $nom, $prenom, $email, $statut, $default_style = '', $default_language = '')
+{
+	$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs SET nom = ?, prenom = ?, login = ?, password = '', statut = ?, email = ?, etat = 'actif'";
+	$types = "sssss";
+	$params = [(string)$nom, (string)$prenom, (string)$login, (string)$statut, (string)$email];
+	if ((string)$default_style !== '')
+	{
+		$sql .= ", default_style = ?";
+		$types .= "s";
+		$params[] = (string)$default_style;
+	}
+	if ((string)$default_language !== '')
+	{
+		$sql .= ", default_language = ?";
+		$types .= "s";
+		$params[] = (string)$default_language;
+	}
+	$sql .= ", source = 'ext'";
+	return grr_sql_command($sql, $types, $params);
+}
+/**
  * Open a new session
  *
  * Check the provided login and password
@@ -64,13 +105,10 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 			$_statut = "visiteur";
 		else if ($sso == "lasso_utilisateur")
 			$_statut = "utilisateur";
-		$sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-		from ".TABLE_PREFIX."_utilisateurs
-		where login = '" . SecuChaine::ProtectDataSql($_login) . "' and ";
 		if ($_user_ext_authentifie != 'lasso')
-			$sql .= " password = '' and ";
-		$sql .= " etat != 'inactif'";
-		$res_user = grr_sql_query($sql);
+			$res_user = grr_session_lire_utilisateur($_login, "password = '' AND etat != 'inactif'");
+		else
+			$res_user = grr_session_lire_utilisateur($_login, "etat != 'inactif'");
 		$num_row = grr_sql_count($res_user);
 		if ($num_row == 1)
 		{
@@ -87,7 +125,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 				{
 					//  On détecte si Nom, Prénom ou Email ont changé,
 					// Si c'est le cas, on met à jour les champs
-					$req = grr_sql_query("SELECT nom, prenom, email from ".TABLE_PREFIX."_utilisateurs where login ='".SecuChaine::ProtectDataSql($_login)."'");
+					$req = grr_sql_query("SELECT nom, prenom, email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$_login]);
                     if (!$req)
                         fatal_error(0, "erreur de lecture dans la base de données".grr_sql_error());
 					$res = mysqli_fetch_array($req);
@@ -97,30 +135,19 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 					if ((strcmp($nom_en_base, $nom_user) != 0) || (strcmp($prenom_en_base, $prenom_user) != 0) || (strcmp($email_en_base, $email_user) != 0))
 					{
 						// Si l'un des champs est différent, on met à jour les champs
-						$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET
-						nom='".SecuChaine::ProtectDataSql($nom_user)."',
-						prenom='".SecuChaine::ProtectDataSql($prenom_user)."',
-						email='".SecuChaine::ProtectDataSql($email_user)."'
-						where login='".SecuChaine::ProtectDataSql($_login)."'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET nom = ?, prenom = ?, email = ? WHERE login = ?";
+						if (grr_sql_command($sql, "ssss", [(string)$nom_user, (string)$prenom_user, (string)$email_user, (string)$_login]) < 0)
 							fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
 						//Comme les données de la base on été changés, on doit remettre à jour la variable $row,
 						//Pour que les données mises en sessions soient les bonnes
 						//on récupère les données de l'utilisateur
-						$sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-						FROM ".TABLE_PREFIX."_utilisateurs
-						WHERE login = '" . SecuChaine::ProtectDataSql($_login) . "' and
-						source = 'ext' and
-						etat != 'inactif'";
-						$res_user = grr_sql_query($sql);
+						$res_user = grr_session_lire_utilisateur($_login);
 						$num_row = grr_sql_count($res_user);
 						if ($num_row != 1)
 							return "2";
 					}
 				}
 			}
-			if (grr_sql_command($sql) < 0)
-				fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
 		// on récupère les données de l'utilisateur dans $row
 			$row = grr_sql_row_keyed($res_user,0);
 		}
@@ -129,7 +156,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
         // L'utilisateur n'est pas présent dans la base locale ou est inactif
         //  ou possède un mot de passe (utilisateur local GRR)
         // On teste si un utilisateur porte déjà le même login
-            $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".SecuChaine::ProtectDataSql($_login)."'");
+            $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$_login]);
             if ($test != '-1')
                 return "3";
             else
@@ -267,31 +294,15 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
                     }
                 }
             // On insère le nouvel utilisateur
-                $sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs SET
-                nom='".SecuChaine::ProtectDataSql($nom_user)."',
-                prenom='".SecuChaine::ProtectDataSql($prenom_user)."',
-                login='".SecuChaine::ProtectDataSql($_login)."',
-                password='',
-                statut='".$_statut."',
-                email='".SecuChaine::ProtectDataSql($email_user)."',
-                etat='actif',";
-                if (isset($default_style_user) and ($default_style_user!=""))
-                    $sql .= "default_style='".$default_style_user."',";
-                if (isset($language_user) and ($language_user!=""))
-                    $sql .= "default_language='".$language_user."',";
-                $sql .= "source='ext'";
-                if (grr_sql_command($sql) < 0)
+                $default_style_user = isset($default_style_user) ? $default_style_user : '';
+                $language_user = isset($language_user) ? $language_user : '';
+                if (grr_session_inserer_utilisateur_ext($_login, $nom_user, $prenom_user, $email_user, $_statut, $default_style_user, $language_user) < 0)
                     {
 						fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
              	   return "2";
            		 }
 				// on récupère les données de l'utilisateur
-				$sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-				from ".TABLE_PREFIX."_utilisateurs
-				where login = '" . SecuChaine::ProtectDataSql($_login) . "' and
-				source = 'ext' and
-				etat != 'inactif'";
-				$res_user = grr_sql_query($sql);
+				$res_user = grr_session_lire_utilisateur($_login);
 				$num_row = grr_sql_count($res_user);
 				if ($num_row == 1)
 					$row = grr_sql_row_keyed($res_user,0);
@@ -306,9 +317,9 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
     else
     {
 		// utilisateur déjà enregistré ?
-        $sql = "SELECT UPPER(login) login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".strtoupper(SecuChaine::ProtectDataSql($_login))."' AND source = 'local';";
+        $sql = "SELECT UPPER(login) login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ? AND source = 'local'";
 
-        $res_user = grr_sql_query($sql);
+        $res_user = grr_sql_query($sql, "s", [strtoupper((string)$_login)]);
         $num_row = grr_sql_count($res_user);
 		grr_sql_free($res_user);
 
@@ -358,8 +369,8 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 		// l'utilisateur est présent dans la base locale
         else
         {
-            $sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".strtoupper(SecuChaine::ProtectDataSql($_login))."';";
-            $res_user = grr_sql_query($sql);
+            $sql = "SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+            $res_user = grr_sql_query($sql, "s", [strtoupper((string)$_login)]);
             $row = grr_sql_row_keyed($res_user, 0);
             // S'il s'agit d'un utilisateur inactif, on s'arrête là
             if ($row['etat'] == 'inactif')
@@ -377,8 +388,8 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 						$pwdDifficult = check_password_difficult($_password);
 						if($pwdDifficult == false){
 							$row['changepwd'] = 1;
-							$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET changepwd = 1 WHERE login='".$row['login']."'";
-							if (grr_sql_command($sql) < 0)
+							$sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET changepwd = 1 WHERE login = ?";
+							if (grr_sql_command($sql, "s", [(string)$row['login']]) < 0)
 								fatal_error(0, get_vocab('update_pwd_failed') . grr_sql_error());
 						}
 					}
@@ -439,12 +450,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
             return "5";
         // Fin cas particulier des serveur SE3
         // on regarde si un utilisateur ldap ayant le même login existe déjà
-        $sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-        FROM ".TABLE_PREFIX."_utilisateurs
-        WHERE login = '" . SecuChaine::ProtectDataSql($_login) . "' and
-        source = 'ext' and
-        etat != 'inactif'";
-        $res_user = grr_sql_query($sql);
+        $res_user = grr_session_lire_utilisateur($_login);
         $num_row = grr_sql_count($res_user);
 		//Lors de la connexion d'un utilisateur externe existant, ces variables ne sont pas définies
         // proposition de P. Boissonneault
@@ -465,15 +471,11 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
             $user_info[1] = utf8_encode($user_info[1]);
             $user_info[2] = utf8_encode($user_info[2]);*/
             // devrait être inutile puisque LDAP répond au format UTF-8
-            $sql2 = "UPDATE ".TABLE_PREFIX."_utilisateurs SET
-            nom='".SecuChaine::ProtectDataSql($user_info[0])."',
-            prenom='".SecuChaine::ProtectDataSql($user_info[1])."',
-            email='".SecuChaine::ProtectDataSql($user_info[2])."'
-            WHERE login='".SecuChaine::ProtectDataSql($_login)."'";
-            if (grr_sql_command($sql2) < 0)
+            $sql2 = "UPDATE ".TABLE_PREFIX."_utilisateurs SET nom = ?, prenom = ?, email = ? WHERE login = ?";
+            if (grr_sql_command($sql2, "ssss", [(string)$user_info[0], (string)$user_info[1], (string)$user_info[2], (string)$_login]) < 0)
                 fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
             // on récupère les données de l'utilisateur dans $row
-            $res_user = grr_sql_query($sql);
+            $res_user = grr_session_lire_utilisateur($_login);
             $row = grr_sql_row_keyed($res_user,0);
         }
         else
@@ -482,7 +484,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
             // Lire les infos sur l'utilisateur depuis LDAP
             $user_info = grr_getinfo_ldap($user_dn,$_login,$_password);
             // On teste si un utilisateur porte déjà le même login
-            $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".SecuChaine::ProtectDataSql($_login)."'");
+            $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$_login]);
             if ($test != '-1')
                 return "3";
             else
@@ -492,23 +494,9 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
                 $user_info[2] = utf8_encode($user_info[2]);*/
                 // devrait être inutile puisque LDAP répond au format UTF-8
                 // On insère le nouvel utilisateur
-                $sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs SET
-                nom='".SecuChaine::ProtectDataSql($user_info[0])."',
-                prenom='".SecuChaine::ProtectDataSql($user_info[1])."',
-                login='".SecuChaine::ProtectDataSql($_login)."',
-                password='',
-                statut='".Settings::get("ldap_statut")."',
-                email='".SecuChaine::ProtectDataSql($user_info[2])."',
-                etat='actif',
-                source='ext'";
-                if (grr_sql_command($sql) < 0)
+                if (grr_session_inserer_utilisateur_ext($_login, $user_info[0], $user_info[1], $user_info[2], Settings::get("ldap_statut")) < 0)
                     fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
-                $sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-                FROM ".TABLE_PREFIX."_utilisateurs
-                WHERE login = '" . SecuChaine::ProtectDataSql($_login) . "' and
-                source = 'ext' and
-                etat != 'inactif'";
-                $res_user = grr_sql_query($sql);
+                $res_user = grr_session_lire_utilisateur($_login);
                 $num_row = grr_sql_count($res_user);
                 if ($num_row == 1)
                 {
@@ -528,12 +516,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 		$_login = $identifiant[0];
 
         // on regarde si un utilisateur imap ayant le meme login existe deja
-        $sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-        FROM ".TABLE_PREFIX."_utilisateurs
-        WHERE login = '" . SecuChaine::ProtectDataSql($_login) . "' and
-        source = 'ext' and
-        etat != 'inactif'";
-        $res_user = grr_sql_query($sql);
+        $res_user = grr_session_lire_utilisateur($_login);
         $num_row = grr_sql_count($res_user);
         if ($num_row == 1)
         {
@@ -555,29 +538,15 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
             }
 
             // On teste si un utilisateur porte déjà le même login
-            $test = grr_sql_query1("SELECT login from ".TABLE_PREFIX."_utilisateurs where login = '".SecuChaine::ProtectDataSql($_login)."'");
+            $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$_login]);
             if ($test != '-1')
                 return "3";
             else
             {
                 // On insère le nouvel utilisateur
-                $sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs SET
-                nom='".SecuChaine::ProtectDataSql($l_nom)."',
-                prenom='".SecuChaine::ProtectDataSql($l_prenom)."',
-                login='".SecuChaine::ProtectDataSql($_login)."',
-                password='',
-                statut='".Settings::get("imap_statut")."',
-                email='".SecuChaine::ProtectDataSql($l_email)."',
-                etat='actif',
-                source='ext'";
-                if (grr_sql_command($sql) < 0)
+                if (grr_session_inserer_utilisateur_ext($_login, isset($l_nom) ? $l_nom : '', isset($l_prenom) ? $l_prenom : '', $l_email, Settings::get("imap_statut")) < 0)
                     fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
-                $sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-                from ".TABLE_PREFIX."_utilisateurs
-                where login = '" . SecuChaine::ProtectDataSql($_login) . "' and
-                source = 'ext' and
-                etat != 'inactif'";
-                $res_user = grr_sql_query($sql);
+                $res_user = grr_session_lire_utilisateur($_login);
                 $num_row = grr_sql_count($res_user);
                 if ($num_row == 1)
                 {
@@ -627,15 +596,14 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 	grr_configSessionCookie();
     @session_start();
 	// Is this user already connected ?
-    $sql = "SELECT SESSION_ID from ".TABLE_PREFIX."_log where SESSION_ID = '" . session_id() . "' and LOGIN = '" . SecuChaine::ProtectDataSql($_login) . "' and now() between START and END";
-    $res = grr_sql_query($sql);
+    $sql = "SELECT SESSION_ID FROM ".TABLE_PREFIX."_log WHERE SESSION_ID = ? AND LOGIN = ? AND now() BETWEEN START AND END";
+    $res = grr_sql_query($sql, "ss", [session_id(), (string)$_login]);
     $num_row = grr_sql_count($res);
 
 	if (($num_row > 0) and isset($_SESSION['start']))
 	{
-		$sql = "UPDATE ".TABLE_PREFIX."_log set END = now() + interval " . Settings::get("sessionMaxLength") . " minute where SESSION_ID = '" . session_id() . "' and START = '" . $_SESSION['start'] . "'";
-		$res = grr_sql_query($sql);
-		if (!$res)
+		$sql = "UPDATE ".TABLE_PREFIX."_log SET END = now() + INTERVAL ? MINUTE WHERE SESSION_ID = ? AND START = ?";
+		if (grr_sql_command($sql, "iss", [intval(Settings::get("sessionMaxLength")), session_id(), (string)$_SESSION['start']]) < 0)
 			fatal_error(0, 'erreur mysql' . grr_sql_error());
 		if($row['changepwd'] == 1)
 			return "12";
@@ -744,18 +712,19 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 	else
 		$useragent = substr($_SERVER['HTTP_USER_AGENT'],0,254);
 
-	$sql = "INSERT INTO ".TABLE_PREFIX."_log (LOGIN, START, SESSION_ID, REMOTE_ADDR, USER_AGENT, REFERER, AUTOCLOSE, END) values (
-		'" . SecuChaine::ProtectDataSql($_SESSION['login']) . "',
-		'" . SecuChaine::CleanInput($_SESSION['start']) . "',
-		'" . session_id() . "',
-		'" . SecuChaine::CleanInput($_SERVER['REMOTE_ADDR']) . "',
-		'" . SecuChaine::CleanInput($useragent) . "',
-		'" . SecuChaine::CleanInput($httpreferer) . "',
-		'1',
-		'" . SecuChaine::CleanInput($_SESSION['start']) . "' + interval " . Settings::get("sessionMaxLength") . " minute
-		)
-	;";
-	grr_sql_query($sql);
+	// CleanInput reste appliqué aux textes venant du navigateur : il protège leur affichage dans le journal (HTML), pas la requête
+	$sql = "INSERT INTO ".TABLE_PREFIX."_log (LOGIN, START, SESSION_ID, REMOTE_ADDR, USER_AGENT, REFERER, AUTOCLOSE, END)
+		VALUES (?, ?, ?, ?, ?, ?, '1', CAST(? AS DATETIME) + INTERVAL ? MINUTE)";
+	grr_sql_command($sql, "sssssssi", [
+		(string)$_SESSION['login'],
+		(string)$_SESSION['start'],
+		session_id(),
+		SecuChaine::CleanInput($_SERVER['REMOTE_ADDR']),
+		SecuChaine::CleanInput($useragent),
+		SecuChaine::CleanInput($httpreferer),
+		(string)$_SESSION['start'],
+		intval(Settings::get("sessionMaxLength"))
+	]);
 
 	// L'utilisateur doit changer son mot de passe
 	if($row['changepwd'] == 1)
@@ -779,7 +748,9 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 			{
 				// balaye tous les groupes présents dans la table ".TABLE_PREFIX."_j_groupadmin_area
 				$statut_se3 = $resgrp['statut'];
-				$area_se3 = $resgrp['id_area_room'];
+				$area_se3 = (int)$resgrp['id_area_room'];
+				// Nom de table et de colonne choisis uniquement dans cette liste fixe (ils ne peuvent pas être des paramètres liés)
+				$table_user_se3 = null;
 				if ($statut_se3 == 'administrateur')
 				{
 					$table_user_se3 = "".TABLE_PREFIX."_j_useradmin_area"; $type_res = 'id_area';
@@ -792,10 +763,12 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 				{
 					$table_user_se3 = "".TABLE_PREFIX."_j_user_room"; $type_res = 'id_room';
 				}
+				if ($table_user_se3 === null)
+					continue;
 				if (se3_grp_members($resgrp['groupe'],$_login)=="oui")
-					@grr_sql_query("INSERT INTO `".$table_user_se3."` (login, ".$type_res.") values('".$_login."',".$area_se3.")");
+					@grr_sql_command("INSERT INTO `".$table_user_se3."` (login, `".$type_res."`) VALUES (?, ?)", "si", [(string)$_login, $area_se3]);
 				else
-					@grr_sql_query("DELETE FROM `".$table_user_se3."` WHERE `login`='".$_login."' AND `".$type_res."`=".$area_se3);
+					@grr_sql_command("DELETE FROM `".$table_user_se3."` WHERE `login` = ? AND `".$type_res."` = ?", "si", [(string)$_login, $area_se3]);
 			}
 		}
 		// Note : Il reste à gérer finement l'interface graphique et à déduire l'incompatibilité éventuelle entre le domaine par défaut et les domaines autorisés pour chaque utilisateur
@@ -840,7 +813,7 @@ function grr_resumeSession()
 		// La session est-elle expirée
 	if (isset($_SESSION['login']))
 	{
-		$test_session = grr_sql_query1("SELECT count(LOGIN) from ".TABLE_PREFIX."_log where END > now() and LOGIN = '".SecuChaine::ProtectDataSql($_SESSION['login'])."'");
+		$test_session = grr_sql_query1("SELECT count(LOGIN) FROM ".TABLE_PREFIX."_log WHERE END > now() AND LOGIN = ?", "s", [(string)$_SESSION['login']]);
 		if ($test_session == 0)
 			$_SESSION = array();
 	}
@@ -868,23 +841,28 @@ function grr_resumeSession()
 	
 		// To be removed
 		// Validating session data
-	$sql = "SELECT password = '" . $_SESSION['password'] . "' PASSWORD, login = '" . SecuChaine::ProtectDataSql($_SESSION['login']) . "' login, statut = '" . $_SESSION['statut'] . "' STATUT
-	from ".TABLE_PREFIX."_utilisateurs where login = '" . SecuChaine::ProtectDataSql($_SESSION['login']) . "'";
-	$res = grr_sql_query($sql);
-	$row = grr_sql_row_keyed($res, 0);
-		// Checking for a timeout
-	$sql2 = "SELECT now() > END TIMEOUT from ".TABLE_PREFIX."_log where SESSION_ID = '" . session_id() . "' and START = '" . $_SESSION['start'] . "'";
-	if ($row[0] != "1" || $row[1] != "1" || $row[2] != "1")
+	$sql = "SELECT password = ? PASSWORD, login = ? login, statut = ? STATUT
+	FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+	$res = grr_sql_query($sql, "ssss", [
+		(string)(isset($_SESSION['password']) ? $_SESSION['password'] : ''),
+		(string)$_SESSION['login'],
+		(string)(isset($_SESSION['statut']) ? $_SESSION['statut'] : ''),
+		(string)$_SESSION['login']
+	]);
+	$row = $res ? grr_sql_row_keyed($res, 0) : 0;
+	if (!$row || $row[0] != "1" || $row[1] != "1" || $row[2] != "1")
 		return (false);
-	else if (grr_sql_query1($sql2))
+		// Checking for a timeout
+	$start = isset($_SESSION['start']) ? (string)$_SESSION['start'] : '';
+	$sql2 = "SELECT now() > END TIMEOUT FROM ".TABLE_PREFIX."_log WHERE SESSION_ID = ? AND START = ?";
+	if (grr_sql_query1($sql2, "ss", [session_id(), $start]))
 	{
 		return (false);
 	}
 	else
 	{
-		$sql = "UPDATE ".TABLE_PREFIX."_log set END = now() + interval " . intval($_SESSION['maxLength']) . " minute where SESSION_ID = '" . session_id() . "' and START = '" . $_SESSION['start'] . "'";
-		$res = grr_sql_query($sql);
-		if (!$res)
+		$sql = "UPDATE ".TABLE_PREFIX."_log SET END = now() + INTERVAL ? MINUTE WHERE SESSION_ID = ? AND START = ?";
+		if (grr_sql_command($sql, "iss", [intval($_SESSION['maxLength']), session_id(), $start]) < 0)
 			fatal_error(0, 'erreur mysql' . grr_sql_error());
 		// Prolonge le cookie : sans cela il expire à heure fixe après la connexion, quelle que soit l'activité
 		grr_refreshSessionCookie();
@@ -967,8 +945,9 @@ function grr_closeSession(&$_auto)
 	// It's not necessary to ".TABLE_PREFIX."_log this, then
 	if (isset($_SESSION['start']))
 	{
-		$sql = "update ".TABLE_PREFIX."_log set AUTOCLOSE = '" . $_auto . "', END = now() where SESSION_ID = '" . $oldSessionId . "' and START = '" . $_SESSION['start'] . "'";
-		grr_sql_query($sql);
+		$sql = "UPDATE ".TABLE_PREFIX."_log SET AUTOCLOSE = ?, END = now() WHERE SESSION_ID = ? AND START = ?";
+		// AUTOCLOSE est un enum('0','1') : la valeur doit être liée en chaîne (un entier serait lu comme un rang dans l'enum)
+		grr_sql_command($sql, "sss", [(string)$_auto, (string)$oldSessionId, (string)$_SESSION['start']]);
 	}
 	// Détruit toutes les variables de session
 	$_SESSION = array();

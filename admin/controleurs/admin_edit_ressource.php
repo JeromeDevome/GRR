@@ -97,7 +97,7 @@ function lien_retour_local($url)
 $user_id = getUserName();
 if ($p_room > 0)
 {
-	$areaRessource = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ".$p_room);
+	$areaRessource = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$p_room]);
 	if ($areaRessource == -1)
 	{
 		showAccessDenied($back);
@@ -120,7 +120,7 @@ if ($areaRessource <= 0 || $levelUser < $acces_config_ress_level)
 $droitsDomaine = SecuAccess::UserLevel($user_id, $areaRessource, 'area');
 $droitsRessource = ($p_room > 0) ? SecuAccess::UserLevel($user_id, $p_room) : $droitsDomaine;
 $gestionnaireDomaine = ($droitsDomaine >= 4 && $droitsRessource >= 4);
-$enablePeriods = grr_sql_query1("SELECT enable_periods FROM ".TABLE_PREFIX."_area WHERE id = ".$areaRessource);
+$enablePeriods = grr_sql_query1("SELECT enable_periods FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$areaRessource]);
 
 // Domaines vers lesquels la ressource peut être déplacée (créneaux basés sur le temps uniquement)
 $domaines = array();
@@ -235,7 +235,7 @@ if ($p_submit == 1)
 
 	// Photos : toutes dans le dossier de la ressource, picture_room désigne la photo principale
 	$dossier = '../personnalisation/'.$gc_DossierImg.'/'.ResourcePicture::folder($p_room);
-	$principale = (string)grr_sql_query1("SELECT picture_room FROM ".TABLE_PREFIX."_room WHERE id = ".$p_room);
+	$principale = (string)grr_sql_query1("SELECT picture_room FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$p_room]);
 	if ($principale == '-1')
 		$principale = '';
 	$photos = ResourcePicture::filenames($dossier, $principale);
@@ -305,7 +305,7 @@ else
 
 $titresAction = array(1 => 'addroom', 2 => 'duplique_ressource', 3 => 'editroom');
 $trad['TitrePage'] = $trad['admin_room'];
-$trad['SousTitrePage'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id = ".$areaRessource).' - '.get_vocab($titresAction[$p_action]);
+$trad['SousTitrePage'] = grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$areaRessource]).' - '.get_vocab($titresAction[$p_action]);
 
 $d['action'] = $p_action;
 $d['idRessource'] = $p_room;

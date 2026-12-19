@@ -59,7 +59,7 @@ $ok = true;
 
 		if ($p_id_type > 0) // Modif
 		{
-			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area WHERE type_letter='".$p_type_letter."' AND id!='".$p_id_type."'");
+			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area WHERE type_letter=? AND id!=?", "si", [(string)$p_type_letter, (int)$p_id_type]);
 			if ($test > 0)
 			{
 				$d['enregistrement'] = 3;
@@ -69,20 +69,11 @@ $ok = true;
 			else
 			{
 				$sql = "UPDATE ".TABLE_PREFIX."_type_area SET
-				type_name='".SecuChaine::ProtectDataSql($p_type_name)."',
-				order_display =";
-				if (is_numeric($p_order_display))
-					$sql= $sql .intval($p_order_display).",";
-				else
-					$sql= $sql ."0,";
-				$sql = $sql . 'type_letter="'.$p_type_letter.'",';
-				$sql = $sql . 'couleur=\'1\',';
-				$sql = $sql . 'couleurhexa="'.$p_couleurhexa.'",';
-				$sql = $sql . 'couleurtexte="'.$p_couleurtexte.'",';
-				$sql = $sql . 'couleuricone="'.$p_couleuricone.'",';
-				$sql = $sql . 'disponible="'.$p_disponible.'"';
-				$sql = $sql . " WHERE id=$p_id_type";
-				if (grr_sql_command($sql) < 0)
+				type_name = ?, order_display = ?, type_letter = ?, couleur = '1', couleurhexa = ?, couleurtexte = ?, couleuricone = ?, disponible = ?";
+				$params_type = [(string)$p_type_name, is_numeric($p_order_display) ? intval($p_order_display) : 0, (string)$p_type_letter,
+					(string)$p_couleurhexa, (string)$p_couleurtexte, (string)$p_couleuricone, (string)$p_disponible];
+				$sql = $sql . " WHERE id = ?";
+				if (grr_sql_command($sql, "sisssssi", array_merge($params_type, [(int)$p_id_type])) < 0)
 				{
 					fatal_error(0, get_vocab('update_type_failed') . grr_sql_error());
 					$ok = false;
@@ -96,7 +87,7 @@ $ok = true;
 		}
 		else // Ajout
 		{
-			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area WHERE type_letter='".$p_type_letter."'");
+			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area WHERE type_letter=?", "s", [(string)$p_type_letter]);
 			if ($test > 0){
 				$d['enregistrement'] = 3;
 				$d['enregistrement_msg'] = get_vocab('admin_msg_type_lettre_existe');
@@ -105,19 +96,10 @@ $ok = true;
 			else
 			{
 				$sql = "INSERT INTO ".TABLE_PREFIX."_type_area SET
-				type_name='".SecuChaine::ProtectDataSql($p_type_name)."',
-				order_display =";
-				if (is_numeric($p_order_display))
-					$sql= $sql .intval($p_order_display).",";
-				else
-					$sql= $sql ."0,";
-				$sql = $sql . 'type_letter="'.$p_type_letter.'",';
-				$sql = $sql . 'couleur=\'1\',';
-				$sql = $sql . 'couleurhexa="'.$p_couleurhexa.'",';
-				$sql = $sql . 'couleurtexte="'.$p_couleurtexte.'",';
-				$sql = $sql . 'couleuricone="'.$p_couleuricone.'",';
-				$sql = $sql . 'disponible="'.$p_disponible.'"';
-				if (grr_sql_command($sql) < 0)
+				type_name = ?, order_display = ?, type_letter = ?, couleur = '1', couleurhexa = ?, couleurtexte = ?, couleuricone = ?, disponible = ?";
+				$params_type = [(string)$p_type_name, is_numeric($p_order_display) ? intval($p_order_display) : 0, (string)$p_type_letter,
+					(string)$p_couleurhexa, (string)$p_couleurtexte, (string)$p_couleuricone, (string)$p_disponible];
+				if (grr_sql_command($sql, "sisssss", $params_type) < 0)
 				{
 					fatal_error(1, "<p>" . grr_sql_error());
 					$ok = false;
@@ -142,7 +124,7 @@ $ok = true;
 	// Données du type de réservation à modifier
 	if ($p_id_type > 0)
 	{
-		$res = grr_sql_query("SELECT * FROM ".TABLE_PREFIX."_type_area WHERE id=$p_id_type");
+		$res = grr_sql_query("SELECT * FROM ".TABLE_PREFIX."_type_area WHERE id=?", "i", [(int)$p_id_type]);
 		if (!$res)
 			fatal_error(0, get_vocab('message_records_error'));
 		$typeResa = grr_sql_row_keyed($res, 0);

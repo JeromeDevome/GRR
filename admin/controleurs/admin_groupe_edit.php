@@ -59,8 +59,8 @@ $retry = false;
 		{
 			if ($p_idgroupe == 0) // Création
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".SecuChaine::ProtectDataSql($p_nom)."'";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = ?";
+				$res = grr_sql_query($sql, "s", [(string)$p_nom]);
 				$nombreligne = grr_sql_count ($res);
 				if ($nombreligne != 0)
 				{
@@ -70,10 +70,10 @@ $retry = false;
 				else
 				{
 					$sql = "INSERT INTO ".TABLE_PREFIX."_groupes SET
-					nom='".SecuChaine::ProtectDataSql($p_nom)."',
-					description='".SecuChaine::ProtectDataSql($p_description)."',
-					archive='".SecuChaine::ProtectDataSql($p_archive)."'";
-					if (grr_sql_command($sql) < 0)
+					nom=?,
+					description=?,
+					archive=?";
+					if (grr_sql_command($sql, "ssi", [(string)$p_nom, (string)$p_description, (int)$p_archive]) < 0)
 						fatal_error(0, get_vocab("msg_login_created_error") . grr_sql_error());
 					else
 					{
@@ -85,8 +85,8 @@ $retry = false;
 			}
 			else // Modification
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = '".SecuChaine::ProtectDataSql($p_nom)."' AND idgroupes <> '".$p_idgroupe."'";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_groupes WHERE nom = ? AND idgroupes <> ?";
+				$res = grr_sql_query($sql, "si", [(string)$p_nom, (int)$p_idgroupe]);
 				$nombreligne = grr_sql_count ($res);
 				if ($nombreligne != 0)
 				{
@@ -95,11 +95,11 @@ $retry = false;
 				}
 				else
 				{
-					$sql = "UPDATE ".TABLE_PREFIX."_groupes SET nom='".SecuChaine::ProtectDataSql($p_nom)."',
-					description='".SecuChaine::ProtectDataSql($p_description)."',
-					archive='".SecuChaine::ProtectDataSql($p_archive)."'
-					WHERE idgroupes='".SecuChaine::ProtectDataSql($p_idgroupe)."'";
-					if (grr_sql_command($sql) < 0)
+					$sql = "UPDATE ".TABLE_PREFIX."_groupes SET nom=?,
+					description=?,
+					archive=?
+					WHERE idgroupes=?";
+					if (grr_sql_command($sql, "ssii", [(string)$p_nom, (string)$p_description, (int)$p_archive, (int)$p_idgroupe]) < 0)
 						fatal_error(0, get_vocab("message_records_error") . grr_sql_error());
 					else
 						$d['enregistrement'] = 1;
@@ -118,10 +118,10 @@ $retry = false;
 		$chargerUtilisateurs = function () use ($p_idgroupe) {
 			$liste = array();
 			$sql = "SELECT u.login, u.nom, u.prenom, u.etat, ug.idgroupes FROM ".TABLE_PREFIX."_utilisateurs u
-				LEFT JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON ug.login = u.login AND ug.idgroupes = '".intval($p_idgroupe)."'
+				LEFT JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON ug.login = u.login AND ug.idgroupes = ?
 				WHERE u.etat = 'actif' OR ug.idgroupes IS NOT NULL
 				ORDER BY u.nom, u.prenom";
-			$res = grr_sql_query($sql);
+			$res = grr_sql_query($sql, "i", [intval($p_idgroupe)]);
 			if (!$res)
 				fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -144,14 +144,14 @@ $retry = false;
 
 			foreach ($aRetirer as $login)
 			{
-				$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='".SecuChaine::ProtectDataSql($login)."' AND idgroupes='".intval($p_idgroupe)."'";
-				if (grr_sql_command($sql) < 0)
+				$sql = "DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login = ? AND idgroupes = ?";
+				if (grr_sql_command($sql, "si", [(string)$login, intval($p_idgroupe)]) < 0)
 					fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 			}
 			foreach ($aAjouter as $login)
 			{
-				$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login='".SecuChaine::ProtectDataSql($login)."', idgroupes='".intval($p_idgroupe)."'";
-				if (grr_sql_command($sql) < 0)
+				$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login = ?, idgroupes = ?";
+				if (grr_sql_command($sql, "si", [(string)$login, intval($p_idgroupe)]) < 0)
 					fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 			}
 
@@ -180,7 +180,7 @@ $retry = false;
 	// On appelle les informations du groupe pour les afficher
 	if ($p_idgroupe != 0)
 	{
-		$res = grr_sql_query("SELECT idgroupes, nom, description, archive FROM ".TABLE_PREFIX."_groupes WHERE idgroupes='$p_idgroupe'");
+		$res = grr_sql_query("SELECT idgroupes, nom, description, archive FROM ".TABLE_PREFIX."_groupes WHERE idgroupes=?", "i", [(int)$p_idgroupe]);
 		if (!$res)
 			fatal_error(0, get_vocab('message_records_error'));
 		$groupe = grr_sql_row_keyed($res, 0);

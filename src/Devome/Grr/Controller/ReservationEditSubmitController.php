@@ -172,8 +172,8 @@ final class ReservationEditSubmitController
             // si appelé depuis drag&drop, on n'a transmis que les paramètres modifiés ;
             // compléter le reste avec les données de l'entrée existante
             if (isset($_REQUEST['dragdrop']) && isset($id) && $id) {
-                $sql = "SELECT * FROM " . TABLE_PREFIX . "_entry WHERE id=".intval($id);
-                $res2 = grr_sql_query($sql);
+                $sql = "SELECT * FROM " . TABLE_PREFIX . "_entry WHERE id=?";
+                $res2 = grr_sql_query($sql, "i", [intval($id)]);
                 if ($res2 && ($row2 = grr_sql_row_keyed($res2,0))) {
 
                     foreach ($row2 as $colonne => $valeur) {
@@ -531,7 +531,7 @@ final class ReservationEditSubmitController
                 }
                 else { // modification d'une réservation existante
                     $ignore_id = $id;
-                    $repeat_id = grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id=$id");
+                    $repeat_id = grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id=?", "i", [(int)$id]);
                     if ($repeat_id < 0)
                         $repeat_id = 0;
                 }
@@ -646,7 +646,7 @@ final class ReservationEditSubmitController
                             throw new Exception('erreur');
                         }
                     }
-                    $statut_room = grr_sql_query1("SELECT statut_room from ".TABLE_PREFIX."_room where id = '$room_id'");
+                    $statut_room = grr_sql_query1("SELECT statut_room from ".TABLE_PREFIX."_room where id = ?", "i", [(int)$room_id]);
                     if (($statut_room == "0") && SecuAccess::UserLevel($user,$room_id) < 3)
                     {
                         $d['err_type'] = 'booking_room_out';
@@ -659,7 +659,7 @@ final class ReservationEditSubmitController
                     }
                     // Ressource restreinte (« qui peut réserver ») : mêmes règles que le planning
                     // (sans ce contrôle, choisir la ressource dans le formulaire contournait la restriction)
-                    $who_can_book_room = intval(grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id = '".intval($room_id)."'"));
+                    $who_can_book_room = intval(grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [intval($room_id)]));
                     if (($who_can_book_room != 1) && (SecuAccess::UserLevel($user, $room_id) < 3) && !SecuAccess::UserBookingResourceRestrict($user, $room_id))
                     {
                         $d['err_type'] = 'booking_room_out';
@@ -795,13 +795,13 @@ final class ReservationEditSubmitController
                         $envoy_notif = 0;
 
                     // modération
-            		$moderate = grr_sql_query1("SELECT moderate FROM ".TABLE_PREFIX."_room WHERE id = '".$room_id."'");
+            		$moderate = grr_sql_query1("SELECT moderate FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$room_id]);
             		if ($moderate == 1)
             		{
             			$send_mail_moderate = 1;
             			if (isset($id))
             			{
-            				$old_entry_moderate =  grr_sql_query1("SELECT moderate FROM ".TABLE_PREFIX."_entry where id='".$id."'");
+            				$old_entry_moderate =  grr_sql_query1("SELECT moderate FROM ".TABLE_PREFIX."_entry where id=?", "i", [(int)$id]);
             				if (SecuAccess::UserLevel($user,$room_id) < 3)
             					$entry_moderate = 1;
             				else

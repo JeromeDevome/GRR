@@ -18,14 +18,7 @@
 
 $id = intval($_GET['id']);
 
-if ($id != SecuChaine::ProtectDataSql($id))
-{
-	http_response_code(400);
-	echo 'Donnée incorrecte';
-	return;
-}
-
-$res = grr_sql_query("SELECT room_name,id FROM ".TABLE_PREFIX."_room WHERE area_id = '".SecuChaine::ProtectDataSql($id)."' ORDER BY room_name");
+$res = grr_sql_query("SELECT room_name,id FROM ".TABLE_PREFIX."_room WHERE area_id = ? ORDER BY room_name", "i", [(int)$id]);
 $nbresult = mysqli_num_rows($res);
 $user_name = getUserName();
 if ($nbresult != 0)

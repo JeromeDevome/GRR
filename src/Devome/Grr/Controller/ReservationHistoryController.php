@@ -55,8 +55,8 @@ final class ReservationHistoryController
             .'FROM '.TABLE_PREFIX.'_entry, '.TABLE_PREFIX.'_room, '.TABLE_PREFIX.'_area '
             .'WHERE '.TABLE_PREFIX.'_entry.room_id = '.TABLE_PREFIX.'_room.id '
             .'AND '.TABLE_PREFIX.'_room.area_id = '.TABLE_PREFIX.'_area.id '
-            .'AND '.TABLE_PREFIX.'_entry.id='.$reservationId;
-        $result = grr_sql_query($sql);
+            .'AND '.TABLE_PREFIX.'_entry.id=?';
+        $result = grr_sql_query($sql, 'i', [(int) $reservationId]);
         if (!$result) {
             throw new \RuntimeException('Unable to load the reservation history.');
         }
@@ -74,7 +74,7 @@ final class ReservationHistoryController
         $logs = [];
         $reservationLogs = grr_sql_query(
             'SELECT idlogresa, date, identifiant, action, infoscomp FROM '.TABLE_PREFIX.'_log_resa '
-            .'WHERE idresa='.$reservationId.' ORDER BY date ASC'
+            .'WHERE idresa=? ORDER BY date ASC', 'i', [(int) $reservationId]
         );
         if (!$reservationLogs) {
             throw new \RuntimeException('Unable to load reservation audit events.');
@@ -91,7 +91,7 @@ final class ReservationHistoryController
 
         $mailLogs = grr_sql_query(
             'SELECT date, sujet, type, erreur FROM '.TABLE_PREFIX.'_log_mail '
-            .'WHERE idresa='.$reservationId.' ORDER BY date ASC'
+            .'WHERE idresa=? ORDER BY date ASC', 'i', [(int) $reservationId]
         );
         if (!$mailLogs) {
             throw new \RuntimeException('Unable to load reservation mail history.');

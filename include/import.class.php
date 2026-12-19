@@ -179,7 +179,7 @@ class Import {
         global $gc_DossierDoc, $gc_TailleMaxDocResa, $_FILES;
         
         //récupération des informations pour rediriger vers la page de la réservation
-        $res = grr_sql_query("SELECT start_time, room_id FROM ".TABLE_PREFIX."_entry WHERE id = $idResa");
+        $res = grr_sql_query("SELECT start_time, room_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$idResa]);
         if(!$res){
           $msg .= '<p>'.'Erreur, réservation non trouvée'."</p>";
           return array($msg);
@@ -269,8 +269,8 @@ class Import {
 
             if (rename($uploadDir.$origName, $uploadDir.$fileName)) {
                 // ajout dans la base de donnée.
-                $req = "INSERT INTO ".TABLE_PREFIX."_files (id_entry, file_name, public_name) VALUES ($idResa,'".SecuChaine::ProtectDataSql($fileName)."','".SecuChaine::ProtectDataSql(substr($origName, 0, 50))."')";
-                if (grr_sql_command($req) < 0) {
+                $req = "INSERT INTO ".TABLE_PREFIX."_files (id_entry, file_name, public_name) VALUES (?, ?, ?)";
+                if (grr_sql_command($req, "iss", [(int)$idResa, (string)$fileName, (string)substr($origName, 0, 50)]) < 0) {
                     $msg .= "<br>erreur d'enregistrement sur base de donnée";
                 } else {
                     if ($copie) {

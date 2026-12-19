@@ -54,8 +54,8 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 		{
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 			{
-				$sql = "UPDATE ".TABLE_PREFIX."_type_area SET order_display = $i WHERE id=".$row[0];
-				grr_sql_command($sql);
+				$sql = "UPDATE ".TABLE_PREFIX."_type_area SET order_display = ? WHERE id=?";
+				grr_sql_command($sql, "ii", [(int)$i, (int)$row[0]]);
 
 			}
 			$d['enregistrement'] = 1;
@@ -66,9 +66,9 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 	elseif ($p_action == 3 && $p_jsconfirmed == 1)
 	{
 		// Faire le test si il existe une réservation en cours avec ce type de réservation
-		$type_id = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type_del."'");
-		$test1 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE type= '".$type_id."'");
-		$test2 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_repeat WHERE type= '".$type_id."'");
+		$type_id = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = ?", "i", [(int)$p_type_del]);
+		$test1 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE type= ?", "s", [(string)$type_id]);
+		$test2 = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_repeat WHERE type= ?", "s", [(string)$type_id]);
 		// GRR a besoin d'au moins un type de réservation : le dernier ne peut pas être supprimé
 		$nbTypes = (int)grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_type_area");
 		if ($nbTypes <= 1)
@@ -89,11 +89,11 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 		}
 		else
 		{
-			$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id='".$p_type_del."'";
-			if (grr_sql_command($sql) < 0)
+			$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id=?";
+			if (grr_sql_command($sql, "i", [(int)$p_type_del]) < 0)
 				fatal_error(1, "<p>" . grr_sql_error());
-			$sql = "DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_type='".$p_type_del."'";
-			if (grr_sql_command($sql) < 0)
+			$sql = "DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_type=?";
+			if (grr_sql_command($sql, "i", [(int)$p_type_del]) < 0)
 				fatal_error(1, "<p>" . grr_sql_error());
 
 			$d['enregistrement'] = 1;
@@ -111,23 +111,23 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 		}
 		elseif ($p_type1 > 0 && $p_type2 > 0 && ($p_type1 != $p_type2))
 		{
-			$type_letter_1 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type1."'");
-			$type_letter_2 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type2."'");
+			$type_letter_1 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = ?", "i", [(int)$p_type1]);
+			$type_letter_2 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = ?", "i", [(int)$p_type2]);
 			if ($type_letter_1 != -1 && $type_letter_1 != '' && $type_letter_2 != -1 && $type_letter_2 != '')
 			{
 				// On met à jour les réservations
-				$sql = "UPDATE ".TABLE_PREFIX."_entry SET type = '".$type_letter_2."' WHERE type = '".$type_letter_1."'";
-				if (grr_sql_command($sql) < 0)
+				$sql = "UPDATE ".TABLE_PREFIX."_entry SET type = ? WHERE type = ?";
+				if (grr_sql_command($sql, "ss", [(string)$type_letter_2, (string)$type_letter_1]) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
-				$sql = "UPDATE ".TABLE_PREFIX."_repeat SET type = '".$type_letter_2."' WHERE type = '".$type_letter_1."'";
-				if (grr_sql_command($sql) < 0)
+				$sql = "UPDATE ".TABLE_PREFIX."_repeat SET type = ? WHERE type = ?";
+				if (grr_sql_command($sql, "ss", [(string)$type_letter_2, (string)$type_letter_1]) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
 				// On supprime le type 1 (ses réservations passent au type 2)
-				$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id='".$p_type1."'";
-				if (grr_sql_command($sql) < 0)
+				$sql = "DELETE FROM ".TABLE_PREFIX."_type_area WHERE id=?";
+				if (grr_sql_command($sql, "i", [(int)$p_type1]) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
-				$sql = "DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_type='".$p_type1."'";
-				if (grr_sql_command($sql) < 0)
+				$sql = "DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_type=?";
+				if (grr_sql_command($sql, "i", [(int)$p_type1]) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
 
 				$d['enregistrement'] = 1;
@@ -155,7 +155,7 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 		$listeManquant = "";
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		{
-			$test = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area where type_letter='".$row[0]."'");
+			$test = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area where type_letter=?", "s", [(string)$row[0]]);
 			if ($test == -1)
 				$listeManquant .= $row[0]." ";
 		}

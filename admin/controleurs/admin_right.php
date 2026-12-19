@@ -43,7 +43,7 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 		if($p_id_room != -1) // Sur une ressource
 		{
 			// On vérifie que la ressource $p_id_room existe
-			$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE id='".$p_id_room."'");
+			$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE id=?", "i", [(int)$p_id_room]);
 			if ($test == -1)
 			{
 				showAccessDenied($back);
@@ -62,8 +62,8 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 			}
 
 			// On efface tout les utilisateurs ayant les droits sur la ressource avant de les remettres
-			$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room = '$p_id_room'";
-			if (grr_sql_command($sql) < 0)
+			$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room = ?";
+			if (grr_sql_command($sql, "i", [(int)$p_id_room]) < 0)
 				fatal_error(1, "<p>" . grr_sql_error());
 			else
 			{
@@ -71,15 +71,15 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 
 				foreach ($selectedUsers as $selectedUser)
 				{
-					$sql = "SELECT * FROM ".TABLE_PREFIX."_j_user_room WHERE (login = '".$selectedUser."' AND id_room = '$p_id_room')";
-					$res = grr_sql_query($sql);
+					$sql = "SELECT * FROM ".TABLE_PREFIX."_j_user_room WHERE (login = ? AND id_room = ?)";
+					$res = grr_sql_query($sql, "si", [(string)$selectedUser, (int)$p_id_room]);
 					$test = grr_sql_count($res);
 					if ($test == 0)
 					{
 						if ($selectedUser != '')
 						{
-							$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_room SET login= '$selectedUser', id_room = '$p_id_room'";
-							if (grr_sql_command($sql) < 0)
+							$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_room SET login= ?, id_room = ?";
+							if (grr_sql_command($sql, "si", [(string)$selectedUser, (int)$p_id_room]) < 0)
 								fatal_error(1, "<p>" . grr_sql_error());
 							else
 							{
@@ -94,7 +94,7 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 		else // Sur toute les ressources du domaine
 		{
 			// On vérifie que le domaine $p_id_area existe
-			$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_area WHERE id='".$p_id_area."'");
+			$test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$p_id_area]);
 			if ($test == -1)
 			{
 				showAccessDenied($back);
@@ -108,11 +108,15 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 			}
 
 			$selectedUsers = array_values(array_filter(array_unique(array_map(array('SecuChaine', 'CleanLogin'), $p_utilisateurs))));
-			$sql = "SELECT id FROM ".TABLE_PREFIX."_room WHERE area_id=$p_id_area";
+			$sql = "SELECT id FROM ".TABLE_PREFIX."_room WHERE area_id=?";
+			$params_ress = [(int)$p_id_area];
 			// On ne cherche pas parmi les ressources invisibles pour l'utilisateur
 			foreach ($tab_rooms_noaccess as $key)
-				$sql .= " AND id != $key ";
-			$res = grr_sql_query($sql);
+			{
+				$sql .= " AND id != ? ";
+				$params_ress[] = (int)$key;
+			}
+			$res = grr_sql_query($sql, str_repeat("i", count($params_ress)), $params_ress);
 			if ($res)
 			{
 				$roomIds = array();
@@ -121,9 +125,9 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 
 				if (!empty($roomIds))
 				{
-					$roomIdList = implode(',', $roomIds);
-					$sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_room WHERE id_room IN ($roomIdList) GROUP BY login HAVING COUNT(DISTINCT id_room) = ".count($roomIds);
-					$res2 = grr_sql_query($sql2);
+					[$roomIdList, $typesIn] = grr_sql_in($roomIds);
+					$sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_room WHERE id_room IN ($roomIdList) GROUP BY login HAVING COUNT(DISTINCT id_room) = ?";
+					$res2 = grr_sql_query($sql2, $typesIn."i", array_merge($roomIds, [count($roomIds)]));
 					$managedUsers = array();
 					if ($res2)
 					{
@@ -134,8 +138,9 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 					$usersToRemove = array_values(array_diff($managedUsers, $selectedUsers));
 					if (!empty($usersToRemove))
 					{
-						$deleteSql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room IN ($roomIdList) AND login IN ('".implode("','", $usersToRemove)."')";
-						if (grr_sql_command($deleteSql) < 0)
+						[$loginList, $typesLogin] = grr_sql_in($usersToRemove, 's');
+						$deleteSql = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room IN ($roomIdList) AND login IN ($loginList)";
+						if (grr_sql_command($deleteSql, $typesIn.$typesLogin, array_merge($roomIds, $usersToRemove)) < 0)
 							fatal_error(1, "<p>" . grr_sql_error());
 					}
 
@@ -143,13 +148,13 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 					{
 						foreach ($selectedUsers as $selectedUser)
 						{
-							$sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_room WHERE (login = '".$selectedUser."' AND id_room = '$roomId')";
-							$res2 = grr_sql_query($sql2);
+							$sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_room WHERE (login = ? AND id_room = ?)";
+							$res2 = grr_sql_query($sql2, "si", [(string)$selectedUser, (int)$roomId]);
 							$nb = grr_sql_count($res2);
 							if ($nb == 0)
 							{
-								$sql3 = "INSERT INTO ".TABLE_PREFIX."_j_user_room (login, id_room) VALUES ('".$selectedUser."','$roomId')";
-								if (grr_sql_command($sql3) < 0)
+								$sql3 = "INSERT INTO ".TABLE_PREFIX."_j_user_room (login, id_room) VALUES (?,?)";
+								if (grr_sql_command($sql3, "si", [(string)$selectedUser, (int)$roomId]) < 0)
 									fatal_error(0, "<p>" . grr_sql_error());
 								else
 								{
@@ -195,11 +200,15 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 	}
 
 	// Liste des ressouces du domaine sélectionné
-	$sql = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id=$p_id_area ";
+	$sql = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id=? ";
+	$params_ress = [(int)$p_id_area];
 	foreach ($tab_rooms_noaccess as $key)
-		$sql .= " AND id != $key ";
+	{
+		$sql .= " AND id != ? ";
+		$params_ress[] = (int)$key;
+	}
 	$sql .= " ORDER BY order_display,room_name";
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, str_repeat("i", count($params_ress)), $params_ress);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -217,8 +226,8 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 		// Utilisateur déjà gestionnaire de la ressource
 		if ($p_id_room != -1) // Sur une ressource
 		{
-			$sql = "SELECT u.login, u.nom, u.prenom FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_room j WHERE (j.id_room='$p_id_room' and u.login=j.login) order by u.nom, u.prenom";
-			$res = grr_sql_query($sql);
+			$sql = "SELECT u.login, u.nom, u.prenom FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_room j WHERE (j.id_room=? and u.login=j.login) order by u.nom, u.prenom";
+			$res = grr_sql_query($sql, "i", [(int)$p_id_room]);
 			$nombre = grr_sql_count($res);
 			if ($res)
 			{
@@ -235,11 +244,15 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 				for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
 				{
 					$is_admin = 'yes';
-					$sql2 = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id=$p_id_area ";
+					$sql2 = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id=? ";
+					$params_ress = [(int)$p_id_area];
 					foreach ($tab_rooms_noaccess as $key)
-						$sql2 .= " AND id != $key ";
+					{
+						$sql2 .= " AND id != ? ";
+						$params_ress[] = (int)$key;
+					}
 					$sql2 .= " ORDER BY order_display,room_name";
-					$res2 = grr_sql_query($sql2);
+					$res2 = grr_sql_query($sql2, str_repeat("i", count($params_ress)), $params_ress);
 
 					if ($res2)
 					{
@@ -248,8 +261,8 @@ $tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 						{
 							for ($j = 0; ($row4 = grr_sql_row($res2, $j)); $j++)
 							{
-								$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_user_room WHERE (id_room='".$row4[0]."' AND login='".$row2[0]."')";
-								$res3 = grr_sql_query($sql3);
+								$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_user_room WHERE (id_room=? AND login=?)";
+								$res3 = grr_sql_query($sql3, "is", [(int)$row4[0], (string)$row2[0]]);
 								$nombre = grr_sql_count($res3);
 								if ($nombre == 0)
 									$is_admin = 'no';

@@ -65,8 +65,8 @@ if ($p_activation != '') {
 	$res = false;
 	if ($iter != '')
 	{
-		$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = '".SecuChaine::ProtectDataSql($iter)."';";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = ?;";
+		$res = grr_sql_query($sql, "s", [(string)$iter]);
 	}
 
 	if ($res)
@@ -75,9 +75,9 @@ if ($p_activation != '') {
 		if($nb > 0){
 			$row = grr_sql_row($res, 0);
 			if($row[1] == 0){
-				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '1' WHERE `nom` = '".SecuChaine::ProtectDataSql($iter)."'");
+				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '1' WHERE `nom` = ?", "s", [(string)$iter]);
 			} else{
-				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '0' WHERE `nom` = '".SecuChaine::ProtectDataSql($iter)."'");
+				grr_sql_command("UPDATE ".TABLE_PREFIX."_modulesext SET actif = '0' WHERE `nom` = ?", "s", [(string)$iter]);
 			}
 		} else{
 			if(is_file('../personnalisation/modules/'.$iter.'/installation.php') && is_file('../personnalisation/modules/'.$iter.'/infos.php')){
@@ -201,8 +201,8 @@ foreach ($iter as $fileinfo) {
 					}
 					else
 					{
-						$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = '".SecuChaine::ProtectDataSql($dossier)."';";
-						$res = grr_sql_query($sql);
+						$sql = "SELECT `nom`, `actif` FROM ".TABLE_PREFIX."_modulesext WHERE `nom` = ?;";
+						$res = grr_sql_query($sql, "s", [(string)$dossier]);
 						if ($res)
 						{
 							$lienActivation = $dossier;

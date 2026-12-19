@@ -269,7 +269,8 @@ class AdminTableauBord
 		$filtre = $this->filtreRessources('room_id');
 		if ($filtre !== false)
 		{
-			$res = grr_sql_query("SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE supprimer = 0 AND start_time >= ".(int) $debut." AND start_time < ".(int) (mktime(0, 0, 0) + 86400).$filtre);
+			$res = grr_sql_query("SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE supprimer = 0 AND start_time >= ? AND start_time < ?".$filtre[0],
+				"ii".$filtre[1], array_merge(array((int) $debut, (int) (mktime(0, 0, 0) + 86400)), $filtre[2]));
 			if ($res)
 				foreach ($res as $row)
 				{
@@ -297,7 +298,8 @@ class AdminTableauBord
 		if ($filtre === false)
 			return $liste;
 		$fin = mktime(0, 0, 0) + 2 * 86400;
-		$res = grr_sql_query("SELECT e.id, e.start_time, e.name, e.beneficiaire, e.beneficiaire_ext, e.moderate, r.room_name FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON r.id = e.room_id WHERE e.supprimer = 0 AND e.end_time > ".time()." AND e.start_time < ".(int) $fin.$filtre." ORDER BY e.start_time LIMIT 10");
+		$res = grr_sql_query("SELECT e.id, e.start_time, e.name, e.beneficiaire, e.beneficiaire_ext, e.moderate, r.room_name FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON r.id = e.room_id WHERE e.supprimer = 0 AND e.end_time > ? AND e.start_time < ?".$filtre[0]." ORDER BY e.start_time LIMIT 10",
+			"ii".$filtre[1], array_merge(array(time(), (int) $fin), $filtre[2]));
 		if ($res)
 			foreach ($res as $row)
 				$liste[] = array(
@@ -320,7 +322,8 @@ class AdminTableauBord
 			return $liste;
 		$debut = mktime(0, 0, 0, (int) date('n'), 1);
 		$fin = mktime(0, 0, 0, (int) date('n') + 1, 1);
-		$res = grr_sql_query("SELECT r.room_name, COUNT(*) AS nb FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON r.id = e.room_id WHERE e.supprimer = 0 AND e.start_time >= ".(int) $debut." AND e.start_time < ".(int) $fin.$filtre." GROUP BY e.room_id, r.room_name ORDER BY nb DESC LIMIT 5");
+		$res = grr_sql_query("SELECT r.room_name, COUNT(*) AS nb FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON r.id = e.room_id WHERE e.supprimer = 0 AND e.start_time >= ? AND e.start_time < ?".$filtre[0]." GROUP BY e.room_id, r.room_name ORDER BY nb DESC LIMIT 5",
+			"ii".$filtre[1], array_merge(array((int) $debut, (int) $fin), $filtre[2]));
 		$max = 0;
 		if ($res)
 			foreach ($res as $row)
@@ -411,12 +414,13 @@ class AdminTableauBord
 
 	/**
 	 * Restriction SQL aux ressources gérées par l'utilisateur
-	 * @return string|false '' pour l'administrateur général, ' AND col IN (...)' sinon, false si aucune ressource
+	 * @return array|false [clause SQL, types, paramètres] : clause vide pour l'administrateur général,
+	 *                     ' AND col IN (?,...)' sinon ; false si aucune ressource
 	 */
 	private function filtreRessources($colonne)
 	{
 		if ($this->niveauArea >= 6)
-			return '';
+			return array('', '', array());
 		if ($this->ressources === null)
 		{
 			$this->ressources = array();
@@ -428,7 +432,8 @@ class AdminTableauBord
 		}
 		if (count($this->ressources) == 0)
 			return false;
-		return ' AND '.$colonne.' IN ('.implode(',', $this->ressources).')';
+		list($marques, $types) = grr_sql_in($this->ressources);
+		return array(' AND '.$colonne.' IN ('.$marques.')', $types, $this->ressources);
 	}
 
 	/** Nombre de réservations qui chevauchent [debut, fin[ */
@@ -437,6 +442,7 @@ class AdminTableauBord
 		$filtre = $this->filtreRessources('room_id');
 		if ($filtre === false)
 			return 0;
-		return max(0, (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_entry WHERE supprimer = 0 AND start_time < ".(int) $fin." AND end_time > ".(int) $debut.$filtre));
+		return max(0, (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_entry WHERE supprimer = 0 AND start_time < ? AND end_time > ?".$filtre[0],
+			"ii".$filtre[1], array_merge(array((int) $fin, (int) $debut), $filtre[2])));
 	}
 }

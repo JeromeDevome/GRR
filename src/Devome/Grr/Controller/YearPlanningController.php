@@ -96,7 +96,7 @@ final class YearPlanningController
 
         $months = [];
         if ($page === 'annee') {
-            $d['nomDomaine'] = grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $area);
+            $d['nomDomaine'] = grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $area]);
             if (($d['pview'] ?? 0) != 1) {
                 $d['listeSiteHtml'] = make_site_select_html('annee', $site, $fromYear, $fromMonth, $day, $user_name);
                 $d['listeDomaineHtml'] = make_area_select_all_html('annee', $site, $area, $fromYear, $fromMonth, $day, $user_name);
@@ -125,22 +125,26 @@ final class YearPlanningController
                 $d['dateFintHtml'] = genDateSelectorForm('to_', '', $toMonth, $toYear, '');
             }
 
+            $domainTypes = null;
+            $domainParams = null;
             if ($site == -1) {
                 $domainSql = 'SELECT a.id AS idArea, a.area_name AS nomArea FROM '.TABLE_PREFIX.'_area a ORDER BY a.order_display';
             } else {
                 if ($site == 0) {
                     $site = get_default_site();
                 } elseif ($site > 0) {
-                    $siteName = grr_sql_query1('SELECT sitename FROM '.TABLE_PREFIX.'_site WHERE id='.(int) $site);
+                    $siteName = grr_sql_query1('SELECT sitename FROM '.TABLE_PREFIX.'_site WHERE id=?', 'i', [(int) $site]);
                     $d['nomSite'] = $siteName.' - ';
                 }
                 $domainSql = 'SELECT a.id AS idArea, a.area_name AS nomArea FROM '.TABLE_PREFIX.'_area a '
-                    .'JOIN '.TABLE_PREFIX.'_j_site_area j ON j.id_area=a.id WHERE j.id_site='.(int) $site
+                    .'JOIN '.TABLE_PREFIX.'_j_site_area j ON j.id_area=a.id WHERE j.id_site=?'
                     .' ORDER BY a.order_display';
+                $domainTypes = 'i';
+                $domainParams = [(int) $site];
             }
 
             for ($monthIndex = $monthStart; $monthIndex < $monthEnd;) {
-                $result = grr_sql_query($domainSql);
+                $result = grr_sql_query($domainSql, $domainTypes, $domainParams);
                 if (!$result) {
                     throw new \RuntimeException('Unable to load domains for the year planning.');
                 }

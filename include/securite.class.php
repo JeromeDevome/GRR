@@ -362,7 +362,7 @@ class SecuAccess {
     {
         if (Settings::get("sso_IsNotAllowedModify")=="y")
         {
-            $source = grr_sql_query1("SELECT source FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".getUserName()."'");
+            $source = grr_sql_query1("SELECT source FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)getUserName()]);
             if ($source == "ext")
                 return false;
             else
@@ -407,7 +407,7 @@ class SecuAccess {
         else if ((Settings::get("sso_statut") != "") or (Settings::get("ldap_statut") != '') or (Settings::get("imap_statut") != ''))
         {
                 // ou bien on est dans un environnement SSO ou ldap et l'utilisateur n'est pas un utilisateur local
-            $source = grr_sql_query1("SELECT source FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".getUserName()."'");
+            $source = grr_sql_query1("SELECT source FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)getUserName()]);
             if ($source == "ext")
                 return false;
             else
@@ -443,8 +443,8 @@ class SecuAccess {
             $temp = 2;
         $sql = "SELECT room_id, create_by, beneficiaire, dont_allow_modify, who_can_book, qui_peut_reserver_pour 
                 FROM ".TABLE_PREFIX."_entry JOIN ".TABLE_PREFIX."_room ON room_id = ".TABLE_PREFIX."_room.id
-                WHERE ".TABLE_PREFIX."_entry.id ='".SecuChaine::ProtectDataSql($id)."'";
-        $res = grr_sql_query($sql);
+                WHERE ".TABLE_PREFIX."_entry.id = ?";
+        $res = grr_sql_query($sql, "i", [(int)$id]);
         if (!$res)
             fatal_error(0, grr_sql_error());
         elseif (grr_sql_count($res) == 0) // réservation inconnue
@@ -534,27 +534,27 @@ class SecuAccess {
     {
         if ($id == '')
             return 0;
-        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE (login = '".SecuChaine::ProtectDataSql($user)."' and statut='administrateur')";
-        $res = grr_sql_query($sql);
+        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE (login = ? and statut='administrateur')";
+        $res = grr_sql_query($sql, "s", [(string)$user]);
         if (grr_sql_count($res) != "0")
             return 1;
         if (Settings::get("module_multisite") == 1)
         {
             $id_site = mrbsGetAreaSite($id);
-            $sql = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site='".$id_site."' AND j.login='".SecuChaine::ProtectDataSql($user)."'";
-            $res = grr_sql_query($sql);
+            $sql = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site = ? AND j.login = ?";
+            $res = grr_sql_query($sql, "is", [(int)$id_site, (string)$user]);
             if (grr_sql_count($res) != "0")
                 return 1;
         }
-        $sql = "SELECT id FROM ".TABLE_PREFIX."_area WHERE (id = '".SecuChaine::ProtectDataSql($id)."' and access='r')";
-        $res = grr_sql_query($sql);
+        $sql = "SELECT id FROM ".TABLE_PREFIX."_area WHERE (id = ? and access='r')";
+        $res = grr_sql_query($sql, "i", [(int)$id]);
         $test = grr_sql_count($res);
         if ($test == "0")
             return 1;
         else
         {
-            $sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_area WHERE (login = '".SecuChaine::ProtectDataSql($user)."' and id_area = '".SecuChaine::ProtectDataSql($id)."')";
-            $res2 = grr_sql_query($sql2);
+            $sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_area WHERE (login = ? and id_area = ?)";
+            $res2 = grr_sql_query($sql2, "si", [(string)$user, (int)$id]);
             $test2 = grr_sql_count($res2);
             if ($test2 != "0")
                 return 1;
@@ -569,8 +569,8 @@ class SecuAccess {
      * @return int - 1 si l'utilisateur a le droit de réserver la ressource, 0 sinon
     */
     public static function UserBookingResourceRestrict($user,$room){
-        $sql = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_j_userbook_room WHERE (login = '".SecuChaine::ProtectDataSql($user)."' AND id_room = '".SecuChaine::ProtectDataSql($room)."')";
-        $test = grr_sql_query1($sql);
+        $sql = "SELECT COUNT(*) FROM ".TABLE_PREFIX."_j_userbook_room WHERE (login = ? AND id_room = ?)";
+        $test = grr_sql_query1($sql, "si", [(string)$user, (int)$room]);
         return ($test > 0);
     }
 
@@ -587,8 +587,8 @@ class SecuAccess {
         if (!isset($user) || ($user == ''))
             return 0;
         // On vient lire le statut de l'utilisateur courant dans la database
-        $sql = "SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($user)."' "." AND etat='actif'";
-        $res = grr_sql_query($sql);
+        $sql = "SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ? AND etat='actif'";
+        $res = grr_sql_query($sql, "s", [(string)$user]);
         $nbraw = grr_sql_count($res);
         //user level '0': User not defined in database
         if (!$res || $nbraw == 0)
@@ -621,12 +621,12 @@ class SecuAccess {
             {
                 // On regarde si l'utilisateur est administrateur du site auquel la ressource $id appartient
                 // calcul de l'id du domaine
-                $id_area = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($id)."'");
+                $id_area = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id]);
                 // calcul de l'id du site
-                $id_site = grr_sql_query1("SELECT id_site FROM ".TABLE_PREFIX."_j_site_area  WHERE id_area='".SecuChaine::ProtectDataSql($id_area)."'");
+                $id_site = grr_sql_query1("SELECT id_site FROM ".TABLE_PREFIX."_j_site_area  WHERE id_area = ?", "i", [(int)$id_area]);
                 if (Settings::get("module_multisite") == 1)
                 {
-                    $res3 = grr_sql_query("SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site='".SecuChaine::ProtectDataSql($id_site)."' AND j.login='".SecuChaine::ProtectDataSql($user)."'");
+                    $res3 = grr_sql_query("SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site = ? AND j.login = ?", "is", [(int)$id_site, (string)$user]);
                     if (grr_sql_count($res3) > 0)
                     {
                         grr_sql_free($res3);
@@ -636,16 +636,22 @@ class SecuAccess {
                 // On regarde si l'utilisateur est administrateur du domaine auquel la ressource $id appartient
                 $res3 = grr_sql_query("SELECT u.login
                     FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_useradmin_area j
-                    WHERE (u.login=j.login AND j.id_area='".SecuChaine::ProtectDataSql($id_area)."' AND u.login='".SecuChaine::ProtectDataSql($user)."')");
+                    WHERE (u.login=j.login AND j.id_area = ? AND u.login = ?)", "is", [(int)$id_area, (string)$user]);
                 if (grr_sql_count($res3) > 0)
                     return 4;
                 // On regarde si l'utilisateur est gestionnaire des réservations pour une ressource
                 $str_res2 = "SELECT *
                 FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_room j
-                WHERE u.login=j.login and u.login='".SecuChaine::ProtectDataSql($user)."' ";
+                WHERE u.login=j.login and u.login = ? ";
+                $types_res2 = "s";
+                $params_res2 = [(string)$user];
                 if ($id!=-1)
-                    $str_res2.="AND j.id_room='".SecuChaine::ProtectDataSql($id)."'";
-                $res2 = grr_sql_query($str_res2);
+                {
+                    $str_res2.="AND j.id_room = ?";
+                    $types_res2 .= "i";
+                    $params_res2[] = (int)$id;
+                }
+                $res2 = grr_sql_query($str_res2, $types_res2, $params_res2);
                 if (grr_sql_count($res2) > 0)
                     return 3;
                 // Sinon il s'agit d'un simple utilisateur
@@ -661,14 +667,14 @@ class SecuAccess {
                     //On regarde si l'utilisateur est administrateur d'un site quelconque
                         $res2 = grr_sql_query("SELECT u.login
                             FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_useradmin_site j ON u.login=j.login
-                            WHERE u.login='".SecuChaine::ProtectDataSql($user)."'");
+                            WHERE u.login = ?", "s", [(string)$user]);
                         if (grr_sql_count($res2) > 0)
                             return 5;
                     }
                     //On regarde si l'utilisateur est administrateur d'un domaine quelconque
                     $res2 = grr_sql_query("SELECT u.login
                         FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_useradmin_area j ON u.login=j.login
-                        WHERE u.login='".SecuChaine::ProtectDataSql($user)."'");
+                        WHERE u.login = ?", "s", [(string)$user]);
                     if (grr_sql_count($res2) > 0)
                         return 4;
                 }
@@ -677,15 +683,15 @@ class SecuAccess {
                     if (Settings::get("module_multisite") == 1)
                     {
                     // On regarde si l'utilisateur est administrateur du site auquel le domaine $id appartient
-                        $id_site = grr_sql_query1("SELECT id_site FROM ".TABLE_PREFIX."_j_site_area  WHERE id_area='".SecuChaine::ProtectDataSql($id)."'");
-                        $res3 = grr_sql_query("SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site='".SecuChaine::ProtectDataSql($id_site)."' AND j.login='".SecuChaine::ProtectDataSql($user)."'");
+                        $id_site = grr_sql_query1("SELECT id_site FROM ".TABLE_PREFIX."_j_site_area  WHERE id_area = ?", "i", [(int)$id]);
+                        $res3 = grr_sql_query("SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site = ? AND j.login = ?", "is", [(int)$id_site, (string)$user]);
                         if (grr_sql_count($res3) > 0)
                             return 5;
                     }
                     //On regarde si l'utilisateur est administrateur du domaine dont l'id est $id
                     $res3 = grr_sql_query("SELECT u.login
                         FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_useradmin_area j ON u.login=j.login
-                        WHERE (j.id_area='".SecuChaine::ProtectDataSql($id)."' and u.login='".SecuChaine::ProtectDataSql($user)."')");
+                        WHERE (j.id_area = ? and u.login = ?)", "is", [(int)$id, (string)$user]);
                     if (grr_sql_count($res3) > 0)
                         return 4;
                 }
@@ -700,7 +706,7 @@ class SecuAccess {
                     //On regarde si l'utilisateur est administrateur d'un site quelconque
                     $res2 = grr_sql_query("SELECT u.login
                         FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_useradmin_site j ON u.login=j.login
-                        WHERE (u.login='".SecuChaine::ProtectDataSql($user)."')");
+                        WHERE (u.login = ?)", "s", [(string)$user]);
                     if (grr_sql_count($res2) > 0)
                         return 5;
                 }
@@ -709,7 +715,7 @@ class SecuAccess {
                     //On regarde si l'utilisateur est administrateur du site dont l'id est $id
                     $res3 = grr_sql_query("SELECT u.login
                         FROM ".TABLE_PREFIX."_utilisateurs u JOIN ".TABLE_PREFIX."_j_useradmin_site j ON u.login=j.login
-                        WHERE (j.id_site='".SecuChaine::ProtectDataSql($id)."' and u.login='".SecuChaine::ProtectDataSql($user)."')");
+                        WHERE (j.id_site = ? and u.login = ?)", "is", [(int)$id, (string)$user]);
                     if (grr_sql_count($res3) > 0)
                         return 5;
                 }
@@ -728,7 +734,7 @@ class SecuAccess {
     {
         if ($id_room != 'all')
         {
-            $who_can_see = grr_sql_query1("SELECT who_can_see FROM ".TABLE_PREFIX."_room WHERE id='".$id_room."'");
+            $who_can_see = grr_sql_query1("SELECT who_can_see FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
             if (SecuAccess::UserLevel($user,$id_room) >= $who_can_see)
                 return true;
             else
@@ -782,7 +788,7 @@ class SecuAccess {
      */
     public static function UserSheetResource($user, $id_room)
     {
-        $show_fic_room = grr_sql_query1("SELECT show_fic_room FROM ".TABLE_PREFIX."_room WHERE id='".$id_room."'");
+        $show_fic_room = grr_sql_query1("SELECT show_fic_room FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
         if ($show_fic_room == "y")
         {
             if (SecuAccess::UserLevel($user,$id_room) >= Settings::get("visu_fiche_description"))
@@ -801,27 +807,27 @@ class SecuAccess {
     {
         if ($id == '')
             return 0;
-        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE (login = '".SecuChaine::ProtectDataSql($user)."' and statut='administrateur')";
-        $res = grr_sql_query($sql);
+        $sql = "SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE (login = ? and statut='administrateur')";
+        $res = grr_sql_query($sql, "s", [(string)$user]);
         if (grr_sql_count($res) != "0")
             return 1;
         if (Settings::get("module_multisite") == 1)
         {
             $id_site = mrbsGetAreaSite($id);
-            $sql = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site='".$id_site."' AND j.login='".SecuChaine::ProtectDataSql($user)."'";
-            $res = grr_sql_query($sql);
+            $sql = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_site j WHERE j.id_site = ? AND j.login = ?";
+            $res = grr_sql_query($sql, "is", [(int)$id_site, (string)$user]);
             if (grr_sql_count($res) != "0")
                 return 1;
         }
-        $sql = "SELECT id FROM ".TABLE_PREFIX."_site WHERE (id = '".SecuChaine::ProtectDataSql($id)."' and access='r')";
-        $res = grr_sql_query($sql);
+        $sql = "SELECT id FROM ".TABLE_PREFIX."_site WHERE (id = ? and access='r')";
+        $res = grr_sql_query($sql, "i", [(int)$id]);
         $test = grr_sql_count($res);
         if ($test == "0")
             return 1;
         else
         {
-            $sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_site WHERE (login = '".SecuChaine::ProtectDataSql($user)."' and id_site = '".SecuChaine::ProtectDataSql($id)."')";
-            $res2 = grr_sql_query($sql2);
+            $sql2 = "SELECT login FROM ".TABLE_PREFIX."_j_user_site WHERE (login = ? and id_site = ?)";
+            $res2 = grr_sql_query($sql2, "si", [(string)$user, (int)$id]);
             $test2 = grr_sql_count($res2);
             if ($test2 != "0")
                 return 1;
@@ -829,8 +835,8 @@ class SecuAccess {
             {
                 $sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_group_site gs 
                 JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug on ug.idgroupes = gs.idgroupes 
-                WHERE (ug.login = '".SecuChaine::ProtectDataSql($user)."' and gs.id_site = '".SecuChaine::ProtectDataSql($id)."')";
-                $res3 = grr_sql_query($sql3);
+                WHERE (ug.login = ? and gs.id_site = ?)";
+                $res3 = grr_sql_query($sql3, "si", [(string)$user, (int)$id]);
                 $test3 = grr_sql_count($res3);
                 if ($test3 != "0")
                     return 1;
@@ -851,7 +857,7 @@ class SecuAccess {
 
         if ((!isset($user)) || (!isset($id_room))) //
             return 0;
-        $res = grr_sql_query("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login ='".SecuChaine::ProtectDataSql($user)."'");
+        $res = grr_sql_query("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$user]);
         if (!$res || grr_sql_count($res) == 0) // L'utilisateur n'existe pas ou erreur de requete
             return 0;
         $status = mysqli_fetch_row($res);

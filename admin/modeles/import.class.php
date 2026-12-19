@@ -108,8 +108,7 @@ Class Adm_Import
 				// Pour chaque groupe, vérifier si le groupe existe dans la base de données
 				$nomsGroupes = array_map('trim', explode($separateurMultiples, $valeur));
 				foreach ($nomsGroupes as $nomGroupe) {
-					$nomGroupe = SecuChaine::ProtectDataSql($nomGroupe);
-					if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_groupes WHERE nom = '$nomGroupe'") <= 0) {
+					if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_groupes WHERE nom = ?", "s", [$nomGroupe]) <= 0) {
 						$erreur = get_vocab('admin_import_err_groupe');
 						break;
 					}
@@ -158,16 +157,14 @@ Class Adm_Import
 				$erreur = get_vocab('admin_import_err_heure');
 			} elseif ($nomChamp === 'ressource') {
 				// Vérifier si la ressource existe dans la base de données
-				$nomRessource = SecuChaine::ProtectDataSql($valeur);
-				if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_room WHERE room_name = '$nomRessource'") <= 0) {
+				if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_room WHERE room_name = ?", "s", [$valeur]) <= 0) {
 					$erreur = get_vocab('admin_import_err_ressource');
 				}
 			} elseif ($nomChamp === 'description' && $longueur > 65535) {
 				$erreur = get_vocab('admin_import_err_trop_long');
 			} elseif ($nomChamp === 'type_reservation') {
 				// Vérifier si le type de réservation existe dans la base de données
-				$lettreType = SecuChaine::ProtectDataSql($valeur);
-				if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_type_area WHERE type_letter = '$lettreType'") <= 0) {
+				if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_type_area WHERE type_letter = ?", "s", [$valeur]) <= 0) {
 					$erreur = get_vocab('admin_import_err_type_reservation');
 				}
 			} elseif ($nomChamp === 'udt_jour' && Adm_Import::JourSemaineUdt($valeur) < 0) {
@@ -202,20 +199,17 @@ Class Adm_Import
 
 		// Controle si le goupe existe déjà dans la base de données
 		if ($type === 'groupes' && !empty($valeurs['gr_nom'])) {
-			$nom = SecuChaine::ProtectDataSql($valeurs['gr_nom']);
-			return grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_groupes WHERE nom = '$nom'") > 0;
+			return grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_groupes WHERE nom = ?", "s", [$valeurs['gr_nom']]) > 0;
 		}
 
 		// Controle si l'utilisateur existe déjà dans la base de données
 		if ($type === 'utilisateurs' && !empty($valeurs['user_identifiant'])) {
-			$identifiant = SecuChaine::ProtectDataSql($valeurs['user_identifiant']);
-			return grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '$identifiant'") > 0;
+			return grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [$valeurs['user_identifiant']]) > 0;
 		}
 
 		// Controle si le type de réservation existe déjà dans la base de données
 		if ($type === 'types' && !empty($valeurs['type_identifiant'])) {
-			$lettreType = SecuChaine::ProtectDataSql($valeurs['type_identifiant']);
-			return grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_type_area WHERE type_letter = '$lettreType'") > 0;
+			return grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_type_area WHERE type_letter = ?", "s", [$valeurs['type_identifiant']]) > 0;
 		}
 
 		return false;
@@ -225,48 +219,41 @@ Class Adm_Import
 	public static function EnregistrementLigne($type, $colonnesCorrespondantes, $ligne, $existant, $separateurMultiples = ',', &$messageErreur = null)
 	{
 		$valeurs = Adm_Import::ImportValeurs($colonnesCorrespondantes, $ligne);
-		$valeursSql = array();
-		foreach ($valeurs as $champ => $valeur) {
-			$valeursSql[$champ] = SecuChaine::ProtectDataSql($valeur);
-		}
-
 		// Import des groupes
 		if ($type === 'groupes') {
-			$nom = $valeursSql['gr_nom'];
+			$nom = $valeurs['gr_nom'];
 			$colonnes = array(
-				"nom = '$nom'",
-				"description = '".($valeursSql['gr_description'] ?? '')."'",
-				"archive = '".($valeursSql['gr_archiver'] ?? '0')."'",
+				'nom' => $nom,
+				'description' => $valeurs['gr_description'] ?? '',
+				'archive' => $valeurs['gr_archiver'] ?? '0',
 			);
-			if ($existant) {
-				return grr_sql_query("UPDATE ".TABLE_PREFIX."_groupes SET ".implode(', ', $colonnes)." WHERE nom = '$nom'");
-			}
-			return grr_sql_query("INSERT INTO ".TABLE_PREFIX."_groupes SET ".implode(', ', $colonnes));
+			return Adm_Import::EcrireLigne(TABLE_PREFIX."_groupes", $colonnes, $existant ? array('nom' => $nom) : null);
 		}
 
 		// Import des utilisateurs
 		if ($type === 'utilisateurs') {
-			$identifiant = $valeursSql['user_identifiant'];
+			$identifiant = $valeurs['user_identifiant'];
 			$colonnes = array(
-				'nom' => "nom = '".($valeursSql['user_nom'] ?? '')."'",
-				'prenom' => "prenom = '".($valeursSql['user_prenom'] ?? '')."'",
-				'statut' => "statut = '".($valeursSql['user_statut'] ?? '')."'",
-				'email' => isset($valeursSql['user_email']) ? "email = '".$valeursSql['user_email']."'" : '',
-				'password' => isset($valeursSql['user_mot_de_passe']) ? "password = '".SecuChaine::ProtectDataSql(password_hash($valeurs['user_mot_de_passe'], PASSWORD_DEFAULT))."'" : '',
-				'source' => isset($valeursSql['user_authentification']) ? "source = '".$valeursSql['user_authentification']."'" : "source = 'local'",
-				'etat' => isset($valeursSql['user_actif']) ? "etat = '".$valeursSql['user_actif']."'" : "etat = 'actif'",
-				'changepwd' => isset($valeursSql['user_changement_mdp']) ? "changepwd = '".$valeursSql['user_changement_mdp']."'" : "changepwd = '0'",
-				'desactive_mail' => isset($valeursSql['user_desactiver_mails']) ? "desactive_mail = '".$valeursSql['user_desactiver_mails']."'" : "desactive_mail = '0'",
-				'commentaire' => isset($valeursSql['user_commentaire']) ? "commentaire = '".$valeursSql['user_commentaire']."'" : ''
+				'nom' => $valeurs['user_nom'] ?? '',
+				'prenom' => $valeurs['user_prenom'] ?? '',
+				'statut' => $valeurs['user_statut'] ?? '',
+				'email' => $valeurs['user_email'] ?? null,
+				'password' => isset($valeurs['user_mot_de_passe']) ? password_hash($valeurs['user_mot_de_passe'], PASSWORD_DEFAULT) : null,
+				'source' => $valeurs['user_authentification'] ?? 'local',
+				'etat' => $valeurs['user_actif'] ?? 'actif',
+				'changepwd' => $valeurs['user_changement_mdp'] ?? '0',
+				'desactive_mail' => $valeurs['user_desactiver_mails'] ?? '0',
+				'commentaire' => $valeurs['user_commentaire'] ?? null,
 			);
-			$colonnes = array_filter($colonnes);
+			// Comme avant : les colonnes absentes du fichier ne sont pas écrites
+			$colonnes = array_filter($colonnes, function ($v) { return $v !== null; });
 			if ($existant) {
-				$enregistre = grr_sql_query("UPDATE ".TABLE_PREFIX."_utilisateurs SET ".implode(', ', $colonnes)." WHERE login = '$identifiant'");
+				$enregistre = Adm_Import::EcrireLigne(TABLE_PREFIX."_utilisateurs", $colonnes, array('login' => $identifiant));
 			} else {
-				$colonnes['login'] = "login = '$identifiant'";
-				$colonnes['etat'] = "etat = 'actif'";
-				$colonnes['source'] = "source = 'local'";
-				$enregistre = grr_sql_query("INSERT INTO ".TABLE_PREFIX."_utilisateurs SET ".implode(', ', $colonnes));
+				$colonnes['login'] = $identifiant;
+				$colonnes['etat'] = 'actif';
+				$colonnes['source'] = 'local';
+				$enregistre = Adm_Import::EcrireLigne(TABLE_PREFIX."_utilisateurs", $colonnes, null);
 			}
 
 			if (!$enregistre || !array_key_exists('user_groupes', $valeurs)) {
@@ -276,7 +263,7 @@ Class Adm_Import
 				return $enregistre;
 			}
 
-			if (!grr_sql_query("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login = '$identifiant'")) {
+			if (grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login = ?", "s", [$identifiant]) < 0) {
 				$messageErreur = grr_sql_error();
 				return false;
 			}
@@ -286,9 +273,8 @@ Class Adm_Import
 				if ($nomGroupe === '') {
 					continue;
 				}
-				$nomGroupeProtege = SecuChaine::ProtectDataSql($nomGroupe);
-				$idGroupe = (int) grr_sql_query1("SELECT idgroupes FROM ".TABLE_PREFIX."_groupes WHERE nom = '$nomGroupeProtege'");
-				if ($idGroupe <= 0 || !grr_sql_query("INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login = '$identifiant', idgroupes = $idGroupe")) {
+				$idGroupe = (int) grr_sql_query1("SELECT idgroupes FROM ".TABLE_PREFIX."_groupes WHERE nom = ?", "s", [$nomGroupe]);
+				if ($idGroupe <= 0 || grr_sql_command("INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login = ?, idgroupes = ?", "si", [$identifiant, $idGroupe]) < 0) {
 					$messageErreur = $idGroupe <= 0 ? str_replace('%nom%', $nomGroupe, get_vocab('admin_import_err_groupe_introuvable')) : grr_sql_error();
 					return false;
 				}
@@ -299,20 +285,17 @@ Class Adm_Import
 
 		// Import des types de réservation
 		if ($type === 'types') {
-			$identifiant = $valeursSql['type_identifiant'];
+			$identifiant = $valeurs['type_identifiant'];
 			$colonnes = array(
-				"type_name = '".($valeursSql['type_nom'] ?? '')."'",
-				"type_letter = '$identifiant'",
-				"order_display = '".($valeursSql['type_ordre'] ?? '0')."'",
-				"disponible = '".($valeursSql['type_disponible'] ?? '2')."'",
-				"couleurhexa = '".($valeursSql['type_couleur_fond'] ?? '#FFFFFF')."'",
-				"couleurtexte = '".($valeursSql['type_couleur_texte'] ?? '#000000')."'",
-				"couleuricone = '".($valeursSql['type_couleur_icones'] ?? '#000000')."'",
+				'type_name' => $valeurs['type_nom'] ?? '',
+				'type_letter' => $identifiant,
+				'order_display' => $valeurs['type_ordre'] ?? '0',
+				'disponible' => $valeurs['type_disponible'] ?? '2',
+				'couleurhexa' => $valeurs['type_couleur_fond'] ?? '#FFFFFF',
+				'couleurtexte' => $valeurs['type_couleur_texte'] ?? '#000000',
+				'couleuricone' => $valeurs['type_couleur_icones'] ?? '#000000',
 			);
-			if ($existant) {
-				return grr_sql_query("UPDATE ".TABLE_PREFIX."_type_area SET ".implode(', ', $colonnes)." WHERE type_letter = '$identifiant'");
-			}
-			return grr_sql_query("INSERT INTO ".TABLE_PREFIX."_type_area SET ".implode(', ', $colonnes));
+			return Adm_Import::EcrireLigne(TABLE_PREFIX."_type_area", $colonnes, $existant ? array('type_letter' => $identifiant) : null);
 		}
 
 		// Import des réservations
@@ -329,13 +312,12 @@ Class Adm_Import
 			$minute_fin = (int) ($partiesHeureFin[1] ?? 0);
 			$debut = strtotime($date.' '.$heureDebut);
 			$fin = strtotime($dateFin.' '.$heureFin);
-			$nomRessource = SecuChaine::ProtectDataSql(strtoupper($valeurs['ressource']));
-			$idRessource = (int) grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE room_name = '$nomRessource'");
+			$idRessource = (int) grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE room_name = ?", "s", [strtoupper($valeurs['ressource'])]);
 			if ($idRessource <= 0 || $debut === false || $fin === false) {
 				return false;
 			}
-			$description = SecuChaine::ProtectDataSql($valeurs['description'] ?? '');
-			$typeReservation = SecuChaine::ProtectDataSql($valeurs['type_reservation'] ?? 'A');
+			$description = $valeurs['description'] ?? '';
+			$typeReservation = $valeurs['type_reservation'] ?? 'A';
 			//if ($existing) {
 			//    $entryId = (int) grr_sql_query1("SELECT e.id FROM ".TABLE_PREFIX."_entry e WHERE e.start_time = ".(int) $start." AND e.end_time = ".(int) $end." AND e.room_id = $roomId");
 			//    return $entryId > 0 && grr_sql_query("UPDATE ".TABLE_PREFIX."_entry SET name = '$name', type = '$reservationType' WHERE id = $entryId");
@@ -348,6 +330,22 @@ Class Adm_Import
 	}
 
 
+	/* Écrit une ligne en requête préparée : UPDATE si $cle (colonne => valeur) est fourni, sinon INSERT
+	 * Les noms de colonnes viennent du code, jamais du fichier importé
+	 */
+	private static function EcrireLigne($table, array $colonnes, $cle)
+	{
+		$affectations = implode(', ', array_map(function ($c) { return $c.' = ?'; }, array_keys($colonnes)));
+		$params = array_map('strval', array_values($colonnes));
+		if ($cle !== null) {
+			$sql = "UPDATE ".$table." SET ".$affectations." WHERE ".key($cle)." = ?";
+			$params[] = (string) current($cle);
+		} else {
+			$sql = "INSERT INTO ".$table." SET ".$affectations;
+		}
+		return grr_sql_command($sql, str_repeat('s', count($params)), $params) >= 0;
+	}
+
 	public static function ReservationPossible($colonnesCorrespondantes, $ligne)
 	{
 		$valeurs = Adm_Import::ImportValeurs($colonnesCorrespondantes, $ligne);
@@ -355,8 +353,7 @@ Class Adm_Import
 			return '';
 		}
 
-		$nomRessource = SecuChaine::ProtectDataSql(strtoupper($valeurs['ressource']));
-		$idRessource = (int) grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE room_name = '$nomRessource'");
+		$idRessource = (int) grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE room_name = ?", "s", [strtoupper($valeurs['ressource'])]);
 		if ($idRessource <= 0) {
 			return get_vocab('admin_import_err_ressource');
 		}

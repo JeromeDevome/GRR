@@ -73,15 +73,15 @@ class Pages {
 	{
 		if (isset(self::$grrPages[$_name]))
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_page set titre = '".SecuChaine::ProtectDataSql($titre)."', valeur = '" . SecuChaine::ProtectDataSql($_value) . "' where nom = '" . SecuChaine::ProtectDataSql($_name) . "'";
-			$res = grr_sql_query($sql);
+			$sql = "UPDATE ".TABLE_PREFIX."_page SET titre = ?, valeur = ? WHERE nom = ?";
+			$res = (grr_sql_command($sql, "sss", [(string)$titre, (string)$_value, (string)$_name]) >= 0);
 			if (!$res)
 				return false;
 		}
 		else
 		{
-			$sql = "INSERT INTO ".TABLE_PREFIX."_page set nom = '" . SecuChaine::ProtectDataSql($_name) . "', titre = '".SecuChaine::ProtectDataSql($titre)."', valeur = '" . SecuChaine::ProtectDataSql($_value) . "', systeme  = '0'  " ;
-			$res = grr_sql_query($sql);
+			$sql = "INSERT INTO ".TABLE_PREFIX."_page SET nom = ?, titre = ?, valeur = ?, systeme = '0'";
+			$res = (grr_sql_command($sql, "sss", [(string)$_name, (string)$titre, (string)$_value]) >= 0);
 			if (!$res)
 				return (false);
 		}
@@ -153,16 +153,16 @@ class Pages {
 		if (!isset($defauts[$_name]))
 			return false;
 
-		$nom = SecuChaine::ProtectDataSql($_name);
-		$titre = SecuChaine::ProtectDataSql($defauts[$_name]['titre']);
-		$valeur = SecuChaine::ProtectDataSql($defauts[$_name]['valeur']);
+		$nom = (string)$_name;
+		$titre = (string)$defauts[$_name]['titre'];
+		$valeur = (string)$defauts[$_name]['valeur'];
 
-		if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_page WHERE nom = '".$nom."'") > 0)
-			$sql = "UPDATE ".TABLE_PREFIX."_page SET titre = '".$titre."', valeur = '".$valeur."' WHERE nom = '".$nom."'";
+		if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_page WHERE nom = ?", "s", [$nom]) > 0)
+			$ok = grr_sql_command("UPDATE ".TABLE_PREFIX."_page SET titre = ?, valeur = ? WHERE nom = ?", "sss", [$titre, $valeur, $nom]);
 		else
-			$sql = "INSERT INTO ".TABLE_PREFIX."_page (nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement) VALUES ('".$nom."', '".$titre."', '".$valeur."', 1, '', '', 0, 0, 0)";
+			$ok = grr_sql_command("INSERT INTO ".TABLE_PREFIX."_page (nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement) VALUES (?, ?, ?, 1, '', '', 0, 0, 0)", "sss", [$nom, $titre, $valeur]);
 
-		if (grr_sql_command($sql) < 0)
+		if ($ok < 0)
 			return false;
 
 		self::$grrPages[$_name] = array($defauts[$_name]['titre'], $defauts[$_name]['valeur'], 1);
@@ -178,7 +178,7 @@ class Pages {
 		$ajoutes = array();
 		foreach (self::mailsDefaut() as $nom => $mail)
 		{
-			if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_page WHERE nom = '".SecuChaine::ProtectDataSql($nom)."'") == 0)
+			if (grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_page WHERE nom = ?", "s", [(string)$nom]) == 0)
 			{
 				if (self::reinitMail($nom))
 					$ajoutes[] = $nom;

@@ -37,7 +37,7 @@ $area = isset($_GET["area"])? intval($_GET["area"]): -1;
 $room = isset($_GET["room"])? intval($_GET["room"]): -1;
 $user = isset($_GET["user"])? SecuChaine::CleanLogin($_GET["user"]): getUserName();
 $id = isset($_GET["id"])? intval($_GET["id"]): 0;
-$qui_peut_reserver_pour  = grr_sql_query1("SELECT qui_peut_reserver_pour FROM ".TABLE_PREFIX."_room WHERE id='".$room."'");
+$qui_peut_reserver_pour  = grr_sql_query1("SELECT qui_peut_reserver_pour FROM ".TABLE_PREFIX."_room WHERE id=?", "i", [(int)$room]);
 $flag_qui_peut_reserver_pour = (SecuAccess::UserLevel($user, $room, "room") >= $qui_peut_reserver_pour); // accès à la ressource
 $flag_qui_peut_reserver_pour = $flag_qui_peut_reserver_pour || (SecuAccess::UserLevel($user, $area, "area") >= $qui_peut_reserver_pour); // accès au domaine
 $flag_qui_peut_reserver_pour = $flag_qui_peut_reserver_pour && (($id == 0) || (SecuAccess::UserLevel($user, $room) > 2) ); // création d'une nouvelle réservation ou usager 
@@ -50,7 +50,7 @@ if ($flag_qui_peut_reserver_pour ) // on crée les sélecteurs à afficher
 	}
 	elseif ( $id != 0 )
 	{  
-		$benefs = grr_sql_query( "SELECT beneficiaire, beneficiaire_ext FROM ".TABLE_PREFIX."_entry WHERE id=$id" );  
+		$benefs = grr_sql_query("SELECT beneficiaire, beneficiaire_ext FROM ".TABLE_PREFIX."_entry WHERE id=?", "i", [(int)$id]);  
 		$benefs = grr_sql_row( $benefs, 0 );  
 		grr_sql_free( $benefs );  
 		if ( $benefs[0] != '' )  
@@ -75,8 +75,8 @@ if ($flag_qui_peut_reserver_pour ) // on crée les sélecteurs à afficher
     //echo "Choix du bénéficiaire";
 	echo '<select size="1" class="form-control" name="beneficiaire" id="beneficiaire" onchange="setdefault(\'beneficiaire_default\',\'\');check_4();">'.PHP_EOL;
 	echo '<option value="" >'.$translator->trans("personne_exterieure").'</option>'.PHP_EOL;
-	$sql = "SELECT DISTINCT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif') OR (login='".$user."') ORDER BY nom, prenom";
-	$res = grr_sql_query($sql);
+	$sql = "SELECT DISTINCT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif') OR (login=?) ORDER BY nom, prenom";
+	$res = grr_sql_query($sql, "s", [(string)$user]);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -89,7 +89,7 @@ if ($flag_qui_peut_reserver_pour ) // on crée les sélecteurs à afficher
 			echo '>'.$row[1].' '.$row[2].'</option>'.PHP_EOL;
 		}
 	}
-	$test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".$user."'");
+	$test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$user]);
 	if (($test == -1) && ($user != ''))
 	{
 		echo '<option value="-1" selected="selected" >'.$translator->trans("utilisateur_inconnu").$user.')</option>'.PHP_EOL;

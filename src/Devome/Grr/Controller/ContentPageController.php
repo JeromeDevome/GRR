@@ -41,10 +41,11 @@ final class ContentPageController
 
             $d['modePage'] = 2;
             if ($validPopup === '1') {
-                $result = grr_sql_query(
-                    "UPDATE ".TABLE_PREFIX."_utilisateurs SET popup = 0 WHERE login='".SecuChaine::ProtectDataSql(getUserName())."'"
+                $result = grr_sql_command(
+                    "UPDATE ".TABLE_PREFIX."_utilisateurs SET popup = 0 WHERE login=?",
+                    "s", [(string) getUserName()]
                 );
-                if (!$result) {
+                if ($result < 0) {
                     throw new \RuntimeException('Unable to record the popup acknowledgement.');
                 }
 

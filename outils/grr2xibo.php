@@ -49,9 +49,9 @@ try{
   $start_time = mktime(intval($thDebut[0]),intval($thDebut[1]),0,intval($tdDebut[1]),intval($tdDebut[0]),intval($tdDebut[2]));
   $end_time = mktime(intval($thFin[0]),intval($thFin[1]),0,intval($tdFin[1]),intval($tdFin[0]),intval($tdFin[2]));
 
-  $req = "SELECT area_name, room_name, r.description as rd, name, e.start_time, e.end_time, e.description as ed FROM  (grr_entry e JOIN grr_room r ON r.id = e.room_id) JOIN grr_area a ON a.id = r.area_id   WHERE (e.start_time > $start_time AND e.end_time < $end_time AND e.room_id = $ressource_id)  LIMIT 10";
+  $req = "SELECT area_name, room_name, r.description as rd, name, e.start_time, e.end_time, e.description as ed FROM  (grr_entry e JOIN grr_room r ON r.id = e.room_id) JOIN grr_area a ON a.id = r.area_id   WHERE (e.start_time > ? AND e.end_time < ? AND e.room_id = ?)  LIMIT 10";
 
-  $res = grr_sql_query($req);
+  $res = grr_sql_query($req, "iii", [(int)$start_time, (int)$end_time, (int)$ressource_id]);
 
   if(($res)&&(grr_sql_count($res)>0)){
     $data = array();

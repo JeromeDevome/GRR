@@ -40,8 +40,8 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 	if($p_action == 1 && $p_id_area != -1) // Mise à jour des utilisateurs
 	{
 		// On efface tout les utilisateurs ayant les droits sur le site avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area = '$p_id_area' AND idgroupes = 0";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area = ? AND idgroupes = 0";
+		if (grr_sql_command($sql, "i", [(int)$p_id_area]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -49,15 +49,15 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 
 			foreach ($selectedUsers as $selectedUser)
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_user_area WHERE (login = '".$selectedUser."' and id_area = '$p_id_area')";
-				$res = grr_sql_query($sql);
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_user_area WHERE (login = ? and id_area = ?)";
+				$res = grr_sql_query($sql, "si", [(string)$selectedUser, (int)$p_id_area]);
 				$test = grr_sql_count($res);
 				if ($test == 0)
 				{
 					if ($selectedUser != '')
 					{
-						$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_area SET login= '$selectedUser', id_area = '$p_id_area'";
-						if (grr_sql_command($sql) < 0)
+						$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_area SET login= ?, id_area = ?";
+						if (grr_sql_command($sql, "si", [(string)$selectedUser, (int)$p_id_area]) < 0)
 							fatal_error(1, "<p>" . grr_sql_error());
 						else
 						{
@@ -72,12 +72,12 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 	elseif($p_action == 2 && $p_id_area != -1) // Mise à jour des groupes
 	{
 		// On efface tout les utilisateurs ayant les droits sur le site VIA UN GROUPE avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area = '$p_id_area'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_group_area WHERE id_area = ?";
+		if (grr_sql_command($sql, "i", [(int)$p_id_area]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area = '$p_id_area' AND idgroupes <> 0";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area = ? AND idgroupes <> 0";
+		if (grr_sql_command($sql, "i", [(int)$p_id_area]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
 		{
@@ -86,8 +86,8 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 			{
 				if($selectGroup != '')
 				{
-					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_area SET idgroupes= '$selectGroup', id_area = '$p_id_area'";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_j_group_area SET idgroupes= ?, id_area = ?";
+					if (grr_sql_command($sql, "ii", [(int)$selectGroup, (int)$p_id_area]) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());
 					else
 					{
@@ -130,8 +130,8 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 	if ($p_id_area != -1)
 	{
 		// Utilisateurs ayant accès au domaine restreint
-		$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, p.nom FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_area j LEFT JOIN ".TABLE_PREFIX."_groupes p ON j.idgroupes = p.idgroupes WHERE (j.id_area='$p_id_area' AND u.login=j.login)  ORDER BY u.nom, u.prenom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, p.nom FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_user_area j LEFT JOIN ".TABLE_PREFIX."_groupes p ON j.idgroupes = p.idgroupes WHERE (j.id_area=? AND u.login=j.login)  ORDER BY u.nom, u.prenom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
 		$nombre = grr_sql_count($res);
 
 		if ($res)
@@ -141,16 +141,16 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 			}
 
 		// Utilisateurs pouvant être ajouté
-		$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif' AND (statut='utilisateur' OR statut='visiteur' OR statut='gestionnaire_utilisateur')) AND login NOT IN (SELECT login FROM ".TABLE_PREFIX."_j_user_area WHERE id_area = '$p_id_area') ORDER BY nom, prenom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif' AND (statut='utilisateur' OR statut='visiteur' OR statut='gestionnaire_utilisateur')) AND login NOT IN (SELECT login FROM ".TABLE_PREFIX."_j_user_area WHERE id_area = ?) ORDER BY nom, prenom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
 		$d['nbUserAjoutable'] = grr_sql_count($res);
 		if ($res)
 			for ($i = 0; ($row3 = grr_sql_row($res, $i)); $i++)
 				$utilisateursAjoutable[] = array('login' => $row3[0], 'nom' => $row3[1], 'prenom' => $row3[2]);
 
 		// Groupes ayant accès au domaine restreint
-		$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_area j WHERE (j.id_area='$p_id_area' AND g.idgroupes=j.idgroupes) ORDER BY g.nom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g, ".TABLE_PREFIX."_j_group_area j WHERE (j.id_area=? AND g.idgroupes=j.idgroupes) ORDER BY g.nom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
 		$nombre = grr_sql_count($res);
 
 		if ($res)
@@ -160,8 +160,8 @@ $p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), f
 			}
 
 		// Groupes pouvant être ajouté
-		$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_area WHERE id_area = '$p_id_area') ORDER BY nom";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_group_area WHERE id_area = ?) ORDER BY nom";
+		$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
 		$d['nbUserAjoutable'] = grr_sql_count($res);
 		if ($res)
 			for ($i = 0; ($row3 = grr_sql_row($res, $i)); $i++)

@@ -109,7 +109,7 @@ function getWeekNumber($date)
 // fonction de détermination des jours de vacances scolaires par lecture dans la base
 function isSchoolHoliday($now)
 {
-	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendrier_vacances where DAY = '".$now."'");
+	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendrier_vacances WHERE DAY = ?", "i", [(int)$now]);
 	$val = ($test != -1);
 	return $val;
 }
@@ -142,7 +142,7 @@ function setHolidays($year = null)
 }
 // fonction de détermination si un jour est férié
 function isHoliday($now){
-	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendrier_feries where DAY = '".$now."'");
+	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendrier_feries WHERE DAY = ?", "i", [(int)$now]);
 	$val = ($test != -1);
 	return $val;
 }
@@ -250,9 +250,9 @@ function checkPassword($pwd, $pwd_hash, $login, $test_rehash = TRUE){
     if ($do_rehash)
     {
         $pwd_hash = password_hash($pwd, PASSWORD_DEFAULT);
-        $sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET password = '$pwd_hash' WHERE login = '".strtoupper($login)."';";
-        if (grr_sql_command($sql) < 0)
-			fatal_error(0, "<p>".$sql."<br>" . grr_sql_error());
+        $sql = "UPDATE ".TABLE_PREFIX."_utilisateurs SET password = ? WHERE login = ?";
+        if (grr_sql_command($sql, "ss", [$pwd_hash, strtoupper((string)$login)]) < 0)
+			fatal_error(0, "<p>" . grr_sql_error());
     }
 
     return $result;
@@ -389,8 +389,8 @@ function affiche_lien_contact($_cible, $_type_cible, $option_affichage)
 	}
 	else
 	{
-		$sql_cible = "SELECT prenom, nom, email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".$_cible."'";
-		$res_cible = grr_sql_query($sql_cible);
+		$sql_cible = "SELECT prenom, nom, email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+		$res_cible = grr_sql_query($sql_cible, "s", [(string)$_cible]);
 		if ($res_cible)
 		{
 			$row_cible = grr_sql_row($res_cible, 0);
@@ -487,19 +487,19 @@ function Definition_ressource_domaine_site()
  */
 function affiche_ressource_empruntee_twig($id_room, $type = "logo")
 {
-	$active_ressource_empruntee = grr_sql_query1("SELECT active_ressource_empruntee FROM ".TABLE_PREFIX."_room WHERE id = '".$id_room."'");
+	$active_ressource_empruntee = grr_sql_query1("SELECT active_ressource_empruntee FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
 	$valeur = "";
 	if ($active_ressource_empruntee == 'y')
 	{
-		$id_resa = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_entry WHERE room_id = '".$id_room."' AND statut_entry='y'");
+		$id_resa = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_entry WHERE room_id = ? AND statut_entry='y'", "i", [(int)$id_room]);
 		if ($id_resa != -1)
 		{
 			if ($type == "logo")
 				$valeur = '<a href="vuereservation?id='.$id_resa.'" style="color: red;" title="'.get_vocab("reservation_en_cours").'"><i class="icone fa-solid fa-hand" title="'.get_vocab("ressource_actuellement_empruntee").'"></i></a>'.PHP_EOL;
 			else if ($type == "texte")
 			{
-				$beneficiaire = grr_sql_query1("SELECT beneficiaire FROM ".TABLE_PREFIX."_entry WHERE room_id = '".$id_room."' AND statut_entry='y'");
-				$beneficiaire_ext = grr_sql_query1("SELECT beneficiaire_ext FROM ".TABLE_PREFIX."_entry WHERE room_id = '".$id_room."' AND statut_entry='y'");
+				$beneficiaire = grr_sql_query1("SELECT beneficiaire FROM ".TABLE_PREFIX."_entry WHERE room_id = ? AND statut_entry='y'", "i", [(int)$id_room]);
+				$beneficiaire_ext = grr_sql_query1("SELECT beneficiaire_ext FROM ".TABLE_PREFIX."_entry WHERE room_id = ? AND statut_entry='y'", "i", [(int)$id_room]);
 				$valeur = '<br /><b><span class="avertissement">'.PHP_EOL;
 				$valeur .= '<i class="icone fa-solid fa-hand" title="'.get_vocab("ressource_actuellement_empruntee").'"></i>'.PHP_EOL;
 				$valeur .= get_vocab("ressource_actuellement_empruntee").' '.get_vocab("nom_emprunteur").get_vocab("deux_points").affiche_nom_prenom_email($beneficiaire,$beneficiaire_ext,"withmail");
@@ -685,14 +685,14 @@ function resaToModerate($user)
             JOIN ".TABLE_PREFIX."_site s ON jsa.id_site = s.id
             WHERE e.moderate = 1 AND e.supprimer = 0
             AND (
-                e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = ?)
                 OR
-                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = ?)
                 OR
                 r.area_id IN (
                     SELECT jsa2.id_area
                     FROM ".TABLE_PREFIX."_j_site_area jsa2
-                    WHERE jsa2.id_site IN (SELECT id_site FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                    WHERE jsa2.id_site IN (SELECT id_site FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login = ?)
                 )
             )
         ";
@@ -706,20 +706,20 @@ function resaToModerate($user)
             JOIN ".TABLE_PREFIX."_area a ON r.area_id = a.id
             WHERE e.moderate = 1 AND e.supprimer = 0
             AND (
-                e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                e.room_id IN (SELECT id_room FROM ".TABLE_PREFIX."_j_user_room WHERE login = ?)
                 OR
-                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                r.area_id IN (SELECT id_area FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login = ?)
                 OR
                 r.area_id IN (
                     SELECT jsa.id_area
                     FROM ".TABLE_PREFIX."_j_site_area jsa
-                    WHERE jsa.id_site IN (SELECT id_site FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login = '".SecuChaine::ProtectDataSql($user)."')
+                    WHERE jsa.id_site IN (SELECT id_site FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login = ?)
                 )
             )
         ";
     }
 
-    $res = grr_sql_query($sql);
+    $res = grr_sql_query($sql, "sss", [(string)$user, (string)$user, (string)$user]);
     if ($res)
     {
         $i = 0;
@@ -762,8 +762,8 @@ function plages_libre_semaine_ressource($id_room, $month_week, $day_week, $year_
 	while ($t < $date_end)
 	{
 		$t_end = $t + $resolution;
-		$query = "SELECT end_time FROM ".TABLE_PREFIX."_entry WHERE room_id='".$id_room."' AND start_time <= ".$t." AND end_time >= ".$t_end." AND supprimer = 0 ";
-		$end_time = grr_sql_query1($query);
+		$query = "SELECT end_time FROM ".TABLE_PREFIX."_entry WHERE room_id = ? AND start_time <= ? AND end_time >= ? AND supprimer = 0";
+		$end_time = grr_sql_query1($query, "iii", [(int)$id_room, (int)$t, (int)$t_end]);
 		if ($end_time == -1){
 			$plage_libre = true;
 			break;
@@ -843,73 +843,48 @@ Insère dans la table ".TABLE_PREFIX."_entry_moderate les valeurs de ".TABLE_PRE
  */
 function  grr_add_ligne_moderation($id_entry, $login_moderateur, $motivation_moderation)
 {
-	$sql = "SELECT id FROM ".TABLE_PREFIX."_entry_moderate WHERE id=$id_entry";
-	$resCompteur = grr_sql_query($sql);
+	$id_entry = (int)$id_entry;
+	$sql = "SELECT id FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ?";
+	$resCompteur = grr_sql_query($sql, "i", [$id_entry]);
 	if (!$resCompteur)
 		fatal_error(1, grr_sql_error());
 	
-	$sql = "SELECT * FROM ".TABLE_PREFIX."_entry WHERE id='".$id_entry."'";
-	$res = grr_sql_query($sql);
+	$sql = "SELECT * FROM ".TABLE_PREFIX."_entry WHERE id = ?";
+	$res = grr_sql_query($sql, "i", [$id_entry]);
 	if (!$res)
 		return false;
 	$row = grr_sql_row_keyed($res, 0);
-	grr_sql_free($res);
+	if (!$row)
+		return false;
+
+	// Colonnes copiées depuis la réservation, dans l'ordre des paramètres
+	$colonnes = "start_time = ?, end_time = ?, entry_type = ?, repeat_id = ?, room_id = ?, timestamp = ?, create_by = ?, beneficiaire = ?, name = ?, type = ?, description = ?, statut_entry = ?, option_reservation = ?, overload_desc = ?, moderate = ?, motivation_moderation = ?, login_moderateur = ?";
+	$types = "iiiii"."sssssss"."i"."s"."i"."ss";
+	$params = [
+		(int)$row['start_time'], (int)$row['end_time'], (int)$row['entry_type'], (int)$row['repeat_id'], (int)$row['room_id'],
+		(string)$row['timestamp'], (string)$row['create_by'], (string)$row['beneficiaire'], (string)$row['name'], (string)$row['type'], (string)$row['description'], (string)$row['statut_entry'],
+		(int)$row['option_reservation'],
+		(string)$row['overload_desc'],
+		(int)$row['moderate'],
+		(string)strip_tags((string)$motivation_moderation), (string)$login_moderateur
+	];
 
 	if (grr_sql_count($resCompteur) == 1)
 	{
-		$req = "UPDATE ".TABLE_PREFIX."_entry_moderate SET
-		start_time = '".$row['start_time']."',
-		end_time  = '".$row['end_time']."',
-		entry_type  = '".$row['entry_type']."',
-		repeat_id  = '".$row['repeat_id']."',
-		room_id = '".$row['room_id']."',
-		timestamp = '".$row['timestamp']."',
-		create_by = '".$row['create_by']."',
-		beneficiaire = '".$row['beneficiaire']."',
-		name = '".SecuChaine::ProtectDataSql($row['name'])."',
-		type = '".$row['type']."',
-		description = '".SecuChaine::ProtectDataSql($row['description'])."',
-		statut_entry = '".$row['statut_entry']."',
-		option_reservation = '".$row['option_reservation']."',
-		overload_desc  = '".SecuChaine::ProtectDataSql($row['overload_desc'])."',
-		moderate = '".$row['moderate']."',
-		motivation_moderation = '".SecuChaine::ProtectDataSql(strip_tags($motivation_moderation))."',
-		login_moderateur = '".SecuChaine::ProtectDataSql($login_moderateur)."'
-		WHERE id= '".$id_entry."'";
+		$req = "UPDATE ".TABLE_PREFIX."_entry_moderate SET ".$colonnes." WHERE id = ?";
+		$types .= "i";
+		$params[] = $id_entry;
 	}
 	else
 	{
-		$req = "INSERT INTO ".TABLE_PREFIX."_entry_moderate SET
-		id = '".$row['id']."',
-		start_time = '".$row['start_time']."',
-		end_time  = '".$row['end_time']."',
-		entry_type  = '".$row['entry_type']."',
-		repeat_id  = '".$row['repeat_id']."',
-		room_id = '".$row['room_id']."',
-		timestamp = '".$row['timestamp']."',
-		create_by = '".$row['create_by']."',
-		beneficiaire = '".$row['beneficiaire']."',
-		name = '".SecuChaine::ProtectDataSql($row['name'])."',
-		type = '".$row['type']."',
-		description = '".SecuChaine::ProtectDataSql($row['description'])."',
-		statut_entry = '".$row['statut_entry']."',
-		option_reservation = '".$row['option_reservation']."',
-		overload_desc  = '".SecuChaine::ProtectDataSql($row['overload_desc'])."',
-		moderate = '".$row['moderate']."',
-		motivation_moderation = '".SecuChaine::ProtectDataSql(strip_tags($motivation_moderation))."',
-		login_moderateur = '".SecuChaine::ProtectDataSql($login_moderateur)."'";
+		$req = "INSERT INTO ".TABLE_PREFIX."_entry_moderate SET id = ?, ".$colonnes;
+		$types = "i".$types;
+		array_unshift($params, (int)$row['id']);
 	}
 	
 	grr_sql_free($resCompteur);
 
-	$res = grr_sql_query($req);
-	if (!$res)
-		return false;
-	else
-	{
-		grr_sql_free($res);
-		return true;
-	}
+	return (grr_sql_command($req, $types, $params) >= 0);
 }
 
 function verif_version()
@@ -1344,7 +1319,7 @@ function nom_prenom_utilisateur_a_completer($type): bool
 	global $desactive_VerifNomPrenomUser, $page;
 	if (($type == "with_session") && ($desactive_VerifNomPrenomUser != 'y') && (SecuAccess::IsAllowedToModifyProfil()))
 	{
-		$test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE (login = '".getUserName()."' AND (nom='' or prenom = ''))");
+		$test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE (login = ? AND (nom='' or prenom = ''))", "s", [(string)getUserName()]);
 		if (($test != -1) && ($page != 'moncompte'))
 			return true;
 	}
@@ -1722,9 +1697,9 @@ function get_default_area($id_site = -1)
 	else
 		$use_multisite = false;
 	if ($gc_OptionIp==1) {
-		$sql = "SELECT id FROM ".TABLE_PREFIX."_area WHERE ip_adr='".$_SERVER['REMOTE_ADDR']."' ORDER BY access, order_display, area_name LIMIT 1";
-          	$res = grr_sql_query($sql);
-          	if ($row = mysqli_fetch_assoc($res)) {
+		$sql = "SELECT id FROM ".TABLE_PREFIX."_area WHERE ip_adr = ? ORDER BY access, order_display, area_name LIMIT 1";
+          	$res = grr_sql_query($sql, "s", [(string)$_SERVER['REMOTE_ADDR']]);
+          	if ($res && ($row = mysqli_fetch_assoc($res))) {
             		return $row["id"];
           	}
 	}
@@ -1733,8 +1708,8 @@ function get_default_area($id_site = -1)
 		if (($id_site != -1) and ($use_multisite))
 			$res = grr_sql_query("SELECT a.id
 				FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j
-				WHERE a.id=j.id_area and j.id_site=$id_site
-				ORDER BY a.order_display, a.area_name");
+				WHERE a.id=j.id_area and j.id_site = ?
+				ORDER BY a.order_display, a.area_name", "i", [(int)$id_site]);
 		else
 			$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_area ORDER BY access, order_display, area_name");
 	}
@@ -1743,8 +1718,8 @@ function get_default_area($id_site = -1)
 		if (($id_site != -1) and ($use_multisite))
 			$res = grr_sql_query("SELECT a.id
 				FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j
-				WHERE a.id=j.id_area and j.id_site=$id_site and a.access!='r'
-				ORDER BY a.order_display, a.area_name");
+				WHERE a.id=j.id_area and j.id_site = ? and a.access!='r'
+				ORDER BY a.order_display, a.area_name", "i", [(int)$id_site]);
 		else
 			$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_area WHERE access!='r' ORDER BY access, order_display, area_name");
 	}
@@ -1759,13 +1734,13 @@ function get_default_area($id_site = -1)
 		if (($id_site != -1) and ($use_multisite))
 			$res = grr_sql_query("SELECT a.id
 				FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j, ".TABLE_PREFIX."_j_user_area u
-				WHERE a.id=j.id_area and j.id_site=$id_site and a.id=u.id_area and u.login='" . getUserName() . "'
-				ORDER BY a.order_display, a.area_name");
+				WHERE a.id=j.id_area and j.id_site = ? and a.id=u.id_area and u.login = ?
+				ORDER BY a.order_display, a.area_name", "is", [(int)$id_site, (string)getUserName()]);
 		else
 			$res = grr_sql_query("select id from ".TABLE_PREFIX."_area, ".TABLE_PREFIX."_j_user_area WHERE
 				".TABLE_PREFIX."_area.id=".TABLE_PREFIX."_j_user_area.id_area and
-				login='" . getUserName() . "'
-				ORDER BY order_display, area_name");
+				login = ?
+				ORDER BY order_display, area_name", "s", [(string)getUserName()]);
 		if ($res && grr_sql_count($res)>0 )
 		{
 			$row = grr_sql_row($res, 0);
@@ -1784,12 +1759,12 @@ function get_default_site()
 {
     $user = getUserName();
     if ($user != ''){
-        $id_site = grr_sql_query1("SELECT default_site FROM ".TABLE_PREFIX."_utilisateurs WHERE login ='".$user."'");
+        $id_site = grr_sql_query1("SELECT default_site FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$user]);
         if ($id_site > 0){return $id_site;}
     }
     // ici l'utilisateur n'est pas reconnu ou il n'a pas de site par défaut : on passe aux informations de la table settings
     $id_site = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME ='default_site' ");
-    $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_site WHERE id = ".$id_site." AND access != 'r' ");
+    $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_site WHERE id = ? AND access != 'r'", "i", [(int)$id_site]);
     if ($test >0){return $id_site;}
     else { // il n'y a pas de site par défaut dans la table setting, on prend le premier site
         $id_site = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_site where access != 'r' ");
@@ -1802,13 +1777,13 @@ function get_default_site()
 function get_default_room(){
     $user = getUserName();
     if ($user != ''){
-        $id_room = grr_sql_query1("SELECT default_room FROM ".TABLE_PREFIX."_utilisateurs WHERE login =".$user);
+        $id_room = grr_sql_query1("SELECT default_room FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$user]);
         if ($id_room > 0){return $id_room;}
     }
     // ici l'utilisateur n'est pas reconnu ou il n'a pas de ressource par défaut : on passe aux informations de la table settings
     $id_room = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME ='default_room' ");
-    $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE id = ".$id_room);
-    if ($test >0){return $id;}
+    $test = grr_sql_query1("SELECT id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
+    if ($test >0){return $id_room;}
     else { // il n'y a pas de ressource par défaut dans la table setting, on prend la première ressource
         $id_room = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_room ");
         return($id_room);
@@ -1962,10 +1937,10 @@ function show_colour_keyTwig($area_id)
 {
     $sql = "SELECT DISTINCT t.id, t.type_name, t.type_letter, t.order_display FROM ".TABLE_PREFIX."_type_area t
     LEFT JOIN ".TABLE_PREFIX."_j_type_area j on j.id_type=t.id
-    WHERE (j.id_area IS NULL or j.id_area != '".$area_id."')
-    AND NOT EXISTS (SELECT y.id_type FROM ".TABLE_PREFIX."_j_type_area y WHERE y.id_type = j.id_type and id_area='".$area_id."')
+    WHERE (j.id_area IS NULL or j.id_area != ?)
+    AND NOT EXISTS (SELECT y.id_type FROM ".TABLE_PREFIX."_j_type_area y WHERE y.id_type = j.id_type and id_area = ?)
     ORDER BY t.order_display";
-    $res = grr_sql_query($sql);
+    $res = grr_sql_query($sql, "ii", [(int)$area_id, (int)$area_id]);
 
 	$affichage = "";
 
@@ -2046,72 +2021,72 @@ function synchro_groupe($idGroupe, $action)
 	if($action == 0 || $action == 1)
 	{
 		// Sites restreints
-		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE idgroupes= $idGroupe";
-		if (grr_sql_command($sql1) < 0)
+		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_user_site WHERE idgroupes = ?";
+		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
 			fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 
-		$sql2 = "SELECT id_site FROM ".TABLE_PREFIX."_j_group_site WHERE idgroupes = $idGroupe";
+		$sql2 = "SELECT id_site FROM ".TABLE_PREFIX."_j_group_site WHERE idgroupes = ?";
 
-		$res2 = grr_sql_query($sql2);
+		$res2 = grr_sql_query($sql2, "i", [$idGroupe]);
 		if ($res2)
 		{
 			for ($i = 0; ($row2 = grr_sql_row($res2, $i)); $i++)
 			{
-				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_site jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_site = $row2[0] AND jg.idgroupes = $idGroupe";
-				$res3 = grr_sql_query($sql3);
+				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_site jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_site = ? AND jg.idgroupes = ?";
+				$res3 = grr_sql_query($sql3, "ii", [(int)$row2[0], $idGroupe]);
 
 				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
-					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_site (login, id_site, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_site (login, id_site, idgroupes) VALUES (?, ?, ?)";
+					if (grr_sql_command($sql, "sii", [(string)$row3[0], (int)$row2[0], $idGroupe]) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());
 				}
 			}
 		}
 
 		// Domaines restreints
-		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE idgroupes= $idGroupe";
-		if (grr_sql_command($sql1) < 0)
+		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE idgroupes = ?";
+		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
 			fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 
-		$sql2 = "SELECT id_area FROM ".TABLE_PREFIX."_j_group_area WHERE idgroupes = $idGroupe";
+		$sql2 = "SELECT id_area FROM ".TABLE_PREFIX."_j_group_area WHERE idgroupes = ?";
 
-		$res2 = grr_sql_query($sql2);
+		$res2 = grr_sql_query($sql2, "i", [$idGroupe]);
 		if ($res2)
 		{
 			for ($i = 0; ($row2 = grr_sql_row($res2, $i)); $i++)
 			{
-				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_area jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_area = $row2[0] AND jg.idgroupes = $idGroupe";
-				$res3 = grr_sql_query($sql3);
+				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_area jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_area = ? AND jg.idgroupes = ?";
+				$res3 = grr_sql_query($sql3, "ii", [(int)$row2[0], $idGroupe]);
 
 				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
-					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_area (login, id_area, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_j_user_area (login, id_area, idgroupes) VALUES (?, ?, ?)";
+					if (grr_sql_command($sql, "sii", [(string)$row3[0], (int)$row2[0], $idGroupe]) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());
 				}
 			}
 		}
 
 		// Ressources restreintes
-		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE idgroupes= $idGroupe";
-		if (grr_sql_command($sql1) < 0)
+		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE idgroupes = ?";
+		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
 			fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
 
-		$sql2 = "SELECT id_room FROM ".TABLE_PREFIX."_j_group_room WHERE idgroupes = $idGroupe";
+		$sql2 = "SELECT id_room FROM ".TABLE_PREFIX."_j_group_room WHERE idgroupes = ?";
 
-		$res2 = grr_sql_query($sql2);
+		$res2 = grr_sql_query($sql2, "i", [$idGroupe]);
 		if ($res2)
 		{
 			for ($i = 0; ($row2 = grr_sql_row($res2, $i)); $i++)
 			{
-				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_room jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_room = $row2[0] AND jg.idgroupes = $idGroupe";
-				$res3 = grr_sql_query($sql3);
+				$sql3 = "SELECT DISTINCT ug.login FROM ".TABLE_PREFIX."_j_group_room jg JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes WHERE jg.id_room = ? AND jg.idgroupes = ?";
+				$res3 = grr_sql_query($sql3, "ii", [(int)$row2[0], $idGroupe]);
 
 				for ($j = 0; ($row3 = grr_sql_row($res3, $j)); $j++)
 				{
-					$sql = "INSERT INTO ".TABLE_PREFIX."_j_userbook_room (login, id_room, idgroupes) values ('$row3[0]',$row2[0],$idGroupe)";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_j_userbook_room (login, id_room, idgroupes) VALUES (?, ?, ?)";
+					if (grr_sql_command($sql, "sii", [(string)$row3[0], (int)$row2[0], $idGroupe]) < 0)
 						fatal_error(1, "<p>" . grr_sql_error());
 				}
 			}
@@ -2180,8 +2155,8 @@ function make_site_select_html($link, $current_site, $year, $month, $day, $user,
 			// Pour chaque site, on détermine le premier domaine disponible
 			$sql = "SELECT id_area
 			FROM ".TABLE_PREFIX."_j_site_area
-			WHERE ".TABLE_PREFIX."_j_site_area.id_site='".$row[0]."'";
-			$res2 = grr_sql_query($sql);
+			WHERE ".TABLE_PREFIX."_j_site_area.id_site = ?";
+			$res2 = grr_sql_query($sql, "i", [(int)$row[0]]);
 			$default_area = -1;
 			if ($res2 && grr_sql_count($res2) > 0)
 			{
@@ -2266,7 +2241,11 @@ function make_area_select_html( $link, $current_site, $current_area, $year, $mon
 	{
 		// on a activé les sites
 		if ($current_site != -1)
-			$sql = "SELECT a.id, a.area_name,a.access FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j WHERE a.id=j.id_area and j.id_site=$current_site ORDER BY a.order_display, a.area_name";
+		{
+			$sql = "SELECT a.id, a.area_name,a.access FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j WHERE a.id=j.id_area and j.id_site = ? ORDER BY a.order_display, a.area_name";
+			$types_site = "i";
+			$params_site = [(int)$current_site];
+		}
 		else // $current_site = -1 correspond à un domaine (ou une ressource) inconnu
             return $out_html;
 			//$sql = ""; une requête vide déclenche une erreur non rattrapée
@@ -2278,7 +2257,8 @@ function make_area_select_html( $link, $current_site, $current_area, $year, $mon
 	$out_html .= '<div><select class="form-control" name="area" ';
 	$out_html .= ' onchange="area_go_'.$pos.'()" ';
 	$out_html .= '>'.PHP_EOL;
-	$res = grr_sql_query($sql);
+	// sans site, $types_site / $params_site ne sont pas définis : requête non préparée sans paramètre
+	$res = grr_sql_query($sql, $types_site ?? NULL, $params_site ?? NULL);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -2333,7 +2313,11 @@ function make_area_select_all_html( $link, $current_site, $current_area, $year, 
 	{
 		// on a activé les sites
 		if ($current_site != -1)
-			$sql = "SELECT a.id, a.area_name,a.access FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j WHERE a.id=j.id_area and j.id_site=$current_site ORDER BY a.order_display, a.area_name";
+		{
+			$sql = "SELECT a.id, a.area_name,a.access FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j WHERE a.id=j.id_area and j.id_site = ? ORDER BY a.order_display, a.area_name";
+			$types_site = "i";
+			$params_site = [(int)$current_site];
+		}
 		else
             return "";
 			//$sql = "";
@@ -2349,7 +2333,7 @@ function make_area_select_all_html( $link, $current_site, $current_area, $year, 
     if ($current_site != -1) 
         $out_html .= "&amp;site=$current_site";
     $out_html .= " \">".get_vocab("any_area")."</option>";
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, $types_site ?? NULL, $params_site ?? NULL);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -2395,8 +2379,8 @@ function make_area_select_all_html( $link, $current_site, $current_area, $year, 
 function make_room_select_html($link, $current_area, $current_room, $year, $month, $day, $pos="G")
 {
 	global $vocab;
-	$sql = "select id, room_name, description from ".TABLE_PREFIX."_room WHERE area_id='".SecuChaine::ProtectDataSql($current_area)."' order by order_display,room_name";
-	$res = grr_sql_query($sql);
+	$sql = "select id, room_name, description from ".TABLE_PREFIX."_room WHERE area_id = ? order by order_display,room_name";
+	$res = grr_sql_query($sql, "i", [(int)$current_area]);
 	if ($res && (grr_sql_count($res)>0)) // il y a des ressources à afficher
 	{
 		if ($link != "jour")
@@ -2470,8 +2454,8 @@ function make_site_list_html($link, $current_site, $year, $month, $day,$user)
 					// Pour chaque site, on détermine s'il y a des domaines visibles par l'utilisateur
 					$sql = "SELECT id_area
 					FROM ".TABLE_PREFIX."_j_site_area
-					WHERE ".TABLE_PREFIX."_j_site_area.id_site='".$row[0]."'";
-					$res2 = grr_sql_query($sql);
+					WHERE ".TABLE_PREFIX."_j_site_area.id_site = ?";
+					$res2 = grr_sql_query($sql, "i", [(int)$row[0]]);
 					$au_moins_un_domaine = false;
 					if ($res2 && grr_sql_count($res2) > 0)
 					{
@@ -2551,10 +2535,14 @@ function make_area_list_html($link, $current_site, $current_area, $year, $month,
 	{
 		// on a activé les sites
 		if ($current_site != -1)
+		{
 			$sql = "SELECT a.id, a.area_name,a.access
 		FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j
-		WHERE a.id=j.id_area and j.id_site=$current_site
+		WHERE a.id=j.id_area and j.id_site = ?
 		ORDER BY a.order_display, a.area_name";
+			$types_site = "i";
+			$params_site = [(int)$current_site];
+		}
 		else
 			$sql = "";
 	}
@@ -2566,7 +2554,7 @@ function make_area_list_html($link, $current_site, $current_area, $year, $month,
 	}
 	$res = 0;
 	if (($current_site != -1) || ($use_multi_site == 'n'))
-		$res = grr_sql_query($sql);
+		$res = grr_sql_query($sql, $types_site ?? NULL, $params_site ?? NULL);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -2600,8 +2588,8 @@ function make_room_list_html($link,$current_area, $current_room, $year, $month, 
 {
 	global $vocab;
 	$out_html = "<b><i><span class=\"bground\">".get_vocab("rooms").get_vocab("deux_points")."</span></i></b><br />";
-	$sql = "select id, room_name, description from ".TABLE_PREFIX."_room WHERE area_id='".SecuChaine::ProtectDataSql($current_area)."' order by order_display,room_name";
-	$res = grr_sql_query($sql);
+	$sql = "select id, room_name, description from ".TABLE_PREFIX."_room WHERE area_id = ? order by order_display,room_name";
+	$res = grr_sql_query($sql, "i", [(int)$current_area]);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -2647,8 +2635,8 @@ function make_site_item_html($link, $current_site, $year, $month, $day, $user)
         $out = array();
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		{
-			$sql = "SELECT id_area FROM ".TABLE_PREFIX."_j_site_area WHERE ".TABLE_PREFIX."_j_site_area.id_site='".$row[0]."'";
-			$res2 = grr_sql_query($sql);
+			$sql = "SELECT id_area FROM ".TABLE_PREFIX."_j_site_area WHERE ".TABLE_PREFIX."_j_site_area.id_site = ?";
+			$res2 = grr_sql_query($sql, "i", [(int)$row[0]]);
 			$default_area = -1;
 			if ($res2 && grr_sql_count($res2) > 0)
 			{
@@ -2733,10 +2721,14 @@ function make_area_item_html( $link, $current_site, $current_area, $year, $month
 	if (Settings::get("module_multisite") == 1)
 	{// on a activé les sites
 		if ($current_site != -1)
+		{
 			$sql = "SELECT a.id, a.area_name,a.access
 		FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j
-		WHERE a.id=j.id_area and j.id_site=$current_site
+		WHERE a.id=j.id_area and j.id_site = ?
 		ORDER BY a.order_display, a.area_name";
+			$types_site = "i";
+			$params_site = [(int)$current_site];
+		}
 		else
 			return ""; // cas d'une ressource ou d'un domaine inconnu
 	}
@@ -2748,7 +2740,7 @@ function make_area_item_html( $link, $current_site, $current_area, $year, $month
 	}
 	$out_html = '<br />'.PHP_EOL.'<div class="panel panel-default">'.PHP_EOL.'<div class="panel-heading">'.get_vocab("areas").'</div>'.PHP_EOL.'<div class="panel-body">'.PHP_EOL;
 	$out_html .= '<form class="ressource" id="area_001" action="'.$_SERVER['PHP_SELF'].'">'.PHP_EOL;
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, $types_site ?? NULL, $params_site ?? NULL);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -2786,8 +2778,8 @@ function make_area_item_html( $link, $current_site, $current_area, $year, $month
 function make_room_item_html($link, $current_area, $current_room, $year, $month, $day)
 {
 	global $vocab;
-	$sql = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id='".SecuChaine::ProtectDataSql($current_area)."' ORDER BY order_display,room_name";
-	$res = grr_sql_query($sql);
+	$sql = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id = ? ORDER BY order_display,room_name";
+	$res = grr_sql_query($sql, "i", [(int)$current_area]);
 	if ($res && (grr_sql_count($res)>0)) // il y a des ressources à afficher
 	{
         $out_html = '<br />'.PHP_EOL.'<div class="panel panel-default">'.PHP_EOL.'<div class="panel-heading">'.get_vocab("rooms").get_vocab("deux_points").'</div>'.PHP_EOL.'<div class="panel-body">'.PHP_EOL.'<form class="ressource" id="room_001" action="'.$_SERVER['PHP_SELF'].'">'.PHP_EOL;
@@ -2848,7 +2840,7 @@ function hook_reservation($id_entry, $action)
 		include_once __DIR__.'/hook.class.php';
 	}
 	// Une seule notification par série et par action au cours d'une même requête
-	$repeat_id = intval(grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = '".$id_entry."'"));
+	$repeat_id = intval(grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$id_entry]));
 	$cle = ($repeat_id > 0) ? 'r'.$repeat_id.'-'.$action : 'e'.$id_entry.'-'.$action;
 	if (isset($dejaNotifie[$cle]))
 		return;
@@ -2912,9 +2904,9 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 	FROM ".TABLE_PREFIX."_entry, ".TABLE_PREFIX."_room, ".TABLE_PREFIX."_area
 	WHERE ".TABLE_PREFIX."_entry.room_id = ".TABLE_PREFIX."_room.id
 	AND ".TABLE_PREFIX."_room.area_id = ".TABLE_PREFIX."_area.id
-	AND ".TABLE_PREFIX."_entry.id='".SecuChaine::ProtectDataSql($id_entry)."'
+	AND ".TABLE_PREFIX."_entry.id = ?
 	";
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, "i", [(int)$id_entry]);
 	if (!$res)
 		fatal_error(0, grr_sql_error());
 	if (grr_sql_count($res) < 1)
@@ -2928,6 +2920,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 	$breve_description 			= bbcode(removeMailUnicode(htmlspecialchars($row[0])), 'nobbcode');
 	$description  				= bbcode(removeMailUnicode(htmlspecialchars($row[1])), 'nobbcode');
 	$beneficiaire 				= htmlspecialchars($row[2]);
+	$beneficiaire_login			= (string)$row[2];	// valeur brute, pour les requêtes
 	$room_name    				= removeMailUnicode(htmlspecialchars($row[3]));
 	$area_name    				= removeMailUnicode(htmlspecialchars($row[4]));
 	$room_id      				= $row[6];
@@ -2954,7 +2947,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 	// Recherche du nom de l'ancienne ressource si besoin
 	if($oldRessource != '' && $oldRessource != $room_id)
 	{
-		$oldRess = grr_sql_query1("SELECT room_name FROM ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($oldRessource)."'");
+		$oldRess = grr_sql_query1("SELECT room_name FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$oldRessource]);
 		$room_name = $oldRess." => ".$room_name;
 	}
 
@@ -2972,7 +2965,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		else
 		{
 			// Récupération depuis la base (comportement par défaut)
-			$res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks FROM ".TABLE_PREFIX."_repeat WHERE id='".SecuChaine::ProtectDataSql($repeat_id)."'");
+			$res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks FROM ".TABLE_PREFIX."_repeat WHERE id = ?", "i", [(int)$repeat_id]);
 			if (!$res)
 				fatal_error(0, grr_sql_error());
 			$test = grr_sql_count($res);
@@ -2995,13 +2988,13 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		toTimeString($duration, $dur_units);
 
 	// Le bénéficiaire
-	$beneficiaire_email = affiche_nom_prenom_email($beneficiaire,$beneficiaire_ext,"onlymail");
+	$beneficiaire_email = affiche_nom_prenom_email($beneficiaire_login,$beneficiaire_ext,"onlymail");
 	if ($beneficiaire_email == -1)
 		$beneficiaire_email = "";
 
 	if ($beneficiaire != "")
 	{
-		$beneficiaireInfos = grr_sql_query("SELECT etat, desactive_mail FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$beneficiaire'");
+		$beneficiaireInfos = grr_sql_query("SELECT etat, desactive_mail FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [$beneficiaire_login]);
 		$rowBeneficiaire = grr_sql_row($beneficiaireInfos, 0);
 
 		if($rowBeneficiaire[0] != 'inactif' && $rowBeneficiaire[1] == 0)
@@ -3016,7 +3009,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 
 	// Utilisateur ayant agi sur la réservation
 	$user_login = getUserName();
-	$user_email = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$user_login'");
+	$user_email = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$user_login]);
 	//
 	// Elaboration du message destiné aux utilisateurs désignés par l'admin dans la partie "Mails automatiques"
 	//Infos générales
@@ -3060,7 +3053,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		$codes['%enattentemoderation%'] = " (".$vocab['en_attente_moderation'].")";
 
 	// Type de réservation
-	$temp = grr_sql_query1("SELECT type_name FROM ".TABLE_PREFIX."_type_area WHERE type_letter='".$row[5]."'");
+	$temp = grr_sql_query1("SELECT type_name FROM ".TABLE_PREFIX."_type_area WHERE type_letter = ?", "s", [(string)$row[5]]);
 	if ($temp != -1)
 		$codes['%resatype%'] = removeMailUnicode($temp);
 
@@ -3112,7 +3105,7 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 		$expediteur3 = $webmaster_email;
 	} 
 	elseif ($action == 6){ // Résultat d'une décision de modération
-		$resmoderate = grr_sql_query("SELECT moderate, motivation_moderation FROM ".TABLE_PREFIX."_entry_moderate WHERE id ='".SecuChaine::ProtectDataSql($id_entry)."'");
+		$resmoderate = grr_sql_query("SELECT moderate, motivation_moderation FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ?", "i", [(int)$id_entry]);
 		if (!$resmoderate)
 			fatal_error(0, grr_sql_error());
 		if (grr_sql_count($resmoderate) < 1)
@@ -3150,8 +3143,8 @@ function send_mail($id_entry, $action, $dformat, $tab_id_moderes = array(), $old
 	/*
 	(1) Pour les utilisateurs : Qui sont renseigné manuellement dans l'administration ET les utilisateurs notifié via les champs additionnels
 	*/
-	$sql = "SELECT u.email FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_mailuser_room j WHERE (j.id_room='".SecuChaine::ProtectDataSql($room_id)."' AND u.login=j.login and u.etat='actif' AND j.mail_resa=1 AND u.desactive_mail=0) ORDER BY u.nom, u.prenom";
-	$res = grr_sql_query($sql);
+	$sql = "SELECT u.email FROM ".TABLE_PREFIX."_utilisateurs u, ".TABLE_PREFIX."_j_mailuser_room j WHERE (j.id_room = ? AND u.login=j.login and u.etat='actif' AND j.mail_resa=1 AND u.desactive_mail=0) ORDER BY u.nom, u.prenom";
+	$res = grr_sql_query($sql, "i", [(int)$room_id]);
 	$nombre = grr_sql_count($res);
 	$destinataire1 = "";
 	if ($nombre > 0)
@@ -3277,7 +3270,7 @@ function liensPerso($emplacement, $statutUser)
 {
 	$lienPerso = "";
 
-	$res = grr_sql_query("SELECT nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement FROM ".TABLE_PREFIX."_page WHERE emplacement = '".$emplacement."' ORDER BY ordre ASC;");
+	$res = grr_sql_query("SELECT nom, titre, valeur, systeme, statutmini, lien, nouveauonglet, ordre, emplacement FROM ".TABLE_PREFIX."_page WHERE emplacement = ? ORDER BY ordre ASC", "s", [(string)$emplacement]);
   
 	if ($res){
     if (grr_sql_count($res) != 0)
@@ -3330,11 +3323,11 @@ function UserRoomMaxBooking($user, $id_room, $number)
 		return 0;
 	// A ce niveau, l'utilisateur est simple utilisateur ou bien simple visiteur sur un domaine autorisé
 	// On regarde si le nombre de réservation de la ressource est limité
-	$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($id_room)."'");
+	$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
 	// Calcul de l'id de l'area de la ressource.
 	$id_area = mrbsGetRoomArea($id_room);
 	// On regarde si le nombre de réservation du domaine est limité
-	$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = '".SecuChaine::ProtectDataSql($id_area)."'");
+	$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
 	// On regarde si le nombre de réservation pour l'ensemble des ressources est limité
 	$max_booking = Settings::get("UserAllRoomsMaxBooking");
 	// Si aucune limitation
@@ -3353,7 +3346,7 @@ function UserRoomMaxBooking($user, $id_room, $number)
 	// y-a-t-il dépassement pour l'ensemble des ressources ?
 	if ($max_booking > 0)
 	{
-		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry r WHERE (beneficiaire = '".SecuChaine::ProtectDataSql($user)."' and end_time > '$now') AND supprimer=0");
+		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry r WHERE (beneficiaire = ? and end_time > ?) AND supprimer=0", "si", [(string)$user, (int)$now]);
 		$nb_bookings += $number;
 		if ($nb_bookings > $max_booking)
 			return 0;
@@ -3363,7 +3356,7 @@ function UserRoomMaxBooking($user, $id_room, $number)
 	// y-a-t-il dépassement pour l'ensemble des ressources du domaine ?
 	if ($max_booking_per_area > 0)
 	{
-		$nb_bookings = grr_sql_query1("SELECT count(e.id) FROM ".TABLE_PREFIX."_entry e, ".TABLE_PREFIX."_room r WHERE (e.room_id=r.id and r.area_id='".$id_area."' and e.beneficiaire = '".SecuChaine::ProtectDataSql($user)."' and e.end_time > '$now') AND e.supprimer=0");
+		$nb_bookings = grr_sql_query1("SELECT count(e.id) FROM ".TABLE_PREFIX."_entry e, ".TABLE_PREFIX."_room r WHERE (e.room_id=r.id and r.area_id = ? and e.beneficiaire = ? and e.end_time > ?) AND e.supprimer=0", "isi", [(int)$id_area, (string)$user, (int)$now]);
 		$nb_bookings += $number;
 		if ($nb_bookings > $max_booking_per_area)
 			return 0;
@@ -3373,7 +3366,7 @@ function UserRoomMaxBooking($user, $id_room, $number)
 	// y-a-t-il dépassement pour la ressource
 	if ($max_booking_per_room > 0)
 	{
-		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE (room_id = '".SecuChaine::ProtectDataSql($id_room)."' and beneficiaire = '".SecuChaine::ProtectDataSql($user)."' and end_time > '$now') AND supprimer=0");
+		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE (room_id = ? and beneficiaire = ? and end_time > ?) AND supprimer=0", "isi", [(int)$id_room, (string)$user, (int)$now]);
 		$nb_bookings += $number;
 		if ($nb_bookings > $max_booking_per_room)
 			return 0;
@@ -3402,14 +3395,14 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
 		return 0;
 	// A ce niveau, l'utilisateur est simple utilisateur ou bien simple visiteur sur un domaine autorisé
 	// On regarde si le nombre de réservation de la ressource est limité
-	$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($id_room)."'");
+	$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
     // limitation dans le temps
-    $booking_range = grr_sql_query1("SELECT booking_range FROM ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($id_room)."'"); // jours
+    $booking_range = grr_sql_query1("SELECT booking_range FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]); // jours
     $min_int = $start_time - $booking_range * 86400 ;// approximatif, mais devrait être convenable
 	// Calcul de l'id de l'area de la ressource.
 	$id_area = mrbsGetRoomArea($id_room);
 	// On regarde si le nombre de réservation du domaine est limité
-	$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = '".SecuChaine::ProtectDataSql($id_area)."'");
+	$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
 	// On regarde si le nombre de réservation pour l'ensemble des ressources est limité
 	$max_booking = Settings::get("UserAllRoomsMaxBooking");
 	// Si aucune limitation
@@ -3428,7 +3421,7 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
 	// y-a-t-il dépassement pour l'ensemble des ressources ?
 	if ($max_booking > 0)
 	{
-		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry r WHERE (beneficiaire = '".SecuChaine::ProtectDataSql($user)."' and end_time > '$now') AND supprimer=0");
+		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry r WHERE (beneficiaire = ? and end_time > ?) AND supprimer=0", "si", [(string)$user, (int)$now]);
 		$nb_bookings += $number;
 		if ($nb_bookings > $max_booking)
 			return 0;
@@ -3438,7 +3431,7 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
 	// y-a-t-il dépassement pour l'ensemble des ressources du domaine ?
 	if ($max_booking_per_area > 0)
 	{
-		$nb_bookings = grr_sql_query1("SELECT count(e.id) FROM ".TABLE_PREFIX."_entry e, ".TABLE_PREFIX."_room r WHERE (e.room_id=r.id and r.area_id='".$id_area."' and e.beneficiaire = '".SecuChaine::ProtectDataSql($user)."' and e.end_time > '$now') AND e.supprimer=0");
+		$nb_bookings = grr_sql_query1("SELECT count(e.id) FROM ".TABLE_PREFIX."_entry e, ".TABLE_PREFIX."_room r WHERE (e.room_id=r.id and r.area_id = ? and e.beneficiaire = ? and e.end_time > ?) AND e.supprimer=0", "isi", [(int)$id_area, (string)$user, (int)$now]);
 		$nb_bookings += $number;
 		if ($nb_bookings > $max_booking_per_area)
 			return 0;
@@ -3448,7 +3441,7 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
 	// y-a-t-il dépassement pour la ressource
 	if ($max_booking_per_room > 0)
 	{
-		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE (room_id = '".SecuChaine::ProtectDataSql($id_room)."' and beneficiaire = '".SecuChaine::ProtectDataSql($user)."' and end_time > '$now') AND supprimer=0");
+		$nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE (room_id = ? and beneficiaire = ? and end_time > ?) AND supprimer=0", "isi", [(int)$id_room, (string)$user, (int)$now]);
 		$nb_bookings += $number;
 		if ($nb_bookings > $max_booking_per_room)
 			return 0;
@@ -3458,10 +3451,7 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
     // limitation sur l'intervalle
     if ($booking_range > 0 ){
         $nb_bookings = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry WHERE (
-        room_id = '".SecuChaine::ProtectDataSql($id_room)."'
-        AND beneficiaire = '".SecuChaine::ProtectDataSql($user)."'
-        AND end_time > '".$now."'
-        AND start_time > '".min_int."') AND supprimer=0");
+        room_id = ? AND beneficiaire = ? AND end_time > ? AND start_time > ?) AND supprimer=0", "isii", [(int)$id_room, (string)$user, (int)$now, (int)$min_int]);
         $nb_bookings += $number;
         if ($nb_bookings > $max_booking_per_room)
             return 0;
@@ -3486,12 +3476,12 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
  	global $correct_diff_time_local_serveur, $can_delete_or_create;
  	$can_delete_or_create = "y";
 	// On teste si l'utilisateur est administrateur
- 	$sql = "SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".SecuChaine::ProtectDataSql($user)."'";
- 	$statut_user = grr_sql_query1($sql);
+ 	$sql = "SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+ 	$statut_user = grr_sql_query1($sql, "s", [(string)$user]);
  	if ($statut_user == 'administrateur')
  		return true;
 	// A-t-on le droit d'agir dans le passé ?
- 	$allow_action_in_past = grr_sql_query1("SELECT allow_action_in_past FROM ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($id_room)."'");
+ 	$allow_action_in_past = grr_sql_query1("SELECT allow_action_in_past FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
  	if ($allow_action_in_past == 'y')
  		return true;
 	// Correction de l'avance en nombre d'heure du serveur sur les postes clients
@@ -3515,10 +3505,10 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
  		if (($endtime != '') && ($endtime < $date_now))
  			return false;
  		if ((Settings::get("allow_user_delete_after_begin") == 1) || (Settings::get("allow_user_delete_after_begin") == 2))
- 			$sql = "SELECT end_time FROM ".TABLE_PREFIX."_entry WHERE id = '".SecuChaine::ProtectDataSql($id)."'";
+ 			$sql = "SELECT end_time FROM ".TABLE_PREFIX."_entry WHERE id = ?";
  		else
- 			$sql = "SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = '".SecuChaine::ProtectDataSql($id)."'";
- 		$date_booking = grr_sql_query1($sql);
+ 			$sql = "SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = ?";
+ 		$date_booking = grr_sql_query1($sql, "i", [(int)$id]);
  		if ($date_booking < $date_now)
  			return false;
  		else
@@ -3527,7 +3517,7 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
 			// Si oui, on transmet la variable $only_modify = true avant que la fonction de retourne true.
  			if (Settings::get("allow_user_delete_after_begin") == 2)
  			{
- 				$date_debut = grr_sql_query1("SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = '".SecuChaine::ProtectDataSql($id)."'");
+ 				$date_debut = grr_sql_query1("SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$id]);
  				if ($date_debut < $date_now)
  					$can_delete_or_create = "n";
  				else
@@ -3540,8 +3530,8 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
  	{
  		if (Settings::get("allow_user_delete_after_begin") == 1)
  		{
- 			$id_area = grr_sql_query1("select area_id from ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($id_room)."'");
- 			$resolution_area = grr_sql_query1("select resolution_area from ".TABLE_PREFIX."_area WHERE id = '".$id_area."'");
+ 			$id_area = grr_sql_query1("select area_id from ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
+ 			$resolution_area = grr_sql_query1("select resolution_area from ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
  			if ($date_booking > $date_now - $resolution_area)
  				return true;
  			return false;
@@ -3563,9 +3553,9 @@ function UserRoomMaxBookingRange($user, $id_room, $number, $start_time)
  {
  	if (SecuAccess::UserLevel($user,$id_room) >= 3)
  		return true;
- 	$id_area = grr_sql_query1("SELECT area_id from ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($id_room)."'");
- 	$duree_max_resa_area = grr_sql_query1("SELECT duree_max_resa_area from ".TABLE_PREFIX."_area WHERE id='".$id_area."'");
- 	$enable_periods =  grr_sql_query1("SELECT enable_periods from ".TABLE_PREFIX."_area WHERE id='".$id_area."'");
+ 	$id_area = grr_sql_query1("SELECT area_id from ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
+ 	$duree_max_resa_area = grr_sql_query1("SELECT duree_max_resa_area from ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
+ 	$enable_periods =  grr_sql_query1("SELECT enable_periods from ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
  	if ($enable_periods == 'y')
  		$duree_max_resa_area = $duree_max_resa_area * 24 * 60;
  	if ($duree_max_resa_area < 0)
@@ -3617,7 +3607,7 @@ function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
  	$datenow = mktime(0, 0, 0, $month, $day, $year);
  	if (SecuAccess::UserLevel($user,$id_room) >= 3)
  		return true;
- 	$delais_max_resa_room = grr_sql_query1("SELECT delais_max_resa_room FROM ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($id_room)."'");
+ 	$delais_max_resa_room = grr_sql_query1("SELECT delais_max_resa_room FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
 	if ($delais_max_resa_room == -1)
  		return true;
  	else if ($datenow + $delais_max_resa_room * 24 * 3600 + 1 < $date_booking)
@@ -3643,8 +3633,8 @@ function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
  	global $correct_diff_time_local_serveur, $can_delete_or_create;
  	$can_delete_or_create = "y";
 	// On teste si l'utilisateur est administrateur
- 	$sql = "SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".SecuChaine::ProtectDataSql($user)."'";
- 	$statut_user = grr_sql_query1($sql);
+ 	$sql = "SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+ 	$statut_user = grr_sql_query1($sql, "s", [(string)$user]);
  	if ($statut_user == 'administrateur')
  		return true;
 	// Correction de l'avance en nombre d'heure du serveur sur les postes clients
@@ -3668,10 +3658,10 @@ function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
  		if (($endtime != '') && ($endtime < $date_now))
  			return false;
  		if ((Settings::get("allow_user_delete_after_begin") == 1) || (Settings::get("allow_user_delete_after_begin") == 2))
- 			$sql = "SELECT end_time FROM ".TABLE_PREFIX."_entry WHERE id = '".SecuChaine::ProtectDataSql($id)."'";
+ 			$sql = "SELECT end_time FROM ".TABLE_PREFIX."_entry WHERE id = ?";
  		else
- 			$sql = "SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = '".SecuChaine::ProtectDataSql($id)."'";
- 		$date_booking = grr_sql_query1($sql);
+ 			$sql = "SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = ?";
+ 		$date_booking = grr_sql_query1($sql, "i", [(int)$id]);
  		if ($date_booking < $date_now)
  			return false;
  		else
@@ -3680,7 +3670,7 @@ function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
 			// Si oui, on transmet la variable $only_modify = true avant que la fonction de retourne true.
  			if (Settings::get("allow_user_delete_after_begin") == 2)
  			{
- 				$date_debut = grr_sql_query1("SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = '".SecuChaine::ProtectDataSql($id)."'");
+ 				$date_debut = grr_sql_query1("SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$id]);
  				if ($date_debut < $date_now)
  					$can_delete_or_create = "n";
  				else
@@ -3693,8 +3683,8 @@ function verif_duree_max_periodicite($user, $id_room, $start_time, $reps)
  	{
  		if (Settings::get("allow_user_delete_after_begin") == 1)
  		{
- 			$id_area = grr_sql_query1("select area_id from ".TABLE_PREFIX."_room WHERE id = '".SecuChaine::ProtectDataSql($id_room)."'");
- 			$resolution_area = grr_sql_query1("select resolution_area from ".TABLE_PREFIX."_area WHERE id = '".$id_area."'");
+ 			$id_area = grr_sql_query1("select area_id from ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
+ 			$resolution_area = grr_sql_query1("select resolution_area from ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
  			if ($date_booking > $date_now - $resolution_area)
  				return true;
  			return false;
@@ -3721,7 +3711,7 @@ function verif_delais_min_resa_room($user, $id_room, $date_booking, $enable_peri
 {
 	if (SecuAccess::UserLevel($user,$id_room) >= 3)
 		return true;
-	$delais_min_resa_room = grr_sql_query1("SELECT delais_min_resa_room FROM ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($id_room)."'");
+	$delais_min_resa_room = grr_sql_query1("SELECT delais_min_resa_room FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
 	if ($delais_min_resa_room == 0)
 		return true;
 	else
@@ -3784,7 +3774,7 @@ function verif_qui_peut_reserver_pour($_room_id, $_create_by, $_beneficiaire)
 		return true;
 	if (strtolower($_create_by) == strtolower($_beneficiaire))
 		return true;
-	$qui_peut_reserver_pour  = grr_sql_query1("SELECT qui_peut_reserver_pour FROM ".TABLE_PREFIX."_room WHERE id='".$_room_id."'");
+	$qui_peut_reserver_pour  = grr_sql_query1("SELECT qui_peut_reserver_pour FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$_room_id]);
 	if (SecuAccess::UserLevel($_create_by, $_room_id) >= $qui_peut_reserver_pour)
 		return true;
 	return false;
@@ -3923,13 +3913,13 @@ function showAccessDeniedMaxBookings($day, $month, $year, $id_room, $back)
 	echo '<h1>'.get_vocab("accessdenied").'</h1>';
 	echo '<p>';
 		// Limitation par ressource
-		$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($id_room)."'");
+		$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
 		if ($max_booking_per_room >= 0)
 			echo get_vocab("msg_max_booking").get_vocab("deux_points").$max_booking_per_room."<br />";
 		// Calcul de l'id de l'area de la ressource.
 		$id_area = mrbsGetRoomArea($id_room);
 		// Limitation par domaine
-		$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = '".SecuChaine::ProtectDataSql($id_area)."'");
+		$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
 		if ($max_booking_per_area >= 0)
 			echo get_vocab("msg_max_booking_area").get_vocab("deux_points").$max_booking_per_area."<br />";
 		// Limitation sur l'ensemble des ressources
@@ -3950,13 +3940,13 @@ function showAccessDeniedMaxBookings_twig($day, $month, $year, $id_room, $back)
 	$html = '<h1>'.get_vocab("accessdenied").'</h1>';
 	$html .= '<p>';
 		// Limitation par ressource
-		$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id='".SecuChaine::ProtectDataSql($id_room)."'");
+		$max_booking_per_room = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id_room]);
 		if ($max_booking_per_room >= 0)
 			$html .= get_vocab("msg_max_booking").get_vocab("deux_points").$max_booking_per_room."<br />";
 		// Calcul de l'id de l'area de la ressource.
 		$id_area = mrbsGetRoomArea($id_room);
 		// Limitation par domaine
-		$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = '".SecuChaine::ProtectDataSql($id_area)."'");
+		$max_booking_per_area = grr_sql_query1("SELECT max_booking FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$id_area]);
 		if ($max_booking_per_area >= 0)
 			$html .= get_vocab("msg_max_booking_area").get_vocab("deux_points").$max_booking_per_area."<br />";
 		// Limitation sur l'ensemble des ressources
@@ -4063,8 +4053,8 @@ function get_planning_area_values($id_area)
 	global $resolution, $morningstarts, $eveningends, $eveningends_minutes, $weekstarts, $twentyfourhour_format, $enable_periods, $periods_name, $display_day, $nb_display_day, $description_breve, $description_complete;
 	$sql = "SELECT calendar_default_values, resolution_area, morningstarts_area, eveningends_area, eveningends_minutes_area, weekstarts_area, twentyfourhour_format_area, enable_periods, display_days, description_breve, description_complete 
 	FROM ".TABLE_PREFIX."_area
-	WHERE id = '".SecuChaine::ProtectDataSql($id_area)."'";
-	$res = grr_sql_query($sql);
+	WHERE id = ?";
+	$res = grr_sql_query($sql, "i", [(int)$id_area]);
 	if (!$res)
 	{
 		// Une erreur explicite plutôt qu'un arrêt silencieux (page blanche) : le plus souvent,
@@ -4090,12 +4080,12 @@ function get_planning_area_values($id_area)
 		$resolution = 60;
 		$morningstarts = 12;
 		$eveningends = 12;
-		$sql_periode = grr_sql_query("SELECT nom_periode FROM ".TABLE_PREFIX."_area_periodes where id_area='".$id_area."'");
+		$sql_periode = grr_sql_query("SELECT nom_periode FROM ".TABLE_PREFIX."_area_periodes WHERE id_area = ?", "i", [(int)$id_area]);
 		$eveningends_minutes = grr_sql_count($sql_periode) - 1;
 		$i = 0;
 		while ($i <= $eveningends_minutes)
 		{
-			$periods_name[$i] = grr_sql_query1("SELECT nom_periode FROM ".TABLE_PREFIX."_area_periodes where id_area='".$id_area."' and num_periode= '".$i."'");
+			$periods_name[$i] = grr_sql_query1("SELECT nom_periode FROM ".TABLE_PREFIX."_area_periodes WHERE id_area = ? AND num_periode = ?", "ii", [(int)$id_area, (int)$i]);
 			$i++;
 		}
 		$enable_periods = "y";
@@ -4160,7 +4150,7 @@ function verify_confirm_reservation()
 		{
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 			{
-				$res2 = grr_sql_query("select id from ".TABLE_PREFIX."_entry where option_reservation < '".$date_now."' and option_reservation != '-1' and room_id='".$row[0]."' and supprimer != 1");
+				$res2 = grr_sql_query("select id from ".TABLE_PREFIX."_entry where option_reservation < ? and option_reservation != -1 and room_id = ? and supprimer != 1", "ii", [(int)$date_now, (int)$row[0]]);
 				if (!$res2)
 				{
 					error_log("GRR verify_confirm_reservation : ".grr_sql_error());
@@ -4174,11 +4164,11 @@ function verify_confirm_reservation()
 							$_SESSION['session_message_error'] = send_mail($row2[0],4,$dformat);
 						hook_reservation($row2[0], 4);
 						// On efface la réservation
-						grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id=" . $row2[0]);
+						grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id = ?", "i", [(int)$row2[0]]);
 						insertLogResa($row2[0], 5, "Délai de confirmation est dépassé");
 						// On efface le cas écheant également  dans ".TABLE_PREFIX."_entry_moderate
-						grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id=" . $row2[0]);
-						grr_sql_command("DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa=" . $row2[0]);
+						grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ?", "i", [(int)$row2[0]]);
+						grr_sql_command("DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa = ?", "i", [(int)$row2[0]]);
 					}
 				}
 			}
@@ -4213,7 +4203,7 @@ function verify_retard_reservation()
 		{
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 			{
-				$res2 = grr_sql_query("SELECT id from ".TABLE_PREFIX."_entry WHERE statut_entry='e' AND end_time < '".$date_now."' AND room_id='".$row[0]."'");
+				$res2 = grr_sql_query("SELECT id from ".TABLE_PREFIX."_entry WHERE statut_entry='e' AND end_time < ? AND room_id = ?", "ii", [(int)$date_now, (int)$row[0]]);
 				if (!$res2)
 				{
 					error_log("GRR verify_retard_reservation : ".grr_sql_error());
@@ -4285,7 +4275,8 @@ function mail_hebdo()
       foreach ($logins_rooms as $login => $data)
       {
         $to = $data['email'];
-        $rooms = implode(",", array_map('intval', $data['rooms'])); // Éviter les injections SQL
+        $rooms = array_map('intval', $data['rooms']);
+        list($rooms_ph, $rooms_types) = grr_sql_in($rooms);
 
         // ! Reste  à faire :
         // ! Internationaliser
@@ -4300,14 +4291,14 @@ function mail_hebdo()
           JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id
           JOIN ".TABLE_PREFIX."_area a ON r.area_id = a.id
           JOIN ".TABLE_PREFIX."_type_area t ON t.type_letter = e.type
-          WHERE e.room_id IN ($rooms) 
+          WHERE e.room_id IN ($rooms_ph) 
           AND e.supprimer = 0
           AND e.start_time BETWEEN UNIX_TIMESTAMP(NOW()) 
                     AND UNIX_TIMESTAMP(NOW() + INTERVAL 1 MONTH)
           ORDER BY e.start_time";
 
         // echo $sql."<br>";
-        $res = grr_sql_query($sql);
+        $res = grr_sql_query($sql, $rooms_types, $rooms);
 
         //Nbre de jour déclenchant le mail de rappel
         $delai_jour="7";
@@ -4475,14 +4466,14 @@ function mail_hebdo()
 function est_hors_reservation($time,$area="-1")
 {
 	// Premier test : s'agit-il d'un jour du calendrier "hors réservation" ?
-	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendar where DAY = '".$time."'");
+	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendar WHERE DAY = ?", "i", [(int)$time]);
 	if ($test != -1)
 		return true;
 	// 2ème test : s'agit-il d'une journée qui n'est pas affichée pour le domaine considéré ?
 	if ($area!=-1)
 	{
-		$sql = "SELECT display_days FROM ".TABLE_PREFIX."_area WHERE id = '".SecuChaine::ProtectDataSql($area)."'";
-		$result = grr_sql_query1($sql);
+		$sql = "SELECT display_days FROM ".TABLE_PREFIX."_area WHERE id = ?";
+		$result = grr_sql_query1($sql, "i", [(int)$area]);
 		$jour_semaine = date("w",$time);
 		if (substr($result,$jour_semaine,1) == 'n')
 			return true;
@@ -4492,7 +4483,7 @@ function est_hors_reservation($time,$area="-1")
 function resa_est_hors_reservation($start_time,$end_time)
 {
 	// On teste si la réservation est dans le calendrier "hors réservations"
-	$test = grr_sql_query1("select DAY from ".TABLE_PREFIX."_calendar where DAY = '".$start_time."' or DAY = '".$end_time."'");
+	$test = grr_sql_query1("SELECT DAY FROM ".TABLE_PREFIX."_calendar WHERE DAY = ? OR DAY = ?", "ii", [(int)$start_time, (int)$end_time]);
 	if ($test != -1)
 		return true;
 	else
@@ -4501,8 +4492,8 @@ function resa_est_hors_reservation($start_time,$end_time)
 function resa_est_hors_reservation2($start_time,$end_time,$area)
 {
 	// S'agit-il d'une journée qui n'est pas affichée pour le domaine considéré ?
-	$sql = "SELECT display_days FROM ".TABLE_PREFIX."_area WHERE id = '".SecuChaine::ProtectDataSql($area)."'";
-	$result = grr_sql_query1($sql);
+	$sql = "SELECT display_days FROM ".TABLE_PREFIX."_area WHERE id = ?";
+	$result = grr_sql_query1($sql, "i", [(int)$area]);
 	$jour_semaine = date("w",$start_time);
 	if (substr($result, $jour_semaine, 1) == 'n')
 		return true;
@@ -4521,8 +4512,8 @@ function find_active_user_room ($id_room)
 	$sql = "select email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_user_room
 	where ".TABLE_PREFIX."_utilisateurs.etat = 'actif' AND ".TABLE_PREFIX."_utilisateurs.desactive_mail = 0 AND 
 	".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_user_room.login and 
-	id_room='".$id_room."'";
-	$res = grr_sql_query($sql);
+	id_room = ?";
+	$res = grr_sql_query($sql, "i", [(int)$id_room]);
 	if ($res)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
@@ -4540,7 +4531,7 @@ function find_active_user_room ($id_room)
 		$id_area = mrbsGetAreaIdFromRoomId($id_room);
 		$sql_admin = grr_sql_query("select email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_useradmin_area
 			where ".TABLE_PREFIX."_utilisateurs.etat = 'actif' AND ".TABLE_PREFIX."_utilisateurs.desactive_mail = 0 AND 
-			".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_useradmin_area.login and ".TABLE_PREFIX."_j_useradmin_area.id_area='".$id_area."'");
+			".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_useradmin_area.login and ".TABLE_PREFIX."_j_useradmin_area.id_area = ?", "i", [(int)$id_area]);
 		if ($sql_admin)
 		{
 			for ($i = 0; ($row = grr_sql_row($sql_admin, $i)); $i++)
@@ -4562,7 +4553,7 @@ function find_active_user_room ($id_room)
 			$id_site = mrbsGetAreaSite($id_area);
 			$sql_admin = grr_sql_query("select email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_useradmin_site
 				where ".TABLE_PREFIX."_utilisateurs.etat = 'actif' AND ".TABLE_PREFIX."_utilisateurs.desactive_mail = 0 AND 
-				".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_useradmin_site.login and ".TABLE_PREFIX."_j_useradmin_site.id_site='".$id_site."'");
+				".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_useradmin_site.login and ".TABLE_PREFIX."_j_useradmin_site.id_site = ?", "i", [(int)$id_site]);
 			if ($sql_admin)
 			{
 				for ($i = 0; ($row = grr_sql_row($sql_admin, $i)); $i++)
@@ -4603,17 +4594,17 @@ function grrDelOverloadFromEntries($id_field)
 	$begin_string = "<".$id_field.">";
 	$end_string = "</".$id_field.">";
 	// On cherche à quel domaine est rattaché le champ additionnel
-	$id_area = grr_sql_query1("SELECT id_area FROM ".TABLE_PREFIX."_overload WHERE id='".$id_field."'");
+	$id_area = grr_sql_query1("SELECT id_area FROM ".TABLE_PREFIX."_overload WHERE id = ?", "i", [(int)$id_field]);
 	if ($id_area == -1)
 		fatal_error(0, get_vocab('error_area') . $id_field . get_vocab('not_found'));
 	// On cherche toutes les ressources du domaine
-	$call_rooms = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_room WHERE area_id = '".$id_area."'");
+	$call_rooms = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_room WHERE area_id = ?", "i", [(int)$id_area]);
 	if (!$call_rooms)
 		fatal_error(0, get_vocab('error_room') . $id_area . get_vocab('not_found'));
 	for ($i = 0; ($row = grr_sql_row($call_rooms, $i)); $i++)
 	{
 		// On cherche toutes les resas de cette resources
-		$call_resa = grr_sql_query("SELECT id, overload_desc FROM ".TABLE_PREFIX."_entry WHERE room_id ='".$row[0]."'");
+		$call_resa = grr_sql_query("SELECT id, overload_desc FROM ".TABLE_PREFIX."_entry WHERE room_id = ?", "i", [(int)$row[0]]);
 		if (! $call_resa)
 			fatal_error(0, get_vocab('invalid_entry_id'));
 		for ($j = 0; ($row2 = grr_sql_row($call_resa, $j)); $j++)
@@ -4627,11 +4618,11 @@ function grrDelOverloadFromEntries($id_field)
 				$debut_new_chaine = substr($overload_desc,0,$begin_pos);
 				$fin_new_chaine = substr($overload_desc,$endpos);
 				$new_chaine = $debut_new_chaine.$fin_new_chaine;
-				grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET overload_desc = '".$new_chaine."' WHERE id = '".$row2[0]."'");
+				grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET overload_desc = ? WHERE id = ?", "si", [(string)$new_chaine, (int)$row2[0]]);
 			}
 		}
 		// On cherche toutes les resas de cette ressource
-		$call_resa = grr_sql_query("SELECT id, overload_desc FROM ".TABLE_PREFIX."_repeat WHERE room_id ='".$row[0]."'");
+		$call_resa = grr_sql_query("SELECT id, overload_desc FROM ".TABLE_PREFIX."_repeat WHERE room_id = ?", "i", [(int)$row[0]]);
 		if (!$call_resa)
 			fatal_error(0, get_vocab('invalid_entry_id'));
 		for ($j = 0; ($row2 = grr_sql_row($call_resa, $j)); $j++)
@@ -4645,7 +4636,7 @@ function grrDelOverloadFromEntries($id_field)
 				$debut_new_chaine = substr($overload_desc,0,$begin_pos);
 				$fin_new_chaine = substr($overload_desc,$endpos);
 				$new_chaine = $debut_new_chaine.$fin_new_chaine;
-				grr_sql_command("UPDATE ".TABLE_PREFIX."_repeat SET overload_desc = '".$new_chaine."' WHERE id = '".$row2[0]."'");
+				grr_sql_command("UPDATE ".TABLE_PREFIX."_repeat SET overload_desc = ? WHERE id = ?", "si", [(string)$new_chaine, (int)$row2[0]]);
 			}
 		}
 	}
@@ -4696,16 +4687,16 @@ function cree_calendrier_date_valide($n, $i)
 {
 	if ($i <= Settings::get("nombre_jours_Jours_Cycles"))
 	{
-		$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_jours_cycle SET DAY='".$n."', Jours = $i";
-		if (grr_sql_command($sql) < 0)
+		$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_jours_cycle SET DAY = ?, Jours = ?";
+		if (grr_sql_command($sql, "is", [(int)$n, (string)$i]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		$i++;
 	}
 	else
 	{
 		$i = 1;
-		$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_jours_cycle set DAY='".$n."', Jours = $i";
-		if (grr_sql_command($sql) < 0)
+		$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_jours_cycle SET DAY = ?, Jours = ?";
+		if (grr_sql_command($sql, "is", [(int)$n, (string)$i]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		$i++;
 	}
@@ -4716,7 +4707,7 @@ Construit les informations à afficher sur les plannings
 */
 function affichage_lien_resa_planning($breve_description, $id_resa)
 {
-	$room = grr_sql_query1("SELECT room_id FROM ".TABLE_PREFIX."_entry WHERE id ='".$id_resa."'");
+	$room = grr_sql_query1("SELECT room_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$id_resa]);
 
 	$UserLevel = SecuAccess::UserLevel(getUserName(), $room);
 
@@ -4820,7 +4811,7 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		($UserLevel >= 4 && Settings::get("display_type_ad") == 1)  
 	  )
 	{
-        $typeResa = grr_sql_query1("SELECT ".TABLE_PREFIX."_type_area.type_name FROM ".TABLE_PREFIX."_type_area JOIN ".TABLE_PREFIX."_entry ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter WHERE ".TABLE_PREFIX."_entry.id = '".$resa[2]."';");
+        $typeResa = grr_sql_query1("SELECT ".TABLE_PREFIX."_type_area.type_name FROM ".TABLE_PREFIX."_type_area JOIN ".TABLE_PREFIX."_entry ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter WHERE ".TABLE_PREFIX."_entry.id = ?", "i", [(int)$resa[2]]);
 		if ($typeResa != -1)
 			$affichage .= $typeResa."<br>";
 	}
@@ -4862,8 +4853,8 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		$resa[18] != 0
 	)
 	{
-		$sql = "SELECT count(id_participation) FROM ".TABLE_PREFIX."_participants WHERE idresa=".$resa[2];
-		$res = grr_sql_query($sql);
+		$sql = "SELECT count(id_participation) FROM ".TABLE_PREFIX."_participants WHERE idresa = ?";
+		$res = grr_sql_query($sql, "i", [(int)$resa[2]]);
         	$tmpsql = mysqli_fetch_array($res);
 		$nb_inscrit = $tmpsql[0];
 		grr_sql_free($res);
@@ -4918,8 +4909,8 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 	// Je participe
 	if($resa[18] != 0)
 	{
-		$sql = "SELECT count(id_participation) FROM ".TABLE_PREFIX."_participants WHERE beneficiaire='".getUserName()."' AND idresa = ".$resa[2];
-		$res = grr_sql_query($sql);
+		$sql = "SELECT count(id_participation) FROM ".TABLE_PREFIX."_participants WHERE beneficiaire = ? AND idresa = ?";
+		$res = grr_sql_query($sql, "si", [(string)getUserName(), (int)$resa[2]]);
         	$tmpsql = mysqli_fetch_array($res);
 		$present = $tmpsql[0];
 		grr_sql_free($res);
@@ -4929,8 +4920,8 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 	}
 
 	// Pièce jointe dans la réservation
-	$sql = "SELECT count(id) FROM ".TABLE_PREFIX."_files WHERE id_entry= ".$resa[2];
-	$res = grr_sql_query($sql);
+	$sql = "SELECT count(id) FROM ".TABLE_PREFIX."_files WHERE id_entry = ?";
+	$res = grr_sql_query($sql, "i", [(int)$resa[2]]);
 		$tmpsql = mysqli_fetch_array($res);
 	$present = $tmpsql[0];
 	grr_sql_free($res);
@@ -4986,7 +4977,7 @@ function affichage_resa_info_bulle($ofl, $vue, $resa, $heures)
 		($UserLevel >= 4 && Settings::get("display_type_ad") == 2)  
 	  )
 	{
-        $typeResa = grr_sql_query1("SELECT ".TABLE_PREFIX."_type_area.type_name FROM ".TABLE_PREFIX."_type_area JOIN ".TABLE_PREFIX."_entry ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter WHERE ".TABLE_PREFIX."_entry.id = '".$resa[2]."';");
+        $typeResa = grr_sql_query1("SELECT ".TABLE_PREFIX."_type_area.type_name FROM ".TABLE_PREFIX."_type_area JOIN ".TABLE_PREFIX."_entry ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter WHERE ".TABLE_PREFIX."_entry.id = ?", "i", [(int)$resa[2]]);
 		if ($typeResa != -1)
 			$affichage .= $typeResa."\n";
 	}
@@ -5070,7 +5061,7 @@ function titre_compact($ofl, $resa, $heures)
 		($UserLevel >= 4 && Settings::get("display_type_ad") >= 1)  
 	  )
 	{
-        $typeResa = grr_sql_query1("SELECT ".TABLE_PREFIX."_type_area.type_name FROM ".TABLE_PREFIX."_type_area JOIN ".TABLE_PREFIX."_entry ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter WHERE ".TABLE_PREFIX."_entry.id = '".$resa[2]."';");
+        $typeResa = grr_sql_query1("SELECT ".TABLE_PREFIX."_type_area.type_name FROM ".TABLE_PREFIX."_type_area JOIN ".TABLE_PREFIX."_entry ON ".TABLE_PREFIX."_entry.type=".TABLE_PREFIX."_type_area.type_letter WHERE ".TABLE_PREFIX."_entry.id = ?", "i", [(int)$resa[2]]);
 		if ($typeResa != -1)
 			$affichage .= "\n".$typeResa;
 	}
@@ -5185,8 +5176,9 @@ function envois_spec_champ_add_mails($id_resa)
 	$overload_data = mrbsEntryGetOverloadDesc($id_resa);
 	foreach ($overload_data as $field)
 	{
-		if (isset($field["mail_spec"]) && ($field["mail_spec"] != '') && ($field["valeur"] != "") && ($field["valeur"] != 0))
-			$destinataire .= htmlspecialchars($field["mail_spec"]).";";
+		$mail_spec = isset($field["mail_spec"]) ? trim((string)$field["mail_spec"]) : '';
+		if (($mail_spec !== '') && ($mail_spec !== '-1') && ($field["valeur"] != "") && ($field["valeur"] != 0))
+			$destinataire .= htmlspecialchars($mail_spec).";";
 	}
 	return $destinataire;
 }
@@ -5275,8 +5267,8 @@ function affiche_nom_prenom_email($_beneficiaire, $_beneficiaire_ext, $type = "n
 {
 	if ($_beneficiaire != "")
 	{
-		$sql_beneficiaire = "SELECT prenom, nom, email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".$_beneficiaire."'";
-		$res_beneficiaire = grr_sql_query($sql_beneficiaire);
+		$sql_beneficiaire = "SELECT prenom, nom, email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+		$res_beneficiaire = grr_sql_query($sql_beneficiaire, "s", [(string)$_beneficiaire]);
 		if ($res_beneficiaire)
 		{
 			$nb_result = grr_sql_count($res_beneficiaire);
@@ -5294,7 +5286,7 @@ function affiche_nom_prenom_email($_beneficiaire, $_beneficiaire_ext, $type = "n
 				else if ($type == "onlymail")
 				{
 					// Cas où en envoie uniquement le mail
-					$chaine = grr_sql_query1("select email from ".TABLE_PREFIX."_utilisateurs where login='$_beneficiaire'");
+					$chaine = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$_beneficiaire]);
 				}
 				else if (($type == "withmail") and ($row_user[2] != ""))
 				{
@@ -5387,12 +5379,13 @@ function jQuery_DatePickerTwig($typeDate, $champDate = false){
 	$getYear	= isset($_GET['year']) ? SecuChaine::Alphanumeric($_GET['year']) : '';
 
 	if ($typeDate == 'rep_end_' && isset($_GET['id'])){
-		$res = grr_sql_query("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id=".$getID.";");
+		$res = grr_sql_query("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$getID]);
 		if (!$res){
 			fatal_error(0, grr_sql_error());
 		}
-		$repeat_id = implode('', grr_sql_row($res, 0));
-		$res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time FROM ".TABLE_PREFIX."_repeat WHERE id=$repeat_id");
+		$row_repeat = grr_sql_row($res, 0);
+		$repeat_id = $row_repeat ? (int)$row_repeat[0] : 0;
+		$res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time FROM ".TABLE_PREFIX."_repeat WHERE id = ?", "i", [$repeat_id]);
 		if (!$res){
 			fatal_error(0, grr_sql_error());
 		}
@@ -5501,181 +5494,56 @@ function supprimerReservationsUtilisateursEXT($avec_resa,$avec_privileges)
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		{
-			$logins[]=$row[0];
+			$logins[] = (string)$row[0];
 		}
 	}
-	// Construction des requêtes de suppression à partir des différents utilisateurs à supprimer
-	if ($avec_resa == 'y')
-	{
-		// Pour chaque utilisateur, on supprime les réservations qu'il a créées et celles dont il est bénéficiaire
-		// Table grr_entry
-		$req_suppr_table_entry = "DELETE FROM ".TABLE_PREFIX."_entry WHERE create_by = ";
-		$first = 1;
-		foreach ($logins as $log)
-		{
-			if ($first == 1)
-			{
-				$req_suppr_table_entry .= "'$log' OR beneficiaire='$log'";
-				$first = 0;
-			}
-			else
-				$req_suppr_table_entry .= " OR create_by = '$log' OR beneficiaire = '$log' ";
-		}
-		// Pour chaque utilisateur, on supprime les réservations périodiques qu'il a créées et celles dont il est bénéficiaire
-		// Table grr_repeat
-		$req_suppr_table_repeat = "DELETE FROM ".TABLE_PREFIX."_repeat WHERE create_by = ";
-		$first = 1;
-		foreach ($logins as $log)
-		{
-			if ($first == 1)
-			{
-				$req_suppr_table_repeat .= "'$log' OR beneficiaire='$log'";
-				$first = 0;
-			}
-			else
-				$req_suppr_table_repeat .= " OR create_by = '$log' OR beneficiaire = '$log' ";
-		}
-		// Pour chaque utilisateur, on supprime les réservations périodiques qu'il a créées et celles dont il est bénéficiaire
-		// Table grr_entry_moderate
-		$req_suppr_table_entry_moderate = "DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE create_by = ";
-		$first = 1;
-		foreach ($logins as $log)
-		{
-			if ($first == 1)
-			{
-				$req_suppr_table_entry_moderate .= "'$log' OR beneficiaire='$log'";
-				$first = 0;
-			}
-			else
-				$req_suppr_table_entry_moderate .= " OR create_by = '$log' OR beneficiaire = '$log' ";
-		}
-	}
-	$req_j_mailuser_room = "";
-	$req_j_user_area = "";
-	$req_j_user_room = "";
-	$req_j_useradmin_area = "";
-	$req_j_useradmin_site = "";
+	// Tables de liaison : pour chacune, les logins EXT qui y figurent (noms de tables fixes, jamais issus d'une saisie)
+	$tables_liaison = array('_j_mailuser_room', '_j_user_area', '_j_user_room', '_j_useradmin_area', '_j_useradmin_site');
+	$logins_par_table = array_fill_keys($tables_liaison, array());
 	foreach ($logins as $log)
 	{
-		// Table grr_j_mailuser_room
-		$test = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='".$log."'");
-		if ($test >=1)
+		foreach ($tables_liaison as $table)
 		{
-			if ($avec_privileges == "y")
+			$test = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX.$table." WHERE login = ?", "s", [$log]);
+			if ($test >= 1)
 			{
-				if ($req_j_mailuser_room == "")
-					$req_j_mailuser_room = "DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='".$log."'";
+				if ($avec_privileges == "y")
+					$logins_par_table[$table][] = $log;
 				else
-					$req_j_mailuser_room .= " OR login = '".$log."'";
+					$logins_liaison[] = strtolower($log);
 			}
-			else
-				$logins_liaison[] = strtolower($log);
-		}
-		// Table grr_j_user_area
-		$test = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_user_area WHERE login='".$log."'");
-		if ($test >=1)
-		{
-			if ($avec_privileges == "y")
-			{
-				if ($req_j_user_area == "")
-					$req_j_user_area = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='".$log."'";
-				else
-					$req_j_user_area .= " OR login = '".$log."'";
-			}
-			else
-				$logins_liaison[] = strtolower($log);
-		}
-		// Table grr_j_user_room
-		$test = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_user_room WHERE login='".$log."'");
-		if ($test >= 1)
-		{
-			if ($avec_privileges == "y")
-			{
-				if ($req_j_user_room == "")
-					$req_j_user_room = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='".$log."'";
-				else
-					$req_j_user_room .= " OR login = '".$log."'";
-			}
-			else
-				$logins_liaison[] = strtolower($log);
-		}
-		// Table grr_j_useradmin_area
-		$test = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='".$log."'");
-		if ($test >= 1)
-		{
-			if ($avec_privileges == "y")
-			{
-				if ($req_j_useradmin_area == "")
-					$req_j_useradmin_area = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='".$log."'";
-				else
-					$req_j_useradmin_area .= " OR login = '".$log."'";
-			}
-			else
-				$logins_liaison[] = strtolower($log);
-		}
-		// Table grr_j_useradmin_site
-		$test = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='".$log."'");
-		if ($test >= 1)
-		{
-			if ($avec_privileges == "y")
-			{
-				if ($req_j_useradmin_site == "")
-					$req_j_useradmin_site = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='".$log."'";
-				else
-					$req_j_useradmin_site .= " OR login = '".$log."'";
-			}
-			else
-				$logins_liaison[] = strtolower($log);
 		}
 	}
 		// Suppression effective
 	echo "<hr />\n";
 	if ($avec_resa == 'y')
 	{
+		// Réservations, réservations périodiques et réservations modérées créées par ces utilisateurs ou dont ils sont bénéficiaires
 		$nb = 0;
-		$s = grr_sql_command($req_suppr_table_entry);
-		if ($s != -1)
-			$nb += $s;
-		$s = grr_sql_command($req_suppr_table_repeat);
-		if ($s != -1)
-			$nb += $s;
-		$s = grr_sql_command($req_suppr_table_entry_moderate);
-		if ($s != -1)
-			$nb += $s;
+		if (count($logins) > 0)
+		{
+			list($ph, $types) = grr_sql_in($logins, 's');
+			foreach (array('_entry', '_repeat', '_entry_moderate') as $table)
+			{
+				$s = grr_sql_command("DELETE FROM ".TABLE_PREFIX.$table." WHERE create_by IN ($ph) OR beneficiaire IN ($ph)", $types.$types, array_merge($logins, $logins));
+				if ($s != -1)
+					$nb += $s;
+			}
+		}
 		echo "<p class='avertissement'>".get_vocab("tables_reservations").get_vocab("deux_points").$nb.get_vocab("entres_supprimees")."</p>\n";
 	}
 	$nb = 0;
 	if ($avec_privileges == "y")
 	{
-		if ($req_j_mailuser_room != "")
+		foreach ($logins_par_table as $table => $logins_table)
 		{
-			$s = grr_sql_command($req_j_mailuser_room);
-			if ($s != -1)
-				$nb += $s;
-		}
-		if ($req_j_user_area != "")
-		{
-			$s = grr_sql_command($req_j_user_area);
-			if ($s != -1)
-				$nb += $s;
-		}
-		if ($req_j_user_room != "")
-		{
-			$s = grr_sql_command($req_j_user_room);
-			if ($s != -1)
-				$nb += $s;
-		}
-		if ($req_j_useradmin_area != "")
-		{
-			$s = grr_sql_command($req_j_useradmin_area);
-			if ($s != -1)
-				$nb += $s;
-		}
-		if ($req_j_useradmin_site != "")
-		{
-			$s = grr_sql_command($req_j_useradmin_site);
-			if ($s != -1)
-				$nb += $s;
+			if (count($logins_table) > 0)
+			{
+				list($ph, $types) = grr_sql_in($logins_table, 's');
+				$s = grr_sql_command("DELETE FROM ".TABLE_PREFIX.$table." WHERE login IN ($ph)", $types, $logins_table);
+				if ($s != -1)
+					$nb += $s;
+			}
 		}
 	}
 	echo "<p class='avertissement'>".get_vocab("tables_liaison").get_vocab("deux_points").$nb.get_vocab("entres_supprimees")."</p>\n";
@@ -5695,7 +5563,7 @@ function supprimerReservationsUtilisateursEXT($avec_resa,$avec_privileges)
 		{
 			if (!in_array(strtolower($log), $logins_liaison))
 			{
-				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".$log."'");
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [$log]);
 				$n++;
 			}
 		}
@@ -5721,8 +5589,8 @@ function nettoieLogConnexion($delai){
         $dateMax = new DateTime('NOW');
         $dateMax->sub(new DateInterval('P'.$delai.'D'));
         $dateMax = $dateMax->format('Y-m-d H:i:s');
-        $sql = "DELETE FROM ".TABLE_PREFIX."_log WHERE START < '" . $dateMax . "';";
-        grr_sql_query($sql);
+        $sql = "DELETE FROM ".TABLE_PREFIX."_log WHERE START < ?";
+        grr_sql_command($sql, "s", [$dateMax]);
     }
 }
 /*
@@ -5735,22 +5603,15 @@ function nettoieLogEmail($delai){
         $dateMax = new DateTime('NOW');
         $dateMax->sub(new DateInterval('P'.$delai.'D'));
         $dateMax = $dateMax->format('Y-m-d H:i:s');
-        $sql = "DELETE FROM ".TABLE_PREFIX."_log_mail WHERE date < '" . strtotime($dateMax) . "';";
-        grr_sql_query($sql);
+        $sql = "DELETE FROM ".TABLE_PREFIX."_log_mail WHERE date < ?";
+        grr_sql_command($sql, "i", [(int)strtotime($dateMax)]);
     }
 }
 
 function insertLogResa($idresa, $idAction, $infos){
 
-	$sql = "INSERT INTO ".TABLE_PREFIX."_log_resa (date, idresa, identifiant, action, infoscomp) values (
-		'" . time() . "',
-		'" . $idresa . "',
-		'" . getUserName() . "',
-		'" . $idAction . "',
-		'" . $infos . "'
-		)
-	;";
-	grr_sql_query($sql);
+	$sql = "INSERT INTO ".TABLE_PREFIX."_log_resa (date, idresa, identifiant, action, infoscomp) VALUES (?, ?, ?, ?, ?)";
+	grr_sql_command($sql, "iisis", [time(), (int)$idresa, (string)getUserName(), (int)$idAction, (string)$infos]);
 
 }
 
@@ -5948,9 +5809,9 @@ function grrGetOverloadDescArray($ofl,$od)
             }
         }
         // while
-        $sql = "SELECT affichage, overload_mail, obligatoire, confidentiel FROM ".TABLE_PREFIX."_overload WHERE id = '".$ofl[$field]["id"]."'";
-        $res = grr_sql_query($sql);
-        if ($row = mysqli_fetch_assoc($res)) {
+        $sql = "SELECT affichage, overload_mail, obligatoire, confidentiel FROM ".TABLE_PREFIX."_overload WHERE id = ?";
+        $res = grr_sql_query($sql, "i", [(int)$ofl[$field]["id"]]);
+        if ($res && ($row = mysqli_fetch_assoc($res))) {
           $overload_array[$field]["id"] = $ofl[$field]["id"];
           if (($balise_fermante == 'n' ) || ($balise_ouvrante == 'n')) {
             $overload_array[$field]["valeur"]='';

@@ -78,11 +78,11 @@ if ($p_msg != "")
 					for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 					{
 						// l'area est-elle déjà affectée à un site ?
-						$test_site = grr_sql_query1("SELECT count(id_area) FROM ".TABLE_PREFIX."_j_site_area WHERE id_area='".$row[0]."'");
+						$test_site = grr_sql_query1("SELECT count(id_area) FROM ".TABLE_PREFIX."_j_site_area WHERE id_area=?", "i", [(int)$row[0]]);
 						if ($test_site == 0)
 						{
-							$sql="INSERT INTO ".TABLE_PREFIX."_j_site_area SET id_site='".$p_id_site."', id_area='".$row[0]."'";
-							if (grr_sql_command($sql) < 0)
+							$sql = "INSERT INTO ".TABLE_PREFIX."_j_site_area SET id_site=?, id_area=?";
+							if (grr_sql_command($sql, "ii", [(int)$p_id_site, (int)$row[0]]) < 0)
 								fatal_error(0,'<p>'.grr_sql_error().'</p>');
 						}
 					}
@@ -101,6 +101,7 @@ if ($p_msg != "")
 	// Liste des sites (si multisite activé)
 	if (Settings::get("module_multisite") == 1)
 	{
+		$params_sites = [];
 		if (SecuAccess::UserLevel(getUserName(),-1,'area') >= 6)
 			$sql = "SELECT id,sitecode,sitename FROM ".TABLE_PREFIX."_site ORDER BY sitename ASC";
 		else
@@ -108,23 +109,29 @@ if ($p_msg != "")
 			// Administrateur de sites ou de domaines
 			$sql = "SELECT DISTINCT id,sitecode,sitename FROM ".TABLE_PREFIX."_site s ";
 			// l'utilisateur est-il administrateur d'un site ?
-			$test1 = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='".getUserName()."'");
+			$test1 = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?", "s", [(string)getUserName()]);
 			if ($test1 > 0)
 				$sql .=", ".TABLE_PREFIX."_j_useradmin_site u";
 			// l'utilisateur est-il administrateur d'un domaine ?
-			$test2 = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='".getUserName()."'");
+			$test2 = grr_sql_query1("SELECT count(login) FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login=?", "s", [(string)getUserName()]);
 			if ($test2 > 0)
 				$sql .=", ".TABLE_PREFIX."_j_useradmin_area a, ".TABLE_PREFIX."_j_site_area j";
 			$sql .=" WHERE (";
 				if ($test1 > 0)
-					$sql .= "(s.id=u.id_site AND u.login='".getUserName()."') ";
+				{
+					$sql .= "(s.id=u.id_site AND u.login=?) ";
+					$params_sites[] = (string)getUserName();
+				}
 				if (($test1 > 0) && ($test2 > 0))
 					$sql .= " or ";
 				if ($test2 > 0)
-					$sql .= "(j.id_site=s.id AND j.id_area=a.id_area AND a.login='".getUserName()."')";
+				{
+					$sql .= "(j.id_site=s.id AND j.id_area=a.id_area AND a.login=?)";
+					$params_sites[] = (string)getUserName();
+				}
 				$sql .= ") ORDER BY s.sitename ASC";
 		}
-		$res = grr_sql_query($sql);
+		$res = grr_sql_query($sql, str_repeat("s", count($params_sites)), $params_sites);
 		$nb_site = grr_sql_count($res);
 		$d['nbSite'] = $nb_site;
 		
@@ -152,15 +159,13 @@ if ($p_msg != "")
 
 	// Liste des domaines du site selectionné
 	if ((Settings::get("module_multisite") == 1) && ($p_id_site > 0))
-		$sql="SELECT ".TABLE_PREFIX."_area.id,".TABLE_PREFIX."_area.area_name,".TABLE_PREFIX."_area.access
+		$res = grr_sql_query("SELECT ".TABLE_PREFIX."_area.id,".TABLE_PREFIX."_area.area_name,".TABLE_PREFIX."_area.access
 			FROM ".TABLE_PREFIX."_j_site_area,".TABLE_PREFIX."_area
-			WHERE ".TABLE_PREFIX."_j_site_area.id_site='".$p_id_site."'
+			WHERE ".TABLE_PREFIX."_j_site_area.id_site=?
 			AND ".TABLE_PREFIX."_area.id=".TABLE_PREFIX."_j_site_area.id_area
-			ORDER BY order_display";
+			ORDER BY order_display", "i", [(int)$p_id_site]);
 	else
-		$sql="select id, area_name, access from ".TABLE_PREFIX."_area order by order_display";
-
-	$res = grr_sql_query($sql);
+		$res = grr_sql_query("select id, area_name, access from ".TABLE_PREFIX."_area order by order_display");
 
 	if (!$res)
 		fatal_error(0, grr_sql_error());
@@ -179,14 +184,16 @@ if ($p_msg != "")
 			$domaines[] = array('id' => $row[0], 'nom' => $row[1], 'acces' => $row[2], 'droitsuser' => SecuAccess::UserLevel(getUserName(),$row[0],'area'));
 
 			// RESSOURCES
-			$sql = "SELECT id, room_name, description, capacity, max_booking, statut_room, area_id, who_can_book, confidentiel_resa from ".TABLE_PREFIX."_room where area_id=$row[0] ";
+			$sql = "SELECT id, room_name, description, capacity, max_booking, statut_room, area_id, who_can_book, confidentiel_resa from ".TABLE_PREFIX."_room where area_id=? ";
+			$params_ress = [(int)$row[0]];
 			// on ne cherche pas parmi les ressources invisibles pour l'utilisateur
 			$tab_rooms_noaccess = SecuAccess::UserResource(getUserName(), 'all');
 			foreach ($tab_rooms_noaccess as $key){
-				$sql .= " and id != $key ";
+				$sql .= " and id != ? ";
+				$params_ress[] = (int)$key;
 			}
 			$sql .= "order by order_display, room_name";
-			$res = grr_sql_query($sql);
+			$res = grr_sql_query($sql, str_repeat("i", count($params_ress)), $params_ress);
 			if (!$res)
 				fatal_error(0, grr_sql_error());
 			if (grr_sql_count($res) != 0){

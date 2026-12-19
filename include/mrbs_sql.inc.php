@@ -34,13 +34,23 @@ function mrbsCheckFree($room_id, $starttime, $endtime, $ignore, $repignore, $lin
 {
 	global $vocab;
 	//SELECT any meetings which overlap ($starttime,$endtime) for this room:
-	$sql = "SELECT id, name, start_time FROM ".TABLE_PREFIX."_entry WHERE start_time < '".$endtime."' AND end_time > '".$starttime."' AND room_id = '".$room_id."' AND supprimer = 0";
+	$sql = "SELECT id, name, start_time FROM ".TABLE_PREFIX."_entry WHERE start_time < ? AND end_time > ? AND room_id = ? AND supprimer = 0";
+	$types = "iii";
+	$params = [(int)$endtime, (int)$starttime, (int)$room_id];
 	if ($ignore > 0)
-		$sql .= " AND id <> $ignore";
+	{
+		$sql .= " AND id <> ?";
+		$types .= "i";
+		$params[] = (int)$ignore;
+	}
 	if ($repignore > 0)
-		$sql .= " AND repeat_id <> $repignore";
+	{
+		$sql .= " AND repeat_id <> ?";
+		$types .= "i";
+		$params[] = (int)$repignore;
+	}
 	$sql .= " ORDER BY start_time";
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, $types, $params);
 	if (! $res)
 		return grr_sql_error();
 	if (grr_sql_count($res) == 0)
@@ -106,13 +116,23 @@ function grrDelEntryInConflict($room_id, $starttime, $endtime, $ignore, $repigno
 {
 	global $vocab, $dformat;
 	//Select any meetings which overlap ($starttime,$endtime) for this room:
-	$sql = "SELECT id FROM ".TABLE_PREFIX."_entry WHERE start_time < '".$endtime."' AND end_time > '".$starttime."' AND room_id = '".$room_id."' AND supprimer = 0";
+	$sql = "SELECT id FROM ".TABLE_PREFIX."_entry WHERE start_time < ? AND end_time > ? AND room_id = ? AND supprimer = 0";
+	$types = "iii";
+	$params = [(int)$endtime, (int)$starttime, (int)$room_id];
 	if ($ignore > 0)
-		$sql .= " AND id <> $ignore";
+	{
+		$sql .= " AND id <> ?";
+		$types .= "i";
+		$params[] = (int)$ignore;
+	}
 	if ($repignore > 0)
-		$sql .= " AND repeat_id <> $repignore";
+	{
+		$sql .= " AND repeat_id <> ?";
+		$types .= "i";
+		$params[] = (int)$repignore;
+	}
 	$sql .= " ORDER BY start_time";
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, $types, $params);
 	if (!$res)
 		return grr_sql_error();
 	if (grr_sql_count($res) == 0)
@@ -150,19 +170,33 @@ function mrbsDelEntry($user, $id, $series, $all)
 	global $correct_diff_time_local_serveur, $enable_periods;
 
 	$date_now = time();
-	$id_room = grr_sql_query1("SELECT room_id FROM ".TABLE_PREFIX."_entry WHERE id='".$id."'");
-	$repeat_id = grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id='".$id."'");
+	$id = (int)$id;
+	$id_room = grr_sql_query1("SELECT room_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [$id]);
+	$repeat_id = grr_sql_query1("SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [$id]);
 	if ($repeat_id < 0)
 		return 0;
+	$repeat_id = (int)$repeat_id;
 	$sql = "SELECT beneficiaire, id, entry_type FROM ".TABLE_PREFIX."_entry WHERE ";
 	if (($series) and ($repeat_id > 0))
-		$sql .= "repeat_id='".SecuChaine::ProtectDataSql($repeat_id)."'";
+	{
+		$sql .= "repeat_id = ?";
+		$types = "i";
+		$params = [$repeat_id];
+	}
 	else
-		$sql .= "id='".$id."'";
+	{
+		$sql .= "id = ?";
+		$types = "i";
+		$params = [$id];
+	}
 	if($series == 2)
-		$sql .= " AND start_time >= (SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id='".$id."')";
+	{
+		$sql .= " AND start_time >= (SELECT start_time FROM ".TABLE_PREFIX."_entry WHERE id = ?)";
+		$types .= "i";
+		$params[] = $id;
+	}
 
-	$res = grr_sql_query($sql);
+	$res = grr_sql_query($sql, $types, $params);
 	$removed = 0;
 	for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 	{
@@ -172,17 +206,17 @@ function mrbsDelEntry($user, $id, $series, $all)
 			continue;
 		if ($series && $row[2] == 2 && !$all)
 			continue;
-		if (grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id=" . $row[1]) > 0)
+		if (grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id = ?", "i", [(int)$row[1]]) > 0)
 		{
 			$removed++;
 			insertLogResa($row[1], 5, "");
 		}
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id=" . $row[1]);
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa=" . $row[1]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ?", "i", [(int)$row[1]]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa = ?", "i", [(int)$row[1]]);
 	}
 	if ($repeat_id > 0 &&
-		grr_sql_query1("SELECT count(*) FROM ".TABLE_PREFIX."_entry WHERE repeat_id='".SecuChaine::ProtectDataSql($repeat_id)."'") == 0)
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id='".$repeat_id."'");
+		grr_sql_query1("SELECT count(*) FROM ".TABLE_PREFIX."_entry WHERE repeat_id = ?", "i", [$repeat_id]) == 0)
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id = ?", "i", [$repeat_id]);
 	return $removed > 0;
 }
 /**
@@ -191,12 +225,12 @@ function mrbsDelEntry($user, $id, $series, $all)
 function mrbsGetAreaIdFromRoomId($room_id)
 {
 		// Avec la room_id on récupère l'area_id
-	$sqlstring = "SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id=$room_id";
-	$result = grr_sql_query($sqlstring);
+	$sqlstring = "SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?";
+	$result = grr_sql_query($sqlstring, "i", [(int)$room_id]);
 	if (!$result)
 		fatal_error(1, grr_sql_error());
 	if (grr_sql_count($result) != 1)
-		fatal_error(1, get_vocab('roomid') . $id_entry . get_vocab('not_found'));
+		fatal_error(1, get_vocab('roomid') . htmlspecialchars((string)$room_id) . get_vocab('not_found'));
 	$area_id_row = grr_sql_row($result, 0);
 	grr_sql_free($result);
 	return $area_id_row[0];
@@ -213,7 +247,7 @@ function mrbsOverloadGetFieldslist($id_area="", $room_id = 0)
 	if ($room_id > 0 )
 	{
 		// il faut rechercher le id_area en fonction du room_id
-		$id_area = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id='".$room_id."'");
+		$id_area = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$room_id]);
 		if ($id_area == -1)
 		{
 			fatal_error(1, get_vocab('error_room') . $room_id . get_vocab('not_found'));
@@ -222,10 +256,15 @@ function mrbsOverloadGetFieldslist($id_area="", $room_id = 0)
 	}
 	// si l'id de l'area n'est pas précisé, on cherche tous les champs additionnels
 	if ($id_area == "")
+	{
 		$sqlstring = "SELECT fieldname ,fieldtype, ".TABLE_PREFIX."_overload.id, fieldlist, ".TABLE_PREFIX."_area.area_name, affichage, overload_mail, ".TABLE_PREFIX."_overload.obligatoire, ".TABLE_PREFIX."_overload.confidentiel FROM ".TABLE_PREFIX."_overload, ".TABLE_PREFIX."_area WHERE(".TABLE_PREFIX."_overload.id_area = ".TABLE_PREFIX."_area.id) ORDER BY fieldname,fieldtype ";
+		$result = grr_sql_query($sqlstring);
+	}
 	else
-		$sqlstring = "SELECT fieldname,fieldtype, id, fieldlist, affichage, overload_mail, obligatoire, confidentiel FROM ".TABLE_PREFIX."_overload WHERE id_area='".$id_area."' ORDER BY fieldname,fieldtype";
-	$result = grr_sql_query($sqlstring);
+	{
+		$sqlstring = "SELECT fieldname,fieldtype, id, fieldlist, affichage, overload_mail, obligatoire, confidentiel FROM ".TABLE_PREFIX."_overload WHERE id_area = ? ORDER BY fieldname,fieldtype";
+		$result = grr_sql_query($sqlstring, "i", [(int)$id_area]);
+	}
 	$fieldslist = array();
 	if (!$result)
 		fatal_error(1, grr_sql_error());
@@ -289,12 +328,12 @@ function mrbsEntryGetOverloadDesc($id_entry)
 	if ($id_entry != NULL)
 	{
 		$overload_array = array();
-		$sqlstring = "SELECT overload_desc,room_id FROM ".TABLE_PREFIX."_entry WHERE id=".$id_entry.";";
-		$result = grr_sql_query($sqlstring);
+		$sqlstring = "SELECT overload_desc,room_id FROM ".TABLE_PREFIX."_entry WHERE id = ?";
+		$result = grr_sql_query($sqlstring, "i", [(int)$id_entry]);
 		if (!$result)
 			fatal_error(1, grr_sql_error());
 		if (grr_sql_count($result) != 1)
-			fatal_error(1, get_vocab('entryid') . $id_entry . get_vocab('not_found'));
+			fatal_error(1, get_vocab('entryid') . htmlspecialchars((string)$id_entry) . get_vocab('not_found'));
 		$overload_desc_row = grr_sql_row($result, 0);
 		grr_sql_free($result);
 		$overload_desc = $overload_desc_row[0];
@@ -372,11 +411,21 @@ function mrbsEntryGetOverloadDesc($id_entry)
 			else
 				$overload_array[$field]["valeur"]=urldecode($result);
 			$overload_array[$field]["id"] = $fieldslist[$field]["id"];
-			$overload_array[$field]["affichage"] = grr_sql_query1("SELECT affichage FROM ".TABLE_PREFIX."_overload WHERE id = '".$fieldslist[$field]["id"]."'");
-			$overload_array[$field]["overload_mail"] = grr_sql_query1("SELECT overload_mail FROM ".TABLE_PREFIX."_overload WHERE id = '".$fieldslist[$field]["id"]."'");
-			$overload_array[$field]["obligatoire"] = grr_sql_query1("SELECT obligatoire FROM ".TABLE_PREFIX."_overload WHERE id = '".$fieldslist[$field]["id"]."'");
-			$overload_array[$field]["confidentiel"] = grr_sql_query1("SELECT confidentiel FROM ".TABLE_PREFIX."_overload WHERE id = '".$fieldslist[$field]["id"]."'");
-			$overload_array[$field]["mail_spec"] = grr_sql_query1("SELECT mail_spec FROM ".TABLE_PREFIX."_overload WHERE id = '".$fieldslist[$field]["id"]."'");
+			// Une seule requête pour les propriétés du champ ; une valeur NULL ou vide donne -1 comme le faisait grr_sql_query1,
+			// sauf mail_spec (liste d'adresses) qui reste une chaîne vide quand aucun destinataire n'est défini
+			$proprietes = array("affichage" => -1, "overload_mail" => -1, "obligatoire" => -1, "confidentiel" => -1, "mail_spec" => "");
+			$res_overload = grr_sql_query("SELECT affichage, overload_mail, obligatoire, confidentiel, mail_spec FROM ".TABLE_PREFIX."_overload WHERE id = ?", "i", [(int)$fieldslist[$field]["id"]]);
+			if ($res_overload && ($row_overload = grr_sql_row_keyed($res_overload, 0)))
+			{
+				foreach (array_keys($proprietes) as $cle)
+				{
+					if ($row_overload[$cle] !== null && $row_overload[$cle] !== "")
+						$proprietes[$cle] = $row_overload[$cle];
+				}
+				grr_sql_free($res_overload);
+			}
+			foreach ($proprietes as $cle => $valeur)
+				$overload_array[$field][$cle] = $valeur;
 
 		}
 		return $overload_array;
@@ -451,12 +500,25 @@ function mrbsCreateSingleEntry($id, $starttime, $endtime, $entry_type, $repeat_i
 			}
 	}
 	//Hugo - Commande sql insérant la nouvelle réservation dans la base de données
+	// Valeurs dans l'ordre des colonnes : 5 entiers, 7 chaînes, 1 entier, 1 chaîne, 5 entiers
+	$types = "iiiii"."sssssss"."i"."s"."iiiii";
+	$params = [
+		(int)$starttime, (int)$endtime, (int)$entry_type, (int)$repeat_id, (int)$room_id,
+		(string)$creator, (string)$beneficiaire, (string)$beneficiaire_ext, (string)$name, (string)$type, (string)$description, (string)$statut_entry,
+		(int)$option_reservation,
+		(string)$overload_data_string,
+		(int)$moderate, (int)$rep_jour_c, (int)$keys, (int)$courrier, (int)$nbparticipantmax
+	];
 	if($id == 0 || $id == NULL)
-		$sql = "INSERT INTO ".TABLE_PREFIX."_entry (start_time, end_time, entry_type, repeat_id, room_id, create_by, beneficiaire, beneficiaire_ext, name, type, description, statut_entry, option_reservation,overload_desc, moderate, jours, clef, courrier, nbparticipantmax) VALUES ($starttime, $endtime, '".SecuChaine::ProtectDataSql($entry_type)."', $repeat_id, $room_id, '".SecuChaine::ProtectDataSql($creator)."', '".SecuChaine::ProtectDataSql($beneficiaire)."', '".SecuChaine::ProtectDataSql($beneficiaire_ext)."', '".SecuChaine::ProtectDataSql($name)."', '".SecuChaine::ProtectDataSql($type)."', '".SecuChaine::ProtectDataSql($description)."', '".SecuChaine::ProtectDataSql($statut_entry)."', '".$option_reservation."','".SecuChaine::ProtectDataSql($overload_data_string)."', ".$moderate.",".$rep_jour_c.", $keys, $courrier, '".SecuChaine::ProtectDataSql($nbparticipantmax)."' )";
+		$sql = "INSERT INTO ".TABLE_PREFIX."_entry (start_time, end_time, entry_type, repeat_id, room_id, create_by, beneficiaire, beneficiaire_ext, name, type, description, statut_entry, option_reservation, overload_desc, moderate, jours, clef, courrier, nbparticipantmax) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 	else
-		$sql = "UPDATE ".TABLE_PREFIX."_entry SET start_time = ".$starttime.", end_time = ".$endtime.", entry_type = '".SecuChaine::ProtectDataSql($entry_type)."', repeat_id = ".$repeat_id.", room_id = ".$room_id.", create_by = '".SecuChaine::ProtectDataSql($creator)."', beneficiaire = '".SecuChaine::ProtectDataSql($beneficiaire)."', beneficiaire_ext = '".SecuChaine::ProtectDataSql($beneficiaire_ext)."', name = '".SecuChaine::ProtectDataSql($name)."', type = '".SecuChaine::ProtectDataSql($type)."', description = '".SecuChaine::ProtectDataSql($description)."', statut_entry = '".SecuChaine::ProtectDataSql($statut_entry)."', option_reservation = '".$option_reservation."' ,overload_desc = '".SecuChaine::ProtectDataSql($overload_data_string)."', moderate = ".$moderate.", jours = ".$rep_jour_c.", clef = ".$keys.", courrier = ".$courrier.", nbparticipantmax = '".SecuChaine::ProtectDataSql($nbparticipantmax)."' WHERE id = ".$id."";
+	{
+		$sql = "UPDATE ".TABLE_PREFIX."_entry SET start_time = ?, end_time = ?, entry_type = ?, repeat_id = ?, room_id = ?, create_by = ?, beneficiaire = ?, beneficiaire_ext = ?, name = ?, type = ?, description = ?, statut_entry = ?, option_reservation = ?, overload_desc = ?, moderate = ?, jours = ?, clef = ?, courrier = ?, nbparticipantmax = ? WHERE id = ?";
+		$types .= "i";
+		$params[] = (int)$id;
+	}
 
-	if (grr_sql_command($sql) < 0)
+	if (grr_sql_command($sql, $types, $params) < 0)
 		fatal_error(0, "Requete error  = ".$sql);
 	// s'il s'agit d'une modification d'une ressource déjà modérée et acceptée : on met à jour les infos dans la table ".TABLE_PREFIX."_entry_moderate
 	if($id == 0 || $id == NULL)
@@ -511,8 +573,19 @@ function mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $r
 			$overload_data_string .= $begin_string.urlencode($overload_data[$id_field]).$end_string;
 		}
 	}
-	$sql = "INSERT INTO ".TABLE_PREFIX."_repeat (start_time, end_time, rep_type, end_date, rep_opt, room_id, create_by, beneficiaire, beneficiaire_ext, type, name, description, rep_num_weeks, overload_desc, jours, courrier, nbparticipantmax, vacances, feries) VALUES ($starttime, $endtime,  $rep_type, $rep_enddate, '$rep_opt', $room_id,   '".SecuChaine::ProtectDataSql($creator)."','".SecuChaine::ProtectDataSql($beneficiaire)."','".SecuChaine::ProtectDataSql($beneficiaire_ext)."', '".SecuChaine::ProtectDataSql($type)."', '".SecuChaine::ProtectDataSql($name)."', '".SecuChaine::ProtectDataSql($description)."', '$rep_num_weeks','".SecuChaine::ProtectDataSql($overload_data_string)."',".$rep_jour_c." , ".$courrier.", '".SecuChaine::ProtectDataSql($nbparticipantmax)."', ".$vacances.", ".$feries.")";
-	if (grr_sql_command($sql) < 0)
+	$sql = "INSERT INTO ".TABLE_PREFIX."_repeat (start_time, end_time, rep_type, end_date, rep_opt, room_id, create_by, beneficiaire, beneficiaire_ext, type, name, description, rep_num_weeks, overload_desc, jours, courrier, nbparticipantmax, vacances, feries) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	// Valeurs dans l'ordre des colonnes : 4 entiers, 1 chaîne, 1 entier, 6 chaînes, 1 entier, 1 chaîne, 5 entiers
+	$types = "iiii"."s"."i"."ssssss"."i"."s"."iiiii";
+	$params = [
+		(int)$starttime, (int)$endtime, (int)$rep_type, (int)$rep_enddate,
+		(string)$rep_opt,
+		(int)$room_id,
+		(string)$creator, (string)$beneficiaire, (string)$beneficiaire_ext, (string)$type, (string)$name, (string)$description,
+		(int)$rep_num_weeks,
+		(string)$overload_data_string,
+		(int)$rep_jour_c, (int)$courrier, (int)$nbparticipantmax, $vacances, $feries
+	];
+	if (grr_sql_command($sql, $types, $params) < 0)
 		return 0;
 	return grr_sql_insert_id();
 }
@@ -520,12 +593,12 @@ function mrbsCreateRepeatEntry($starttime, $endtime, $rep_type, $rep_enddate, $r
 function compareEntrys($id, $starttime, $endtime, $entry_type, $repeat_id, $room_id, $creator, $beneficiaire, $beneficiaire_ext, $name, $type, $description, $option_reservation,$overload_data, $moderate, $rep_jour_c, $statut_entry, $keys, $courrier, $nbparticipantmax)
 {
 	$differences = "";
-	$sql = "SELECT name, beneficiaire, description, start_time, end_time, type, room_id, entry_type, repeat_id, option_reservation, jours, create_by, beneficiaire_ext, statut_entry, clef, courrier, nbparticipantmax FROM ".TABLE_PREFIX."_entry WHERE id=$id";
-	$res = grr_sql_query($sql);
+	$sql = "SELECT name, beneficiaire, description, start_time, end_time, type, room_id, entry_type, repeat_id, option_reservation, jours, create_by, beneficiaire_ext, statut_entry, clef, courrier, nbparticipantmax FROM ".TABLE_PREFIX."_entry WHERE id = ?";
+	$res = grr_sql_query($sql, "i", [(int)$id]);
 	if (!$res)
 		fatal_error(1, grr_sql_error());
 	if (grr_sql_count($res) != 1)
-		fatal_error(1, get_vocab('entryid') . $id . get_vocab('not_found'));
+		fatal_error(1, get_vocab('entryid') . htmlspecialchars((string)$id) . get_vocab('not_found'));
 	$row = grr_sql_row($res, 0);
 	grr_sql_free($res);
 
@@ -680,11 +753,11 @@ function mrbsGetRepeatEntryList($time, $enddate, $rep_type, $rep_opt, $max_ittr,
 			break;
 			//Si la périodicité est par Jours/Cycle
 			case 6:
-			$sql = "SELECT * FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY >= '".$time2."' AND DAY <= '".$enddate."' AND Jours = '".$rep_jour_c."'";
-			$result = mysqli_query($GLOBALS['db_c'], $sql);
+			$sql = "SELECT * FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY >= ? AND DAY <= ? AND Jours = ?";
+			$result = grr_sql_query($sql, "iis", [(int)$time2, (int)$enddate, (string)$rep_jour_c]);
 			$kk = 0;
 			$tableFinale = array();
-			while ($table = mysqli_fetch_array($result))
+			while ($result && ($table = mysqli_fetch_array($result)))
 			{
 				$day   = date("d", $table['DAY']);
 				$month = date("m", $table['DAY']);
@@ -776,8 +849,8 @@ function mrbsGetEntryInfo($id)
 	$sql = "SELECT start_time, end_time, entry_type, repeat_id, room_id,
 	timestamp, beneficiaire, name, type, description, moderate
 	FROM ".TABLE_PREFIX."_entry
-	WHERE id = '".$id."'";
-	$res = grr_sql_query($sql);
+	WHERE id = ?";
+	$res = grr_sql_query($sql, "i", [(int)$id]);
 	if (!$res)
 		return;
 
@@ -803,7 +876,7 @@ function mrbsGetEntryInfo($id)
 }
 function mrbsGetRoomArea($id)
 {
-	$id = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE (id = '".$id."')");
+	$id = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room WHERE id = ?", "i", [(int)$id]);
 	if ($id <= 0)
 		return 0;
 	return $id;
@@ -812,7 +885,7 @@ function mrbsGetAreaSite($id)
 {
 	if (Settings::get("module_multisite") == 1)
 	{
-		$id = grr_sql_query1("SELECT id_site FROM ".TABLE_PREFIX."_j_site_area WHERE (id_area = '".$id."')");
+		$id = grr_sql_query1("SELECT id_site FROM ".TABLE_PREFIX."_j_site_area WHERE id_area = ?", "i", [(int)$id]);
 		return $id;
 	}
 	else
@@ -837,18 +910,18 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 	}
 
 	// On vérifie que l'utilisateur a bien le droit d'être ici
-	$room_id = grr_sql_query1("SELECT room_id FROM ".TABLE_PREFIX."_entry WHERE id='".$_id."'");
+	$room_id = grr_sql_query1("SELECT room_id FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [$_id]);
 	if (SecuAccess::UserLevel(getUserName(),$room_id) < 3)
 	{
 		fatal_error(0,"Opération interdite 3");
 	}
 	// j'ai besoin de $repeat_id '
-	$sql = "SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id =".$_id;
-	$res = grr_sql_query($sql);
+	$sql = "SELECT repeat_id FROM ".TABLE_PREFIX."_entry WHERE id = ?";
+	$res = grr_sql_query($sql, "i", [$_id]);
 	if (!$res)
 		fatal_error(0, grr_sql_error());
 	$row = grr_sql_row($res, 0);
-	$repeat_id = $row['0'];
+	$repeat_id = (int)$row['0'];
 	// Initialisation
 	$series = 0;
 	if ($_moderate == "S1")
@@ -866,16 +939,15 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 		//moderation de la ressource
 		if ($_moderate == 1)
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_entry SET moderate = 2 WHERE id = ".$_id;
+			$nouveau_moderate = 2;
 			insertLogResa($_id, 3, 'Réservation validée');
 		}
 		else
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_entry SET moderate = 3 WHERE id = ".$_id;
+			$nouveau_moderate = 3;
 			insertLogResa($_id, 3, 'Réservation refusée');
 		}
-		$res = grr_sql_query($sql);
-		if (!$res)
+		if (grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET moderate = ? WHERE id = ?", "ii", [$nouveau_moderate, $_id]) < 0)
 			fatal_error(0, grr_sql_error());
 		if (!(grr_add_ligne_moderation($_id,$_SESSION['login'],$_description)))
 			fatal_error(0, grr_sql_error());
@@ -885,18 +957,18 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 	{
 		// cas d'une série
 		// on constitue le tableau des id de la périodicité
-		$sql = "SELECT id FROM ".TABLE_PREFIX."_entry WHERE repeat_id=".$repeat_id;
-		$res = grr_sql_query($sql);
+		$sql = "SELECT id FROM ".TABLE_PREFIX."_entry WHERE repeat_id = ?";
+		$res = grr_sql_query($sql, "i", [$repeat_id]);
 		if (!$res)
 			fatal_error(0, grr_sql_error());
 		$tab_entry = array();
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
-			$tab_entry[] = $row['0'];
+			$tab_entry[] = (int)$row['0'];
 		$tab_id_moderes = array();
 		// Boucle sur les résas
 		foreach ($tab_entry as $entry_tom)
 		{
-			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry_moderate WHERE id = '".$entry_tom."'");
+			$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ?", "i", [$entry_tom]);
 			// Si il existe déjà une entrée dans ".TABLE_PREFIX."_entry_moderate, cela signifie que la réservation a déjà été modérée.
 			// Sinon :
 			if ($test == 0)
@@ -904,16 +976,15 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 				//moderation de la ressource
 				if ($_moderate == 1)
 				{
-					$sql = "UPDATE ".TABLE_PREFIX."_entry SET moderate = 2 WHERE id = '".$entry_tom."'";
+					$nouveau_moderate = 2;
 					insertLogResa($entry_tom, 3, 'Réservation validée');
 				}
 				else
 				{
-					$sql = "UPDATE ".TABLE_PREFIX."_entry SET moderate = 3 WHERE id = '".$entry_tom."'";
+					$nouveau_moderate = 3;
 					insertLogResa($entry_tom, 3, 'Réservation refusée');
 				}
-				$res = grr_sql_query($sql);
-				if (! $res)
+				if (grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET moderate = ? WHERE id = ?", "ii", [$nouveau_moderate, $entry_tom]) < 0)
 					fatal_error(0, grr_sql_error());
 				if (!(grr_add_ligne_moderation($entry_tom,$_SESSION['login'],$_description)))
 					fatal_error(0, grr_sql_error());
@@ -935,33 +1006,31 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 		// on efface l'entrée de la base
 		if ($series == 0)
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id = ".$_id;
-			$res = grr_sql_query($sql);
-			if (! $res)
+			if (grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id = ?", "i", [$_id]) < 0)
 				fatal_error(0, grr_sql_error());
 			insertLogResa($_id, 5, "");
 		}
 		else
 		{
 			// On sélectionne toutes les réservations de la périodicité
-			$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_entry WHERE repeat_id='".$repeat_id."'");
+			$res = grr_sql_query("SELECT id FROM ".TABLE_PREFIX."_entry WHERE repeat_id = ?", "i", [$repeat_id]);
 			if (! $res)
 				fatal_error(0, grr_sql_error());
 			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 			{
-				$entry_tom = $row['0'];
+				$entry_tom = (int)$row['0'];
 				// Pour chaque réservation, on teste si celle-ci a été refusée
-				$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry_moderate WHERE id = '".$entry_tom."' AND moderate='3'");
+				$test = grr_sql_query1("SELECT count(id) FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ? AND moderate = 3", "i", [$entry_tom]);
 				// Si oui, on supprime la réservation
 				if ($test > 0)
 				{
-					grr_sql_query("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id = '".$entry_tom."'");
+					grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET supprimer = 1 WHERE id = ?", "i", [$entry_tom]);
 					insertLogResa($entry_tom, 5, "");
 				}
 			}
 			// On supprime l'info de périodicité
-			grr_sql_query("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id='".$repeat_id."'");
-			grr_sql_query("UPDATE ".TABLE_PREFIX."_entry SET repeat_id = '0' WHERE repeat_id='".$repeat_id."'");
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id = ?", "i", [$repeat_id]);
+			grr_sql_command("UPDATE ".TABLE_PREFIX."_entry SET repeat_id = 0 WHERE repeat_id = ?", "i", [$repeat_id]);
 		}
 	}
 }
@@ -969,9 +1038,9 @@ function moderate_entry_do($_id,$_moderate,$_description,$send_mail="yes")
 function PaticipationAjout($entry_id, $creator, $beneficiaire, $beneficiaire_ext)
 {
 
-	$sql = "INSERT INTO ".TABLE_PREFIX."_participants (idresa, cree_par, beneficiaire, beneficiaire_ext) VALUES (".$entry_id.", '".$creator."', '".SecuChaine::ProtectDataSql($beneficiaire)."', '".SecuChaine::ProtectDataSql($beneficiaire_ext)."' )";
+	$sql = "INSERT INTO ".TABLE_PREFIX."_participants (idresa, cree_par, beneficiaire, beneficiaire_ext) VALUES (?, ?, ?, ?)";
 
-	if (grr_sql_command($sql) < 0)
+	if (grr_sql_command($sql, "isss", [(int)$entry_id, (string)$creator, (string)$beneficiaire, (string)$beneficiaire_ext]) < 0)
 		fatal_error(0, "Requete error  = ".$sql);
 
 	insertLogResa($entry_id, 4, 'Participe');
@@ -981,7 +1050,7 @@ function PaticipationAjout($entry_id, $creator, $beneficiaire, $beneficiaire_ext
 function PaticipationAnnulation($entry_id, $beneficiaire)
 {
 	
-	grr_sql_query("DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa=$entry_id AND beneficiaire='$beneficiaire'");
+	grr_sql_command("DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa = ? AND beneficiaire = ?", "is", [(int)$entry_id, (string)$beneficiaire]);
 
 	insertLogResa($entry_id, 4, 'Ne participe plus');
 }

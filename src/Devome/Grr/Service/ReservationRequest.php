@@ -105,7 +105,7 @@ final class ReservationRequest
         // Bénéficiaire : le compte de l'utilisateur connecté lors de la demande, sinon un bénéficiaire extérieur « nom|email »
         $beneficiaire = '';
         $beneficiaireExt = '';
-        if ($demande['login'] !== '' && grr_sql_query1('SELECT COUNT(*) FROM '.TABLE_PREFIX."_utilisateurs WHERE login = '".\SecuChaine::ProtectDataSql($demande['login'])."'") > 0) {
+        if ($demande['login'] !== '' && grr_sql_query1('SELECT COUNT(*) FROM '.TABLE_PREFIX.'_utilisateurs WHERE login = ?', 's', [(string) $demande['login']]) > 0) {
             $beneficiaire = $demande['login'];
         } else {
             $beneficiaireExt = concat_nom_email(trim($demande['prenom'].' '.$demande['nom']), $demande['email']);
@@ -208,21 +208,21 @@ final class ReservationRequest
     private static function defaultType(int $areaId): string
     {
         $typesDomaine = 'SELECT t.id, t.type_letter FROM '.TABLE_PREFIX.'_type_area t'
-            .' WHERE NOT EXISTS (SELECT 1 FROM '.TABLE_PREFIX.'_j_type_area j WHERE j.id_type = t.id AND j.id_area = '.$areaId.')';
+            .' WHERE NOT EXISTS (SELECT 1 FROM '.TABLE_PREFIX.'_j_type_area j WHERE j.id_type = t.id AND j.id_area = ?)';
         $idsPreferes = [
             (int) Settings::get('demande_resa_type'),
-            (int) grr_sql_query1('SELECT id_type_par_defaut FROM '.TABLE_PREFIX.'_area WHERE id = '.$areaId),
+            (int) grr_sql_query1('SELECT id_type_par_defaut FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]),
         ];
         foreach ($idsPreferes as $idType) {
             if ($idType > 0) {
-                $lettre = grr_sql_query1('SELECT type_letter FROM ('.$typesDomaine.') x WHERE x.id = '.$idType);
+                $lettre = grr_sql_query1('SELECT type_letter FROM ('.$typesDomaine.') x WHERE x.id = ?', 'ii', [$areaId, $idType]);
                 if ($lettre !== -1 && $lettre !== '') {
                     return (string) $lettre;
                 }
             }
         }
         // une seule colonne : grr_sql_query1 renvoie -1 sinon
-        $lettre = grr_sql_query1('SELECT x.type_letter FROM ('.$typesDomaine.' ORDER BY t.order_display, t.type_letter LIMIT 1) x');
+        $lettre = grr_sql_query1('SELECT x.type_letter FROM ('.$typesDomaine.' ORDER BY t.order_display, t.type_letter LIMIT 1) x', 'i', [$areaId]);
 
         return ($lettre === -1 || $lettre === null) ? '' : (string) $lettre;
     }

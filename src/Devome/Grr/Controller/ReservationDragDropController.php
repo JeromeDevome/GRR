@@ -66,7 +66,7 @@ final class ReservationDragDropController
         }
 
         $result = grr_sql_query(
-            'SELECT start_time, end_time, room_id FROM '.TABLE_PREFIX.'_entry WHERE id='.$id
+            'SELECT start_time, end_time, room_id FROM '.TABLE_PREFIX.'_entry WHERE id=?', 'i', [(int) $id]
         );
         if (!$result || !($entry = grr_sql_row_keyed($result, 0))) {
             if ($result) {

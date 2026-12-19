@@ -156,19 +156,13 @@ class Email{
 
 			/** Log email **/
 			if (Settings::get('grr_mail_method') != 'bloque') {
-				$sql = "INSERT INTO ".TABLE_PREFIX."_log_mail ( date, de, a, sujet, message, template, idresa, type, erreur) values (
-					'" . time() . "',
-					'" . SecuChaine::ProtectDataSql($DE) . "',
-					'" . SecuChaine::ProtectDataSql($A) . "',
-					'" . SecuChaine::ProtectDataSql($sujet) . "',
-					'" . SecuChaine::ProtectDataSql($message) . "',
-					'" . SecuChaine::ProtectDataSql($template) . "',
-					'" . SecuChaine::ProtectDataSql($id_entry) . "',
-					'" . SecuChaine::ProtectDataSql($type_destinataire) . "',
-					'" . SecuChaine::ProtectDataSql($error) . "'
-					)
-				;";
-				grr_sql_query($sql);
+				$sql = "INSERT INTO ".TABLE_PREFIX."_log_mail (date, de, a, sujet, message, template, idresa, type, erreur) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				grr_sql_command($sql, "isssssiis", [
+					time(), (string)$DE, (string)$A, (string)$sujet, (string)$message, (string)$template,
+					($id_entry === '' || $id_entry === null) ? null : (int)$id_entry,
+					($type_destinataire === '' || $type_destinataire === null) ? null : (int)$type_destinataire,
+					(string)$error
+				]);
 			}
 
 			$gc_NbMail++;

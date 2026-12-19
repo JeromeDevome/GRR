@@ -38,8 +38,8 @@ foreach($form_vars as $var => $params)
 	if($p_utilisateur != "")
 	{
 		$datefin = date("Y-m-d H:i:s");
-		$sql = "UPDATE ".TABLE_PREFIX."_log SET END = '".$datefin."' WHERE LOGIN = '".$p_utilisateur."'";
-		$res = grr_sql_query($sql);
+		$sql = "UPDATE ".TABLE_PREFIX."_log SET END = ? WHERE LOGIN = ?";
+		$res = grr_sql_command($sql, "ss", [(string)$datefin, (string)$p_utilisateur]);
 	}
 
 

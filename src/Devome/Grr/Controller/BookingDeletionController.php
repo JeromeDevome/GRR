@@ -61,11 +61,11 @@ final class BookingDeletionController
         }
         hook_reservation($entryId, 3); // avant la suppression : le module lit encore la réservation
         $roomId = (int) grr_sql_query1(
-            'SELECT room_id FROM '.TABLE_PREFIX.'_entry WHERE id='.$entryId
+            'SELECT room_id FROM '.TABLE_PREFIX.'_entry WHERE id=?', 'i', [(int) $entryId]
         );
         get_planning_area_values($areaId);
         $whoCanBook = grr_sql_query1(
-            'SELECT who_can_book FROM '.TABLE_PREFIX.'_room WHERE id='.$roomId
+            'SELECT who_can_book FROM '.TABLE_PREFIX.'_room WHERE id=?', 'i', [(int) $roomId]
         );
         $userCanBook = $whoCanBook || SecuAccess::UserBookingResourceRestrict($username, $entry['room_id']);
         $bookingDateAllowed = verif_booking_date($username, $entryId, $roomId, -1, time(), $enable_periods);

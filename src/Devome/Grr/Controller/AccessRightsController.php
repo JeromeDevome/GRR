@@ -37,7 +37,7 @@ final class AccessRightsController
             throw new AccessDeniedHttpException();
         }
 
-        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_area WHERE id='.$areaId);
+        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]);
         if (!$result) {
             throw new \RuntimeException('Unable to load the requested domain.');
         }
@@ -51,14 +51,14 @@ final class AccessRightsController
         $domainAdmins = $this->loadUsers(
             'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_useradmin_area j ON u.login=j.login '
-            .'WHERE j.id_area='.$areaId.' ORDER BY u.nom, u.prenom'
+            .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
         );
         $domainUsers = [];
         if ($domain['access'] === 'r') {
             $domainUsers = $this->loadUsers(
                 'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
                 .'LEFT JOIN '.TABLE_PREFIX.'_j_user_area j ON u.login=j.login '
-                .'WHERE j.id_area='.$areaId.' ORDER BY u.nom, u.prenom'
+                .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
             );
         }
 
@@ -87,7 +87,7 @@ final class AccessRightsController
             throw new AccessDeniedHttpException();
         }
 
-        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_room WHERE id='.$roomId);
+        $result = grr_sql_query('SELECT * FROM '.TABLE_PREFIX.'_room WHERE id=?', 'i', [(int) $roomId]);
         if (!$result) {
             throw new \RuntimeException('Unable to load the requested resource.');
         }
@@ -100,23 +100,23 @@ final class AccessRightsController
 
         $areaId = mrbsGetRoomArea($roomId);
         $d = $context['d'] ?? [];
-        $d['area_name'] = grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId);
-        $d['area_access'] = grr_sql_query1('SELECT access FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId);
+        $d['area_name'] = grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]);
+        $d['area_access'] = grr_sql_query1('SELECT access FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]);
 
         $domainAdmins = $this->loadUsers(
             'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_useradmin_area j ON u.login=j.login '
-            .'WHERE j.id_area='.(int) $areaId.' ORDER BY u.nom, u.prenom'
+            .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
         );
         $resourceAdmins = $this->loadUsers(
             'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_user_room j ON u.login=j.login '
-            .'WHERE j.id_room='.$roomId.' ORDER BY u.nom, u.prenom'
+            .'WHERE j.id_room=? ORDER BY u.nom, u.prenom', (int) $roomId
         );
         $mailUsers = $this->loadUsers(
             'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_mailuser_room j ON u.login=j.login '
-            .'WHERE j.id_room='.$roomId.' ORDER BY u.nom, u.prenom'
+            .'WHERE j.id_room=? ORDER BY u.nom, u.prenom', (int) $roomId
         );
 
         $domainUsers = [];
@@ -124,7 +124,7 @@ final class AccessRightsController
             $domainUsers = $this->loadUsers(
                 'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
                 .'LEFT JOIN '.TABLE_PREFIX.'_j_user_area j ON u.login=j.login '
-                .'WHERE j.id_area='.(int) $areaId.' ORDER BY u.nom, u.prenom'
+                .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
             );
         }
 
@@ -133,7 +133,7 @@ final class AccessRightsController
             $resourceUsers = $this->loadUsers(
                 'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
                 .'LEFT JOIN '.TABLE_PREFIX.'_j_userbook_room j ON u.login=j.login '
-                .'WHERE j.id_room='.$roomId.' ORDER BY u.nom, u.prenom'
+                .'WHERE j.id_room=? ORDER BY u.nom, u.prenom', (int) $roomId
             );
         }
 
@@ -148,9 +148,9 @@ final class AccessRightsController
         ]);
     }
 
-    private function loadUsers(string $sql): array
+    private function loadUsers(string $sql, int $id): array
     {
-        $result = grr_sql_query($sql);
+        $result = grr_sql_query($sql, 'i', [$id]);
         if (!$result) {
             throw new \RuntimeException('Unable to load the access list.');
         }

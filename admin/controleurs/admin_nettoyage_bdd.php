@@ -64,9 +64,9 @@ function supprimer_comptes($sql, $types = NULL, $params = NULL)
 	{
 		if (strcasecmp($login, getUserName()) === 0)
 			continue;
-		if (grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($login)."'") == 'administrateur')
+		if (grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$login]) == 'administrateur')
 			continue;
-		Adm_Suppression::Utilisateur(SecuChaine::ProtectDataSql($login));
+		Adm_Suppression::Utilisateur($login);
 	}
 }
 
@@ -130,11 +130,11 @@ elseif ($p_numform == 2)
 			foreach ($resas as $row)
 			{
 				$id = (int)$row[0];
-				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE id = ".$id);
-				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ".$id);
-				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE idresa = ".$id);
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE id = ?", "i", [(int)$id]);
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE id = ?", "i", [(int)$id]);
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_log_resa WHERE idresa = ?", "i", [(int)$id]);
 				if ($row[1] != 0)
-					grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id = ".(int)$row[1]);
+					grr_sql_command("DELETE FROM ".TABLE_PREFIX."_repeat WHERE id = ?", "i", [(int)$row[1]]);
 			}
 		}
 	}

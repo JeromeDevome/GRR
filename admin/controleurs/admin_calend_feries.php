@@ -65,8 +65,8 @@ if($end_bookings > $dernier_jour_annee){
 				$day_old[$i] = $row_old[0];
 		}
 		// On supprime de la table ".TABLE_PREFIX."_calendrier_feries
-		$sql = "DELETE FROM ".TABLE_PREFIX."_calendrier_feries WHERE DAY >= '".$begin_bookings."' AND DAY <= '".$end_bookings."'";
-		if (grr_sql_command($sql) < 0)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_calendrier_feries WHERE DAY >= ? AND DAY <= ?";
+		if (grr_sql_command($sql, "ii", [(int)$begin_bookings, (int)$end_bookings]) < 0)
 			fatal_error(0, "<p>" . grr_sql_error());
 
 		$result = 0;
@@ -84,8 +84,8 @@ if($end_bookings > $dernier_jour_annee){
 				if (isset($p_jours[$n]))
 				{
 					// On enregistre la valeur dans ".TABLE_PREFIX."_calendrier_feries
-					$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_feries set DAY='".$n."'";
-					if (grr_sql_command($sql) < 0)
+					$sql = "INSERT INTO ".TABLE_PREFIX."_calendrier_feries set DAY=?";
+					if (grr_sql_command($sql, "i", [(int)$n]) < 0)
 						fatal_error(0, "<p>" . grr_sql_error());
 				}
 				$day++;

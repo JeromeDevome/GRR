@@ -56,12 +56,12 @@ foreach($form_vars as $var => $params)
 		if ($nb_Select > 0)
 		{
 			// On supprime tout avant d'insérer les nouveaux
-			$del = grr_sql_query("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area='".$p_id_area."'");
+			$del = grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area = ?", "i", [(int)$p_id_area]);
 
 			foreach ($typesInvalide as $typeI)
 			{
-				$sql1 = "INSERT INTO ".TABLE_PREFIX."_j_type_area SET id_area='".$p_id_area."', id_type = '".$typeI."'";
-				if (grr_sql_command($sql1) < 0)
+				$sql1 = "INSERT INTO ".TABLE_PREFIX."_j_type_area SET id_area=?, id_type = ?";
+				if (grr_sql_command($sql1, "ii", [(int)$p_id_area, (int)$typeI]) < 0)
 					fatal_error(1, "<p>" . grr_sql_error());
 
 				if($typeI == $typeDefaut) // On n'accepte pas que le type par défaut soit pas valide
@@ -89,13 +89,13 @@ foreach($form_vars as $var => $params)
 		}
 
 		// On enregistre le nouveau type par défaut :
-		$reg_type_par_defaut = grr_sql_query("UPDATE ".TABLE_PREFIX."_area SET id_type_par_defaut='".$typeDefaut."' WHERE id='".$p_id_area."'");
+		$reg_type_par_defaut = grr_sql_command("UPDATE ".TABLE_PREFIX."_area SET id_type_par_defaut = ? WHERE id = ?", "ii", [(int)$typeDefaut, (int)$p_id_area]);
 	}
 
 
 /** Affichage de la page **/
 	$trad['TitrePage']		= $trad["admin_type"];
-	$trad['SousTitrePage']	= grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id='".$p_id_area."'");
+	$trad['SousTitrePage']	= grr_sql_query1("SELECT area_name FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$p_id_area]);
 
 	$types				= array();
 	$d['idArea']		= $p_id_area;
@@ -109,12 +109,12 @@ foreach($form_vars as $var => $params)
 	{
 		foreach($res as $row)
 		{
-			$dispoDomaine = grr_sql_query1("SELECT count(id_type) FROM ".TABLE_PREFIX."_j_type_area WHERE id_area = '".$p_id_area."' AND id_type = '".$row['id']."'");
+			$dispoDomaine = grr_sql_query1("SELECT count(id_type) FROM ".TABLE_PREFIX."_j_type_area WHERE id_area = ? AND id_type = ?", "ii", [(int)$p_id_area, (int)$row['id']]);
 
 			$types[] = array('id' => $row['id'], 'type_letter' => $row['type_letter'], 'type_name' => $row['type_name'], 'couleurhexa' => $row['couleurhexa'], 'couleurtexte' => $row['couleurtexte'], 'order_display' => $row['order_display'], 'dispodomaine' => $dispoDomaine);
 		}
 
-		$d['defautType'] = grr_sql_query1("SELECT id_type_par_defaut FROM ".TABLE_PREFIX."_area WHERE id = '".$p_id_area."'");
+		$d['defautType'] = grr_sql_query1("SELECT id_type_par_defaut FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$p_id_area]);
 	}
 
 	echo $twig->render('admin_type_area.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'types' => $types));

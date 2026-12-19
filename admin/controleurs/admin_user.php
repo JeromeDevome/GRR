@@ -51,14 +51,13 @@ foreach($form_vars as $var => $params)
 			$can_delete = "yes";
 			if (SecuAccess::UserLevel(getUserName(), -1,'user') ==  1)
 			{
-				$test_statut = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::CleanLogin($p_utilisateur)."'");
+				$test_statut = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [SecuChaine::CleanLogin($p_utilisateur)]);
 				if (($test_statut == "gestionnaire_utilisateur") || ($test_statut == "administrateur"))
 					$can_delete = "no";
 			}
 			if (($p_utilisateur != getUserName()) && ($can_delete == "yes"))
 			{
-				$usersup = str_replace('\\', '\\\\', $p_utilisateur);
-				Adm_Suppression::Utilisateur($usersup);
+				Adm_Suppression::Utilisateur($p_utilisateur);
 
 				$d['enregistrement'] = 1;
 				$d['msgToast'] = get_vocab("del_user_succeed");
@@ -74,7 +73,7 @@ foreach($form_vars as $var => $params)
 				if ($selectedUser === '' || strcasecmp($selectedUser, getUserName()) === 0)
 					continue;
 
-				$userStatus = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($selectedUser)."'");
+				$userStatus = grr_sql_query1("SELECT statut FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$selectedUser]);
 				$isProtected = SecuAccess::UserLevel(getUserName(), -1, 'user') == 1
 					&& in_array($userStatus, array('gestionnaire_utilisateur', 'administrateur'), true);
 				if ($isProtected)
@@ -82,18 +81,17 @@ foreach($form_vars as $var => $params)
 			
 				if($p_action == 2) // Rendre actif en masse
 				{
-					grr_sql_query("UPDATE ".TABLE_PREFIX."_utilisateurs SET etat='actif' WHERE login='".SecuChaine::ProtectDataSql($selectedUser)."'");
+					grr_sql_command("UPDATE ".TABLE_PREFIX."_utilisateurs SET etat='actif' WHERE login = ?", "s", [(string)$selectedUser]);
 					$processedUsers++;
 				}
 				elseif($p_action == 3) // Rendre inactif en masse
 				{
-					grr_sql_query("UPDATE ".TABLE_PREFIX."_utilisateurs SET etat='inactif' WHERE login='".SecuChaine::ProtectDataSql($selectedUser)."'");
+					grr_sql_command("UPDATE ".TABLE_PREFIX."_utilisateurs SET etat='inactif' WHERE login = ?", "s", [(string)$selectedUser]);
 					$processedUsers++;
 				} 
 				elseif($p_action == 4) // Suppression en masse
 				{
-					$login = SecuChaine::ProtectDataSql($selectedUser);
-					Adm_Suppression::Utilisateur($login);
+					Adm_Suppression::Utilisateur($selectedUser);
 					$processedUsers++;
 				}
 			}
@@ -135,28 +133,28 @@ foreach($form_vars as $var => $params)
 				// On teste si l'utilisateur administre un site
 				$test_admin_site = grr_sql_query1("SELECT count(s.id) FROM ".TABLE_PREFIX."_site s
 					left join ".TABLE_PREFIX."_j_useradmin_site j on s.id=j.id_site
-					WHERE j.login = '".$user_login."'");
+					WHERE j.login = ?", "s", [(string)$user_login]);
 				if (($test_admin_site > 0) || ($user_statut == 'administrateur'))
 					$col[$i][3] = "<span class=\"text-red\">S</span>";
 			}
 			// On teste si l'utilisateur administre un domaine
 			$test_admin = grr_sql_query1("SELECT count(a.area_name) FROM ".TABLE_PREFIX."_area a
 				left join ".TABLE_PREFIX."_j_useradmin_area j on a.id=j.id_area
-				WHERE j.login = '".$user_login."'");
+				WHERE j.login = ?", "s", [(string)$user_login]);
 			if (($test_admin > 0) or ($user_statut== 'administrateur'))
 				$col[$i][3] .= "<span class=\"text-red\"> A</span>";
 
 			// Si le domaine est restreint, on teste si l'utilateur a accès
 			$test_restreint = grr_sql_query1("SELECT count(a.area_name) FROM ".TABLE_PREFIX."_area a
 				left join ".TABLE_PREFIX."_j_user_area j on a.id = j.id_area
-				WHERE j.login = '".$user_login."'");
+				WHERE j.login = ?", "s", [(string)$user_login]);
 			if (($test_restreint > 0) or ($user_statut == 'administrateur'))
 				$col[$i][3] .= "<span class=\"text-red\"> R</span>";
 
 			// On teste si l'utilisateur administre une ressource
 			$test_room = grr_sql_query1("SELECT count(r.room_name) FROM ".TABLE_PREFIX."_room r
 				left join ".TABLE_PREFIX."_j_user_room j on r.id=j.id_room
-				WHERE j.login = '".$user_login."'");
+				WHERE j.login = ?", "s", [(string)$user_login]);
 			if (($test_room > 0) or ($user_statut == 'administrateur'))
 				$col[$i][3] .= "<span class=\"text-red\"> G</span>";
 
@@ -167,7 +165,7 @@ foreach($form_vars as $var => $params)
 			// On teste si l'utilisateur reçoit des mails automatiques
 			$test_mail = grr_sql_query1("SELECT count(r.room_name) FROM ".TABLE_PREFIX."_room r
 				left join ".TABLE_PREFIX."_j_mailuser_room j on r.id=j.id_room
-				WHERE j.login = '".$user_login."'");
+				WHERE j.login = ?", "s", [(string)$user_login]);
 			if ($test_mail > 0)
 				$col[$i][3] .= "<span class=\"text-red\"> E</span>";
 

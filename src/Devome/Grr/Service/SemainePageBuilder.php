@@ -77,8 +77,8 @@ $week_midnight = mktime(0, 0, 0, $month_week, $day_week, $year_week);
 $week_start = $am7;
 $week_end = mktime($eveningends, $eveningends_minutes, 0, $month_week, $day_week + 6, $year_week);
 
-$sql= "SELECT area_name, resolution_area FROM ".TABLE_PREFIX."_area WHERE id=$area";
-$res = grr_sql_query($sql);
+$sql= "SELECT area_name, resolution_area FROM ".TABLE_PREFIX."_area WHERE id=?";
+$res = grr_sql_query($sql, "i", [(int)$area]);
 if ($res){
     $this_area = grr_sql_row($res,0);
 }
@@ -86,8 +86,8 @@ $d['nomDomaine'] = (isset($this_area[0]))? $this_area[0]:"";
 $this_area_resolution = (isset($this_area[1]))? $this_area[1]:"";
 grr_sql_free($res);
 
-$sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE id=$room";
-$res = grr_sql_query($sql);
+$sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE id=?";
+$res = grr_sql_query($sql, "i", [(int)$room]);
 if ($res){
   $this_room = grr_sql_row_keyed($res,0);
 }
@@ -148,11 +148,12 @@ LEFT JOIN (
     GROUP BY idresa
 ) AS participants_count ON participants_count.idresa = ".TABLE_PREFIX."_entry.id
 WHERE
-".TABLE_PREFIX."_room.id = '".$room."' AND
-start_time <= $week_end AND
-end_time > $week_start AND
+".TABLE_PREFIX."_room.id = ? AND
+start_time <= ? AND
+end_time > ? AND
 supprimer = 0 
 ORDER by start_time";
+$params_resa = [(int)$room, (int)$week_end, (int)$week_start];
 /* contenu de la réponse si succès :
     $row[0] : start_time
     $row[1] : end_time
@@ -189,7 +190,7 @@ else
 }
 if ($gc_debug_flag)
   echo "<br />DEBUG: query=$sql <br />first_slot=$first_slot - last_slot=$last_slot\n";
-$res = grr_sql_query($sql);
+$res = grr_sql_query($sql, "iii", $params_resa);
 if (!$res)
   echo grr_sql_error();
 else
@@ -423,7 +424,7 @@ for ($t = $week_start; $t < $week_end; $t += 86400)
   $year_actuel  = date("Y",$t);
   $nomCycle = "";
   $tt = mktime(0, 0, 0, $month_actuel, $num_day,$year_actuel);
-  $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY='$i'");
+  $jour_cycle = grr_sql_query1("SELECT Jours FROM ".TABLE_PREFIX."_calendrier_jours_cycle WHERE DAY=?", "i", [(int)$i]);
   if ($display_day[$num_week_day] == 1)
   {
     $class = "cell_hours";

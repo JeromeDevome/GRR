@@ -100,7 +100,8 @@ final class ContactReservationController
                 }
                 $roomId = filter_var($values['room'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
                 $roomName = $roomId === false ? -1 : grr_sql_query1(
-                    'SELECT room_name FROM '.TABLE_PREFIX.'_room WHERE id = '.(int) $roomId.' AND area_id = '.(int) $areaId
+                    'SELECT room_name FROM '.TABLE_PREFIX.'_room WHERE id = ? AND area_id = ?',
+                    'ii', [(int) $roomId, (int) $areaId]
                 );
                 $day = (int) $values['start_day'];
                 $month = (int) $values['start_month'];
@@ -142,7 +143,7 @@ final class ContactReservationController
                         'telephone' => $values['telephone'],
                         'sujet' => $values['sujet'],
                         'room_name' => (string) $roomName,
-                        'area_name' => (string) grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId),
+                        'area_name' => (string) grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]),
                         'start_time' => $startTime,
                         'end_time' => $endTime,
                     ];
@@ -158,8 +159,8 @@ final class ContactReservationController
 
         if (($context['userConnecte'] ?? 'no_session') === 'with_session') {
             $result = grr_sql_query(
-                'SELECT nom, prenom, email FROM '.TABLE_PREFIX.'_utilisateurs WHERE login=\''
-                .SecuChaine::ProtectDataSql(getUserName()).'\''
+                'SELECT nom, prenom, email FROM '.TABLE_PREFIX.'_utilisateurs WHERE login=?',
+                's', [(string) getUserName()]
             );
             if (!$result) {
                 throw new \RuntimeException('Unable to load the current user profile.');

@@ -68,11 +68,9 @@ final class PasswordReset
 
         $columns = 'login, nom, prenom, email, password';
         $conditions = "source='local' AND etat='actif' AND email<>''";
-        $value = SecuChaine::ProtectDataSql($identifier);
-
-        $user = $this->fetchSingle("SELECT $columns FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$value' AND $conditions");
+        $user = $this->fetchSingle("SELECT $columns FROM ".TABLE_PREFIX."_utilisateurs WHERE login=? AND $conditions", [$identifier]);
         if ($user === null && self::allowsEmailLookup() && str_contains($identifier, '@')) {
-            $user = $this->fetchSingle("SELECT $columns FROM ".TABLE_PREFIX."_utilisateurs WHERE email='$value' AND $conditions");
+            $user = $this->fetchSingle("SELECT $columns FROM ".TABLE_PREFIX."_utilisateurs WHERE email=? AND $conditions", [$identifier]);
         }
 
         return $user;
@@ -109,8 +107,8 @@ final class PasswordReset
         }
 
         $user = $this->fetchSingle(
-            'SELECT login, nom, prenom, email, password FROM '.TABLE_PREFIX."_utilisateurs WHERE login='"
-            .SecuChaine::ProtectDataSql($login)."' AND source='local' AND etat='actif'"
+            'SELECT login, nom, prenom, email, password FROM '.TABLE_PREFIX."_utilisateurs WHERE login=? AND source='local' AND etat='actif'",
+            [$login]
         );
         if ($user === null || !hash_equals($this->signature($user['login'], (int) $expires, $user['password']), $signature)) {
             return null;
@@ -121,10 +119,8 @@ final class PasswordReset
 
     public function updatePassword(string $login, string $newPassword): void
     {
-        $sql = 'UPDATE '.TABLE_PREFIX."_utilisateurs SET password='"
-            .SecuChaine::ProtectDataSql(password_hash($newPassword, PASSWORD_DEFAULT))
-            ."', changepwd='0', nb_tentative='0', date_blocage='0' WHERE login='".SecuChaine::ProtectDataSql($login)."'";
-        if (grr_sql_command($sql) < 0) {
+        $sql = 'UPDATE '.TABLE_PREFIX."_utilisateurs SET password=?, changepwd='0', nb_tentative='0', date_blocage='0' WHERE login=?";
+        if (grr_sql_command($sql, 'ss', [password_hash($newPassword, PASSWORD_DEFAULT), $login]) < 0) {
             throw new \RuntimeException('Unable to reset the password: '.grr_sql_error());
         }
     }
@@ -137,9 +133,9 @@ final class PasswordReset
     }
 
     /** @return array{login: string, nom: string, prenom: string, email: string, password: string}|null */
-    private function fetchSingle(string $sql): ?array
+    private function fetchSingle(string $sql, array $params): ?array
     {
-        $result = grr_sql_query($sql);
+        $result = grr_sql_query($sql, str_repeat('s', count($params)), $params);
         if (!$result) {
             throw new \RuntimeException('Unable to load the user for password reset: '.grr_sql_error());
         }

@@ -62,7 +62,7 @@ if (SecuAccess::UserArea(getUserName(), $areas) == 0)
 header("Content-Type: text/html;charset=utf-8");
 header('Expires: Mon, 26 Jul 1997 05:00:00 GMT');
 // Type de réservation
-$qui_peut_reserver_pour = grr_sql_query1("SELECT qui_peut_reserver_pour FROM ".TABLE_PREFIX."_room WHERE id='".$room."'");
+$qui_peut_reserver_pour = grr_sql_query1("SELECT qui_peut_reserver_pour FROM ".TABLE_PREFIX."_room WHERE id=?", "i", [(int)$room]);
 $aff_default = ((SecuAccess::UserLevel(getUserName(),-1,"room") >= $qui_peut_reserver_pour) || (SecuAccess::UserLevel(getUserName(),$areas,"area") >= $qui_peut_reserver_pour));
 $aff_type = max(SecuAccess::UserLevel(getUserName(),-1,"room"),SecuAccess::UserLevel(getUserName(),$areas,"area"));
 // Avant d'afficher la liste déroulante des types, on stocke dans $display_type et on teste le nombre de types à afficher
@@ -77,9 +77,9 @@ $display_type .= '<select id="type" class="form-select w-auto" name="type" size=
 $display_type .= '<option value="0">'.$translator->trans("choose").PHP_EOL;
 $sql = "SELECT DISTINCT t.type_name, t.type_letter, t.id, t.order_display FROM ".TABLE_PREFIX."_type_area t
 LEFT JOIN ".TABLE_PREFIX."_j_type_area j on j.id_type=t.id
-WHERE (j.id_area  IS NULL or j.id_area != '".$areas."') AND (t.disponible<='".$aff_type."')
+WHERE (j.id_area  IS NULL or j.id_area != ?) AND (t.disponible<=?)
 ORDER BY t.order_display";
-$res = grr_sql_query($sql);
+$res = grr_sql_query($sql, "is", [(int)$areas, (string)$aff_type]);
 
 if (!$res)
 	fatal_error(0, grr_sql_error());
@@ -91,11 +91,11 @@ if (grr_sql_count($res) != 0)
 		$row = grr_sql_row($res, 0);
 		// La requête sql précédente laisse passer les cas où un type est non valide
 		// dans le domaine concerné ET au moins dans un autre domaine, d'où le test suivant
-		$test = grr_sql_query1("SELECT id_type FROM ".TABLE_PREFIX."_j_type_area WHERE id_type = '".$row[1]."' AND id_area='".$areas."'");
+		$test = grr_sql_query1("SELECT id_type FROM ".TABLE_PREFIX."_j_type_area WHERE id_type = ? AND id_area=?", "ii", [(int)$row[1], (int)$areas]);
 	}
 	for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 	{
-		$test = grr_sql_query1("SELECT id_type FROM ".TABLE_PREFIX."_j_type_area WHERE id_type = '".$row[2]."' AND id_area='".$areas."'");
+		$test = grr_sql_query1("SELECT id_type FROM ".TABLE_PREFIX."_j_type_area WHERE id_type = ? AND id_area=?", "ii", [(int)$row[2], (int)$areas]);
 		if ($test == -1)
 		{
 			$nb_type ++;
@@ -112,7 +112,7 @@ if (grr_sql_count($res) != 0)
 			else
 			{
 				// Nouvelle réservation
-				$id_type_par_defaut = grr_sql_query1("SELECT id_type_par_defaut FROM ".TABLE_PREFIX."_area WHERE id = '".$areas."'");
+				$id_type_par_defaut = grr_sql_query1("SELECT id_type_par_defaut FROM ".TABLE_PREFIX."_area WHERE id = ?", "i", [(int)$areas]);
 				//Récupère le cookie par defaut
 				if ($aff_default && isset($_COOKIE['type_default'])){
 					$cookie = $_COOKIE['type_default'];

@@ -196,7 +196,7 @@ final class ReservationEditController
                         elseif (($room_back !='')&&($room_back != '0'))
                             $queryRet[ 'area' ] = mrbsGetRoomArea($room_back);
                         elseif (($room_back == '0')&&(isset($id))){
-                            $area = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room r JOIN ".TABLE_PREFIX."_entry e ON r.id = e.room_id WHERE e.id=".$id."");
+                            $area = grr_sql_query1("SELECT area_id FROM ".TABLE_PREFIX."_room r JOIN ".TABLE_PREFIX."_entry e ON r.id = e.room_id WHERE e.id=?", "i", [(int)$id]);
                             if ($area != -1)
                                 $queryRet[ 'area' ] = $area;
                         }
@@ -237,13 +237,13 @@ final class ReservationEditController
                 $area = mrbsGetRoomArea($room);
             }
             elseif(isset($areas)){ // récupéré dans le formulaire
-                $room = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_room WHERE area_id='".$areas."' ORDER BY order_display,room_name");
+                $room = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display,room_name", "i", [(int)$areas]);
             }
             else{
               Definition_ressource_domaine_site(); // rend éventuellement $room -> NULL ce qui pose problème ensuite
                 if (!isset($room)){ 
                     $room_back = '0';
-                    $room_id = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_room WHERE area_id='".$area."' ORDER BY order_display,room_name");
+                    $room_id = grr_sql_query1("SELECT min(id) FROM ".TABLE_PREFIX."_room WHERE area_id=? ORDER BY order_display,room_name", "i", [(int)$area]);
                     $room = $room_id; // à voir
                 }
             }
@@ -256,7 +256,7 @@ final class ReservationEditController
               return;
             }
             if (isset($room) && ($room != -1)){// on vérifie que la ressource n'est pas restreinte ou que l'accès est autorisé
-                $who_can_book = grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id='".$room."' ");
+                $who_can_book = grr_sql_query1("SELECT who_can_book FROM ".TABLE_PREFIX."_room WHERE id=? ", "i", [(int)$room]);
                 if (!($who_can_book || (SecuAccess::UserBookingResourceRestrict($user_name,$room)) || (SecuAccess::UserLevel($user_name,$room) > 2))){
                     $d['messageErreur'] = showAccessDenied_twig($page_ret."&alerte=acces");
                 echo $twig->render('erreur.twig', array('d' => $d, 'settings' => $AllSettings));
@@ -270,8 +270,8 @@ final class ReservationEditController
             $d['description_complete'] = $description_complete;
 
             if (isset($room) && ($room != -1)){ // on récupère les propriétés de la ressource
-                $sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE id='".$room."'";
-                $res = grr_sql_query($sql);
+                $sql = "SELECT * FROM ".TABLE_PREFIX."_room WHERE id=?";
+                $res = grr_sql_query($sql, "i", [(int)$room]);
                 $Room = array();
                 if ($res && (grr_sql_count($res) == 1))
                     $Room = grr_sql_row_keyed($res,0);
@@ -373,8 +373,8 @@ final class ReservationEditController
                     echo $twig->render('erreur.twig', array('d' => $d, 'settings' => $AllSettings));
                     return;
                 }
-              $sql = "SELECT * FROM ".TABLE_PREFIX."_entry WHERE id=$id";
-                $res = grr_sql_query($sql);
+              $sql = "SELECT * FROM ".TABLE_PREFIX."_entry WHERE id=?";
+                $res = grr_sql_query($sql, "i", [(int)$id]);
               if (!$res)
                 fatal_error(1, grr_sql_error());
               if (grr_sql_count($res) != 1)
@@ -414,8 +414,8 @@ final class ReservationEditController
               if ($entry_type >= 1) // entrée associée à une périodicité
               {
                 $sql = "SELECT rep_type, start_time, end_date, rep_opt, rep_num_weeks, end_time, type, name, beneficiaire, description, vacances, feries
-                FROM ".TABLE_PREFIX."_repeat WHERE id='".SecuChaine::ProtectDataSql($rep_id)."'";
-                $res = grr_sql_query($sql);
+                FROM ".TABLE_PREFIX."_repeat WHERE id=?";
+                $res = grr_sql_query($sql, "i", [(int)$rep_id]);
                 if (!$res)
                   fatal_error(1, grr_sql_error());
                 if (grr_sql_count($res) != 1)
@@ -506,7 +506,7 @@ final class ReservationEditController
                 $duration = 60; // une période = une minute à partir de midi
               else
               {
-                $duree_par_defaut_reservation_area = grr_sql_query1("SELECT duree_par_defaut_reservation_area FROM ".TABLE_PREFIX."_area WHERE id='".$area."'");
+                $duree_par_defaut_reservation_area = grr_sql_query1("SELECT duree_par_defaut_reservation_area FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]);
                 if ($duree_par_defaut_reservation_area == 0)
                   $duree_par_defaut_reservation_area = $resolution;
                 $duration = $duree_par_defaut_reservation_area ;
@@ -628,19 +628,19 @@ final class ReservationEditController
                 if ($id == 0 && isset($_COOKIE['beneficiaire_default']))
                     $benef = $_COOKIE['beneficiaire_default'];
                 elseif ($id != 0) 
-                    $benef = grr_sql_query1("SELECT beneficiaire FROM ".TABLE_PREFIX."_entry WHERE id='".$id."' ");
+                    $benef = grr_sql_query1("SELECT beneficiaire FROM ".TABLE_PREFIX."_entry WHERE id=? ", "i", [(int)$id]);
                 //echo 'benef :'.$benef;
                 if ($benef == -1){
                     $benef = "";
-                    $benef_ext = grr_sql_query1("SELECT beneficiaire_ext FROM ".TABLE_PREFIX."_entry WHERE id='".$id."' ");
+                    $benef_ext = grr_sql_query1("SELECT beneficiaire_ext FROM ".TABLE_PREFIX."_entry WHERE id=? ", "i", [(int)$id]);
                     $tab_benef = explode('|',$benef_ext);
                     $benef_ext_nom = $tab_benef[0];
                     $d['benef_ext_email'] = (isset($tab_benef[1]))? $tab_benef[1]:"";
                     //print_r($tab_benef);
                 }
                 $bnf = array(); // tableau des bénéficiaires autorisés (login,nom,prénom)
-                $sql = "SELECT DISTINCT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif') OR (login='".$user_name."') ORDER BY nom, prenom"; // login = $user_name superflu ?
-                $res = grr_sql_query($sql);
+                $sql = "SELECT DISTINCT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (etat!='inactif') OR (login=?) ORDER BY nom, prenom"; // login = $user_name superflu ?
+                $res = grr_sql_query($sql, "s", [(string)$user_name]);
                 if ($res){
                     //for ($i = 0; ($row = grr_sql_row($res, $i)); $i++) {$bnf[$i] = $row;}
                     foreach($res as $row){
@@ -662,7 +662,7 @@ final class ReservationEditController
                         }
                     $option .= '>'.$b['nom'].' '.$b['prenom'].'</option>'.PHP_EOL;
                 }
-                $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".$user_name."'");
+                $test = grr_sql_query1("SELECT login FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$user_name]);
                 if (($test == -1) && ($user_name != ''))
                 {
                     $option .= '<option value="-1" selected="selected" >'.$this->translator->trans("utilisateur_inconnu").$user_name.'</option>'.PHP_EOL;
@@ -696,7 +696,7 @@ final class ReservationEditController
                 $units = array("periods", "days");
               else
               {
-                $duree_max_resa_area = grr_sql_query1("SELECT duree_max_resa_area FROM ".TABLE_PREFIX."_area WHERE id='".$area."'");
+                $duree_max_resa_area = grr_sql_query1("SELECT duree_max_resa_area FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$area]);
                 if ($duree_max_resa_area < 0) // pas de limite
                   $units = array("minutes", "hours", "days", "weeks");
                 else if ($duree_max_resa_area < 60) // limite inférieure à une heure, etc.
@@ -758,10 +758,9 @@ final class ReservationEditController
             * Domaines
             */
             if ($enable_periods == 'y')
-              $sql = "SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE id='".$area."' ORDER BY area_name";
+              $res = grr_sql_query("SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE id=? ORDER BY area_name", "i", [(int)$area]);
             else
-              $sql = "SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE enable_periods != 'y' ORDER BY order_display,area_name";
-            $res = grr_sql_query($sql);
+              $res = grr_sql_query("SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE enable_periods != 'y' ORDER BY order_display,area_name");
             if ($res)
             {
                 $d['optionsDomaine'] = '';
@@ -781,13 +780,18 @@ final class ReservationEditController
             * Ressources
             */
             $tab_rooms_noaccess = SecuAccess::ResourcesNotBookingForUser($user_name);
-            $sql = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id=$area_id ";
-            foreach ($tab_rooms_noaccess as $key)
+            $sql = "SELECT id, room_name, description FROM ".TABLE_PREFIX."_room WHERE area_id=? ";
+            $types_rooms = "i";
+            $params_rooms = [(int)$area_id];
+            if (count($tab_rooms_noaccess) > 0)
             {
-              $sql .= " and id != $key ";
+              [$ph, $t] = grr_sql_in(array_map('intval', $tab_rooms_noaccess));
+              $sql .= " AND id NOT IN ($ph) ";
+              $types_rooms .= $t;
+              $params_rooms = array_merge($params_rooms, array_map('intval', $tab_rooms_noaccess));
             }
             $sql .= " ORDER BY order_display,room_name";
-            $res = grr_sql_query($sql);
+            $res = grr_sql_query($sql, $types_rooms, $params_rooms);
             $len = grr_sql_count($res);
             if ($res)
             {
@@ -808,10 +812,9 @@ final class ReservationEditController
 
 
             if ($enable_periods == 'y')
-              $sql = "SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE id='".$area."' ORDER BY area_name";
+              $res = grr_sql_query("SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE id=? ORDER BY area_name", "i", [(int)$area]);
             else
-              $sql = "SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE enable_periods != 'y' ORDER BY area_name";
-            $res = grr_sql_query($sql);
+              $res = grr_sql_query("SELECT id, area_name FROM ".TABLE_PREFIX."_area WHERE enable_periods != 'y' ORDER BY area_name");
             if ($res)
             {
               $ids = [];
@@ -823,15 +826,21 @@ final class ReservationEditController
                 }
               }
               // modification proposée par Eric Marie (Github)
-              $sql2 = "SELECT area_id, id, room_name FROM ".TABLE_PREFIX."_room WHERE area_id IN ('" . implode("', '", $ids) . "')";
-              $tab_rooms_noaccess = SecuAccess::ResourcesNotBookingForUser($user_name);
-              foreach($tab_rooms_noaccess as $key)
+              $ids = array_map('intval', $ids);
+              [$ph, $types2] = grr_sql_in($ids);
+              $sql2 = "SELECT area_id, id, room_name FROM ".TABLE_PREFIX."_room WHERE area_id IN ($ph)";
+              $params2 = $ids;
+              $tab_rooms_noaccess = array_map('intval', SecuAccess::ResourcesNotBookingForUser($user_name));
+              if (count($tab_rooms_noaccess) > 0)
               {
-                $sql2 .= " AND id != $key ";
+                [$ph, $t] = grr_sql_in($tab_rooms_noaccess);
+                $sql2 .= " AND id NOT IN ($ph) ";
+                $types2 .= $t;
+                $params2 = array_merge($params2, $tab_rooms_noaccess);
               }
               $sql2 .= " ORDER BY area_id, room_name";
 
-              $res2 = grr_sql_query($sql2);
+              $res2 = grr_sql_query($sql2, $types2, $params2);
               $results = [];
               if ($res2)
               {

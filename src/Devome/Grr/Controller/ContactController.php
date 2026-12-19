@@ -78,9 +78,7 @@ final class ContactController
                     $recipient = (string) Settings::get('technical_support_email');
                 }
             } else {
-                $recipient = grr_sql_query1(
-                    "SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".SecuChaine::ProtectDataSql($cible)."'"
-                );
+                $recipient = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?", "s", [(string)$cible]);
                 if ($recipient == -1) {
                     $recipient = '';
                 }
@@ -93,9 +91,7 @@ final class ContactController
                 $username = getUserName();
                 if ($username !== '') {
                     $message .= 'Nom et prénom du demandeur : '.affiche_nom_prenom_email($username, '', 'nomail')."\n";
-                    $userEmail = grr_sql_query1(
-                        "select email from ".TABLE_PREFIX."_utilisateurs where login='".SecuChaine::ProtectDataSql($username)."'"
-                    );
+                    $userEmail = grr_sql_query1("select email from ".TABLE_PREFIX."_utilisateurs where login=?", "s", [(string)$username]);
                     if ($userEmail !== '' && $userEmail != -1) {
                         $message .= 'Email du demandeur : '.$userEmail."\n";
                     }
@@ -116,9 +112,7 @@ final class ContactController
             $username = getUserName();
             if ($username !== '') {
                 $d['UserNomPrenomEmail'] = affiche_nom_prenom_email($username, '', 'nomail');
-                $userEmail = grr_sql_query1(
-                    "SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login='".SecuChaine::ProtectDataSql($username)."'"
-                );
+                $userEmail = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$username]);
                 if ($userEmail !== '' && $userEmail != -1) {
                     $d['MailReponse'] = $userEmail;
                 }

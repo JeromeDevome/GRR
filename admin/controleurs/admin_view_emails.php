@@ -48,8 +48,8 @@ $visuMail = array();
 /** Actions **/
 	if($p_idlogmail > 0) // Voir un log en particulier
 	{
-		$sql = "SELECT date, de, a, sujet, message, erreur, template, type, idresa FROM ".TABLE_PREFIX."_log_mail WHERE idlogmail = '$p_idlogmail'";
-		$res = grr_sql_query($sql);
+		$sql = "SELECT date, de, a, sujet, message, erreur, template, type, idresa FROM ".TABLE_PREFIX."_log_mail WHERE idlogmail = ?";
+		$res = grr_sql_query($sql, "i", [(int)$p_idlogmail]);
 		if ($res)
 		{
 			$row = grr_sql_row($res, 0);

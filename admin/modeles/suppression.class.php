@@ -21,14 +21,14 @@ Class Adm_Suppression
 
 	public static function Utilisateur($identifiant)
 	{
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$identifiant'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login='$identifiant'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login='$identifiant'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login='$identifiant'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE login='".$identifiant."'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login='$identifiant'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login='$identifiant'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login='$identifiant'");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?", "s", [(string)$identifiant]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login=?", "s", [(string)$identifiant]);
 
 
 

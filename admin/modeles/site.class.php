@@ -76,18 +76,10 @@ Class Adm_Site
 			if ($enregistrement == true)
 			{
 				$sql="INSERT INTO ".TABLE_PREFIX."_site
-				SET sitecode='".strtoupper($p_sitecode)."',
-				sitename='".SecuChaine::ProtectDataSql($p_sitename)."',
-				access='".SecuChaine::ProtectDataSql($p_access)."',
-				adresse_ligne1='".SecuChaine::ProtectDataSql($p_adresse_ligne1)."',
-				adresse_ligne2='".SecuChaine::ProtectDataSql($p_adresse_ligne2)."',
-				adresse_ligne3='".SecuChaine::ProtectDataSql($p_adresse_ligne3)."',
-				cp='".SecuChaine::ProtectDataSql($p_cp)."',
-				ville='".strtoupper(SecuChaine::ProtectDataSql($p_ville))."',
-				pays='".strtoupper(SecuChaine::ProtectDataSql($p_pays))."',
-				tel='".SecuChaine::ProtectDataSql($p_tel)."',
-				fax='".SecuChaine::ProtectDataSql($p_fax)."'";
-				if (grr_sql_command($sql) < 0)
+				SET sitecode = ?, access = ?, sitename = ?, adresse_ligne1 = ?, adresse_ligne2 = ?, adresse_ligne3 = ?,
+				cp = ?, ville = ?, pays = ?, tel = ?, fax = ?";
+				if (grr_sql_command($sql, "sssssssssss", [strtoupper((string)$p_sitecode), (string)$p_access, (string)$p_sitename, (string)$p_adresse_ligne1, (string)$p_adresse_ligne2, (string)$p_adresse_ligne3,
+					(string)$p_cp, strtoupper((string)$p_ville), strtoupper((string)$p_pays), (string)$p_tel, (string)$p_fax]) < 0)
 					fatal_error(0,'<p>'.grr_sql_error().'</p>');
 				mysqli_insert_id($GLOBALS['db_c']);
 			}
@@ -158,19 +150,11 @@ Class Adm_Site
 			if ($enregistrement == true)
 			{
 				$sql = "UPDATE ".TABLE_PREFIX."_site
-				SET sitecode='".strtoupper(SecuChaine::ProtectDataSql($p_sitecode))."',
-				access='".SecuChaine::ProtectDataSql($p_access)."',
-				sitename='".SecuChaine::ProtectDataSql($p_sitename)."',
-				adresse_ligne1='".SecuChaine::ProtectDataSql($p_adresse_ligne1)."',
-				adresse_ligne2='".SecuChaine::ProtectDataSql($p_adresse_ligne2)."',
-				adresse_ligne3='".SecuChaine::ProtectDataSql($p_adresse_ligne3)."',
-				cp='".SecuChaine::ProtectDataSql($p_cp)."',
-				ville='".strtoupper(SecuChaine::ProtectDataSql($p_ville))."',
-				pays='".strtoupper(SecuChaine::ProtectDataSql($p_pays))."',
-				tel='".SecuChaine::ProtectDataSql($p_tel)."',
-				fax='".SecuChaine::ProtectDataSql($p_fax)."'
-				WHERE id='".$id_site."'";
-				if (grr_sql_command($sql) < 0)
+				SET sitecode = ?, access = ?, sitename = ?, adresse_ligne1 = ?, adresse_ligne2 = ?, adresse_ligne3 = ?,
+				cp = ?, ville = ?, pays = ?, tel = ?, fax = ?
+				WHERE id = ?";
+				if (grr_sql_command($sql, "sssssssssssi", array_merge([strtoupper((string)$p_sitecode), (string)$p_access, (string)$p_sitename, (string)$p_adresse_ligne1, (string)$p_adresse_ligne2, (string)$p_adresse_ligne3,
+					(string)$p_cp, strtoupper((string)$p_ville), strtoupper((string)$p_pays), (string)$p_tel, (string)$p_fax], [(int)$id_site])) < 0)
 					fatal_error(0,'<p>'.grr_sql_error().'</p>');
 				mysqli_insert_id($GLOBALS['db_c']);
 			}
@@ -178,7 +162,7 @@ Class Adm_Site
 			Adm_Site::read_sites();
 		} else // Chargement des données du site à modifier
 		{
-			$res = grr_sql_query("SELECT * FROM ".TABLE_PREFIX."_site WHERE id='".$id_site."'");
+			$res = grr_sql_query("SELECT * FROM ".TABLE_PREFIX."_site WHERE id=?", "i", [(int)$id_site]);
 			if (!$res)
 				fatal_error(0,'<p>'.grr_sql_error().'</p>');
 			$row = grr_sql_row_keyed($res, 0);
@@ -203,11 +187,11 @@ Class Adm_Site
 
 	public static function delete_site($id)
 	{
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_site where id='".$id."'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area where id_site='".$id."'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_site where id_site='".$id."'");
-		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site where id_site='".$id."'");
-		grr_sql_command("UPDATE ".TABLE_PREFIX."_utilisateurs SET default_site = '-1' WHERE default_site='".$id."'");
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_site where id=?", "i", [(int)$id]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area where id_site=?", "i", [(int)$id]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_site where id_site=?", "i", [(int)$id]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site where id_site=?", "i", [(int)$id]);
+		grr_sql_command("UPDATE ".TABLE_PREFIX."_utilisateurs SET default_site = '-1' WHERE default_site=?", "i", [(int)$id]);
 		$test = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='default_site'");
 		if ($test == $id)
 			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_setting WHERE NAME='default_site'");

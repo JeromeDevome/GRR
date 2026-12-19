@@ -76,8 +76,8 @@ final class ReservationViewController
         {
             $back = (isset($_SERVER['HTTP_REFERER'])) ? htmlspecialchars_decode($_SERVER['HTTP_REFERER'], ENT_QUOTES) : page_accueil();
             // ici on a l'id de la réservation, on peut donc construire un lien de retour complet, à la bonne date et avec la ressource précise
-            $sql = "SELECT start_time, room_id FROM ".TABLE_PREFIX."_entry WHERE id=". $id;
-            $res = grr_sql_query($sql);
+            $sql = "SELECT start_time, room_id FROM ".TABLE_PREFIX."_entry WHERE id=?";
+            $res = grr_sql_query($sql, "i", [(int)$id]);
             if (!$res)
                 fatal_error(0, grr_sql_error());
             if (grr_sql_count($res) >= 1)
@@ -151,7 +151,7 @@ final class ReservationViewController
         FROM ".TABLE_PREFIX."_entry, ".TABLE_PREFIX."_room, ".TABLE_PREFIX."_area
         WHERE ".TABLE_PREFIX."_entry.room_id = ".TABLE_PREFIX."_room.id
         AND ".TABLE_PREFIX."_room.area_id = ".TABLE_PREFIX."_area.id
-        AND ".TABLE_PREFIX."_entry.id='".$id."'";
+        AND ".TABLE_PREFIX."_entry.id=?";
 
         $sql_backup = "SELECT ".TABLE_PREFIX."_entry_moderate.name,
         ".TABLE_PREFIX."_entry_moderate.description,
@@ -175,15 +175,15 @@ final class ReservationViewController
         FROM ".TABLE_PREFIX."_entry_moderate, ".TABLE_PREFIX."_room, ".TABLE_PREFIX."_area
         WHERE ".TABLE_PREFIX."_entry_moderate.room_id = ".TABLE_PREFIX."_room.id
         AND ".TABLE_PREFIX."_room.area_id = ".TABLE_PREFIX."_area.id
-        AND ".TABLE_PREFIX."_entry_moderate.id='".$id."'";
-        $res = grr_sql_query($sql);
+        AND ".TABLE_PREFIX."_entry_moderate.id=?";
+        $res = grr_sql_query($sql, "i", [(int)$id]);
         if (!$res)
         	fatal_error(0, grr_sql_error());
         if (grr_sql_count($res) < 1)
         {
         	$reservation_is_delete = 'y';
         	$was_del = TRUE;
-        	$res_backup = grr_sql_query($sql_backup);
+        	$res_backup = grr_sql_query($sql_backup, "i", [(int)$id]);
         	if (!$res_backup)
         		fatal_error(0, grr_sql_error());
         	$row = grr_sql_row($res_backup, 0);
@@ -243,7 +243,7 @@ final class ReservationViewController
                 $reg_participant = array_map('SecuChaine::CleanInput',$_GET['reg_participant']);
             // tester s'il est possible d'inscrire tout ce monde !
             $reg_users = array(); // participants déjà inscrits
-            $resp = grr_sql_query("SELECT beneficiaire FROM ".TABLE_PREFIX."_participants WHERE idresa=$id");
+            $resp = grr_sql_query("SELECT beneficiaire FROM ".TABLE_PREFIX."_participants WHERE idresa=?", "i", [(int)$id]);
             if (!$resp)
                 fatal_error(0, "<p>".grr_sql_error());
             foreach($resp as $rowp)
@@ -251,15 +251,15 @@ final class ReservationViewController
             if(count($reg_participant)<=$nbParticipantMax){
                 $ex_users = array_diff($reg_users, $reg_participant); // à désincrire
                 foreach($ex_users as $u){
-                    $sql = "DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa='$id' AND beneficiaire='$u' ";
-                    if(grr_sql_command($sql) < 0)
-                        fatal_error(1, $sql."<p>" . grr_sql_error());
+                    $sql = "DELETE FROM ".TABLE_PREFIX."_participants WHERE idresa=? AND beneficiaire=? ";
+                    if(grr_sql_command($sql, "is", [(int)$id, (string)$u]) < 0)
+                        fatal_error(1, "<p>" . grr_sql_error());
                 }
                 $new_users = array_diff($reg_participant, $reg_users); // à inscrire, ne sont pas inscrits
                 foreach ($new_users as $user)
                 {
-                    $sql = "INSERT INTO ".TABLE_PREFIX."_participants (idresa, cree_par, beneficiaire, beneficiaire_ext) values ('$id','$userName','$user','')";
-                    if (grr_sql_command($sql) < 0)
+                    $sql = "INSERT INTO ".TABLE_PREFIX."_participants (idresa, cree_par, beneficiaire, beneficiaire_ext) values (?, ?, ?, '')";
+                    if (grr_sql_command($sql, "iss", [(int)$id, (string)$userName, (string)$user]) < 0)
                         fatal_error(1, "<p>" . grr_sql_error());
                     else
                         $msg = $this->translator->trans("add_multi_user_succeed");
@@ -278,7 +278,7 @@ final class ReservationViewController
         	$userParticipe = false;
         	$reg_users = array(); // peut-être différent du précédent si un formulaire a été traité
         	// Compte nb de participants actuel
-        	$resp = grr_sql_query("SELECT beneficiaire FROM ".TABLE_PREFIX."_participants WHERE idresa=$id");
+        	$resp = grr_sql_query("SELECT beneficiaire FROM ".TABLE_PREFIX."_participants WHERE idresa=?", "i", [(int)$id]);
             if (!$resp)
                 fatal_error(0, grr_sql_error());
         	$nbParticipantInscrit = grr_sql_count($resp);
@@ -311,39 +311,39 @@ final class ReservationViewController
         	{
         		if ($reg_statut_id != "")
         		{
-        			$upd1 = "UPDATE ".TABLE_PREFIX."_entry SET statut_entry='-' WHERE room_id = '".$room_id."'";
-        			if (grr_sql_command($upd1) < 0)
+        			$upd1 = "UPDATE ".TABLE_PREFIX."_entry SET statut_entry='-' WHERE room_id = ?";
+        			if (grr_sql_command($upd1, "i", [(int)$room_id]) < 0)
         				fatal_error(0, grr_sql_error());
-        			$upd2 = "UPDATE ".TABLE_PREFIX."_entry SET statut_entry='$reg_statut_id' WHERE id = '".$id."'";
-        			if (grr_sql_command($upd2) < 0)
+        			$upd2 = "UPDATE ".TABLE_PREFIX."_entry SET statut_entry=? WHERE id = ?";
+        			if (grr_sql_command($upd2, "si", [(string)$reg_statut_id, (int)$id]) < 0)
         				fatal_error(0, grr_sql_error());
         		}
         		if (isset($_GET['clef']))
         		{
         			$clef = 1;
-        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET clef='$clef' WHERE id = '".$id."'";
-        			if (grr_sql_command($upd) < 0)
+        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET clef=? WHERE id = ?";
+        			if (grr_sql_command($upd, "ii", [$clef, (int)$id]) < 0)
         				fatal_error(0, grr_sql_error());
         		}
         		else
         		{
         			$clef = 0;
-        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET clef='$clef' WHERE id = '".$id."'";
-        			if (grr_sql_command($upd) < 0)
+        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET clef=? WHERE id = ?";
+        			if (grr_sql_command($upd, "ii", [$clef, (int)$id]) < 0)
         				fatal_error(0, grr_sql_error());
         		}
         		if (isset($_GET['courrier']))
         		{
         			$courrier = 1;
-        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET courrier='$courrier' WHERE id = '".$id."'";
-        			if (grr_sql_command($upd) < 0)
+        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET courrier=? WHERE id = ?";
+        			if (grr_sql_command($upd, "ii", [$courrier, (int)$id]) < 0)
         				fatal_error(0, grr_sql_error());
         		}
         		else
         		{
         			$courrier = 0;
-        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET courrier='$courrier' WHERE id = '".$id."'";
-        			if (grr_sql_command($upd) < 0)
+        			$upd = "UPDATE ".TABLE_PREFIX."_entry SET courrier=? WHERE id = ?";
+        			if (grr_sql_command($upd, "ii", [$courrier, (int)$id]) < 0)
         				fatal_error(0, grr_sql_error());
         		}
         		if (isset($_GET["envoyer_mail"]))
@@ -419,7 +419,7 @@ final class ReservationViewController
         	toTimeString($duration, $dur_units);
         }	
         if ($beneficiaire != "")
-        	$mail_exist = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login='$beneficiaire'");
+        	$mail_exist = grr_sql_query1("SELECT email FROM ".TABLE_PREFIX."_utilisateurs WHERE login=?", "s", [(string)$beneficiaire]);
         else
         {
         	$tab_benef = donne_nom_email($beneficiaire_ext);
@@ -435,7 +435,7 @@ final class ReservationViewController
         if ((Settings::get("display_level_view_entry") == '1')||($mode == 'page')) // haut de page si mode page
             $d['modePage'] = 1;
 
-        $type_name = grr_sql_query1("SELECT type_name from ".TABLE_PREFIX."_type_area where type_letter='".$type."'");
+        $type_name = grr_sql_query1("SELECT type_name from ".TABLE_PREFIX."_type_area where type_letter=?", "s", [(string)$type]);
         if ($type_name == -1)
             $type_name = "?$type?";
 
@@ -475,7 +475,7 @@ final class ReservationViewController
 
         if ($active_ressource_empruntee == 'y')
         {
-            $id_resa = grr_sql_query1("SELECT id from ".TABLE_PREFIX."_entry where room_id = '".$room_id."' and statut_entry='y'");
+            $id_resa = grr_sql_query1("SELECT id from ".TABLE_PREFIX."_entry where room_id = ? and statut_entry='y'", "i", [(int)$room_id]);
             if ($id_resa ==$id)
                 $resa['emprunte'] = 1;
         }
@@ -509,14 +509,14 @@ final class ReservationViewController
 
         elseif ($moderate == 2 || $moderate == 3)
         {
-            $sql = "SELECT motivation_moderation, login_moderateur FROM ".TABLE_PREFIX."_entry_moderate WHERE id=".$id;
-            $res = grr_sql_query($sql);
+            $sql = "SELECT motivation_moderation, login_moderateur FROM ".TABLE_PREFIX."_entry_moderate WHERE id=?";
+            $res = grr_sql_query($sql, "i", [(int)$id]);
             if (!$res)
                 fatal_error(0, grr_sql_error());
             $row2 = grr_sql_row($res, 0);
 
-            $sql ="SELECT nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE login = '".$row2[1]."'";
-            $res = grr_sql_query($sql);
+            $sql ="SELECT nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ?";
+            $res = grr_sql_query($sql, "s", [(string)$row2[1]]);
             if (!$res)
                 fatal_error(0, grr_sql_error());
             $row3 = grr_sql_row($res, 0);
@@ -577,7 +577,7 @@ final class ReservationViewController
         // Données de la périodicité
         if ($repeat_id != 0)
         {
-            $res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time, vacances, feries FROM ".TABLE_PREFIX."_repeat WHERE id=$repeat_id");
+            $res = grr_sql_query("SELECT rep_type, end_date, rep_opt, rep_num_weeks, start_time, end_time, vacances, feries FROM ".TABLE_PREFIX."_repeat WHERE id=?", "i", [(int)$repeat_id]);
             if (!$res)
                 fatal_error(0, grr_sql_error());
             if (grr_sql_count($res) == 1)
@@ -660,7 +660,7 @@ final class ReservationViewController
 
         // données liées aux fichiers attachés
         $droit_acces = SecuAccess::UserLevel($userName, $room_id);
-        $res = grr_sql_query("SELECT access_file, user_right, upload_file FROM ".TABLE_PREFIX."_area WHERE id =$area");
+        $res = grr_sql_query("SELECT access_file, user_right, upload_file FROM ".TABLE_PREFIX."_area WHERE id =?", "i", [(int)$area]);
         $attached_files = array();
         if(!$res)
           fatal_error(0,grr_sql_error());
@@ -672,7 +672,7 @@ final class ReservationViewController
           // gestion fichiers joints si l'utilisateur a les droits et la fonctionnalité est activée
           if ($id != 0 && $droit_acces>=$user_right && $access_file==1){
             // récupère la liste des fichiers associé à la réservation.
-            $fRes = grr_sql_query("SELECT id, file_name, public_name from ".TABLE_PREFIX."_files where id_entry =$id");
+            $fRes = grr_sql_query("SELECT id, file_name, public_name from ".TABLE_PREFIX."_files where id_entry =?", "i", [(int)$id]);
             if (!$fRes){
               fatal_error(0, grr_sql_error());
             }

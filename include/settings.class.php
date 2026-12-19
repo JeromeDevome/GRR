@@ -87,15 +87,15 @@ class Settings {
 	{
 		if (isset(self::$grrSettings[$_name]))
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_setting set VALUE = '" . SecuChaine::ProtectDataSql($_value) . "' where NAME = '" . SecuChaine::ProtectDataSql($_name) . "'";
-			$res = grr_sql_query($sql);
+			$sql = "UPDATE ".TABLE_PREFIX."_setting SET VALUE = ? WHERE NAME = ?";
+			$res = (grr_sql_command($sql, "ss", [(string)$_value, (string)$_name]) >= 0);
 			if (!$res)
 				return false;
 		}
 		else
 		{
-			$sql = "INSERT INTO ".TABLE_PREFIX."_setting set NAME = '" . SecuChaine::ProtectDataSql($_name) . "', VALUE = '" . SecuChaine::ProtectDataSql($_value) . "'";
-			$res = grr_sql_query($sql);
+			$sql = "INSERT INTO ".TABLE_PREFIX."_setting SET NAME = ?, VALUE = ?";
+			$res = (grr_sql_command($sql, "ss", [(string)$_name, (string)$_value]) >= 0);
 			if (!$res)
 				return (false);
 		}
@@ -114,15 +114,15 @@ class Settings {
 
 		if (isset(self::$grrSettings[$_name]))
 		{
-			$sql = "UPDATE ".TABLE_PREFIX."_setting set VALUE = '" . SecuChaine::ProtectDataSql($_value) . "' where NAME = '" . SecuChaine::ProtectDataSql($_name) . "'";
-			$res = grr_sql_query($sql);
+			$sql = "UPDATE ".TABLE_PREFIX."_setting SET VALUE = ? WHERE NAME = ?";
+			$res = (grr_sql_command($sql, "ss", [(string)$_value, (string)$_name]) >= 0);
 			if (!$res)
 				return array(4, get_vocab("message_records_error"). " " . $_name);
 		}
 		else
 		{
-			$sql = "INSERT INTO ".TABLE_PREFIX."_setting set NAME = '" . SecuChaine::ProtectDataSql($_name) . "', VALUE = '" . SecuChaine::ProtectDataSql($_value) . "'";
-			$res = grr_sql_query($sql);
+			$sql = "INSERT INTO ".TABLE_PREFIX."_setting SET NAME = ?, VALUE = ?";
+			$res = (grr_sql_command($sql, "ss", [(string)$_name, (string)$_value]) >= 0);
 			if (!$res)
 				return array(4, get_vocab("message_records_error"). " " . $_name);
 		}
@@ -221,8 +221,8 @@ class Settings {
 	static function delette($name)
 	{
 		$AllSettings = array();
-		$sql_query="DELETE FROM ".TABLE_PREFIX."_setting WHERE NAME = '" . SecuChaine::ProtectDataSql($name) . "'";
-		$res=grr_sql_query($sql_query);
+		$sql_query="DELETE FROM ".TABLE_PREFIX."_setting WHERE NAME = ?";
+		$res = grr_sql_command($sql_query, "s", [(string)$name]);
 	}
 }
 ?>

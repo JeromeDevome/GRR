@@ -98,9 +98,9 @@ class AdminFonctions
 	// Liste des dernières connexions
     public static function DernieresConnexion($nbAretouner) {
         // les X utilisateurs sui ce sont connectés en derniers
-        $sql = "SELECT u.login, l.START, l.END FROM ".TABLE_PREFIX."_log l LEFT JOIN ".TABLE_PREFIX."_utilisateurs u ON l.LOGIN = u.login ORDER BY START desc LIMIT ".$nbAretouner;
+        $sql = "SELECT u.login, l.START, l.END FROM ".TABLE_PREFIX."_log l LEFT JOIN ".TABLE_PREFIX."_utilisateurs u ON l.LOGIN = u.login ORDER BY START desc LIMIT ?";
         $logsConnexion = array();
-        $res = grr_sql_query($sql);
+        $res = grr_sql_query($sql, "i", [(int)$nbAretouner]);
         while ($res && ($row = mysqli_fetch_assoc($res))) {
             if (strtotime($row["END"]) > time())
                 $clos = 0;
@@ -127,18 +127,21 @@ class AdminFonctions
         }
         elseif (($idSite > 0) && (SecuAccess::UserLevel($user,$idSite,'site') > 4)) // admin du site
         {
-            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_j_site_area j ON r.area_id = j.id_area WHERE (j.id_site = ".(int) $idSite." AND e.moderate = 1 AND e.supprimer = 0)";
+            $params = [(int) $idSite];
+            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_j_site_area j ON r.area_id = j.id_area WHERE (j.id_site = ? AND e.moderate = 1 AND e.supprimer = 0)";
         }
         elseif (($idArea > 0) && (SecuAccess::UserLevel($user,$idArea,'area') > 3)) // admin du domaine
         {
-            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_area a ON r.area_id = a.id WHERE (a.id = ".(int) $idArea." AND e.moderate = 1 AND e.supprimer = 0)";
+            $params = [(int) $idArea];
+            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id JOIN ".TABLE_PREFIX."_area a ON r.area_id = a.id WHERE (a.id = ? AND e.moderate = 1 AND e.supprimer = 0)";
         }
         elseif (($idRoom > 0) && (SecuAccess::UserLevel($user,$idRoom,'room') > 2)) // gestionnaire de la ressource
         {
-            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id WHERE (e.room_id = ".(int) $idRoom." AND e.moderate = 1  AND e.supprimer = 0 ) ";
+            $params = [(int) $idRoom];
+            $sql = "SELECT e.id,r.room_name,e.start_time,create_by,beneficiaire FROM ".TABLE_PREFIX."_entry e JOIN ".TABLE_PREFIX."_room r ON e.room_id = r.id WHERE (e.room_id = ? AND e.moderate = 1  AND e.supprimer = 0 ) ";
         }
         if ($sql != ""){
-            $res = grr_sql_query($sql);
+            $res = grr_sql_query($sql, isset($params) ? "i" : null, $params ?? null);
             if ($res)
             {
                 foreach($res as $row) 
