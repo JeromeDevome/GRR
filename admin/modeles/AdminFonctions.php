@@ -66,7 +66,7 @@ class AdminFonctions
         }
 
        if($gc_WarningDossierInstall == 1 && file_exists('../installation/')){
-            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_installation'), 'NomLien' => "", 'lien' => "");
+            $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => get_vocab('admin_alerte_installation'), 'NomLien' => "", 'lien' => "");
         }
 
         // Clé secrète de chiffrement des mots de passe (SMTP) : sans clé valide, ils restent en clair
@@ -99,8 +99,9 @@ class AdminFonctions
     public static function DernieresConnexion($nbAretouner) {
         // les X utilisateurs sui ce sont connectés en derniers
         $sql = "SELECT u.login, l.START, l.END FROM ".TABLE_PREFIX."_log l LEFT JOIN ".TABLE_PREFIX."_utilisateurs u ON l.LOGIN = u.login ORDER BY START desc LIMIT ".$nbAretouner;
+        $logsConnexion = array();
         $res = grr_sql_query($sql);
-        while ($row = mysqli_fetch_assoc($res)) {
+        while ($res && ($row = mysqli_fetch_assoc($res))) {
             if (strtotime($row["END"]) > time())
                 $clos = 0;
             else

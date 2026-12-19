@@ -1,0 +1,17 @@
+<div class="card-body p-0">
+	{% if not data.actif %}
+		<div class="alert alert-info m-3 mb-0">{{ trad.tdb_mails_log_inactif }}</div>
+	{% endif %}
+	<ul class="list-group list-group-flush">
+		{% for mail in data.liste %}
+			<a href="?p=admin_view_emails&amp;p_idlogmail={{ mail.id }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+				<i class="fa-solid {% if mail.erreur %}fa-circle-xmark text-danger{% else %}fa-circle-check text-success{% endif %} fa-fw"></i>
+				<span class="flex-grow-1 text-truncate"><span class="d-block text-truncate">{{ mail.sujet }}</span><small class="text-muted">{{ mail.a }}</small></span>
+				<small class="text-muted text-nowrap">{{ mail.date }}</small>
+			</a>
+		{% else %}
+			<li class="list-group-item text-muted">{{ trad.tdb_aucune_donnee }}</li>
+		{% endfor %}
+	</ul>
+</div>
+<div class="card-footer text-right"><a href="?p=admin_view_emails" class="small">{{ trad.admin_view_emails }} <i class="fa-solid fa-arrow-right"></i></a></div>

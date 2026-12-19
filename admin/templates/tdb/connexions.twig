@@ -1,0 +1,23 @@
+<div class="card-body p-0">
+	<table class="table table-sm mb-0">
+		<thead>
+			<tr>
+				<th class="pl-3" style="width: 10px"></th>
+				<th>{{ trad.login_name }}</th>
+				<th>{{ trad.begining_of_session }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for log in data %}
+				<tr>
+					<td class="pl-3"><i class="fa-solid fa-circle {% if log.clos == 0 %}text-success{% else %}text-secondary{% endif %}" style="font-size: .6rem"></i></td>
+					<td>{{ log.login }}</td>
+					<td>{{ log.debut }}</td>
+				</tr>
+			{% else %}
+				<tr><td colspan="3" class="text-muted pl-3">{{ trad.tdb_aucune_donnee }}</td></tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+<div class="card-footer text-right"><a href="?p=admin_view_connexions" class="small">{{ trad.admin_view_connexions }} <i class="fa-solid fa-arrow-right"></i></a></div>

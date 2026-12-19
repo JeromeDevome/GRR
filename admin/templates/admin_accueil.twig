@@ -1,196 +1,186 @@
 {% extends 'layout.twig' %}
 
-{% import 'messagesysteme.twig' as msgSyst %}
+{#
+ # Tableau de bord personnalisable : chaque widget est un template tdb/<id>.twig.
+ # Mode « Personnaliser » : glisser-déposer (jQuery UI Sortable), largeur, masquer, ajouter.
+ #}
+
+{% block css %}
+	<style>
+		.tdb-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+		.tdb-toolbar .tdb-edition-seule { display: none; }
+		.tdb-edition .tdb-toolbar .tdb-edition-seule { display: inline-flex; }
+		.tdb-edition .tdb-toolbar .tdb-lecture-seule { display: none; }
+		.tdb-widget > .card { height: calc(100% - 1rem); }
+		.tdb-widget .card-body { max-height: 420px; overflow: auto; }
+		.tdb-outils { display: none; gap: .25rem; align-items: center; }
+		.tdb-edition .tdb-outils { display: inline-flex; }
+		.tdb-edition .tdb-widget > .card { outline: 2px dashed #dee2e6; outline-offset: -2px; }
+		.tdb-edition .tdb-poignee { cursor: grab; }
+		.tdb-poignee { display: none; }
+		.tdb-edition .tdb-poignee { display: inline-block; }
+		.tdb-placeholder { border: 2px dashed var(--primary, #007bff); border-radius: .5rem; margin-bottom: 1rem; min-height: 120px; }
+		.tdb-chiffre { display: flex; align-items: center; gap: .85rem; padding: .75rem; border-radius: .5rem; background: #f4f6f9; height: 100%; color: inherit; text-decoration: none; }
+		.tdb-chiffre:hover { background: #e9ecef; color: inherit; }
+		.tdb-chiffre i { font-size: 1.6rem; width: 2rem; text-align: center; }
+		.tdb-chiffre .tdb-nombre { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+		.tdb-chiffre .tdb-libelle { font-size: .85rem; color: #6c757d; }
+		.tdb-barres { display: flex; align-items: flex-end; gap: 3px; height: 140px; }
+		.tdb-barres .tdb-barre { flex: 1 1 0; background: var(--primary, #007bff); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .8; }
+		.tdb-barres .tdb-barre:hover { opacity: 1; }
+		.tdb-barres-legende { display: flex; justify-content: space-between; font-size: .75rem; color: #6c757d; margin-top: .25rem; }
+		.tdb-raccourcis { display: flex; flex-wrap: wrap; gap: .5rem; }
+		.tdb-masques .dropdown-item i { width: 1.25rem; }
+		/* Utilitaires absents du CSS AdminLTE 3 (Bootstrap 4) */
+		#tdb .gap-2 { gap: .5rem; }
+		#tdb .gap-3 { gap: 1rem; }
+		#tdb .row.g-3 { margin: -.5rem; } #tdb .row.g-3 > * { padding: .5rem; }
+		#tdb .fs-4 { font-size: 1.5rem; } #tdb .fs-6 { font-size: 1rem; }
+		#tdb .card-title i, #tdb .btn i, #tdb .dropdown-item i { margin-right: .35rem; }
+	</style>
+{% endblock %}
 
 {% block content %}
+<div id="tdb" data-standard="{{ d.dispositionStandard }}">
 
-<div class="row">
-	<div class="col col-xs12">
-		<div class="row">
+	<div class="tdb-toolbar">
+		<button type="button" class="btn btn-outline-secondary btn-sm tdb-lecture-seule" id="tdb-personnaliser">
+			<i class="fa-solid fa-gear mr-1"></i>{{ trad.tdb_personnaliser }}
+		</button>
 
-			<!-- Nombre d'utilisateur connecté -->
-			<div class="col col-md-4 col-sm-12 col-xs-12">
-				<div class="info-box">
-					<span class="info-box-icon bg-green"><i class="fas fa-users"></i></span>
-
-					<div class="info-box-content">
-						<span class="info-box-text">{{ trad.users_connected }}</span>
-						<span class="info-box-number"><a href="?p=admin_view_connexions">{{ d.nombreConnecte }} / {{ d.nombreUtilisateur }}</a></span>
-					</div>
-					<!-- /.info-box-content -->
-				</div>
-				<!-- /.info-box -->
-			</div>
-
-			<!-- Actions rapide -->
-			<div class="col col-md-2 col-sm-2 col-xs-12">
-				{% if d.level >=6 %}
-					<a  href="admin_save_mysql.php?p_flag_connect=yes" class="btn btn-app">
-						<i class="fa fa-save"></i> Backup
-					</a>
-				{% endif %}
-			</div>
-
-		</div>
-		<div class="row">
-			<!-- Anomalies -->
-			<div class="col col-md12">
-
-				{% for alerte in d.alerteTDB %}
-					<div class="info-box bg-{{ alerte.type }}">
-						<span class="info-box-icon"><i class="fas fa-exclamation-triangle"></i></span>
-
-						<div class="info-box-content">
-							<p>{{ alerte.MessageWarning }}</p>
-
-							<div class="progress">
-								<div class="progress-bar" style="width: 100%"></div>
-							</div>
-							<span class="progress-description">
-								<a href="{{ alerte.lien }}">{{ alerte.NomLien }}</a>
-							</span>
-						</div>
-					</div>
+		<div class="dropdown tdb-edition-seule tdb-masques">
+			<button type="button" class="btn btn-outline-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" id="tdb-ajouter"{% if d.widgetsMasques is empty %} disabled{% endif %}>
+				<i class="fa-solid fa-plus mr-1"></i>{{ trad.tdb_ajouter_widget }}
+			</button>
+			<ul class="dropdown-menu" id="tdb-liste-masques">
+				{% for w in d.widgetsMasques %}
+					<li><button type="button" class="dropdown-item" data-tdb-ajouter="{{ w.id }}" data-w="{{ w.w }}"><i class="fa-solid {{ w.icone }}"></i> {{ trad[w.titre]|default(w.titre) }}</button></li>
 				{% endfor %}
-
-				{% if d.alerteTDB == "" %}
-					<div class="info-box bg-aqua">
-						<span class="info-box-icon"><i class="fas fa-info"></i></span>
-
-						<div class="info-box-content">
-							<p>{{ trad.admin_accueil_aucune_anomalie }}</p>
-						</div>
-					</div>
-				{% endif %}
-
-			</div>
+			</ul>
 		</div>
+		<span class="tdb-edition-seule small text-muted">{{ trad.tdb_aide_ajout }}</span>
 
-		{% if d.gRecherche_MAJ == 1 %}
-		<div class ="row">
-			<div class="col-lg-3 col-3">
-				<!-- small card -->
-				<div class="small-box {% if d.maj_SiteGRR_Num == 2 %}bg-success{% elseif d.maj_SiteGRR_Num == 3 %}bg-warning{% else %}bg-disabled{% endif %}">
-					<div class="inner">
-						<h3>{{ d.maj_SiteGRR_Version }}</h3>
-
-						<p>{{ d.version }}</p>
-					</div>
-					<div class="icon">
-						<i class="fa-solid fa-arrow-rotate-right"></i>
-					</div>
-					<a href="?p=admin_infos" class="small-box-footer">
-						{{ trad.num_version_title }} <i class="fas fa-arrow-circle-right"></i>
-					</a>
-				</div>
-			</div>
+		<div class="ml-auto d-flex gap-2">
+			<button type="button" class="btn btn-outline-secondary btn-sm tdb-edition-seule" id="tdb-reinitialiser" title="{{ trad.tdb_reinitialiser_aide }}">
+				<i class="fa-solid fa-rotate-left mr-1"></i>{{ trad.tdb_reinitialiser }}
+			</button>
+			{% if d.level >= 6 %}
+				<button type="button" class="btn btn-outline-secondary btn-sm tdb-edition-seule" id="tdb-defaut" title="{{ trad.tdb_defaut_aide }}">
+					<i class="fa-solid fa-users-gear mr-1"></i>{{ trad.tdb_defaut }}
+				</button>
+			{% endif %}
+			<button type="button" class="btn btn-secondary btn-sm tdb-edition-seule" id="tdb-annuler">{{ trad.cancel }}</button>
+			<button type="button" class="btn btn-primary btn-sm tdb-edition-seule" id="tdb-enregistrer">
+				<i class="fa-solid fa-check mr-1"></i>{{ trad.save }}
+			</button>
 		</div>
-		{% endif %}
+	</div>
 
-		<div class="row">
-
-			
-			<div class="col col-md-6 col-sm-12 col-xs-12">
-					<!-- Nombre d'utilisateur connecté -->
-					<div class="card">
-						<div class="card-header">
-							<h3 class="card-title">
-							<i class="fas fa-newspaper mr-1"></i>
-							{{ trad.admin_accueil_actualites }}
-							</h3>
-						</div><!-- /.card-header -->
-						<div class="card-body">
-							<div class="tab-content p-0">
-								{{d.newsDevome|raw}}
-							</div>
-						</div><!-- /.card-body -->
-					</div>
-
-					<!-- Nombre d'utilisateur connecté -->
-					<div class="card">
-						<div class="card-header">
-							<h3 class="card-title">
-							<i class="fas fa-columns mr-1"></i>
-							{{ trad.admin_accueil_dernieres_connexions }}
-							</h3>
-						</div><!-- /.card-header -->
-						<div class="card-body">
-							<div class="tab-content p-0">
-								<table class="table table-condensed">
-									<tbody>
-										<tr>
-											<th style="width: 10px">#</th>
-											<th>{{ trad.login_name }}</th>
-											<th>{{ trad.begining_of_session }}</th>
-										</tr>
-										{% for log in d.dernieresConnexions %}
-											<tr {% if log.clos == 0 %}class="success"{% endif %}>
-												{% if log.clos == 0 %}
-													<td><span class="badge bg-green">O</span></td>
-												{% else %}
-													<td><span class="badge bg-red">O</span></td>
-												{% endif %}
-												<td>{{ log.login }}</td>
-												<td>{{ log.debut }}</td>
-											</tr>
-										{% endfor %}
-									</tbody>
-								</table>
-							</div>
-						</div><!-- /.card-body -->
-					</div>
-			</div>
-
-			<!-- Réservations à modérer -->
-			<div class="col col-md-6 col-sm-12 col-xs-12">
+	<div class="row" id="tdb-grille">
+		{% for w in d.widgets %}
+			<div class="tdb-widget col-12 col-lg-{{ w.w }}" data-id="{{ w.id }}" data-w="{{ w.w }}">
 				<div class="card">
-					<div class="card-header">
-						<h3 class="card-title">
-						<i class="fas fa-th mr-1"></i>
-						{{ d.nombreModeration }} {{ trad.admin_accueil_a_moderer }}
-						</h3>
-					</div><!-- /.card-header -->
-					<div class="card-body">
-						<div class="tab-content p-0">
-								<table class="table table-condensed">
-									<thead>
-										<tr>
-											<th>{{ trad.room }}</th>
-											<th>{{ trad.start_date }}</th>
-											<th>{{ trad.created_by }}</th>
-											<th>{{ trad.nom_beneficiaire }}</th>
-											<th></th>
-										</tr>
-									</thead>
-									<tbody>
-										{% for resaMode in d.listeModeration %}
-											<tr>
-												<td>{{ resaMode.ressource }}</td>
-												<td>{{ resaMode.debut }}</td>
-												<td>{{ resaMode.createur }}</td>
-												<td>{{ resaMode.beneficiaire }}</td>
-												<td><a href='{{ resaMode.lien }}'><span class='fa fa-eye'></span></a></td>
-											</tr>
-										{% endfor %}
-									</tbody>
-								</table>
+					<div class="card-header d-flex align-items-center gap-2">
+						<i class="fa-solid fa-grip-vertical tdb-poignee text-muted" title="{{ trad.tdb_deplacer }}"></i>
+						<h3 class="card-title mb-0 flex-grow-1"><i class="fa-solid {{ w.icone }} mr-1"></i> {{ trad[w.titre]|default(w.titre) }}</h3>
+						{% if w.id == 'anomalies' and w.data is not empty %}
+							<span class="badge badge-pill badge-danger">{{ w.data|length }}</span>
+						{% endif %}
+						<div class="tdb-outils">
+							<select class="custom-select custom-select-sm tdb-largeur" title="{{ trad.tdb_largeur }}" aria-label="{{ trad.tdb_largeur }}">
+								{% for l in d.largeurs %}
+									<option value="{{ l }}"{% if l == w.w %} selected{% endif %}>{{ l == 12 ? '4/4' : (l == 9 ? '3/4' : (l == 6 ? '2/4' : '1/4')) }}</option>
+								{% endfor %}
+							</select>
+							<button type="button" class="btn btn-sm btn-outline-danger tdb-masquer" title="{{ trad.tdb_masquer }}" aria-label="{{ trad.tdb_masquer }}"><i class="fa-solid fa-eye-slash"></i></button>
 						</div>
-					</div><!-- /.card-body -->
+					</div>
+					{% include 'tdb/' ~ w.id ~ '.twig' with {data: w.data} %}
 				</div>
 			</div>
-
-
-
-
-
-
-
-
-
-
-
-		</div>
-
+		{% else %}
+			<div class="col-12 tdb-vide"><div class="alert alert-info">{{ trad.tdb_aucun_widget }}</div></div>
+		{% endfor %}
 	</div>
 </div>
+{% endblock %}
+
+{% block javascript %}
+<script>
+$(function () {
+	var $tdb = $('#tdb'), $grille = $('#tdb-grille');
+	var largeurs = {{ d.largeurs|json_encode|raw }};
+
+	function disposition() {
+		return $grille.children('.tdb-widget').map(function () {
+			return { id: $(this).data('id'), w: parseInt($(this).attr('data-w'), 10) };
+		}).get();
+	}
+
+	function envoyer(action, dispo) {
+		return $.ajax({
+			url: '?p=admin_accueil', method: 'POST', dataType: 'json',
+			headers: { 'X-Requested-With': 'XMLHttpRequest' },
+			data: { p_action: action, p_dispo: dispo ? JSON.stringify(dispo) : '' }
+		}).then(function (rep) {
+			if (rep && rep.ok) { return rep; }
+			toastr.error((rep && rep.message) || '{{ trad.message_records_error|e('js') }}');
+			return $.Deferred().reject();
+		}, function () {
+			toastr.error('{{ trad.message_records_error|e('js') }}');
+		});
+	}
+
+	// Mode édition
+	// jQuery UI chargé seulement en mode édition (ses plugins tooltip/button masqueraient ceux de Bootstrap)
+	$('#tdb-personnaliser').on('click', function () {
+		$.ajax({ url: '../jslib/jquery-ui/jquery-ui.min.js', dataType: 'script', cache: true }).then(function () {
+			$tdb.addClass('tdb-edition');
+			$grille.sortable({ items: '> .tdb-widget', handle: '.card-header', cancel: 'select, button, a', placeholder: 'tdb-placeholder', tolerance: 'pointer', forcePlaceholderSize: true,
+				start: function (e, ui) { ui.placeholder.addClass('col-12 col-lg-' + ui.item.attr('data-w')); } });
+		});
+	});
+
+	$('#tdb-annuler').on('click', function () { window.location.reload(); });
+
+	// Largeur
+	$grille.on('change', '.tdb-largeur', function () {
+		var $w = $(this).closest('.tdb-widget'), l = $(this).val();
+		$.each(largeurs, function (i, v) { $w.removeClass('col-lg-' + v); });
+		$w.addClass('col-lg-' + l).attr('data-w', l);
+	});
+
+	// Masquer : le widget part dans « Ajouter un widget »
+	$grille.on('click', '.tdb-masquer', function () {
+		var $w = $(this).closest('.tdb-widget');
+		var titre = $.trim($w.find('.card-title').text()), icone = $w.find('.card-title i').attr('class');
+		$('#tdb-liste-masques').append($('<li>').append(
+			$('<button type="button" class="dropdown-item">').attr('data-tdb-ajouter', $w.data('id')).attr('data-w', $w.attr('data-w'))
+				.append($('<i>').attr('class', icone)).append(' ' + titre)));
+		$('#tdb-ajouter').prop('disabled', false);
+		$w.remove();
+	});
+
+	// Ajouter un widget masqué : il faut enregistrer pour charger son contenu
+	$('#tdb-liste-masques').on('click', '[data-tdb-ajouter]', function () {
+		var dispo = disposition();
+		dispo.push({ id: $(this).data('tdb-ajouter'), w: parseInt($(this).data('w'), 10) });
+		envoyer('tdb_enregistrer', dispo).then(function () { window.location.reload(); });
+	});
+
+	$('#tdb-enregistrer').on('click', function () {
+		envoyer('tdb_enregistrer', disposition()).then(function () { window.location.reload(); });
+	});
+
+	$('#tdb-reinitialiser').on('click', function () {
+		if (!confirm('{{ trad.tdb_reinitialiser_confirm|e('js') }}')) { return; }
+		envoyer('tdb_reinitialiser').then(function () { window.location.reload(); });
+	});
+
+	$('#tdb-defaut').on('click', function () {
+		if (!confirm('{{ trad.tdb_defaut_confirm|e('js') }}')) { return; }
+		envoyer('tdb_defaut', disposition()).then(function (rep) { toastr.success(rep.message); });
+	});
+});
+</script>
 {% endblock %}

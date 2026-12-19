@@ -1,0 +1,12 @@
+<div class="card-body">
+	<p class="mb-2"><span class="fs-4 font-weight-bold">{{ data.total }}</span> <span class="text-muted">{{ trad.tdb_activite_total }}</span></p>
+	<div class="tdb-barres" role="img" aria-label="{{ trad.tdb_w_activite }}">
+		{% for jour in data.jours %}
+			<div class="tdb-barre" style="height: {{ data.max > 0 ? (jour.nb * 100 / data.max)|round : 0 }}%" title="{{ jour.date }} : {{ jour.nb }}"></div>
+		{% endfor %}
+	</div>
+	<div class="tdb-barres-legende">
+		<span>{{ (data.jours|first).date }}</span>
+		<span>{{ (data.jours|last).date }}</span>
+	</div>
+</div>

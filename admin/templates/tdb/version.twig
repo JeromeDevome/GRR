@@ -1,0 +1,8 @@
+<div class="card-body d-flex align-items-center gap-3">
+	<i class="fa-solid {% if data.num == 3 %}fa-circle-arrow-up text-warning{% elseif data.num == 2 %}fa-circle-check text-success{% else %}fa-circle-info text-secondary{% endif %} fa-2x"></i>
+	<div class="flex-grow-1">
+		<div><span class="text-muted">{{ trad.tdb_version_installee }}</span> <strong>{{ data.actuelle }}</strong></div>
+		{% if data.derniere %}<div><span class="text-muted">{{ trad.tdb_version_derniere }}</span> <strong>{{ data.derniere }}</strong></div>{% endif %}
+	</div>
+	<a href="?p=admin_infos" class="btn btn-sm btn-outline-secondary">{{ trad.num_version_title }}</a>
+</div>

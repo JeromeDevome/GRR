@@ -1,0 +1,26 @@
+<div class="card-body p-0">
+	<table class="table table-sm table-hover mb-0">
+		<thead>
+			<tr>
+				<th class="pl-3">{{ trad.room }}</th>
+				<th>{{ trad.start_date }}</th>
+				<th>{{ trad.created_by }}</th>
+				<th>{{ trad.nom_beneficiaire }}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for resaMode in data.liste %}
+				<tr>
+					<td class="pl-3">{{ resaMode.ressource }}</td>
+					<td>{{ resaMode.debut }}</td>
+					<td>{{ resaMode.createur }}</td>
+					<td>{{ resaMode.beneficiaire }}</td>
+					<td class="text-right pr-3"><a href="{{ resaMode.lien }}"><i class="fa-solid fa-eye"></i></a></td>
+				</tr>
+			{% else %}
+				<tr><td colspan="5" class="text-muted pl-3">{{ trad.tdb_aucune_donnee }}</td></tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>

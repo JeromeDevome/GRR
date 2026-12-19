@@ -1,0 +1,11 @@
+<div class="card-body">
+	<p class="small text-muted mb-2">{{ data.mois }}</p>
+	{% for r in data.liste %}
+		<div class="mb-2">
+			<div class="d-flex justify-content-between small"><span>{{ r.ressource }}</span><span class="font-weight-bold">{{ r.nb }}</span></div>
+			<div class="progress" style="height: 6px"><div class="progress-bar" style="width: {{ data.max > 0 ? (r.nb * 100 / data.max)|round : 0 }}%"></div></div>
+		</div>
+	{% else %}
+		<p class="text-muted mb-0">{{ trad.tdb_aucune_donnee }}</p>
+	{% endfor %}
+</div>

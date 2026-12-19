@@ -283,6 +283,7 @@ $gm_liste_settings = array(
 	"legend" => "1",
 	"legend_icones" => "1",
 	"demande_resa_type" => "0",
+	"admin_tdb_defaut" => "",
 	"lien_aide" => "",
 	"log_mail" => "0",
 	"login_logo" => "1",

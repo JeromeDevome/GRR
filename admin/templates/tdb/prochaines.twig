@@ -1,0 +1,17 @@
+<div class="card-body p-0">
+	<table class="table table-sm table-hover mb-0">
+		<tbody>
+			{% for resa in data %}
+				<tr>
+					<td class="text-nowrap pl-3">{{ resa.debut }}</td>
+					<td>{{ resa.ressource }}</td>
+					<td>{{ resa.nom }}{% if resa.beneficiaire %} <span class="text-muted">— {{ resa.beneficiaire }}</span>{% endif %}
+						{% if resa.moderate == 1 %}<i class="fa-solid fa-bell text-warning ml-1" title="{{ trad.admin_accueil_a_moderer }}"></i>{% endif %}</td>
+					<td class="text-right pr-3"><a href="{{ resa.lien }}"><i class="fa-solid fa-eye"></i></a></td>
+				</tr>
+			{% else %}
+				<tr><td class="text-muted pl-3">{{ trad.tdb_aucune_donnee }}</td></tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>

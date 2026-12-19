@@ -1,0 +1,28 @@
+<div class="card-body">
+	<div class="row g-3">
+		<div class="col-6 col-xl-3">
+			<a class="tdb-chiffre" href="?p=admin_view_connexions">
+				<i class="fa-solid fa-users text-success"></i>
+				<span><span class="tdb-nombre d-block">{{ data.connectes }} <small class="fs-6 text-muted">/ {{ data.utilisateurs }}</small></span><span class="tdb-libelle">{{ trad.users_connected }}</span></span>
+			</a>
+		</div>
+		<div class="col-6 col-xl-3">
+			<div class="tdb-chiffre">
+				<i class="fa-solid fa-calendar-day text-primary"></i>
+				<span><span class="tdb-nombre d-block">{{ data.resasJour }}</span><span class="tdb-libelle">{{ trad.tdb_resas_jour }}</span></span>
+			</div>
+		</div>
+		<div class="col-6 col-xl-3">
+			<a class="tdb-chiffre" href="../moderationsliste">
+				<i class="fa-solid fa-list-check {% if data.aTraiter > 0 %}text-warning{% else %}text-secondary{% endif %}"></i>
+				<span><span class="tdb-nombre d-block">{{ data.aTraiter }}</span><span class="tdb-libelle">{{ trad.a_traiter }}</span></span>
+			</a>
+		</div>
+		<div class="col-6 col-xl-3">
+			<div class="tdb-chiffre">
+				<i class="fa-solid fa-triangle-exclamation {% if data.anomalies > 0 %}text-danger{% else %}text-success{% endif %}"></i>
+				<span><span class="tdb-nombre d-block">{{ data.anomalies }}</span><span class="tdb-libelle">{{ trad.admin_accueil_anomalies }}</span></span>
+			</div>
+		</div>
+	</div>
+</div>

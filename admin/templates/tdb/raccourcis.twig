@@ -1,0 +1,7 @@
+<div class="card-body">
+	<div class="tdb-raccourcis">
+		{% for r in data %}
+			<a href="{{ r.lien }}" class="btn btn-outline-secondary"><i class="fa-solid {{ r.icone }} mr-1"></i>{{ r.label }}</a>
+		{% endfor %}
+	</div>
+</div>

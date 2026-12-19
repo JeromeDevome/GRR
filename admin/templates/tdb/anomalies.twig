@@ -1,0 +1,16 @@
+<ul class="list-group list-group-flush">
+	{% for alerte in data %}
+		<li class="list-group-item d-flex align-items-center gap-3">
+			<i class="fa-solid {% if alerte.type == 'danger' %}fa-circle-exclamation{% else %}fa-triangle-exclamation{% endif %} fa-fw text-{{ alerte.type }}"></i>
+			<span class="flex-grow-1 text-break">{{ alerte.MessageWarning }}</span>
+			{% if alerte.lien %}
+				<a href="{{ alerte.lien }}" class="btn btn-sm btn-outline-{{ alerte.type }} text-nowrap">{{ alerte.NomLien }}</a>
+			{% endif %}
+		</li>
+	{% else %}
+		<li class="list-group-item d-flex align-items-center gap-3">
+			<i class="fa-solid fa-circle-check fa-fw text-success"></i>
+			<span>{{ trad.admin_accueil_aucune_anomalie }}</span>
+		</li>
+	{% endfor %}
+</ul>

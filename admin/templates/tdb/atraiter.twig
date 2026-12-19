@@ -1,0 +1,11 @@
+<div class="list-group list-group-flush">
+	{% for item in data %}
+		<a href="{{ item.lien }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+			<i class="fa-solid {{ item.icone }} fa-fw {% if item.nb > 0 %}text-warning{% else %}text-secondary{% endif %}"></i>
+			<span class="flex-grow-1{% if item.nb == 0 %} text-muted{% endif %}">{{ item.label }}</span>
+			<span class="badge badge-pill {% if item.nb > 0 %}badge-warning{% else %}badge-light border{% endif %}">{{ item.nb }}</span>
+		</a>
+	{% else %}
+		<div class="list-group-item text-muted">{{ trad.tdb_aucune_donnee }}</div>
+	{% endfor %}
+</div>

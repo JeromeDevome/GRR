@@ -508,6 +508,7 @@ CREATE TABLE grr_utilisateurs (
 	`nb_tentative` tinyint NOT NULL DEFAULT '0',
 	`date_blocage` int NOT NULL DEFAULT '0',
 	`popup` tinyint NOT NULL DEFAULT '0',
+	`admin_tdb` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
 	PRIMARY KEY (`login`)
 );
 
