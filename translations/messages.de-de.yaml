@@ -1548,6 +1548,8 @@ noAdminRestrict: 'Die Beschränkungen gelten nicht für Administratoren und Ress
 noareas: 'Kein Bereich'
 nobody: (keine)
 nobookings: 'Für dieses Datum ist keine Reservierung möglich!'
+nobookings_admin_explain: 'Als Administrator können Sie den Reservierungszeitraum ändern.'
+nobookings_admin_ouvrir: 'Reservierungsdaten öffnen'
 noImapOnPhp: 'Warning : functions related to IMAP/POP authentication are not activated on your PHP server.'
 nom_beneficiaire: 'Name des Begünstigten'
 nom_complet_demandeur: 'Vor- und Nachname des Antragstellers'

@@ -1649,6 +1649,8 @@ noAdminRestrict: 'Begrænsningerne gælder ikke for områdets administratorer og
 noareas: 'Intet område'
 nobody: (ingen)
 nobookings: 'Ingen reservation mulig for datoen:'
+nobookings_admin_explain: 'Som administrator kan du ændre reservationsperioden.'
+nobookings_admin_ouvrir: 'Åbn reservationsdatoerne'
 noImapOnPhp: 'Bemærk: funktionerne til IMAP/POP-godkendelse er ikke aktiveret på din PHP-server.'
 nom_beneficiaire: 'Modtagerens navn'
 nom_complet_demandeur: 'Ansøgerens efternavn og fornavn'

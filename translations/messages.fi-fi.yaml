@@ -1649,6 +1649,8 @@ noAdminRestrict: 'Rajoitukset eivät koske alueen ylläpitäjiä ja resurssien h
 noareas: 'Ei aluetta'
 nobody: '(ei ketään)'
 nobookings: 'Varaus ei ole mahdollinen päivälle:'
+nobookings_admin_explain: 'Ylläpitäjänä voit muuttaa varausjaksoa.'
+nobookings_admin_ouvrir: 'Avaa varauspäivät'
 noImapOnPhp: 'Huomio: IMAP/POP-tunnistautumiseen liittyvät toiminnot eivät ole käytössä PHP-palvelimellasi.'
 nom_beneficiaire: 'Edunsaajan nimi'
 nom_complet_demandeur: 'Pyytäjän suku- ja etunimi'

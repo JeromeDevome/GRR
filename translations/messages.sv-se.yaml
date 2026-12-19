@@ -1649,6 +1649,8 @@ noAdminRestrict: 'Begränsningarna gäller inte områdets administratörer och r
 noareas: 'Inget område'
 nobody: (ingen)
 nobookings: 'Ingen bokning möjlig för datumet:'
+nobookings_admin_explain: 'Som administratör kan du ändra bokningsperioden.'
+nobookings_admin_ouvrir: 'Öppna bokningsdatumen'
 noImapOnPhp: 'Observera: funktionerna för IMAP/POP-autentisering är inte aktiverade på din PHP-server.'
 nom_beneficiaire: 'Mottagarens namn'
 nom_complet_demandeur: 'Sökandens efternamn och förnamn'

@@ -1649,6 +1649,8 @@ noAdminRestrict: 'Ograniczenia nie dotyczą administratorów i zarządców zasob
 noareas: 'Brak obszaru'
 nobody: (nikt)
 nobookings: 'Brak możliwości rezerwacji w dniu:'
+nobookings_admin_explain: 'Jako administrator możesz zmienić okres rezerwacji.'
+nobookings_admin_ouvrir: 'Otwórz daty rezerwacji'
 noImapOnPhp: 'Uwaga: funkcje związane z uwierzytelnianiem IMAP/POP nie są włączone na Twoim serwerze PHP.'
 nom_beneficiaire: 'Nazwisko beneficjenta'
 nom_complet_demandeur: 'Imię i nazwisko wnioskodawcy'

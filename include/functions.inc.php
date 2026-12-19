@@ -3971,6 +3971,14 @@ function showNoBookings_twig($day, $month, $year, $back)
 	$html = '<h2>'.get_vocab("nobookings").' '.affiche_date($date).'</h2>';
 	$html .= '<p>'.get_vocab("begin_bookings").'<b>'.affiche_date(Settings::get("begin_bookings")).'</b></p>';
 	$html .= '<p>'.get_vocab("end_bookings").'<b>'.affiche_date(Settings::get("end_bookings")).'</b></p>';
+	// Administrateur général (accès aux réglages des réservations) : proposer d'ouvrir les dates
+	if (SecuAccess::UserLevel(getUserName(), -1, 'area') >= 6)
+	{
+		$html .= '<div class="alert alert-info d-inline-block">';
+		$html .= '<p class="mb-2">'.get_vocab("nobookings_admin_explain").'</p>';
+		$html .= '<a class="btn btn-primary btn-sm" href="admin/admin.php?p=admin_page_reservation"><i class="fa-solid fa-calendar-plus"></i> '.get_vocab("nobookings_admin_ouvrir").'</a>';
+		$html .= '</div>';
+	}
     $html .= "<p>";
         if ($back !=''){
             $html .= "<a href=".$back.">".get_vocab('returnprev')."</a>";

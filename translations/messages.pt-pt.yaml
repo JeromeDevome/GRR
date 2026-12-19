@@ -1550,6 +1550,8 @@ noAdminRestrict: 'As limitações não afetam os administradores e gestores dos 
 noareas: 'Sem domínio'
 nobody: (nenhum)
 nobookings: 'Nenhuma reserva possível para a data:'
+nobookings_admin_explain: 'Como administrador, pode alterar o período de reserva.'
+nobookings_admin_ouvrir: 'Abrir as datas de reserva'
 noImapOnPhp: 'Atenção: as funções relacionadas com a autenticação IMAP/POP não estão ativadas no seu servidor PHP.'
 nom_beneficiaire: 'Nome do beneficiário'
 nom_complet_demandeur: 'Apelido e nome do requerente'

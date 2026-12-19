@@ -1549,6 +1549,8 @@ noAdminRestrict: 'The limitations do not apply to administrators and resource ma
 noareas: 'No area'
 nobody: (none)
 nobookings: 'No reservation available for this date!'
+nobookings_admin_explain: 'As an administrator, you can change the booking period.'
+nobookings_admin_ouvrir: 'Open booking dates'
 noImapOnPhp: ' Warning : functions related to IMAP/POP authentication are not activated on your PHP server.'
 nom_beneficiaire: 'Name of the beneficiary'
 nom_complet_demandeur: 'Surname and first name of the applicant'

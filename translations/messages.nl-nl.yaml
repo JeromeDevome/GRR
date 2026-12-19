@@ -1649,6 +1649,8 @@ noAdminRestrict: 'De beperkingen gelden niet voor de beheerders en de middelenbe
 noareas: 'Geen domein'
 nobody: (niemand)
 nobookings: 'Geen reservering mogelijk voor de datum:'
+nobookings_admin_explain: 'Als beheerder kunt u de reserveringsperiode wijzigen.'
+nobookings_admin_ouvrir: 'Reserveringsdata openen'
 noImapOnPhp: 'Let op: de functies voor IMAP/POP-authenticatie zijn niet ingeschakeld op uw PHP-server.'
 nom_beneficiaire: 'Naam van de begunstigde'
 nom_complet_demandeur: 'Naam en voornaam van de aanvrager'

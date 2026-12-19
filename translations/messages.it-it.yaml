@@ -1558,6 +1558,8 @@ noAdminRestrict: 'Le limitazioni non riguardano gli amministratori e i gestori d
 noareas: 'Nessun dominio'
 nobody: (nessuno)
 nobookings: 'Nessuna prenotazione possibile per la data:'
+nobookings_admin_explain: 'In qualità di amministratore, è possibile modificare il periodo di prenotazione.'
+nobookings_admin_ouvrir: 'Aprire le date di prenotazione'
 noImapOnPhp: "Attenzione: le funzioni di autenticazione IMAP/POP non sono abilitate sul tuo server PHP.\r\n"
 nom_beneficiaire: 'Nome del beneficiario'
 nom_complet_demandeur: 'Nome e cognome del richiedente'
