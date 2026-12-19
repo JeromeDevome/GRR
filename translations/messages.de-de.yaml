@@ -561,6 +561,7 @@ admin_page_generale: 'Allgemein'
 admin_page_reservation: 'Reservierung'
 admin_page_reservation_calcul_mois: 'Berechnung freier Zeitfenster in der Monatsansicht'
 admin_page_reservation_calcul_mois_all: 'Berechnung freier Zeitfenster in der Monatsansicht (alle Ressourcen)'
+admin_page_reservation_calcul_explain: 'Die Aktivierung entfernt das „+“ aus dem Plan, wenn kein Zeitfenster verfügbar ist. Je nach Konfiguration Ihres GRR (Anzahl der Ressourcen, Größe der Zeitfenster…) kann dies jedoch die Seiten verlangsamen.'
 admin_page_reservation_calcul_semaine_all: 'Berechnung freier Zeitfenster in der Wochenansicht (alle Ressourcen)'
 admin_page_reservation_feries: 'Feiertage anzeigen'
 admin_page_reservation_layout: Formularlayout

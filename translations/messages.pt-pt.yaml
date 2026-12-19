@@ -563,6 +563,7 @@ admin_page_generale: Geral
 admin_page_reservation: Reserva
 admin_page_reservation_calcul_mois: 'Cálculo dos períodos livres na vista mensal'
 admin_page_reservation_calcul_mois_all: 'Cálculo dos períodos livres na vista mensal (todos os recursos)'
+admin_page_reservation_calcul_explain: 'A ativação permite retirar o «+» do planeamento quando não há nenhum intervalo disponível. No entanto, pode tornar as páginas mais lentas consoante a configuração do seu GRR (número de recursos, tamanho dos intervalos…).'
 admin_page_reservation_calcul_semaine_all: 'Cálculo dos períodos livres na vista semanal (todos os recursos)'
 admin_page_reservation_feries: 'Mostrar os feriados'
 admin_page_reservation_layout: 'Disposição do formulário'

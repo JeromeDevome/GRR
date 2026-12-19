@@ -608,6 +608,7 @@ admin_page_generale: Ogólne
 admin_page_reservation: Rezerwacja
 admin_page_reservation_calcul_mois: 'Obliczanie wolnych przedziałów w widoku miesiąca'
 admin_page_reservation_calcul_mois_all: 'Obliczanie wolnych przedziałów w widoku miesiąca (wszystkie zasoby)'
+admin_page_reservation_calcul_explain: 'Włączenie usuwa „+” z harmonogramu, gdy żaden przedział nie jest dostępny. Może to jednak spowolnić strony w zależności od konfiguracji GRR (liczba zasobów, długość przedziałów…).'
 admin_page_reservation_calcul_semaine_all: 'Obliczanie wolnych przedziałów w widoku tygodnia (wszystkie zasoby)'
 admin_page_reservation_feries: 'Wyświetlaj dni świąteczne'
 admin_page_reservation_layout: 'Układ formularza'

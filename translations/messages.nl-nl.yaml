@@ -608,6 +608,7 @@ admin_page_generale: Algemeen
 admin_page_reservation: Reservering
 admin_page_reservation_calcul_mois: 'Berekening van vrije tijdsloten in maandweergave'
 admin_page_reservation_calcul_mois_all: 'Berekening van vrije tijdsloten in maandweergave (alle middelen)'
+admin_page_reservation_calcul_explain: 'Door dit in te schakelen verdwijnt de „+” uit de planning als er geen tijdslot beschikbaar is. Afhankelijk van de configuratie van uw GRR (aantal bronnen, grootte van de tijdslots…) kan dit de pagina''s echter vertragen.'
 admin_page_reservation_calcul_semaine_all: 'Berekening van vrije tijdsloten in weekweergave (alle middelen)'
 admin_page_reservation_feries: 'Feestdagen weergeven'
 admin_page_reservation_layout: 'Indeling van het formulier'

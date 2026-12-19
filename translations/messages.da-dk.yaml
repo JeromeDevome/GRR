@@ -608,6 +608,7 @@ admin_page_generale: Generelt
 admin_page_reservation: Reservation
 admin_page_reservation_calcul_mois: 'Beregning af ledige tidsrum i månedsvisning'
 admin_page_reservation_calcul_mois_all: 'Beregning af ledige tidsrum i månedsvisning (alle ressourcer)'
+admin_page_reservation_calcul_explain: 'Aktivering fjerner "+" fra planen, når der ikke er nogen ledig tid. Det kan dog gøre siderne langsommere afhængigt af din GRR-konfiguration (antal ressourcer, tidsintervallernes størrelse…).'
 admin_page_reservation_calcul_semaine_all: 'Beregning af ledige tidsrum i ugevisning (alle ressourcer)'
 admin_page_reservation_feries: 'Vis helligdage'
 admin_page_reservation_layout: 'Formularens layout'

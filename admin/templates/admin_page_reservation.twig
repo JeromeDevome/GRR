@@ -140,6 +140,7 @@
 						<h3 class="card-title"><i class="fas fa-tachometer-alt"></i> {{ trad.admin_page_reservation_performance }}</h3>
 					</div>
 					<div class="card-body">
+						<p class="text-muted small"><i class="fas fa-info-circle text-info"></i> {{ trad.admin_page_reservation_calcul_explain }}</p>
 						{{ form.switch('p_calcul_plus_semaine_all', trad.admin_page_reservation_calcul_semaine_all, settings.calcul_plus_semaine_all) }}
 						{{ form.switch('p_calcul_plus_mois', trad.admin_page_reservation_calcul_mois, settings.calcul_plus_mois) }}
 						{{ form.switch('p_calcul_plus_mois2_all', trad.admin_page_reservation_calcul_mois_all, settings.calcul_plus_mois2_all) }}

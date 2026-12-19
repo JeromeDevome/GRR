@@ -608,6 +608,7 @@ admin_page_generale: Allmänt
 admin_page_reservation: Bokning
 admin_page_reservation_calcul_mois: 'Beräkning av lediga tidsluckor i månadsvy'
 admin_page_reservation_calcul_mois_all: 'Beräkning av lediga tidsluckor i månadsvy (alla resurser)'
+admin_page_reservation_calcul_explain: 'Aktivering tar bort "+" från schemat när ingen tid är ledig. Det kan dock göra sidorna långsammare beroende på din GRR-konfiguration (antal resurser, tidsluckornas storlek…).'
 admin_page_reservation_calcul_semaine_all: 'Beräkning av lediga tidsluckor i veckovy (alla resurser)'
 admin_page_reservation_feries: 'Visa helgdagar'
 admin_page_reservation_layout: 'Formulärets layout'

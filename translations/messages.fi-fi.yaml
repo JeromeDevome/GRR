@@ -608,6 +608,7 @@ admin_page_generale: Yleiset
 admin_page_reservation: Varaus
 admin_page_reservation_calcul_mois: 'Vapaiden aikavälien laskenta kuukausinäkymässä'
 admin_page_reservation_calcul_mois_all: 'Vapaiden aikavälien laskenta kuukausinäkymässä (kaikki resurssit)'
+admin_page_reservation_calcul_explain: 'Aktivointi poistaa "+"-merkin aikataulusta, kun vapaata aikaa ei ole. Se voi kuitenkin hidastaa sivuja GRR-asetustesi mukaan (resurssien määrä, aikavälien koko…).'
 admin_page_reservation_calcul_semaine_all: 'Vapaiden aikavälien laskenta viikkonäkymässä (kaikki resurssit)'
 admin_page_reservation_feries: 'Näytä pyhäpäivät'
 admin_page_reservation_layout: 'Lomakkeen asettelu'

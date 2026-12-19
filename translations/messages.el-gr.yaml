@@ -563,6 +563,7 @@ admin_page_generale: Γενικά
 admin_page_reservation: Κράτηση
 admin_page_reservation_calcul_mois: 'Υπολογισμός ελεύθερων διαστημάτων στην προβολή μήνα'
 admin_page_reservation_calcul_mois_all: 'Υπολογισμός ελεύθερων διαστημάτων στην προβολή μήνα (όλοι οι πόροι)'
+admin_page_reservation_calcul_explain: 'Η ενεργοποίηση αφαιρεί το «+» από το πρόγραμμα όταν δεν υπάρχει διαθέσιμο χρονικό διάστημα. Ωστόσο, μπορεί να επιβραδύνει τις σελίδες ανάλογα με τη διαμόρφωση του GRR σας (αριθμός πόρων, μέγεθος διαστημάτων…).'
 admin_page_reservation_calcul_semaine_all: 'Υπολογισμός ελεύθερων διαστημάτων στην προβολή εβδομάδας (όλοι οι πόροι)'
 admin_page_reservation_feries: 'Εμφάνιση των αργιών'
 admin_page_reservation_layout: 'Διάταξη της φόρμας'
