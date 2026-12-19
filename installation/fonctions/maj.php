@@ -1510,6 +1510,20 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_utilisateurs ADD telephone_fixe VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' AFTER telephone_mobile;");
 
+		// Couleur propre à la ressource, prioritaire sur la couleur du type dans les plannings
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_room LIKE 'couleur_active'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_room ADD couleur_active TINYINT(1) NOT NULL DEFAULT '0' AFTER confidentiel_resa;");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_room LIKE 'couleur_fond'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_room ADD couleur_fond VARCHAR(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '#2ECC71' AFTER couleur_active;");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_room LIKE 'couleur_texte'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_room ADD couleur_texte VARCHAR(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '#000000' AFTER couleur_fond;");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_room LIKE 'couleur_icone'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_room ADD couleur_icone VARCHAR(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '#000000' AFTER couleur_texte;");
+
 		if ($result_inter == '')
 			$result .= formatresult("Ok !","<span style='color:green;'>","</span>");
 		else

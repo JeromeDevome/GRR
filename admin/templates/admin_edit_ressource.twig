@@ -201,6 +201,29 @@
 					</div>
 				</div>
 
+				{# Couleur dans les plannings #}
+				<div class="card card-primary card-outline">
+					<div class="card-header">
+						<h3 class="card-title"><i class="fas fa-palette"></i> {{ trad.admin_edit_ressource_couleur }}</h3>
+					</div>
+					<div class="card-body">
+						{{ champ.interrupteur('p_couleur_active', trad.admin_edit_ressource_couleur_active, ressource.couleur_active == 1, trad.admin_edit_ressource_couleur_aide) }}
+						<div id="couleurRessource">
+							{{ form.colorpicker2('p_couleur_fond', trad.admin_edit_ressource_couleur_fond, ressource.couleur_fond ?: '#2ECC71', {classLabel: 'col-sm-7 col-form-label font-weight-normal', classDivInput: 'col-sm-5'}) }}
+							{{ form.colorpicker2('p_couleur_texte', trad.admin_edit_ressource_couleur_texte, ressource.couleur_texte ?: '#000000', {classLabel: 'col-sm-7 col-form-label font-weight-normal', classDivInput: 'col-sm-5'}) }}
+							{{ form.colorpicker2('p_couleur_icone', trad.admin_edit_ressource_couleur_icone, ressource.couleur_icone ?: '#000000', {classLabel: 'col-sm-7 col-form-label font-weight-normal', classDivInput: 'col-sm-5'}) }}
+							<div class="form-group row mb-0">
+								<label class="col-sm-7 col-form-label font-weight-normal">{{ trad.admin_edit_ressource_couleur_apercu }}</label>
+								<div class="col-sm-5">
+									<div id="apercuCouleur" class="form-control text-truncate" style="background-color:{{ ressource.couleur_fond ?: '#2ECC71' }};color:{{ ressource.couleur_texte ?: '#000000' }};">
+										<i id="apercuIcone" class="fas fa-key mr-1" style="color:{{ ressource.couleur_icone ?: '#000000' }};"></i>{{ ressource.room_name ?: trad.admin_edit_ressource_couleur_apercu }}
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
 				{% if d.hookEditRoom1 != "" %}
 					<div class="card card-primary card-outline">
 						<div class="card-body">{{ d.hookEditRoom1|raw }}</div>
@@ -222,8 +245,33 @@
 {% block javascript %}
 	<script type="text/javascript" src="../jslib/_grr/functions.min.js?v={{ d.versionCache }}"></script>
 	<script>
+		// Sélecteurs de couleur (macro colorpicker2) : synchronisation champ texte / pastille et aperçu
+		function appliquerApercuCouleur(idchamp, couleur) {
+			var apercu = document.getElementById('apercuCouleur');
+			if (idchamp == 'p_couleur_fond')
+				apercu.style.backgroundColor = couleur;
+			else if (idchamp == 'p_couleur_texte')
+				apercu.style.color = couleur;
+			else if (idchamp == 'p_couleur_icone')
+				document.getElementById('apercuIcone').style.color = couleur;
+		}
+		function updatecolor(idchamp) {
+			var couleur = document.getElementById('square' + idchamp).value;
+			document.getElementById(idchamp).value = couleur;
+			appliquerApercuCouleur(idchamp, couleur);
+		}
+		function updatecolorpicker(idchamp) {
+			var couleur = document.getElementById(idchamp).value;
+			document.getElementById('square' + idchamp).value = couleur;
+			appliquerApercuCouleur(idchamp, couleur);
+		}
 		$(function () {
 			$('[data-toggle="tooltip"]').tooltip();
+			// couleurs proposées uniquement si la couleur propre à la ressource est activée
+			$('#couleurRessource').toggle($('#p_couleur_active').is(':checked'));
+			$('#p_couleur_active').on('change', function () {
+				$('#couleurRessource').toggle(this.checked);
+			});
 			// champ de fichiers Bootstrap : afficher les fichiers choisis dans le libellé
 			$('#doc_file').on('change', function () {
 				var noms = $.map(this.files || [], function (f) { return f.name; });

@@ -5709,7 +5709,48 @@ function cssTypeResa()
         $types .= "</style>".PHP_EOL;
     }
 
+	// couleurs propres aux ressources : règles écrites après celles des types, elles sont donc prioritaires
+	$ressources = '';
+	foreach (couleursRessources() as $idRessource => $couleurs) {
+		$classe = "td.type".couleurReservation('', $idRessource);
+		$ressources .= $classe."{background:".$couleurs['fond']." !important;color:".$couleurs['texte']." !important;}".PHP_EOL;
+		$ressources .= $classe." a.lienCellule{color:".$couleurs['texte']." !important;}".PHP_EOL;
+		$ressources .= $classe." i.icone{color:".$couleurs['icone']." !important;}".PHP_EOL;
+	}
+	if ($ressources != '')
+		$types .= "<style>".PHP_EOL.$ressources."</style>".PHP_EOL;
+
 	return $types;
+}
+
+/*
+Ressources dont la couleur propre est activée : [id_ressource => ['fond' => '#xxxxxx', 'texte' => '#xxxxxx', 'icone' => '#xxxxxx']]
+*/
+function couleursRessources()
+{
+	static $couleurs = null;
+	if ($couleurs === null) {
+		$couleurs = array();
+		$res = grr_sql_query("SELECT id, couleur_fond, couleur_texte, couleur_icone FROM ".TABLE_PREFIX."_room WHERE couleur_active = 1");
+		if ($res) { // false si la base n'est pas encore mise à jour
+			while ($row = $res->fetch_assoc())
+				$couleurs[(int)$row['id']] = array('fond' => SecuChaine::ValideCouleur($row['couleur_fond']), 'texte' => SecuChaine::ValideCouleur($row['couleur_texte']), 'icone' => SecuChaine::ValideCouleur($row['couleur_icone']));
+			grr_sql_free($res);
+		}
+	}
+	return $couleurs;
+}
+
+/*
+Clé de couleur d'une réservation dans les plannings (classe CSS "type".clé) :
+"R" suivi de l'id de la ressource si sa couleur propre est activée (prioritaire), sinon la lettre du type
+*/
+function couleurReservation($lettreType, $idRessource)
+{
+	$idRessource = (int)$idRessource;
+	if (isset(couleursRessources()[$idRessource]))
+		return 'R'.$idRessource;
+	return $lettreType;
 }
 
 /* Fonction qui affiche, si un mail n'a pas pu être envoyé, un pop-up avec le message d'erreur

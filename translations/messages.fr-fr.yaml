@@ -279,6 +279,13 @@ admin_dual_vide: 'Liste vide'
 admin_recherche_aucun: 'Aucun résultat'
 admin_recherche_placeholder: 'Rechercher un paramètre…'
 admin_edit_ressource_confidentiel: 'Réservations confidentielles'
+admin_edit_ressource_couleur: 'Couleur dans les plannings'
+admin_edit_ressource_couleur_active: 'Utiliser une couleur propre à la ressource'
+admin_edit_ressource_couleur_aide: 'Si activée, cette couleur remplace celle du type de réservation dans les plannings.'
+admin_edit_ressource_couleur_fond: 'Couleur de fond'
+admin_edit_ressource_couleur_texte: 'Couleur du texte'
+admin_edit_ressource_couleur_icone: 'Couleur des icônes'
+admin_edit_ressource_couleur_apercu: 'Aperçu'
 admin_edit_ressource_img_droits: "L'image n'a pas pu être supprimée : problème d'écriture sur le répertoire. Veuillez signaler ce problème à l'administrateur du serveur."
 admin_edit_ressource_photo_principale: 'Photo principale'
 admin_edit_ressource_inscription_participant: "Qui peut s'inscrire en tant que participant"

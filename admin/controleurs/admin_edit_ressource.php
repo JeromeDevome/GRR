@@ -40,6 +40,11 @@ $form_vars = array(
 	'p_show_fic_room' => array('int', 0),
 	'p_show_comment' => array('int', 0),
 	'p_comment_room' => array('', ''), // HTML de l'éditeur
+	// Couleur de la ressource dans les plannings (prioritaire sur celle du type si activée)
+	'p_couleur_active' => array('int', 0),
+	'p_couleur_fond' => array('color', '#2ECC71'),
+	'p_couleur_texte' => array('color', '#000000'),
+	'p_couleur_icone' => array('color', '#000000'),
 	// Configuration
 	'p_type_affichage_reser' => array('int', 0),
 	'p_capacity' => array('int', 0),
@@ -195,6 +200,10 @@ if ($p_submit == 1)
 		'moderate' => ($p_moderate == 1) ? 1 : 0,
 		'statut_room' => ($p_indisponible == 1) ? '0' : '1',
 		'confidentiel_resa' => ($p_confidentiel_resa == 1) ? 1 : 0,
+		'couleur_active' => ($p_couleur_active == 1) ? 1 : 0,
+		'couleur_fond' => (string)$p_couleur_fond,
+		'couleur_texte' => (string)$p_couleur_texte,
+		'couleur_icone' => (string)$p_couleur_icone,
 	);
 	$colonnes = implode(' = ?, ', array_keys($valeurs)).' = ?';
 	$types = '';
@@ -291,7 +300,7 @@ else
 		'allow_action_in_past' => 'n', 'dont_allow_modify' => 'n', 'qui_peut_reserver_pour' => 6, 'who_can_see' => 0, 'who_can_book' => 1,
 		'order_display' => 0, 'type_affichage_reser' => 0, 'max_booking' => -1, 'statut_room' => '1', 'moderate' => 0, 'show_fic_room' => 'n',
 		'active_ressource_empruntee' => 'n', 'active_cle' => 'n', 'active_participant' => 0, 'inscription_participant' => 1,
-		'nb_participant_defaut' => 0, 'confidentiel_resa' => 0);
+		'nb_participant_defaut' => 0, 'confidentiel_resa' => 0, 'couleur_active' => 0, 'couleur_fond' => '#2ECC71', 'couleur_texte' => '#000000', 'couleur_icone' => '#000000');
 }
 
 $titresAction = array(1 => 'addroom', 2 => 'duplique_ressource', 3 => 'editroom');

@@ -233,7 +233,7 @@ else
         if ($slot <= $last_slot)
         {
           $d[$weekday][$slot]["beneficiaire"] = $row["beneficiaire"];
-          $d[$weekday][$slot]["color"] = $row["type"];
+          $d[$weekday][$slot]["color"] = couleurReservation($row["type"], $row["room_id"]);
           $d[$weekday][$slot]["nbparticipantmax"] = (int)$row['18'];
           $d[$weekday][$slot]["nbparticipants"] = (int)$row['19'];
           if (($end_t) > mktime(24, 0, 0, date('m',$t), date('d',$t), date('Y',$t))) // fin de réservation dépassant la fin de journée
@@ -309,7 +309,7 @@ else
         if ($slot <= $last_slot)
         {
           $d[$weekday][$slot]["beneficiaire"] = $row["beneficiaire"];
-          $d[$weekday][$slot]["color"] = $row["type"];
+          $d[$weekday][$slot]["color"] = couleurReservation($row["type"], $row["room_id"]);
           $d[$weekday][$slot]["nbparticipantmax"] = (int)$row['18'];
           $d[$weekday][$slot]["nbparticipants"] = (int)$row['19'];
           if (($end_t) > mktime($eveningends, $eveningends_minutes, 0, date('m',$t), date('d',$t), date('Y',$t))) // fin de réservation dépassant la fin de journée

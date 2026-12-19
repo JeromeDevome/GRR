@@ -161,7 +161,7 @@ else
 		for ($t = $start_t; $t <= $end_t; $t += $resolution) // à vérifier YN le 14/10/18
 		{
 			$today[$row["room_id"]][$t]["id"]				= $row["id"];
-			$today[$row["room_id"]][$t]["color"]			= $row["type"];
+			$today[$row["room_id"]][$t]["color"]			= couleurReservation($row["type"], $row["room_id"]);
 			$today[$row["room_id"]][$t]["data"]			    = "";
 			$today[$row["room_id"]][$t]["who"]			    = "";
 			$today[$row["room_id"]][$t]["beneficiaire"]		= $row["beneficiaire"];
@@ -613,7 +613,7 @@ else
 		while ($t < $end_t)
 		{
 			$da[$day_num]["id"][] = $row[2];
-			$da[$day_num]["color"][] = $row[6];
+			$da[$day_num]["color"][] = couleurReservation($row[6], $row[17]);
       $da[$day_num]["nbparticipantmax"][] = (int)$row[18];
       $da[$day_num]["nbparticipants"][] = (int)$row[19];
 			$midnight_tonight = $midnight + 86400;
@@ -1032,7 +1032,7 @@ else
 			{
 				$da[$day_num]["id"][] = $row['2'];
 				$da[$day_num]["id_room"][]=$row['17'] ;
-				$da[$day_num]["color"][]=$row['6'];
+				$da[$day_num]["color"][]=couleurReservation($row['6'], $row['17']);
 				$da[$day_num]["nbparticipantmax"][] = (int)$row['18'];
 				$da[$day_num]["nbparticipants"][] = (int)$row['19'];
 
@@ -1462,7 +1462,7 @@ else  //Build an array of information about each day in the month.
                 $da[$day_num]["id"][] = $row[2];
                 $da[$day_num]["id_room"][] = $row[17];
                 $da[$day_num]["room"][] = $row[5] ;
-                $da[$day_num]["color"][] = $row[6];
+                $da[$day_num]["color"][] = couleurReservation($row[6], $row[17]);
                 $da[$day_num]["nbparticipantmax"][] = (int)$row[18];
                 $da[$day_num]["nbparticipants"][] = (int)$row[19];
                 $midnight_tonight = $midnight + 86400;
@@ -1844,7 +1844,7 @@ else
 				$dr[$day_num]["id"][] = $row["id"];
 				$dr[$day_num]["lien"][] = lien_compact($row);
 				$dr[$day_num]["room"][] = $row["room_name"] ;
-				$dr[$day_num]["color"][] = $row["type"];
+				$dr[$day_num]["color"][] = couleurReservation($row["type"], $row["room_id"]);
         $dr[$day_num]["nbparticipantmax"][] = (int)$row[18];
         $dr[$day_num]["nbparticipants"][] = (int)$row[19];
 				$midnight_tonight = $midnight + 86400;

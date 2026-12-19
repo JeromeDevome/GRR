@@ -433,6 +433,10 @@ CREATE TABLE grr_room (
 	`booking_range` SMALLINT(6) NOT NULL DEFAULT '-1',
 	`who_can_book` tinyint(1) NOT NULL DEFAULT '1',
 	`confidentiel_resa` tinyint(1) NOT NULL DEFAULT '0',
+	`couleur_active` tinyint(1) NOT NULL DEFAULT '0',
+	`couleur_fond` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '#2ECC71',
+	`couleur_texte` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '#000000',
+	`couleur_icone` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '#000000',
 	PRIMARY KEY (`id`)
 );
 

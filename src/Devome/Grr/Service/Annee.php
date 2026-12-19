@@ -100,7 +100,7 @@ final class Annee
                         // Info-bulle
                         $da[$day_num][$month_num][$year_num]["lien"][] = lien_compact($row);
                         $da[$day_num][$month_num][$year_num]["room"][]=$row[5] ;
-                        $da[$day_num][$month_num][$year_num]["color"][] = $row["type"];
+                        $da[$day_num][$month_num][$year_num]["color"][] = couleurReservation($row["type"], $row["room_id"]);
                         $da[$day_num][$month_num][$year_num]["beneficiaire"][] = $row[4];
                         $da[$day_num][$month_num][$year_num]["confidentiel_resa"][] = $row[19];
                         $midnight_tonight = $midnight + 86400;
