@@ -12,7 +12,8 @@
 			{% if options.max is defined %}max="{{ options.max }}"{% endif %} 
 			{% if options.require == 1 %}required{% endif %} 
 			{% if options.disabled == 1 %}disabled{% endif %} 
-			{% if options.autocomplete %}autocomplete="{{options.autocomplete}}"{% endif %} 
+			{% if options.autocomplete %}autocomplete="{{options.autocomplete}}"{% endif %}
+			{% if options.placeholder %}placeholder="{{ options.placeholder }}"{% endif %}
 			>
 		</div>
 		{% if row == 1 %}

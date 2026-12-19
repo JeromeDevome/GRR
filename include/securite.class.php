@@ -867,4 +867,136 @@ class SecuAccess {
 
 }
 
+/* SecuCrypto : chiffrement réversible des mots de passe de configuration que GRR doit pouvoir réutiliser (serveur SMTP...)
+ * Ces mots de passe ne peuvent pas être hachés : ils doivent être renvoyés en clair au serveur distant.
+ * Chiffrement AES-256-GCM (OpenSSL) avec la clé $gx_cleSecrete de personnalisation/connect.inc.php, stockée hors de la base.
+ * Une valeur chiffrée commence par "enc:v1:" ; une valeur sans ce préfixe est une valeur en clair (anciennes versions, clé absente).
+ * Protège contre la fuite de la base (sauvegarde, export, injection SQL), pas contre un accès aux fichiers du serveur.
+*/
+class SecuCrypto {
+
+    const PREFIXE = 'enc:v1:';
+    const CHIFFREMENT = 'aes-256-gcm';
+    const LONGUEUR_MIN_CLE = 32;
+
+    const CLE_OK = 0;
+    const CLE_ABSENTE = 1;
+    const CLE_TROP_COURTE = 2;
+    const OPENSSL_ABSENT = 3;
+
+    private static $cle = null;
+
+    /* Clé secrète $gx_cleSecrete de personnalisation/connect.inc.php.
+     * Lue dans une portée isolée : connect.inc.php peut avoir été inclus depuis une méthode (contexte Symfony),
+     * ses variables ne sont alors pas globales.
+    */
+    public static function Cle(){
+        if (self::$cle === null) {
+            $fichier = dirname(__DIR__).'/personnalisation/connect.inc.php';
+            $cle = is_file($fichier) ? (static function ($f) { include $f; return $gx_cleSecrete ?? ''; })($fichier) : '';
+            self::$cle = is_string($cle) ? $cle : '';
+        }
+        return self::$cle;
+    }
+
+    /* Force la clé (tests) ; null pour la relire dans connect.inc.php */
+    public static function DefinirCle($cle){
+        self::$cle = $cle;
+    }
+
+    /* Etat de la clé secrète : une des constantes CLE_OK, CLE_ABSENTE, CLE_TROP_COURTE, OPENSSL_ABSENT */
+    public static function EtatCle(){
+        $cle = self::Cle();
+        if ($cle === '')
+            return self::CLE_ABSENTE;
+        if (strlen($cle) < self::LONGUEUR_MIN_CLE)
+            return self::CLE_TROP_COURTE;
+        if (!function_exists('openssl_encrypt') || !in_array(self::CHIFFREMENT, openssl_get_cipher_methods(), true))
+            return self::OPENSSL_ABSENT;
+        return self::CLE_OK;
+    }
+
+    public static function CleValide(){
+        return self::EtatCle() === self::CLE_OK;
+    }
+
+    public static function EstChiffre($valeur){
+        return is_string($valeur) && strncmp($valeur, self::PREFIXE, strlen(self::PREFIXE)) === 0;
+    }
+
+    /* Clé AES de 256 bits dérivée de $gx_cleSecrete (quelle que soit sa forme : hexadécimal, texte...) */
+    private static function CleBinaire(){
+        return hash_hmac('sha256', 'GRR-SecuCrypto-v1', self::Cle(), true);
+    }
+
+    /* Chiffre une valeur. Sans clé valide, la valeur est retournée en clair (comportement des anciennes versions). */
+    public static function Chiffre($clair){
+        $clair = (string) $clair;
+        if ($clair === '' || !self::CleValide())
+            return $clair;
+        $iv = random_bytes(12);
+        $tag = '';
+        $chiffre = openssl_encrypt($clair, self::CHIFFREMENT, self::CleBinaire(), OPENSSL_RAW_DATA, $iv, $tag, '', 16);
+        if ($chiffre === false)
+            return $clair;
+        return self::PREFIXE.base64_encode($iv.$tag.$chiffre);
+    }
+
+    /* Déchiffre une valeur. Une valeur en clair est retournée telle quelle.
+     * Retourne false si la valeur est chiffrée mais illisible (clé absente ou modifiée, valeur altérée).
+    */
+    public static function Dechiffre($valeur){
+        $valeur = (string) $valeur;
+        if (!self::EstChiffre($valeur))
+            return $valeur;
+        if (!self::CleValide())
+            return false;
+        $brut = base64_decode(substr($valeur, strlen(self::PREFIXE)), true);
+        if ($brut === false || strlen($brut) < 28)
+            return false;
+        $clair = openssl_decrypt(substr($brut, 28), self::CHIFFREMENT, self::CleBinaire(), OPENSSL_RAW_DATA, substr($brut, 0, 12), substr($brut, 12, 16));
+        return $clair;
+    }
+
+    /* Valeur d'une variable définie dans un fichier PHP de configuration (personnalisation/config_ldap.inc.php...),
+     * lue dans une portée isolée. Retourne null si le fichier ou la variable n'existe pas.
+    */
+    public static function LireVariableFichier($fichier, $variable){
+        if (!is_file($fichier))
+            return null;
+        $valeur = (static function ($f, $v) { include $f; return isset($$v) ? $$v : null; })($fichier, $variable);
+        return is_string($valeur) ? $valeur : null;
+    }
+
+    /* Chiffre sur place un mot de passe encore en clair dans un fichier PHP de configuration.
+     * La ligne « $variable = '...'; » est réécrite ; le fichier est restauré si la relecture ne redonne pas le mot de passe.
+     * Retourne true si le fichier a été modifié.
+    */
+    public static function ChiffrerVariableFichier($fichier, $variable){
+        if (!self::CleValide() || !is_file($fichier) || !is_writable($fichier))
+            return false;
+        $clair = self::LireVariableFichier($fichier, $variable);
+        if ($clair === null || $clair === '' || self::EstChiffre($clair))
+            return false;
+        $contenu = file_get_contents($fichier);
+        $motif = '/^([ \t]*\$'.preg_quote($variable, '/').'[ \t]*=[ \t]*)[^\r\n]*;[ \t]*$/m';
+        if ($contenu === false || preg_match_all($motif, $contenu) !== 1)
+            return false;
+        $chiffre = self::Chiffre($clair);
+        $nouveau = preg_replace_callback($motif, function ($m) use ($chiffre) { return $m[1].var_export($chiffre, true).';'; }, $contenu);
+        if (@file_put_contents($fichier, $nouveau, LOCK_EX) === false)
+            return false;
+        if (function_exists('opcache_invalidate'))
+            @opcache_invalidate($fichier, true);
+        if (self::Dechiffre((string) self::LireVariableFichier($fichier, $variable)) !== $clair) {
+            @file_put_contents($fichier, $contenu, LOCK_EX);
+            if (function_exists('opcache_invalidate'))
+                @opcache_invalidate($fichier, true);
+            return false;
+        }
+        return true;
+    }
+
+}
+
 ?>

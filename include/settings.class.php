@@ -131,6 +131,93 @@ class Settings {
 		return  array(1, "");
 	}
 
+	/* Paramètres secrets, chiffrés en base par SecuCrypto lorsque la clé $gx_cleSecrete (connect.inc.php) est valide */
+	const SECRETS = array('grr_mail_Password');
+
+	/* Lit un paramètre secret, en clair. Retourne '' si la valeur chiffrée est illisible (clé absente ou modifiée). */
+	static function getSecret($_name)
+	{
+		$valeur = (string) self::get($_name);
+		if (SecuCrypto::EstChiffre($valeur))
+		{
+			$clair = SecuCrypto::Dechiffre($valeur);
+			return ($clair === false) ? '' : $clair;
+		}
+		// Valeur en clair : les anciennes versions l'enregistraient encodée par SecuChaine::CleanInput
+		return SecuChaine::DecodeInput($valeur);
+	}
+
+	/* Indique si un paramètre secret est chiffré mais ne peut plus être déchiffré */
+	static function secretIllisible($_name)
+	{
+		$valeur = (string) self::get($_name);
+		return SecuCrypto::EstChiffre($valeur) && SecuCrypto::Dechiffre($valeur) === false;
+	}
+
+	/* Enregistre un paramètre secret : chiffré si la clé est valide, en clair sinon */
+	static function setSecret2($_name, $_value)
+	{
+		return self::set2($_name, SecuCrypto::Chiffre($_value));
+	}
+
+	/* Mots de passe secrets stockés dans des fichiers de personnalisation : fichier => variable */
+	static function secretsFichiers()
+	{
+		return array(dirname(__DIR__).'/personnalisation/config_ldap.inc.php' => 'ldap_pwd');
+	}
+
+	/* Mots de passe seulement vérifiés (jamais réutilisés en clair) : hachés par password_hash, sans besoin de clé */
+	const HACHES = array('motdepasse_backup', 'motdepasse_verif_auto_grr');
+
+	static function estHache($valeur)
+	{
+		$info = password_get_info((string) $valeur);
+		return !empty($info['algo']);
+	}
+
+	/* Enregistre un mot de passe haché ('' : supprimé) */
+	static function setHache2($_name, $_value, $demo = false)
+	{
+		$_value = (string) $_value;
+		return self::set2($_name, ($_value === '') ? '' : password_hash($_value, PASSWORD_DEFAULT), $demo);
+	}
+
+	/* Vérifie un mot de passe haché ; un mot de passe vide n'est jamais accepté.
+	 * Valeur encore en clair (anciennes versions, éventuellement encodée par SecuChaine::CleanInput) : comparée en temps constant.
+	*/
+	static function verifierHache($_name, $_value)
+	{
+		$enregistre = (string) self::get($_name);
+		if ($enregistre === '' || !is_string($_value) || $_value === '')
+			return false;
+		if (self::estHache($enregistre))
+			return password_verify($_value, $enregistre);
+		return hash_equals($enregistre, $_value) || hash_equals(SecuChaine::DecodeInput($enregistre), $_value);
+	}
+
+	/* Chiffre les mots de passe secrets encore en clair, en base et dans les fichiers (anciennes versions, ou clé définie après coup),
+	 * et hache les mots de passe de vérification encore en clair (sans condition de clé)
+	*/
+	static function chiffrerSecrets()
+	{
+		foreach (self::HACHES as $nom)
+		{
+			$valeur = (string) self::get($nom);
+			if ($valeur !== '' && !self::estHache($valeur))
+				self::setHache2($nom, SecuChaine::DecodeInput($valeur));
+		}
+		if (!SecuCrypto::CleValide())
+			return;
+		foreach (self::SECRETS as $nom)
+		{
+			$valeur = (string) self::get($nom);
+			if ($valeur !== '' && !SecuCrypto::EstChiffre($valeur))
+				self::setSecret2($nom, SecuChaine::DecodeInput($valeur));
+		}
+		foreach (self::secretsFichiers() as $fichier => $variable)
+			SecuCrypto::ChiffrerVariableFichier($fichier, $variable);
+	}
+
 	static function delette($name)
 	{
 		$AllSettings = array();

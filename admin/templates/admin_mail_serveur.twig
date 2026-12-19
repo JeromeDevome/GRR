@@ -16,7 +16,7 @@
             <div class="card card-primary card-outline card-tabs">
               <div class="card-body">
 				  <div class="tab-pane active" id="fa-icons">
-					<form action="?p=admin_mail_serveur" id="nom_formulaire" method="get">
+					<form action="?p=admin_mail_serveur" id="nom_formulaire" method="post">
 						<input type="hidden" name="p" value="admin_mail_serveur" />
 
 						<section id="mailauto">
@@ -68,7 +68,12 @@
 
 								{{ form.input('p_grr_mail_smtp', trad.Explications_methode_smtp_1, settings.grr_mail_smtp, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label'}) }}<br>
 								{{ form.input('p_grr_mail_Username', trad.utilisateur_smtp, settings.grr_mail_Username, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label'}) }}<br>
-								{{ form.input('p_grr_mail_Password', trad.pwd, settings.grr_mail_Password, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label', type: 'password'}) }}<br>
+								{{ form.input('p_grr_mail_Password', trad.pwd, '', {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label', type: 'password', autocomplete: 'new-password', placeholder: d.smtpPwdExistant ? trad.admin_config_ldap_pwd_inchange : ''}) }}
+								{% if d.smtpPwdExistant %}
+									<div class="col col-sm-12">
+										{{ form.switch('p_grr_mail_Password_suppr', trad.admin_pwd_enregistre_supprimer, 0, {classGroup: 'col-sm-6 offset-sm-6'}) }}
+									</div>
+								{% endif %}<br>
 								{{ form.input('p_grr_mail_from', trad.Email_expediteur_messages_automatiques, settings.grr_mail_from, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label', type: 'email'}) }}<br>
 								{{ form.input('p_grr_mail_fromname', trad.Nom_expediteur_messages_automatiques, settings.grr_mail_fromname, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label'}) }}<br>
 								{{ form.input('p_smtp_secure', trad.smtp_secure, settings.smtp_secure, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label'}) }}<br>

@@ -28,6 +28,11 @@
 						<input type="password" class="form-control" id="p_pwd_ldap" name="p_pwd_ldap" autocomplete="new-password" {% if d.connexion.pwdExistant %}placeholder="{{ trad.admin_config_ldap_pwd_inchange }}"{% endif %}>
 					</div>
 				</div>
+				{% if d.connexion.pwdExistant %}
+					<div class="offset-sm-4 pl-2">
+						{{ form.switch('p_pwd_ldap_suppr', trad.admin_pwd_enregistre_supprimer, 0) }}
+					</div>
+				{% endif %}
 				<small class="form-text text-muted mt-n2 mb-3">{{ trad.ldapPwdWarning }}</small>
 
 				{{ form.switch('p_use_tls', trad.admin_config_ldap_tls, d.connexion.tls ? 1 : 0) }}

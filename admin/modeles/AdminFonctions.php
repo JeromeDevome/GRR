@@ -69,6 +69,24 @@ class AdminFonctions
             $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_installation'), 'NomLien' => "", 'lien' => "");
         }
 
+        // Clé secrète de chiffrement des mots de passe (SMTP) : sans clé valide, ils restent en clair
+        Settings::chiffrerSecrets();
+        $etatCle = SecuCrypto::EtatCle();
+        if ($etatCle == SecuCrypto::CLE_ABSENTE || $etatCle == SecuCrypto::CLE_TROP_COURTE) {
+            $message = get_vocab($etatCle == SecuCrypto::CLE_ABSENTE ? 'admin_alerte_cle_secrete_absente' : 'admin_alerte_cle_secrete_courte');
+            $message .= ' '.get_vocab('admin_alerte_cle_secrete_exemple')." \$gx_cleSecrete = '".bin2hex(random_bytes(32))."';";
+            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => $message, 'NomLien' => "", 'lien' => "");
+        } elseif ($etatCle == SecuCrypto::OPENSSL_ABSENT) {
+            $alerteTDB[] = array('type' =>"warning", 'MessageWarning' => get_vocab('admin_alerte_cle_secrete_openssl'), 'NomLien' => "", 'lien' => "");
+        }
+        if (Settings::secretIllisible('grr_mail_Password')) {
+            $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => get_vocab('admin_alerte_smtp_pwd_illisible'), 'NomLien' => get_vocab('admin_alerte_smtp_pwd_illisible_lien'), 'lien' => "?p=admin_mail_serveur");
+        }
+        foreach (Settings::secretsFichiers() as $fichier => $variable) {
+            if (SecuCrypto::Dechiffre((string) SecuCrypto::LireVariableFichier($fichier, $variable)) === false)
+                $alerteTDB[] = array('type' =>"danger", 'MessageWarning' => get_vocab('admin_alerte_ldap_pwd_illisible'), 'NomLien' => get_vocab('admin_alerte_ldap_pwd_illisible_lien'), 'lien' => "?p=admin_config_ldap");
+        }
+
        if(Settings::get("ActiveModeDemo") == 1){
             $alerteTDB[] = array('type' =>"info", 'MessageWarning' => get_vocab('admin_alerte_demo'), 'NomLien' => "", 'lien' => "");
         }

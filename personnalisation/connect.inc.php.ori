@@ -13,4 +13,6 @@ $dbPass="grr";
 $dbPort="3306";
 # ligne suivante : secret Symfony (APP_SECRET), a generer : php -r "echo bin2hex(random_bytes(32));"
 $appSecret="";
+# ligne suivante : cle de chiffrement des mots de passe de configuration (SMTP...), a generer : php -r "echo bin2hex(random_bytes(32));"
+$gx_cleSecrete="";
 ?>

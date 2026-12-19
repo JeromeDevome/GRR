@@ -395,10 +395,10 @@ if ($etape === 4)
 		$conn .= '$table_prefix=' . var_export($table_prefix, true) . ";\n";
 		$conn .= "# ligne suivante : Port MySQL laissé par défaut\n";
 		$conn .= '$dbPort=' . var_export($port_db, true) . ";\n";
-		$conn .= "# ligne suivante : adaptation EnvOLE\n";
-		$conn .= "\$apikey=\"mypassphrase\";\n";
 		$conn .= "# ligne suivante : secret Symfony (APP_SECRET), propre à cette installation\n";
 		$conn .= '$appSecret=' . var_export(bin2hex(random_bytes(32)), true) . ";\n";
+		$conn .= "# ligne suivante : clé de chiffrement des mots de passe de configuration (SMTP...), à ne pas modifier\n";
+		$conn .= '$gx_cleSecrete=' . var_export(bin2hex(random_bytes(32)), true) . ";\n";
 		$conn .= "?".">";
 		$ok = @file_put_contents($nom_fic, $conn, LOCK_EX) !== false;
 	}

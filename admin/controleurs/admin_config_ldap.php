@@ -74,6 +74,10 @@ function lireConfigLdap($fichier) {
 		if (isset($$variable))
 			$config[$cle] = $$variable;
 	$config['tls'] = (bool) $config['tls'];
+	// Mot de passe éventuellement chiffré (SecuCrypto) : en clair en mémoire, vide s'il est illisible
+	$pwd = SecuCrypto::Dechiffre($config['pwd']);
+	$config['pwdIllisible'] = ($pwd === false);
+	$config['pwd'] = ($pwd === false) ? '' : $pwd;
 	return $config;
 }
 
@@ -110,7 +114,7 @@ $form_vars = array(
 	'p_adresse'                     => array('string', ''),
 	'p_port'                        => array('port', ''),
 	'p_login_ldap'                  => array('string', ''),
-	'p_pwd_ldap'                    => array('string', ''),    // brut : jamais renvoyé dans la page
+	'p_pwd_ldap_suppr'              => array('int', 0),        // 1 : supprimer le mot de passe enregistré
 	'p_use_tls'                     => array('int', 0),
 	'p_base_ldap'                   => array('string', ''),    // chemin choisi ; vide = chemin saisi
 	'p_base_ldap_autre'             => array('string', ''),
@@ -118,6 +122,8 @@ $form_vars = array(
 );
 foreach ($form_vars as $var => $params)
 	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+// Mot de passe lu brut (non encodé par CleanInput : il est renvoyé tel quel à l'annuaire), jamais renvoyé dans la page
+$p_pwd_ldap = (isset($_POST['p_pwd_ldap']) && is_string($_POST['p_pwd_ldap'])) ? $_POST['p_pwd_ldap'] : '';
 foreach (array('p_etape', 'p_action', 'p_retour', 'p_ConvertLdapUtf8toIso', 'p_ActiveModeDiagnostic', 'p_use_tls') as $var)
 	$$var = (int) $$var;
 if ($_SERVER['REQUEST_METHOD'] !== 'POST')
@@ -127,6 +133,7 @@ $trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
 $trad['SousTitrePage'] = get_vocab('admin_titre_config_ldap');
 $d['etape'] = $p_etape;
 $d['ldapDisponible'] = function_exists('ldap_connect');
+Settings::chiffrerSecrets();	// mot de passe encore en clair dans config_ldap.inc.php : chiffré si la clé est valide
 $configActuelle = lireConfigLdap($fichierConfig);
 
 // Étape 0 : enregistrement des réglages
@@ -200,7 +207,8 @@ if ($p_etape == 3)
 		$conn .= "\$ldap_port = ".var_export($connexion['port'], true).";\n";
 		$conn .= "# l'identifiant et le mot de passe dans le cas d'un accès non anonyme\n";
 		$conn .= "\$ldap_login = ".var_export($connexion['login'], true).";\n";
-		$conn .= "\$ldap_pwd = ".var_export($connexion['pwd'], true).";\n";
+		$conn .= "# mot de passe chiffré avec la clé \$gx_cleSecrete de connect.inc.php (en clair si elle n'est pas définie)\n";
+		$conn .= "\$ldap_pwd = ".var_export(SecuCrypto::Chiffre($connexion['pwd']), true).";\n";
 		$conn .= "# le chemin d'accès dans l'annuaire\n";
 		$conn .= "\$ldap_base = ".var_export($base, true).";\n";
 		$conn .= "# filtre LDAP supplémentaire (facultatif)\n";
@@ -244,7 +252,9 @@ elseif ($p_etape == 2)
 	$pwd = (string) $p_pwd_ldap;
 	// mot de passe laissé vide : on garde celui déjà saisi dans l'assistant, ou celui du fichier, si l'identifiant n'a pas changé
 	$precedent = isset($_SESSION['grr_ldap_assistant']['connexion']) ? $_SESSION['grr_ldap_assistant']['connexion'] : null;
-	if ($pwd === '' && $login !== '' && $precedent !== null && $login === $precedent['login'] && $precedent['pwd'] !== '')
+	if ($pwd === '' && $p_pwd_ldap_suppr == 1)
+		$pwd = '';	// suppression demandée : connexion sans mot de passe
+	elseif ($pwd === '' && $login !== '' && $precedent !== null && $login === $precedent['login'] && $precedent['pwd'] !== '')
 		$pwd = $precedent['pwd'];
 	elseif ($pwd === '' && $login !== '' && $configActuelle !== null && $login === (string) $configActuelle['login'])
 		$pwd = (string) $configActuelle['pwd'];
@@ -313,7 +323,7 @@ else
 			'base'    => $configActuelle['base'],
 			'filter'  => $configActuelle['filter'],
 			'login'   => $configActuelle['login'],
-			'pwdMasque' => str_repeat('*', strlen((string) $configActuelle['pwd'])),
+			'pwdMasque' => ($configActuelle['pwd'] !== '') ? '********' : '',	// longueur non révélée
 			'tls'     => $configActuelle['tls']
 		);
 		$d['tests'] = array();

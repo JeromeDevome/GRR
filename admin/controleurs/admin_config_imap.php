@@ -37,8 +37,7 @@ $form_vars = array(
 	'p_imap_ssl'      => array('string', null),
 	'p_imap_cert'     => array('string', null),
 	'p_imap_tls'      => array('string', null),
-	'p_imap_login'    => array('string', ''),
-	'p_imap_password' => array('string', '')      // brut : jamais affiché
+	'p_imap_login'    => array('string', '')
 );
 foreach ($form_vars as $var => $params)
 	$$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
@@ -47,6 +46,8 @@ $p_action = (int) $p_action;
 $trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
 $trad['SousTitrePage'] = get_vocab('admin_titre_config_imap');
 $p_imap_login = trim((string) $p_imap_login);
+// Mot de passe de test lu brut (non encodé par CleanInput : il est envoyé tel quel au serveur IMAP), jamais enregistré ni réaffiché
+$p_imap_password = (isset($_POST['p_imap_password']) && is_string($_POST['p_imap_password'])) ? $_POST['p_imap_password'] : '';
 
 // Valeurs admises des listes
 $valeurs_admises = array(

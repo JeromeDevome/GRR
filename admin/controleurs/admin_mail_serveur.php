@@ -24,12 +24,12 @@ SecuAccess::CheckAccess(6, $back);
 // les variables attendues et leur type
 $form_vars = array(
     'p_submit' => array('int', 0),
+    'p_grr_mail_Password_suppr' => array('int', 0),
     'p_automatic_mail' => array('int', 0),
     'p_mail_serveur_from' => array('string', ''),
     'p_grr_mail_method' => array('alphanumeric', 'bloque'),
     'p_grr_mail_smtp' => array('string', ''),
     'p_grr_mail_Username' => array('string', ''),
-    'p_grr_mail_Password' => array('string', ''),
     'p_grr_mail_from' => array('string', ''),
     'p_grr_mail_fromname' => array('string', ''),
     'p_smtp_secure' => array('alphanumeric', ''),
@@ -46,6 +46,8 @@ $form_vars = array(
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+// Mot de passe SMTP lu brut (non encodé par CleanInput : il est renvoyé tel quel au serveur SMTP), jamais réaffiché dans la page
+$p_grr_mail_Password = (isset($_POST['p_grr_mail_Password']) && is_string($_POST['p_grr_mail_Password'])) ? $_POST['p_grr_mail_Password'] : '';
 
 $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 
@@ -57,7 +59,11 @@ $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 		$settings_results[] = Settings::set2("grr_mail_method", $p_grr_mail_method);
 		$settings_results[] = Settings::set2("grr_mail_smtp", $p_grr_mail_smtp);
 		$settings_results[] = Settings::set2("grr_mail_Username", $p_grr_mail_Username);
-		$settings_results[] = Settings::set2("grr_mail_Password", $p_grr_mail_Password);
+		// Champ vide : mot de passe conservé, sauf suppression demandée ou utilisateur SMTP supprimé
+		if ($p_grr_mail_Password !== '')
+			$settings_results[] = Settings::setSecret2("grr_mail_Password", $p_grr_mail_Password);
+		elseif ($p_grr_mail_Password_suppr == 1 || $p_grr_mail_Username == '')
+			$settings_results[] = Settings::set2("grr_mail_Password", '');
 		$settings_results[] = Settings::set2("grr_mail_from", $p_grr_mail_from);
 		$settings_results[] = Settings::set2("grr_mail_fromname", $p_grr_mail_fromname);
 		$settings_results[] = Settings::set2("smtp_secure", $p_smtp_secure);
@@ -98,7 +104,11 @@ $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 	}
 
 /** Affichage de la page **/
+	Settings::chiffrerSecrets();
 	$AllSettings = Settings::getAll();
+	// Le mot de passe SMTP n'est jamais renvoyé au navigateur : seule son existence est indiquée
+	$d['smtpPwdExistant'] = ($AllSettings['grr_mail_Password'] ?? '') !== '';
+	unset($AllSettings['grr_mail_Password']);
 	$d['gMailExpediteur'] = $gc_MailExpediteur;
 	$d['fctMailRestriction'] = $gc_fonction_mail_restrictions;
 

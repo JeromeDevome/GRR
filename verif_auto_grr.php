@@ -50,11 +50,15 @@ if($appelDirect == true)
 	if (!isset($_GET['mdp']))
 		$_GET['mdp'] = $argv[1];
 
-	if ((!isset($_GET['mdp'])) || ($_GET['mdp'] != Settings::get("motdepasse_verif_auto_grr")) || (Settings::get("motdepasse_verif_auto_grr") == ''))
+	// Mot de passe haché (password_verify), ou encore en clair (anciennes versions) ; un mot de passe vide n'est jamais accepté
+	if (!isset($_GET['mdp']) || !Settings::verifierHache("motdepasse_verif_auto_grr", $_GET['mdp']))
 	{
 		echo "Le mot de passe fourni est invalide.";
 		die();
 	}
+	// Mot de passe encore en clair : haché dès la première exécution réussie
+	if (!Settings::estHache(Settings::get("motdepasse_verif_auto_grr")))
+		Settings::setHache2("motdepasse_verif_auto_grr", $_GET['mdp']);
 
 	DEFINE("CHEMIN_COMPLET_GRR",Settings::get("chemin_complet_grr"));
 	chdir(CHEMIN_COMPLET_GRR);

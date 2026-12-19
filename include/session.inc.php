@@ -1035,6 +1035,10 @@ function grr_verif_ldap($_login, $_password)
 }
 function grr_connect_ldap($l_adresse,$l_port,$l_login,$l_pwd, $use_tls, $msg_error = "no")
 {
+	// Mot de passe de config_ldap.inc.php éventuellement chiffré (SecuCrypto) ; illisible : échec d'identification
+	$l_pwd = SecuCrypto::Dechiffre($l_pwd);
+	if ($l_pwd === false)
+		return ($msg_error != "no") ? "error_3" : false;
 /* Daniel Antelme
 Obsolete function signature and it doesn't allow to use LDAPS
 //      $ds = @ldap_connect($l_adresse, $l_port);

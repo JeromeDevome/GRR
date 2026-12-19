@@ -50,7 +50,7 @@
 						<input type="radio" name="p_verif_reservation_auto" value="1" id="label_6b" {% if settings.verif_reservation_auto == 1 %} checked {% endif %} /> <label for="label_6b">{{ trad.verif_reservation_auto1 }}</label><br>
 						<br>
 						<div id="aff_dyn_verif_auto" {% if settings.verif_reservation_auto != 1 %}style="display:none"{% endif %}>
-							{{ form.input('p_motdepasse_verif_auto_grr', trad.verif_reservation_auto2, settings.motdepasse_verif_auto_grr, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-8', classDivInput: 'col col-sm-4 control-label', type: 'password'}) }}
+							{{ form.input('p_motdepasse_verif_auto_grr', trad.verif_reservation_auto2, '', {classGroup: 'col col-sm-12', classLabel: 'col col-sm-8', classDivInput: 'col col-sm-4 control-label', type: 'password', autocomplete: 'new-password', placeholder: d.verifAutoPwdExistant ? trad.admin_config_ldap_pwd_inchange : ''}) }}
 							{{ form.input('p_chemin_complet_grr', trad.verif_reservation_auto3, settings.chemin_complet_grr, {classGroup: 'col col-sm-12', classLabel: 'col col-sm-8', classDivInput: 'col col-sm-4 control-label'}) }}
 						</div>
 					</div>
@@ -65,7 +65,12 @@
 					</div>
 					<div class="card-body">
 						<p>{{ trad.execution_automatique_backup_explications|raw }}</p>
-						{{ form.input('p_motdepasse_backup', trad.execution_automatique_backup_mdp, settings.motdepasse_backup, {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'password'}) }}
+						{{ form.input('p_motdepasse_backup', trad.execution_automatique_backup_mdp, '', {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'password', autocomplete: 'new-password', placeholder: d.backupPwdExistant ? trad.admin_config_ldap_pwd_inchange : ''}) }}
+						{% if d.backupPwdExistant %}
+							<div class="col-sm-6 offset-sm-6">
+								{{ form.switch('p_motdepasse_backup_suppr', trad.admin_pwd_enregistre_supprimer, 0) }}
+							</div>
+						{% endif %}
 					</div>
 				</div>
 

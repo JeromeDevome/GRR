@@ -50,8 +50,14 @@ if ($p_mdp !== '')
 	if (!Settings::load())
 		die("Erreur chargement settings");
 
-	// Comparaison en temps constant ; un mot de passe vide n'est jamais accepté
-	if ((Settings::get("motdepasse_backup") == '') || !is_string($p_mdp) || !hash_equals((string)Settings::get("motdepasse_backup"), $p_mdp))
+	// Mot de passe haché (password_verify), ou encore en clair (anciennes versions) ; un mot de passe vide n'est jamais accepté
+	if (Settings::verifierHache("motdepasse_backup", $p_mdp))
+	{
+		// Mot de passe encore en clair : haché dès la première sauvegarde réussie
+		if (!Settings::estHache(Settings::get("motdepasse_backup")))
+			Settings::setHache2("motdepasse_backup", $p_mdp);
+	}
+	else
 	{
 		if (!isset($argv[1]))
 			echo begin_page("backup", $page = "no_session")."<p>";

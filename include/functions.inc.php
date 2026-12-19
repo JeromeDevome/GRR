@@ -794,7 +794,8 @@ function plages_libre_semaine_ressource($id_room, $month_week, $day_week, $year_
  	$ds = @ldap_connect($ldap_adresse, $ldap_port);
  	if ($ds)
  	{
- 		$r = @ldap_bind ($ds, $ldap_login, $ldap_pwd);
+ 		$ldap_pwd = SecuCrypto::Dechiffre($ldap_pwd); // éventuellement chiffré ; illisible : échec du bind
+ 		$r = ($ldap_pwd === false) ? false : @ldap_bind ($ds, $ldap_login, $ldap_pwd);
 		// Bind anonyme
  		if ($r)
  		{

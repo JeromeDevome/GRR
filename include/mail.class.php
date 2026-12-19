@@ -36,7 +36,7 @@ class Email{
 
 				$smtp1				= Settings::get('grr_mail_smtp');
 				$username			= Settings::get('grr_mail_Username');
-				$password			= Settings::get('grr_mail_Password');
+				$password			= Settings::getSecret('grr_mail_Password');
 				$mailDe				= Settings::get('grr_mail_from');
 				$smtpsecure			= Settings::get('smtp_secure');
 				$port				= Settings::get('smtp_port');
