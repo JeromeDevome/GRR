@@ -147,6 +147,8 @@ if ($d['pview'] != 1) {
         $d['miniCalentrier'] = minicalsTwig($year, $month, $day, $area, $room, $pageActuel);
         $d['selectionDateDirecte'] = jQuery_DatePickerTwig('', true); // champ date HTML
         $d['legende'] = show_colour_keyTwig($area);
+        if ((string)Settings::get('legend_icones') === '0') // 0 = afficher, comme legend
+            $d['legendeIcones'] = show_icon_keyTwig($area);
     }
     $d['classImage'] =  "image";
 

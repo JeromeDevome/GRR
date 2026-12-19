@@ -225,8 +225,9 @@
 								</tr>
 							</thead>
 							<tbody>
-								{# legend et imprimante : 0 = afficher #}
+								{# legend, legend_icones et imprimante : 0 = afficher #}
 								{{ champ.afficher('p_legend', trad.legend_msg, settings.legend, 0, trad) }}
+								{{ champ.afficher('p_legend_icones', trad.legend_icones_msg, settings.legend_icones ?? 1, 0, trad) }}
 								{{ champ.afficher('p_imprimante', trad.imprimante_msg, settings.imprimante, 0, trad) }}
 								{{ champ.afficher('p_pdf', trad.affichage_pdf, settings.pdf, 1, trad) }}
 								{{ champ.afficher('p_show_feries', trad.admin_page_reservation_feries, settings.show_feries, 1, trad) }}

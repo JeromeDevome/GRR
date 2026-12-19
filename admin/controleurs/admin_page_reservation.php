@@ -76,6 +76,7 @@ $reglages = array(
 	'p_display_level_view_entry'      => array('display_level_view_entry', 'int', $oui_non),
 	'p_javascript_info_disabled'      => array('javascript_info_disabled', 'int', $oui_non),
 	'p_legend'                        => array('legend', 'int', $oui_non),
+	'p_legend_icones'                 => array('legend_icones', 'int', $oui_non),
 	'p_imprimante'                    => array('imprimante', 'int', $oui_non),
 	'p_pdf'                           => array('pdf', 'int', $oui_non),
 	'p_show_feries'                   => array('show_feries', 'int', $oui_non),

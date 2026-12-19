@@ -1980,6 +1980,48 @@ function show_colour_keyTwig($area_id)
 	return $affichage;
 }
 
+/*
+Légende des icônes affichées dans les réservations du planning (lignes de tableau)
+Seules les icônes des fonctionnalités utilisées par au moins une ressource du domaine sont listées
+*/
+function show_icon_keyTwig($area_id)
+{
+	$fonctions = array('empruntee' => 0, 'option' => 0, 'moderation' => 0, 'cle' => 0, 'participant' => 0);
+	$res = grr_sql_query("SELECT MAX(active_ressource_empruntee = 'y'), MAX(delais_option_reservation > 0), MAX(moderate = 1), MAX(active_cle = 'y'), MAX(active_participant > 0)
+		FROM ".TABLE_PREFIX."_room WHERE area_id = ?", "i", [(int)$area_id]);
+	if ($res && ($row = mysqli_fetch_row($res)))
+		$fonctions = array_combine(array_keys($fonctions), array_map('intval', $row));
+
+	$icones = array();
+	if ($fonctions['empruntee'])
+		$icones[] = array('fa-solid fa-hand', 'legende_icone_empruntee', '');
+	if ($fonctions['option'])
+		$icones[] = array('fa-solid fa-flag', 'legende_icone_option', 'color:yellow;text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;');
+	if ($fonctions['moderation'])
+		$icones[] = array('fa-solid fa-clock', 'legende_icone_moderation', '');
+	if ($fonctions['cle'])
+		$icones[] = array('fa-solid fa-key', 'legende_icone_cle', '');
+	if (Settings::get('show_courrier') == 1)
+	{
+		$icones[] = array('fa-solid fa-envelope', 'legende_icone_courrier_recu', '');
+		$icones[] = array('fa-solid fa-hourglass-half', 'legende_icone_courrier_attente', '');
+	}
+	if ($fonctions['participant'])
+		$icones[] = array('fa-solid fa-person', 'legende_icone_participe', '');
+	$icones[] = array('fa-solid fa-paperclip', 'legende_icone_piece_jointe', '');
+	$icones[] = array('fa-solid fa-xmark', 'legende_icone_impossible', 'color:red;');
+
+	$affichage = '';
+	foreach ($icones as $icone)
+	{
+		$libelle = htmlspecialchars(get_vocab($icone[1]), ENT_QUOTES);
+		$style = ($icone[2] != '') ? ' style="'.$icone[2].'"' : '';
+		$affichage .= '<tr><td class="text-left"><i class="'.$icone[0].' fa-fw mr-1"'.$style.' aria-hidden="true"></i>'.$libelle.'</td></tr>';
+	}
+
+	return $affichage;
+}
+
 function synchro_groupe($idGroupe, $action)
 {
 	// idgroupes = 0 désigne les droits attribués individuellement : ne jamais les synchroniser (ils seraient supprimés)

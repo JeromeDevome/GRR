@@ -1,4 +1,4 @@
-{% macro menuHaut(settings, selecteur, miniCalentrier, selectionDateDirecte, legende, area, room) %}
+{% macro menuHaut(settings, selecteur, miniCalentrier, selectionDateDirecte, legende, area, room, legendeIcones = '') %}
     <div id ="menuHaut" class="row">
 
         <!-- Sites, domaine et ressources -->
@@ -34,10 +34,18 @@
                     </table>
                 </div>
             {% endif %}
+            {% if legendeIcones %}
+                <div id ="legendeIconesH" class="col-lg-2 col-md-3 col-xs-12">
+                    <table class="legende legende-icones">
+                        <caption>{{'show_icon_key'|trans}}</caption>
+                        {{legendeIcones|raw}}
+                    </table>
+                </div>
+            {% endif %}
     </div>
 {% endmacro %}
 
-{% macro menuGauche(settings, selecteur, miniCalentrier, selectionDateDirecte, legende, area, room) %}
+{% macro menuGauche(settings, selecteur, miniCalentrier, selectionDateDirecte, legende, area, room, legendeIcones = '') %}
     <div id ="menuGauche2">
 
         <!-- Sélection date directe -->
@@ -73,6 +81,14 @@
                     <table class="legende">
                         <caption>{{'show_color_key'|trans}}</caption>
                         {{legende|raw}}
+                    </table>
+                </div>
+            {% endif %}
+            {% if legendeIcones %}
+                <div id ="legendeIconesG">
+                    <table class="legende legende-icones">
+                        <caption>{{'show_icon_key'|trans}}</caption>
+                        {{legendeIcones|raw}}
                     </table>
                 </div>
             {% endif %}

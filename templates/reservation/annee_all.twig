@@ -134,6 +134,19 @@
     </div>
 {% endif %}
 
+{% if d.legendeIcones and d.pview != 1 %}
+    <div class="pleine center">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+            <div id ="legendeIconesG">
+                <table class="legende legende-icones">
+                    <caption>{{'show_icon_key'|trans}}</caption>
+                    {{d.legendeIcones|raw}}
+                </table>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
 {% endblock %}
 
 {% block javascript %}
