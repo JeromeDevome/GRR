@@ -178,6 +178,22 @@
     color: #5c3800;
 }
 
+/* Compteur global des éléments à traiter */
+.grr-header__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6em;
+    height: 1.6em;
+    padding: 0 .45em;
+    border-radius: 999px;
+    background: #d92d20;
+    color: #fff;
+    font-size: .8em;
+    font-weight: 700;
+    line-height: 1;
+}
+
 /* Liens HTML fournis par PHP / modules (connexion, liens perso) :
    font-size 0 masque les séparateurs texte (« - », espaces) entre les liens */
 .grr-header__auth,
@@ -538,11 +554,13 @@
         justify-content: flex-start;
     }
 
-    .grr-header__account-menu .grr-dropdown__caret {
+    .grr-header__account-menu .grr-dropdown__caret,
+    .grr-header__todo-menu .grr-dropdown__caret {
         margin-left: auto;
     }
 
-    .grr-header__account-menu .grr-dropdown__menu {
+    .grr-header__account-menu .grr-dropdown__menu,
+    .grr-header__todo-menu .grr-dropdown__menu {
         position: static;
         min-width: 0;
         margin: 2px 0 4px 26px;

@@ -76,6 +76,12 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 			$d['enregistrement'] = 3;
 			$d['enregistrement_msg'] = get_vocab('admin_msg_type_suppr_dernier');
 		}
+		// Type des réservations créées à partir des demandes (réglages des réservations) : non supprimable
+		elseif ($p_type_del == (int)Settings::get('demande_resa_type'))
+		{
+			$d['enregistrement'] = 3;
+			$d['enregistrement_msg'] = get_vocab('admin_msg_type_suppr_demande');
+		}
 		elseif (($test1 != 0) || ($test2 != 0))
 		{
 			$d['enregistrement'] = 3;
@@ -97,7 +103,13 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 	/* Action fusionner */
 	elseif ($p_action == 4)
 	{
-		if ($p_type1 > 0 && $p_type2 > 0 && ($p_type1 != $p_type2))
+		// le type 1 est supprimé par la fusion : refusé s'il s'agit du type des demandes de réservation
+		if ($p_type1 > 0 && $p_type1 == (int)Settings::get('demande_resa_type'))
+		{
+			$d['enregistrement'] = 3;
+			$d['enregistrement_msg'] = get_vocab('admin_msg_type_suppr_demande');
+		}
+		elseif ($p_type1 > 0 && $p_type2 > 0 && ($p_type1 != $p_type2))
 		{
 			$type_letter_1 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type1."'");
 			$type_letter_2 = grr_sql_query1("SELECT type_letter FROM ".TABLE_PREFIX."_type_area WHERE id = '".$p_type2."'");
@@ -153,6 +165,7 @@ $d['enregistrement_msg']	= $p_enregistrement_msg;
 	$sql = "SELECT id, type_name, order_display, couleurhexa, couleurtexte, type_letter, disponible FROM ".TABLE_PREFIX."_type_area ORDER BY order_display,type_letter";
 	$typesResa = grr_sql_query($sql);
 	$d['nbTypes'] = $typesResa ? mysqli_num_rows($typesResa) : 0; // le dernier type ne peut pas être supprimé
+	$d['typeDemandeResa'] = (int)Settings::get('demande_resa_type'); // ni le type des demandes de réservation
 
 	echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'types' => $typesResa, 'listeManquant' => $listeManquant));
 

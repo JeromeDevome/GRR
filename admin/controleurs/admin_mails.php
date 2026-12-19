@@ -65,12 +65,16 @@ $mails_onglets = array(
 		'mails_resa_7_1' => 'mail_desc_dest_adm',
 		'mails_resa_7_2' => 'mail_desc_dest_beneficiaire',
 		'mails_resa_7_3' => 'mail_desc_dest_adm')),
-	'creationcompte' => array('titre' => 'mail_type_compte_creation', 'mails' => array(
+	'creationcompte' => array('titre' => 'mails_creationcompte', 'mails' => array(
 		'mails_creationcompte' => 'mail_desc_compte_creation_admin')),
 	'demandecompte' => array('titre' => 'mail_type_compte_demande', 'mails' => array(
 		'mails_demandecompte' => 'mail_desc_compte_creation',
 		'mails_demandecompte2' => 'mail_desc_compte_decision1',
 		'mails_demandecompte3' => 'mail_desc_compte_decision2')),
+	'demanderesa' => array('titre' => 'mail_type_resa_demande', 'mails' => array(
+		'mails_demanderesa' => 'mail_desc_resa_demande_depot',
+		'mails_demanderesa2' => 'mail_desc_resa_demande_acceptee',
+		'mails_demanderesa3' => 'mail_desc_resa_demande_refusee')),
 	'reinitmdp' => array('titre' => 'mail_type_reinit_mdp', 'mails' => array(
 		'mails_reinitmdp' => 'mail_desc_reinit_mdp')),
 );

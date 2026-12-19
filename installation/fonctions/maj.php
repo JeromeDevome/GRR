@@ -1510,6 +1510,9 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_utilisateurs ADD telephone_fixe VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' AFTER telephone_mobile;");
 
+		// Demandes de réservation du formulaire contactresa, en attente de validation par un gestionnaire
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_demande_resa (`id` int(11) NOT NULL AUTO_INCREMENT, `date_demande` int(11) NOT NULL DEFAULT '0', `statut` tinyint(1) NOT NULL DEFAULT '0', `login` varchar(190) NOT NULL DEFAULT '', `nom` varchar(100) NOT NULL DEFAULT '', `prenom` varchar(100) NOT NULL DEFAULT '', `email` varchar(255) NOT NULL DEFAULT '', `telephone` varchar(20) NOT NULL DEFAULT '', `sujet` text NOT NULL, `room_id` int(11) NOT NULL DEFAULT '0', `start_time` int(11) NOT NULL DEFAULT '0', `end_time` int(11) NOT NULL DEFAULT '0', `gestionnaire` varchar(190) NOT NULL DEFAULT '', `date_traitement` int(11) NOT NULL DEFAULT '0', `motif` text NOT NULL, `entry_id` int(11) NOT NULL DEFAULT '0', PRIMARY KEY (`id`), KEY `statut_room` (`statut`, `room_id`)) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;");
+
 		// Couleur propre à la ressource, prioritaire sur la couleur du type dans les plannings
 		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_room LIKE 'couleur_active'"));
 		if ($exists == 0)

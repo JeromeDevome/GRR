@@ -9,7 +9,81 @@
 {% block content %}
         <div id="container">
 
+            {% if d.message|default('') %}
+                {{ msgSyst.messageSuccess('', d.message) }}
+            {% endif %}
+            {% if d.messageErreur|default('') %}
+                {{ msgSyst.messageDanger('', d.messageErreur) }}
+            {% endif %}
+
             {% if d.acces == 1 %}
+
+            {# Demandes du formulaire de demande de réservation : en attente, invisibles dans le planning #}
+            <div class="col col-md-12 col-sm-12 col-xs-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                        <i class="fas fa-envelope-open-text mr-1"></i>
+                        {{ demandes|length }} {{ 'demande_resa_titre'|trans }}
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        {% if demandes %}
+                        <p class="text-muted small"><i class="fas fa-info-circle"></i> {{ 'demande_resa_explication'|trans }}</p>
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th>{{ 'demande_resa_demandeur'|trans }}</th>
+                                    <th>{{ 'room'|trans }}</th>
+                                    <th>{{ 'demande_resa_creneau'|trans }}</th>
+                                    <th>{{ 'demande_resa_sujet'|trans }}</th>
+                                    <th style="width: 1%;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for demande in demandes %}
+                                    <tr>
+                                        <td>
+                                            {{ demande.demandeur }}<br>
+                                            <small><a href="mailto:{{ demande.email }}">{{ demande.email }}</a>{% if demande.telephone %}<br>{{ demande.telephone }}{% endif %}</small><br>
+                                            <small class="text-muted">{{ 'demande_resa_recue_le'|trans }} {{ demande.date_demande }}</small>
+                                        </td>
+                                        <td>{{ demande.ressource }}<br><small class="text-muted">{{ demande.domaine }}</small></td>
+                                        <td>
+                                            {{ demande.debut }}<br>{{ demande.fin }}
+                                            {% if demande.conflit %}
+                                                <br><span class="badge badge-danger"><i class="fas fa-exclamation-triangle"></i> {{ 'demande_resa_creneau_occupe'|trans }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ demande.sujet|nl2br }}</td>
+                                        <td class="text-nowrap">
+                                            <form method="POST" class="d-inline" onsubmit="return confirm({{ 'demande_resa_confirmer_validation'|trans|json_encode }});">
+                                                <input type="hidden" name="demande_id" value="{{ demande.id }}">
+                                                <button type="submit" name="action_demande" value="valider" class="btn btn-success btn-sm" {% if demande.conflit %}disabled title="{{ 'demande_resa_creneau_occupe'|trans }}"{% endif %}>
+                                                    <i class="fas fa-check mr-1"></i> {{ 'demande_resa_valider'|trans }}
+                                                </button>
+                                            </form>
+                                            <button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('refus{{ demande.id }}').classList.toggle('d-none');">
+                                                <i class="fas fa-times mr-1"></i> {{ 'demande_resa_refuser'|trans }}
+                                            </button>
+                                            <form method="POST" id="refus{{ demande.id }}" class="d-none mt-2" onsubmit="return confirm({{ 'demande_resa_confirmer_refus'|trans|json_encode }});">
+                                                <input type="hidden" name="demande_id" value="{{ demande.id }}">
+                                                <textarea name="motif" class="form-control form-control-sm mb-1" rows="2" placeholder="{{ 'demande_resa_motif'|trans }}"></textarea>
+                                                <button type="submit" name="action_demande" value="refuser" class="btn btn-danger btn-sm">{{ 'demande_resa_confirmer_refus_bouton'|trans }}</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                            <p class="text-muted mb-0">{{ 'demande_resa_aucune'|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if resas %}
             <div class="col col-md-12 col-sm-12 col-xs-12">
                 <div class="card">
                     <div class="card-header">
@@ -73,6 +147,7 @@
                     </div><!-- /.card-body -->
                 </div>
             </div>
+            {% endif %}
             {% else %}
                 <div class="alert alert-danger" role="alert">
                     Accès réservé
@@ -85,6 +160,8 @@
 {% block javascript %}
 <script>
     // Sélectionner/Désélectionner tous les éléments
+    // le bloc de modération n'est affiché que s'il y a des réservations à modérer
+    if (document.getElementById('selectAll'))
     document.getElementById('selectAll').addEventListener('change', function() {
         const checkboxes = document.querySelectorAll('.moderation-checkbox');
         checkboxes.forEach(checkbox => {

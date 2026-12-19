@@ -104,6 +104,7 @@
 
 			var table = $('#tablelog').DataTable({
 				lengthChange: true,
+				order: [[0, 'desc']], // date : du plus récent au plus ancien
 				lengthMenu: [[10, 25, 50, 100, -1],[10, 25, 50, 100, 'All']],
 				dom:
 					"<'row mb-2'<'col-md-6 d-flex align-items-center flex-nowrap gap-2'lB><'col-md-6 d-flex justify-content-end'f>>" +

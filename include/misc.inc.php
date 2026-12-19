@@ -282,6 +282,7 @@ $gm_liste_settings = array(
 	"ldap_champ_recherche" => "uid",
 	"legend" => "1",
 	"legend_icones" => "1",
+	"demande_resa_type" => "0",
 	"lien_aide" => "",
 	"log_mail" => "0",
 	"login_logo" => "1",

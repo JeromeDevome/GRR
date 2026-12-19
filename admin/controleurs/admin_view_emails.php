@@ -31,6 +31,17 @@ foreach($form_vars as $var => $params)
 
 
 
+// Sujet : décodage MIME seulement s'il est encodé (=?charset?B|Q?...?=) ;
+// un sujet stocké en UTF-8 brut perdrait ses accents avec iconv_mime_decode
+function decodeSujetMail($sujet)
+{
+	$sujet = (string) $sujet;
+	if (strpos($sujet, '=?') === false)
+		return $sujet;
+	$decode = iconv_mime_decode($sujet, ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8');
+	return ($decode === false) ? $sujet : $decode;
+}
+
 $logsMail = array ();
 $visuMail = array();
 
@@ -42,7 +53,7 @@ $visuMail = array();
 		if ($res)
 		{
 			$row = grr_sql_row($res, 0);
-			$visuMail = array('datets' => $row[0], 'date' => date("d-m-Y H:i:s", $row[0]), 'de' => $row[1], 'a' => $row[2], 'sujet' => iconv_mime_decode($row[3], ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8'), 'message' => $row[4], 'erreur' => $row[5], 'template' => $row[6], 'type' => $row[7], 'idresa' => $row[8]);
+			$visuMail = array('datets' => $row[0], 'date' => date("d-m-Y H:i:s", $row[0]), 'de' => $row[1], 'a' => $row[2], 'sujet' => decodeSujetMail($row[3]), 'message' => $row[4], 'erreur' => $row[5], 'template' => $row[6], 'type' => $row[7], 'idresa' => $row[8]);
 		}
 	}
 
@@ -57,7 +68,7 @@ $visuMail = array();
 	{
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 		{
-			$logsMail[] = array('idlogmail' => $row[5], 'datets' => $row[0], 'date' => date("d-m-Y H:i:s", $row[0]), 'de' => $row[1], 'a' => $row[2], 'sujet' => iconv_mime_decode($row[3], ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8'), 'message' => substr($row[4], 0, 50), 'erreur' => $row[6], 'idresa' => $row[7]);
+			$logsMail[] = array('idlogmail' => $row[5], 'datets' => $row[0], 'date' => date("d-m-Y H:i:s", $row[0]), 'de' => $row[1], 'a' => $row[2], 'sujet' => decodeSujetMail($row[3]), 'message' => substr($row[4], 0, 50), 'erreur' => $row[6], 'idresa' => $row[7]);
 		}
 	}
 

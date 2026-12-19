@@ -44,7 +44,15 @@ if ($vacances !== false) {
 $oui_non = array(0, 1);
 $affichage = array(0, 1, 2); // ne pas afficher / afficher / infobulle
 $niveaux = array(0, 1, 2, 3, 4, 5, 6);
+// Types de réservation : type des réservations créées à la validation des demandes (formulaire contactresa)
+$typesReservation = array();
+$res = grr_sql_query("SELECT id, type_letter, type_name FROM ".TABLE_PREFIX."_type_area ORDER BY order_display, type_letter");
+if ($res)
+	while ($ligne = mysqli_fetch_row($res))
+		$typesReservation[] = array('id' => (int) $ligne[0], 'lettre' => $ligne[1], 'nom' => $ligne[2]);
 $reglages = array(
+	// 0 : type par défaut du domaine de la ressource
+	'p_demande_resa_type'             => array('demande_resa_type', 'int', array_merge(array(0), array_column($typesReservation, 'id'))),
 	// Accès & droits
 	'p_visu_fiche_description'        => array('visu_fiche_description', 'int', $niveaux),
 	'p_acces_fiche_reservation'       => array('acces_fiche_reservation', 'int', $niveaux),
@@ -214,6 +222,7 @@ if (Settings::get('module_multisite') == 1) {
 }
 
 //$d['zonesVacances']   = $zonesVacances;
+$d['typesReservation'] = $typesReservation;
 $d['infosPlanning']   = $infosPlanning;
 $d['statutsPlanning'] = $statutsPlanning;
 

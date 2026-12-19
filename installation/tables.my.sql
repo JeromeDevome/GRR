@@ -528,6 +528,30 @@ CREATE TABLE grr_utilisateurs_demandes (
 	PRIMARY KEY (`idutilisateursdemandes`)
 )DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- grr_demande_resa : demandes du formulaire de demande de réservation (contactresa), en attente de validation par un gestionnaire
+-- statut : 0 en attente, 1 validée (réservation entry_id créée), 2 refusée
+DROP TABLE IF EXISTS grr_demande_resa;
+CREATE TABLE grr_demande_resa (
+	`id` int(11) NOT NULL AUTO_INCREMENT,
+	`date_demande` int(11) NOT NULL DEFAULT '0',
+	`statut` tinyint(1) NOT NULL DEFAULT '0',
+	`login` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+	`nom` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+	`prenom` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+	`email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+	`telephone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+	`sujet` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+	`room_id` int(11) NOT NULL DEFAULT '0',
+	`start_time` int(11) NOT NULL DEFAULT '0',
+	`end_time` int(11) NOT NULL DEFAULT '0',
+	`gestionnaire` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+	`date_traitement` int(11) NOT NULL DEFAULT '0',
+	`motif` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+	`entry_id` int(11) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`),
+	KEY `statut_room` (`statut`, `room_id`)
+)DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- grr_utilisateurs_groupes
 DROP TABLE IF EXISTS grr_utilisateurs_groupes;
 CREATE TABLE grr_utilisateurs_groupes (

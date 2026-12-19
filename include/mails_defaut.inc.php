@@ -1169,4 +1169,149 @@ $liste_mails_defaut = array(
 		'titre' => 'Test från %urlgrr%',
 		'valeur' => '<p>Välkommen till <span style="background-color: rgb(255, 255, 0);"><font style="background-color: rgb(255, 255, 0);" color="#000000"></font>%nomdusite%</span> hos %nometablissement%<br></p>Det här meddelandet <b>bekräftar </b>konfigurationen av din e-postserver.<p></p><p></p><p><br></p><p>E-post skickad från administrationen av ditt GRR.<br><br></p><p></p><p></p>',
 	),
+	// Demandes de réservation (formulaire contactresa) : dépôt, acceptation, refus
+	'mails_demanderesa_fr-fr' => array(
+		'titre' => 'Demande de réservation %ressource% : %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Message automatique émis par le site GRR : %urlgrr%</p><p>Nouvelle demande de réservation, en attente de validation par un gestionnaire :</p><p>Demandeur : %formprenom% %formnom%<br>Email : %formemail%<br>Téléphone : %formtelephone%</p><p>Domaine : %domaine%<br>Ressource : %ressource%<br>Début : %resadatedebut%<br>Fin : %resadatefin%<br>Sujet : %resadescription%</p><p>---</p><p>Veuillez ne pas répondre à ce mail.</p>',
+	),
+	'mails_demanderesa2_fr-fr' => array(
+		'titre' => 'Votre demande de réservation a été acceptée',
+		'valeur' => '<p>%nometablissement% - Message automatique émis par le site GRR : %urlgrr%</p><p>Bonjour %formprenom% %formnom%,</p><p>Votre demande de réservation a été acceptée.</p><p>Domaine : %domaine%<br>Ressource : %ressource%<br>Début : %resadatedebut%<br>Fin : %resadatefin%<br>Sujet : %resadescription%</p><p>---</p><p>Veuillez ne pas répondre à ce mail.</p>',
+	),
+	'mails_demanderesa3_fr-fr' => array(
+		'titre' => 'Votre demande de réservation a été refusée',
+		'valeur' => '<p>%nometablissement% - Message automatique émis par le site GRR : %urlgrr%</p><p>Bonjour %formprenom% %formnom%,</p><p>Votre demande de réservation a été refusée.</p><p>Domaine : %domaine%<br>Ressource : %ressource%<br>Début : %resadatedebut%<br>Fin : %resadatefin%<br>Sujet : %resadescription%</p><p>Motif : %decisionmotif%</p><p>---</p><p>Veuillez ne pas répondre à ce mail.</p>',
+	),
+	'mails_demanderesa_en-gb' => array(
+		'titre' => 'Booking request %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Automatic message sent by the GRR site: %urlgrr%</p><p>New booking request, awaiting approval by a manager:</p><p>Requester: %formprenom% %formnom%<br>Email: %formemail%<br>Phone: %formtelephone%</p><p>Area: %domaine%<br>Resource: %ressource%<br>Start: %resadatedebut%<br>End: %resadatefin%<br>Subject: %resadescription%</p><p>---</p><p>Please do not reply to this email.</p>',
+	),
+	'mails_demanderesa2_en-gb' => array(
+		'titre' => 'Your booking request has been accepted',
+		'valeur' => '<p>%nometablissement% - Automatic message sent by the GRR site: %urlgrr%</p><p>Hello %formprenom% %formnom%,</p><p>Your booking request has been accepted.</p><p>Area: %domaine%<br>Resource: %ressource%<br>Start: %resadatedebut%<br>End: %resadatefin%<br>Subject: %resadescription%</p><p>---</p><p>Please do not reply to this email.</p>',
+	),
+	'mails_demanderesa3_en-gb' => array(
+		'titre' => 'Your booking request has been rejected',
+		'valeur' => '<p>%nometablissement% - Automatic message sent by the GRR site: %urlgrr%</p><p>Hello %formprenom% %formnom%,</p><p>Your booking request has been rejected.</p><p>Area: %domaine%<br>Resource: %ressource%<br>Start: %resadatedebut%<br>End: %resadatefin%<br>Subject: %resadescription%</p><p>Reason: %decisionmotif%</p><p>---</p><p>Please do not reply to this email.</p>',
+	),
+	'mails_demanderesa_de-de' => array(
+		'titre' => 'Reservierungsanfrage %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Automatische Nachricht der GRR-Website: %urlgrr%</p><p>Neue Reservierungsanfrage, wartet auf Bestätigung durch einen Verwalter:</p><p>Antragsteller: %formprenom% %formnom%<br>E-Mail: %formemail%<br>Telefon: %formtelephone%</p><p>Bereich: %domaine%<br>Ressource: %ressource%<br>Beginn: %resadatedebut%<br>Ende: %resadatefin%<br>Betreff: %resadescription%</p><p>---</p><p>Bitte antworten Sie nicht auf diese E-Mail.</p>',
+	),
+	'mails_demanderesa2_de-de' => array(
+		'titre' => 'Ihre Reservierungsanfrage wurde angenommen',
+		'valeur' => '<p>%nometablissement% - Automatische Nachricht der GRR-Website: %urlgrr%</p><p>Guten Tag %formprenom% %formnom%,</p><p>Ihre Reservierungsanfrage wurde angenommen.</p><p>Bereich: %domaine%<br>Ressource: %ressource%<br>Beginn: %resadatedebut%<br>Ende: %resadatefin%<br>Betreff: %resadescription%</p><p>---</p><p>Bitte antworten Sie nicht auf diese E-Mail.</p>',
+	),
+	'mails_demanderesa3_de-de' => array(
+		'titre' => 'Ihre Reservierungsanfrage wurde abgelehnt',
+		'valeur' => '<p>%nometablissement% - Automatische Nachricht der GRR-Website: %urlgrr%</p><p>Guten Tag %formprenom% %formnom%,</p><p>Ihre Reservierungsanfrage wurde abgelehnt.</p><p>Bereich: %domaine%<br>Ressource: %ressource%<br>Beginn: %resadatedebut%<br>Ende: %resadatefin%<br>Betreff: %resadescription%</p><p>Grund: %decisionmotif%</p><p>---</p><p>Bitte antworten Sie nicht auf diese E-Mail.</p>',
+	),
+	'mails_demanderesa_es-es' => array(
+		'titre' => 'Solicitud de reserva %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Mensaje automático enviado por el sitio GRR: %urlgrr%</p><p>Nueva solicitud de reserva, pendiente de validación por un gestor:</p><p>Solicitante: %formprenom% %formnom%<br>Correo: %formemail%<br>Teléfono: %formtelephone%</p><p>Dominio: %domaine%<br>Recurso: %ressource%<br>Inicio: %resadatedebut%<br>Fin: %resadatefin%<br>Asunto: %resadescription%</p><p>---</p><p>Por favor, no responda a este correo.</p>',
+	),
+	'mails_demanderesa2_es-es' => array(
+		'titre' => 'Su solicitud de reserva ha sido aceptada',
+		'valeur' => '<p>%nometablissement% - Mensaje automático enviado por el sitio GRR: %urlgrr%</p><p>Hola %formprenom% %formnom%:</p><p>Su solicitud de reserva ha sido aceptada.</p><p>Dominio: %domaine%<br>Recurso: %ressource%<br>Inicio: %resadatedebut%<br>Fin: %resadatefin%<br>Asunto: %resadescription%</p><p>---</p><p>Por favor, no responda a este correo.</p>',
+	),
+	'mails_demanderesa3_es-es' => array(
+		'titre' => 'Su solicitud de reserva ha sido rechazada',
+		'valeur' => '<p>%nometablissement% - Mensaje automático enviado por el sitio GRR: %urlgrr%</p><p>Hola %formprenom% %formnom%:</p><p>Su solicitud de reserva ha sido rechazada.</p><p>Dominio: %domaine%<br>Recurso: %ressource%<br>Inicio: %resadatedebut%<br>Fin: %resadatefin%<br>Asunto: %resadescription%</p><p>Motivo: %decisionmotif%</p><p>---</p><p>Por favor, no responda a este correo.</p>',
+	),
+	'mails_demanderesa_it-it' => array(
+		'titre' => 'Richiesta di prenotazione %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Messaggio automatico inviato dal sito GRR: %urlgrr%</p><p>Nuova richiesta di prenotazione, in attesa di convalida da parte di un gestore:</p><p>Richiedente: %formprenom% %formnom%<br>E-mail: %formemail%<br>Telefono: %formtelephone%</p><p>Dominio: %domaine%<br>Risorsa: %ressource%<br>Inizio: %resadatedebut%<br>Fine: %resadatefin%<br>Oggetto: %resadescription%</p><p>---</p><p>Per favore non rispondere a questa email.</p>',
+	),
+	'mails_demanderesa2_it-it' => array(
+		'titre' => 'La vostra richiesta di prenotazione è stata accettata',
+		'valeur' => '<p>%nometablissement% - Messaggio automatico inviato dal sito GRR: %urlgrr%</p><p>Buongiorno %formprenom% %formnom%,</p><p>La vostra richiesta di prenotazione è stata accettata.</p><p>Dominio: %domaine%<br>Risorsa: %ressource%<br>Inizio: %resadatedebut%<br>Fine: %resadatefin%<br>Oggetto: %resadescription%</p><p>---</p><p>Per favore non rispondere a questa email.</p>',
+	),
+	'mails_demanderesa3_it-it' => array(
+		'titre' => 'La vostra richiesta di prenotazione è stata rifiutata',
+		'valeur' => '<p>%nometablissement% - Messaggio automatico inviato dal sito GRR: %urlgrr%</p><p>Buongiorno %formprenom% %formnom%,</p><p>La vostra richiesta di prenotazione è stata rifiutata.</p><p>Dominio: %domaine%<br>Risorsa: %ressource%<br>Inizio: %resadatedebut%<br>Fine: %resadatefin%<br>Oggetto: %resadescription%</p><p>Motivo: %decisionmotif%</p><p>---</p><p>Per favore non rispondere a questa email.</p>',
+	),
+	'mails_demanderesa_pt-pt' => array(
+		'titre' => 'Pedido de reserva %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Mensagem automática enviada pelo site GRR: %urlgrr%</p><p>Novo pedido de reserva, a aguardar validação por um gestor:</p><p>Requerente: %formprenom% %formnom%<br>Email: %formemail%<br>Telefone: %formtelephone%</p><p>Domínio: %domaine%<br>Recurso: %ressource%<br>Início: %resadatedebut%<br>Fim: %resadatefin%<br>Assunto: %resadescription%</p><p>---</p><p>Por favor, não responda a este email.</p>',
+	),
+	'mails_demanderesa2_pt-pt' => array(
+		'titre' => 'O seu pedido de reserva foi aceite',
+		'valeur' => '<p>%nometablissement% - Mensagem automática enviada pelo site GRR: %urlgrr%</p><p>Olá %formprenom% %formnom%,</p><p>O seu pedido de reserva foi aceite.</p><p>Domínio: %domaine%<br>Recurso: %ressource%<br>Início: %resadatedebut%<br>Fim: %resadatefin%<br>Assunto: %resadescription%</p><p>---</p><p>Por favor, não responda a este email.</p>',
+	),
+	'mails_demanderesa3_pt-pt' => array(
+		'titre' => 'O seu pedido de reserva foi recusado',
+		'valeur' => '<p>%nometablissement% - Mensagem automática enviada pelo site GRR: %urlgrr%</p><p>Olá %formprenom% %formnom%,</p><p>O seu pedido de reserva foi recusado.</p><p>Domínio: %domaine%<br>Recurso: %ressource%<br>Início: %resadatedebut%<br>Fim: %resadatefin%<br>Assunto: %resadescription%</p><p>Motivo: %decisionmotif%</p><p>---</p><p>Por favor, não responda a este email.</p>',
+	),
+	'mails_demanderesa_nl-nl' => array(
+		'titre' => 'Reserveringsaanvraag %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Automatisch bericht van de GRR-site: %urlgrr%</p><p>Nieuwe reserveringsaanvraag, wacht op validatie door een beheerder:</p><p>Aanvrager: %formprenom% %formnom%<br>E-mail: %formemail%<br>Telefoon: %formtelephone%</p><p>Domein: %domaine%<br>Bron: %ressource%<br>Begin: %resadatedebut%<br>Einde: %resadatefin%<br>Onderwerp: %resadescription%</p><p>---</p><p>Gelieve niet op deze e-mail te antwoorden.</p>',
+	),
+	'mails_demanderesa2_nl-nl' => array(
+		'titre' => 'Uw reserveringsaanvraag is aanvaard',
+		'valeur' => '<p>%nometablissement% - Automatisch bericht van de GRR-site: %urlgrr%</p><p>Beste %formprenom% %formnom%,</p><p>Uw reserveringsaanvraag is aanvaard.</p><p>Domein: %domaine%<br>Bron: %ressource%<br>Begin: %resadatedebut%<br>Einde: %resadatefin%<br>Onderwerp: %resadescription%</p><p>---</p><p>Gelieve niet op deze e-mail te antwoorden.</p>',
+	),
+	'mails_demanderesa3_nl-nl' => array(
+		'titre' => 'Uw reserveringsaanvraag is geweigerd',
+		'valeur' => '<p>%nometablissement% - Automatisch bericht van de GRR-site: %urlgrr%</p><p>Beste %formprenom% %formnom%,</p><p>Uw reserveringsaanvraag is geweigerd.</p><p>Domein: %domaine%<br>Bron: %ressource%<br>Begin: %resadatedebut%<br>Einde: %resadatefin%<br>Onderwerp: %resadescription%</p><p>Reden: %decisionmotif%</p><p>---</p><p>Gelieve niet op deze e-mail te antwoorden.</p>',
+	),
+	'mails_demanderesa_da-dk' => array(
+		'titre' => 'Reservationsanmodning %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Automatisk besked fra GRR-webstedet: %urlgrr%</p><p>Ny reservationsanmodning, afventer godkendelse af en administrator:</p><p>Ansøger: %formprenom% %formnom%<br>E-mail: %formemail%<br>Telefon: %formtelephone%</p><p>Område: %domaine%<br>Ressource: %ressource%<br>Start: %resadatedebut%<br>Slut: %resadatefin%<br>Emne: %resadescription%</p><p>---</p><p>Svar venligst ikke på denne e-mail.</p>',
+	),
+	'mails_demanderesa2_da-dk' => array(
+		'titre' => 'Din reservationsanmodning er accepteret',
+		'valeur' => '<p>%nometablissement% - Automatisk besked fra GRR-webstedet: %urlgrr%</p><p>Hej %formprenom% %formnom%,</p><p>Din reservationsanmodning er accepteret.</p><p>Område: %domaine%<br>Ressource: %ressource%<br>Start: %resadatedebut%<br>Slut: %resadatefin%<br>Emne: %resadescription%</p><p>---</p><p>Svar venligst ikke på denne e-mail.</p>',
+	),
+	'mails_demanderesa3_da-dk' => array(
+		'titre' => 'Din reservationsanmodning er afvist',
+		'valeur' => '<p>%nometablissement% - Automatisk besked fra GRR-webstedet: %urlgrr%</p><p>Hej %formprenom% %formnom%,</p><p>Din reservationsanmodning er afvist.</p><p>Område: %domaine%<br>Ressource: %ressource%<br>Start: %resadatedebut%<br>Slut: %resadatefin%<br>Emne: %resadescription%</p><p>Begrundelse: %decisionmotif%</p><p>---</p><p>Svar venligst ikke på denne e-mail.</p>',
+	),
+	'mails_demanderesa_sv-se' => array(
+		'titre' => 'Bokningsförfrågan %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Automatiskt meddelande från GRR-webbplatsen: %urlgrr%</p><p>Ny bokningsförfrågan, väntar på godkännande av en ansvarig:</p><p>Sökande: %formprenom% %formnom%<br>E-post: %formemail%<br>Telefon: %formtelephone%</p><p>Område: %domaine%<br>Resurs: %ressource%<br>Start: %resadatedebut%<br>Slut: %resadatefin%<br>Ämne: %resadescription%</p><p>---</p><p>Svara inte på detta e-postmeddelande.</p>',
+	),
+	'mails_demanderesa2_sv-se' => array(
+		'titre' => 'Din bokningsförfrågan har godkänts',
+		'valeur' => '<p>%nometablissement% - Automatiskt meddelande från GRR-webbplatsen: %urlgrr%</p><p>Hej %formprenom% %formnom%,</p><p>Din bokningsförfrågan har godkänts.</p><p>Område: %domaine%<br>Resurs: %ressource%<br>Start: %resadatedebut%<br>Slut: %resadatefin%<br>Ämne: %resadescription%</p><p>---</p><p>Svara inte på detta e-postmeddelande.</p>',
+	),
+	'mails_demanderesa3_sv-se' => array(
+		'titre' => 'Din bokningsförfrågan har avslagits',
+		'valeur' => '<p>%nometablissement% - Automatiskt meddelande från GRR-webbplatsen: %urlgrr%</p><p>Hej %formprenom% %formnom%,</p><p>Din bokningsförfrågan har avslagits.</p><p>Område: %domaine%<br>Resurs: %ressource%<br>Start: %resadatedebut%<br>Slut: %resadatefin%<br>Ämne: %resadescription%</p><p>Skäl: %decisionmotif%</p><p>---</p><p>Svara inte på detta e-postmeddelande.</p>',
+	),
+	'mails_demanderesa_fi-fi' => array(
+		'titre' => 'Varauspyyntö %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - GRR-sivuston lähettämä automaattinen viesti: %urlgrr%</p><p>Uusi varauspyyntö odottaa ylläpitäjän hyväksyntää:</p><p>Pyytäjä: %formprenom% %formnom%<br>Sähköposti: %formemail%<br>Puhelin: %formtelephone%</p><p>Alue: %domaine%<br>Resurssi: %ressource%<br>Alku: %resadatedebut%<br>Loppu: %resadatefin%<br>Aihe: %resadescription%</p><p>---</p><p>Älä vastaa tähän viestiin.</p>',
+	),
+	'mails_demanderesa2_fi-fi' => array(
+		'titre' => 'Varauspyyntösi on hyväksytty',
+		'valeur' => '<p>%nometablissement% - GRR-sivuston lähettämä automaattinen viesti: %urlgrr%</p><p>Hei %formprenom% %formnom%,</p><p>Varauspyyntösi on hyväksytty.</p><p>Alue: %domaine%<br>Resurssi: %ressource%<br>Alku: %resadatedebut%<br>Loppu: %resadatefin%<br>Aihe: %resadescription%</p><p>---</p><p>Älä vastaa tähän viestiin.</p>',
+	),
+	'mails_demanderesa3_fi-fi' => array(
+		'titre' => 'Varauspyyntösi on hylätty',
+		'valeur' => '<p>%nometablissement% - GRR-sivuston lähettämä automaattinen viesti: %urlgrr%</p><p>Hei %formprenom% %formnom%,</p><p>Varauspyyntösi on hylätty.</p><p>Alue: %domaine%<br>Resurssi: %ressource%<br>Alku: %resadatedebut%<br>Loppu: %resadatefin%<br>Aihe: %resadescription%</p><p>Syy: %decisionmotif%</p><p>---</p><p>Älä vastaa tähän viestiin.</p>',
+	),
+	'mails_demanderesa_pl-pl' => array(
+		'titre' => 'Prośba o rezerwację %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Automatyczna wiadomość wysłana przez serwis GRR: %urlgrr%</p><p>Nowa prośba o rezerwację, oczekuje na zatwierdzenie przez zarządcę:</p><p>Wnioskodawca: %formprenom% %formnom%<br>E-mail: %formemail%<br>Telefon: %formtelephone%</p><p>Domena: %domaine%<br>Zasób: %ressource%<br>Początek: %resadatedebut%<br>Koniec: %resadatefin%<br>Temat: %resadescription%</p><p>---</p><p>Prosimy nie odpowiadać na tę wiadomość.</p>',
+	),
+	'mails_demanderesa2_pl-pl' => array(
+		'titre' => 'Twoja prośba o rezerwację została przyjęta',
+		'valeur' => '<p>%nometablissement% - Automatyczna wiadomość wysłana przez serwis GRR: %urlgrr%</p><p>Dzień dobry %formprenom% %formnom%,</p><p>Twoja prośba o rezerwację została przyjęta.</p><p>Domena: %domaine%<br>Zasób: %ressource%<br>Początek: %resadatedebut%<br>Koniec: %resadatefin%<br>Temat: %resadescription%</p><p>---</p><p>Prosimy nie odpowiadać na tę wiadomość.</p>',
+	),
+	'mails_demanderesa3_pl-pl' => array(
+		'titre' => 'Twoja prośba o rezerwację została odrzucona',
+		'valeur' => '<p>%nometablissement% - Automatyczna wiadomość wysłana przez serwis GRR: %urlgrr%</p><p>Dzień dobry %formprenom% %formnom%,</p><p>Twoja prośba o rezerwację została odrzucona.</p><p>Domena: %domaine%<br>Zasób: %ressource%<br>Początek: %resadatedebut%<br>Koniec: %resadatefin%<br>Temat: %resadescription%</p><p>Powód: %decisionmotif%</p><p>---</p><p>Prosimy nie odpowiadać na tę wiadomość.</p>',
+	),
+	'mails_demanderesa_el-gr' => array(
+		'titre' => 'Αίτημα κράτησης %ressource%: %formprenom% %formnom%',
+		'valeur' => '<p>%nometablissement% - Αυτόματο μήνυμα από τον ιστότοπο GRR: %urlgrr%</p><p>Νέο αίτημα κράτησης, σε αναμονή επικύρωσης από διαχειριστή:</p><p>Αιτών: %formprenom% %formnom%<br>Email: %formemail%<br>Τηλέφωνο: %formtelephone%</p><p>Τομέας: %domaine%<br>Πόρος: %ressource%<br>Έναρξη: %resadatedebut%<br>Λήξη: %resadatefin%<br>Θέμα: %resadescription%</p><p>---</p><p>Παρακαλούμε μην απαντήσετε σε αυτό το μήνυμα.</p>',
+	),
+	'mails_demanderesa2_el-gr' => array(
+		'titre' => 'Το αίτημα κράτησής σας έγινε δεκτό',
+		'valeur' => '<p>%nometablissement% - Αυτόματο μήνυμα από τον ιστότοπο GRR: %urlgrr%</p><p>Γεια σας %formprenom% %formnom%,</p><p>Το αίτημα κράτησής σας έγινε δεκτό.</p><p>Τομέας: %domaine%<br>Πόρος: %ressource%<br>Έναρξη: %resadatedebut%<br>Λήξη: %resadatefin%<br>Θέμα: %resadescription%</p><p>---</p><p>Παρακαλούμε μην απαντήσετε σε αυτό το μήνυμα.</p>',
+	),
+	'mails_demanderesa3_el-gr' => array(
+		'titre' => 'Το αίτημα κράτησής σας απορρίφθηκε',
+		'valeur' => '<p>%nometablissement% - Αυτόματο μήνυμα από τον ιστότοπο GRR: %urlgrr%</p><p>Γεια σας %formprenom% %formnom%,</p><p>Το αίτημα κράτησής σας απορρίφθηκε.</p><p>Τομέας: %domaine%<br>Πόρος: %ressource%<br>Έναρξη: %resadatedebut%<br>Λήξη: %resadatefin%<br>Θέμα: %resadescription%</p><p>Αιτία: %decisionmotif%</p><p>---</p><p>Παρακαλούμε μην απαντήσετε σε αυτό το μήνυμα.</p>',
+	),
 );

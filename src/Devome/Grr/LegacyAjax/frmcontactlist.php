@@ -35,15 +35,15 @@ if ($nbresult != 0)
 	{
         $id_room = $row_roomName[1];
         if (SecuAccess::UserResource($user_name,$id_room)){
-            $room_name = $row_roomName[0];
-            $a .= " <option value =\"$room_name\">$room_name</option>";
+            $room_name = htmlspecialchars($row_roomName[0], ENT_QUOTES);
+            $a .= " <option value =\"".(int)$id_room."\">$room_name</option>"; // id : la demande est enregistrée sur la ressource
         }
 	}
     if ($a != "")
         echo $a;
     else 
-        echo " <option value =\"1\">Aucune ressource accessible dans ce domaine</option>";
+        echo " <option value =\"\">Aucune ressource accessible dans ce domaine</option>";
 }
 else
-	echo " <option value =\"1\">Aucune ressource liée à ce domaine</option>";
+	echo " <option value =\"\">Aucune ressource liée à ce domaine</option>";
 ?>

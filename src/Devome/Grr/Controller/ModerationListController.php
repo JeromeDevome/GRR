@@ -3,6 +3,8 @@
 namespace Devome\Grr\Controller;
 
 use Devome\Grr\Service\GrrApplicationContext;
+use Devome\Grr\Service\ReservationRequest;
+use SecuAccess;
 use Settings;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -69,6 +71,44 @@ final class ModerationListController
             }
         }
 
+        // Demandes de réservation du formulaire contactresa (table tampon) : validation ou refus, une par une
+        $user = (string) getUserName();
+        $requestAction = $request->request->getString('action_demande', '');
+        if ($requestAction !== '') {
+            if (!in_array($requestAction, ['valider', 'refuser'], true)) {
+                throw new BadRequestHttpException('Invalid reservation request action.');
+            }
+            $requestId = filter_var($request->request->getString('demande_id', ''), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($requestId === false) {
+                throw new BadRequestHttpException('The "demande_id" field must be a positive integer.');
+            }
+            [$ok, $message] = $requestAction === 'valider'
+                ? ReservationRequest::accept($requestId, $user)
+                : ReservationRequest::refuse($requestId, $user, trim($request->request->getString('motif', '')));
+            $d[$ok ? 'message' : 'messageErreur'] = $message;
+        }
+
+        $requests = [];
+        foreach (ReservationRequest::pending($user) as $pending) {
+            $requests[] = [
+                'id' => (int) $pending['id'],
+                'domaine' => $pending['area_name'],
+                'ressource' => $pending['room_name'],
+                'debut' => time_date_string((int) $pending['start_time'], $context['dformat'] ?? ''),
+                'fin' => time_date_string((int) $pending['end_time'], $context['dformat'] ?? ''),
+                'demandeur' => trim($pending['prenom'].' '.$pending['nom']),
+                'email' => $pending['email'],
+                'telephone' => $pending['telephone'],
+                'sujet' => $pending['sujet'],
+                'date_demande' => time_date_string((int) $pending['date_demande'], $context['dformat'] ?? ''),
+                // créneau déjà occupé : le gestionnaire est prévenu avant de valider
+                'conflit' => mrbsCheckFree((int) $pending['room_id'], (int) $pending['start_time'], (int) $pending['end_time'], 0, 0) !== '',
+            ];
+        }
+        if ($requests !== [] || max(SecuAccess::UserLevel($user, -1), SecuAccess::UserLevel($user, -1, 'area')) >= 3) {
+            $d['acces'] = 1;
+        }
+
         $reservations = [];
         $pendingReservations = resaToModerate($d['gNomUser'] ?? '');
         if (!empty($pendingReservations)) {
@@ -98,6 +138,7 @@ final class ModerationListController
                 'd' => $d,
                 'settings' => $context['AllSettings'] ?? [],
                 'resas' => $reservations,
+                'demandes' => $requests,
             ]),
             $bootstrap['status'],
             $bootstrap['headers'],

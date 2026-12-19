@@ -1241,6 +1241,20 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
                 $d['mess_resa'] = '';
                 if ($nbResaAModerer > 1){$d['mess_resa'] = $nbResaAModerer.get_vocab('resasToModerate');}
                 if ($nbResaAModerer == 1){$d['mess_resa'] = $nbResaAModerer.get_vocab('resaToModerate');}
+                // Demandes du formulaire de demande de réservation en attente de validation (table tampon)
+                $nbDemandesResa = \Devome\Grr\Service\ReservationRequest::countPending((string) $user_name);
+                $d['mess_demandes'] = ($nbDemandesResa > 0) ? $nbDemandesResa.' '.get_vocab('demande_resa_titre') : '';
+                // Demandes de création de compte en attente (etat 0) : administrateur général ou gestionnaire des utilisateurs
+                $d['mess_comptes'] = '';
+                $nbDemandesComptes = 0;
+                if ((Settings::get('fct_crea_cpt') == 1) && ((SecuAccess::UserLevel($user_name, -1) >= 6) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1)))
+                {
+                    $nbDemandesComptes = max(0, (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs_demandes WHERE etat = 0"));
+                    if ($nbDemandesComptes > 0)
+                        $d['mess_comptes'] = $nbDemandesComptes.' '.get_vocab('demande_compte_titre');
+                }
+                // Compteur global des éléments à traiter (bandeau : menu regroupé)
+                $d['nbATraiter'] = $nbResaAModerer + max(0, (int) $nbDemandesResa) + $nbDemandesComptes;
 				if ((SecuAccess::UserLevel($user_name, -1, 'area') >= 4) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1) || ($d['mess_resa'] != ''))
 				{
 					if ((SecuAccess::UserLevel($user_name, -1, 'area') >= 4) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1))
@@ -5781,7 +5795,11 @@ function couleursRessources()
 	static $couleurs = null;
 	if ($couleurs === null) {
 		$couleurs = array();
-		$res = grr_sql_query("SELECT id, couleur_fond, couleur_texte, couleur_icone FROM ".TABLE_PREFIX."_room WHERE couleur_active = 1");
+		try {
+			$res = grr_sql_query("SELECT id, couleur_fond, couleur_texte, couleur_icone FROM ".TABLE_PREFIX."_room WHERE couleur_active = 1");
+		} catch (\RuntimeException $e) { // colonnes absentes en mode débogage (grr_debug)
+			$res = false;
+		}
 		if ($res) { // false si la base n'est pas encore mise à jour
 			while ($row = $res->fetch_assoc())
 				$couleurs[(int)$row['id']] = array('fond' => SecuChaine::ValideCouleur($row['couleur_fond']), 'texte' => SecuChaine::ValideCouleur($row['couleur_texte']), 'icone' => SecuChaine::ValideCouleur($row['couleur_icone']));

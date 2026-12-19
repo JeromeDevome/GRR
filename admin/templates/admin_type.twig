@@ -56,11 +56,14 @@
 					<td>
 						<div class="btn-group btn-group-md" role="group">
 							<a href="?p=admin_type_modify&amp;p_id_type={{type.id}}" class="btn btn-primary"><i class="icon fa fa-edit"></i></a> 
-							{% if d.nbTypes > 1 %}
-								<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal-warning" data-texte="{{trad.confirm_del}} : {{type.type_letter}}" data-idsup="{{type.id}}"><i class="icon fa fa-trash"></i></button>
-							{% else %}
+							{% if d.nbTypes <= 1 %}
 								{# GRR a besoin d'au moins un type : le dernier ne peut pas être supprimé #}
 								<span class="d-inline-block" tabindex="0" title="{{trad.admin_msg_type_suppr_dernier}}"><button type="button" class="btn btn-danger" disabled style="pointer-events:none;"><i class="icon fa fa-trash"></i></button></span>
+							{% elseif type.id == d.typeDemandeResa %}
+								{# type des réservations créées à partir des demandes (réglages des réservations) #}
+								<span class="d-inline-block" tabindex="0" title="{{trad.admin_msg_type_suppr_demande}}"><button type="button" class="btn btn-danger" disabled style="pointer-events:none;"><i class="icon fa fa-trash"></i></button></span>
+							{% else %}
+								<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal-warning" data-texte="{{trad.confirm_del}} : {{type.type_letter}}" data-idsup="{{type.id}}"><i class="icon fa fa-trash"></i></button>
 							{% endif %}
 						</div>
 					</td>

@@ -20,13 +20,40 @@
 		</div>
 
 		<nav id="grr-header-nav" class="grr-header__nav">
-			{% if d.lienFormaulaireResa|default(0) == 1 or d.lienAdmin|default('') != '' or d.nbConnecte|default('') or d.mess_resa|default('') %}
+			{% if d.lienFormaulaireResa|default(0) == 1 or d.lienAdmin|default('') != '' or d.nbConnecte|default('') or d.mess_resa|default('') or d.mess_demandes|default('') or d.mess_comptes|default('') %}
 			<div class="grr-header__group grr-header__group--actions">
 				{% if d.lienFormaulaireResa|default(0) == 1 %}
 					<a class="grr-header__btn" href="contactresa{{ d.paramUrlAccueil|default('')|raw }}"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>{{ 'reserver'|trans }}</a>
 				{% endif %}
+				{# Éléments à traiter : lien direct s'il n'y en a qu'un, sinon menu regroupé avec compteur global #}
+				{% set aTraiter = [] %}
 				{% if d.mess_resa|default('') %}
-					<a class="grr-header__link grr-header__link--alert" href="./moderationsliste{% if d.area|default('') %}&amp;area={{ d.area }}{% endif %}"><i class="fa-solid fa-bell" aria-hidden="true"></i>{{ d.mess_resa }}</a>
+					{% set aTraiter = aTraiter|merge([{url: './moderationsliste' ~ (d.area|default('') ? '&area=' ~ d.area : ''), icon: 'fa-bell', label: d.mess_resa}]) %}
+				{% endif %}
+				{% if d.mess_demandes|default('') %}
+					{% set aTraiter = aTraiter|merge([{url: './moderationsliste', icon: 'fa-envelope-open-text', label: d.mess_demandes}]) %}
+				{% endif %}
+				{% if d.mess_comptes|default('') %}
+					{% set aTraiter = aTraiter|merge([{url: './admin/admin.php?p=admin_user_demandes', icon: 'fa-user-plus', label: d.mess_comptes}]) %}
+				{% endif %}
+				{% if aTraiter|length == 1 %}
+					{% set item = aTraiter|first %}
+					<a class="grr-header__link grr-header__link--alert" href="{{ item.url }}"><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}</a>
+				{% elseif aTraiter|length > 1 %}
+					{% set aTraiterLabel = 'a_traiter'|trans %}
+					<div class="grr-dropdown grr-header__todo-menu">
+						<button type="button" class="grr-header__link grr-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="grr-todo-menu" title="{{ aTraiterLabel }}">
+							<i class="fa-solid fa-bell" aria-hidden="true"></i>
+							<span>{{ aTraiterLabel }}</span>
+							<span class="grr-header__badge">{{ d.nbATraiter|default(0) }}</span>
+							<i class="fa-solid fa-chevron-down grr-dropdown__caret" aria-hidden="true"></i>
+						</button>
+						<div id="grr-todo-menu" class="grr-dropdown__menu">
+							{% for item in aTraiter %}
+								<a class="grr-dropdown__item" href="{{ item.url }}"><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}</a>
+							{% endfor %}
+						</div>
+					</div>
 				{% endif %}
 				{% if d.lienAdmin|default('') != '' %}
 					<a class="grr-header__link" href="./{{ d.lienAdmin|raw }}"><i class="fa-solid fa-gear" aria-hidden="true"></i>{{ 'admin'|trans }}</a>

@@ -3,7 +3,7 @@
 namespace Devome\Grr\Controller;
 
 use Devome\Grr\Service\GrrApplicationContext;
-use Email;
+use Devome\Grr\Service\ReservationRequest;
 use Gregwar\Captcha\PhraseBuilder;
 use Pages;
 use SecuAccess;
@@ -93,32 +93,66 @@ final class ContactReservationController
                 $d['msgErreur'] = "Erreur. Les champs suivants doivent être obligatoirement remplis :<br/><br/>"
                     .$d['msgErreur'].$missingFields;
             } else {
-                $areaId = filter_var($values['area'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                // Domaine : la valeur du champ est « id/résolution »
+                $areaId = filter_var(explode('/', $values['area'])[0], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
                 if ($areaId === false) {
                     throw new BadRequestHttpException('The "area" field must be a positive integer.');
                 }
-
-                $message = '<html><head></head><body> Message de :'.$values['prenom'].' '.$values['nom'].'<br/>'
-                    .'Email : '.$values['email'].'<br/>'
-                    .'Téléphone : '.$values['telephone'].'<br/><br/>'
-                    .'<b> Sujet de la réservation :'.$values['sujet'].'</b><br/><br/>';
-                $areaName = grr_sql_query1(
-                    'SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId
+                $roomId = filter_var($values['room'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                $roomName = $roomId === false ? -1 : grr_sql_query1(
+                    'SELECT room_name FROM '.TABLE_PREFIX.'_room WHERE id = '.(int) $roomId.' AND area_id = '.(int) $areaId
                 );
-                $message .= 'Domaines : '.$areaName.'<br/> '
-                    .'Salle : '.$values['room'].'<br/><br/>'
-                    .'Date  :'.$values['start_day'].'/'.$values['start_month'].'/'.$values['start_year'].' <br/>'
-                    .'Heure réservation  : '.$values['heure'].'h '.$values['minutes'].'min<br/>'
-                    .'Durée de la réservation : '.$values['duree'].' h '.$values['dureemin']." \n</body></html>";
+                $day = (int) $values['start_day'];
+                $month = (int) $values['start_month'];
+                $year = (int) $values['start_year'];
+                $startTime = checkdate($month, $day, $year)
+                    ? mktime((int) $values['heure'], (int) $values['minutes'], 0, $month, $day, $year)
+                    : false;
+                $endTime = $startTime === false ? false
+                    : $startTime + max(0, (int) $values['duree']) * 3600 + max(0, (int) $values['dureemin']) * 60;
 
-                require_once dirname(__DIR__, 4).'/include/mail.class.php';
-                $subject = "Réservation d'une salle";
-                $sender = $values['email'];
-                Email::Envois((string) Settings::get('mail_destinataire'), $subject, $message, $sender, '', '');
-                if (Settings::get('mail_user_destinataire')) {
-                    Email::Envois($sender, $subject, $message, $sender, '', '');
+                if ($roomName === -1 || !SecuAccess::UserResource(getUserName(), (int) $roomId)) {
+                    $d['msgErreur'] = get_vocab('demande_resa_ressource_invalide');
+                } elseif ($startTime === false || $endTime <= $startTime) {
+                    $d['msgErreur'] = get_vocab('demande_resa_creneau_invalide');
+                } elseif (check_begin_end_bookings($day, $month, $year)) {
+                    $d['msgErreur'] = get_vocab('nobookings').' '.affiche_date($startTime);
+                } else {
+                    // Demande stockée en attente : elle n'apparaît pas dans le planning tant qu'un gestionnaire ne l'a pas validée
+                    $idDemande = ReservationRequest::create([
+                        'login' => (($context['userConnecte'] ?? 'no_session') === 'with_session') ? (string) getUserName() : '',
+                        'nom' => $values['nom'],
+                        'prenom' => $values['prenom'],
+                        'email' => $values['email'],
+                        'telephone' => mb_substr($values['telephone'], 0, 20),
+                        'sujet' => $values['sujet'],
+                        'room_id' => (int) $roomId,
+                        'start_time' => $startTime,
+                        'end_time' => $endTime,
+                    ]);
+                    if ($idDemande === 0) {
+                        throw new \RuntimeException('Unable to save the reservation request.');
+                    }
+
+                    // Mail de dépôt (modèle mails_demanderesa) : destinataire des demandes, et copie au demandeur si activé
+                    $demandeMail = [
+                        'nom' => $values['nom'],
+                        'prenom' => $values['prenom'],
+                        'email' => $values['email'],
+                        'telephone' => $values['telephone'],
+                        'sujet' => $values['sujet'],
+                        'room_name' => (string) $roomName,
+                        'area_name' => (string) grr_sql_query1('SELECT area_name FROM '.TABLE_PREFIX.'_area WHERE id='.(int) $areaId),
+                        'start_time' => $startTime,
+                        'end_time' => $endTime,
+                    ];
+                    $locale = (string) ($context['locale'] ?? Settings::get('default_language'));
+                    ReservationRequest::sendMail('mails_demanderesa', $demandeMail, (string) Settings::get('mail_destinataire'), $locale, $values['email']);
+                    if (Settings::get('mail_user_destinataire')) {
+                        ReservationRequest::sendMail('mails_demanderesa', $demandeMail, $values['email'], $locale, $values['email']);
+                    }
+                    $d['msgOk'] = get_vocab('demande_resa_enregistree');
                 }
-                $d['msgOk'] = 'Votre demande a bien été envoyée';
             }
         }
 

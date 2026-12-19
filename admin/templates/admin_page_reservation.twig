@@ -128,6 +128,18 @@
 							{{ form.input('p_mail_destinataire', trad.display_mail_destinataire, settings.mail_destinataire, {classLabel: 'col-sm-6 col-form-label font-weight-normal', classDivInput: 'col-sm-6'}) }}
 							{{ form.switch('p_mail_user_destinataire', trad.mail_user_destinataire, settings.mail_user_destinataire) }}
 							{{ form.switch('p_mail_contact_resa_captcha', trad.captcha_utiliser, settings.mail_contact_resa_captcha) }}
+							<div class="form-group row">
+								<label class="col-sm-6 col-form-label font-weight-normal" for="p_demande_resa_type">{{ trad.admin_page_reservation_demande_type }}</label>
+								<div class="col-sm-6">
+									<select class="form-control" name="p_demande_resa_type" id="p_demande_resa_type">
+										<option value="0">{{ trad.admin_page_reservation_demande_type_domaine }}</option>
+										{% for type in d.typesReservation %}
+											<option value="{{ type.id }}" {% if settings.demande_resa_type|default(0) == type.id %}selected{% endif %}>{{ type.lettre }} - {{ type.nom }}</option>
+										{% endfor %}
+									</select>
+									<small class="form-text text-muted">{{ trad.admin_page_reservation_demande_type_aide }}</small>
+								</div>
+							</div>
 							<label class="mt-2">{{ trad.admin_page_reservation_texte_formulaire }}</label>
 							{{ form.summernote('summernote', '', d.contactresa[1], {classDivInput: 'col-12', name: 'p_textecontactresa'}) }}
 						</div>
