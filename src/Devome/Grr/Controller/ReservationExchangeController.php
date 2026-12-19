@@ -74,14 +74,26 @@ final class ReservationExchangeController
             	$series = intval($series);
             $page = verif_page();
 
+            // appel depuis le drag&drop de la vue jour : réponses JSON au lieu de pages
+            $ajax = isset($_GET['ajax']);
+            $repondreAjax = function (array $donnees): void {
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
+            };
+            $refuserAjax = function (string $message = '') use ($repondreAjax): void {
+                $repondreAjax(['statut' => 'erreur', 'message' => $message !== '' ? $message : get_vocab('accessdenied')]);
+            };
+
             if (isset($_GET["id"]))
             	$id = intval($_GET["id"]);
             else {
+                if ($ajax) { $refuserAjax(); return; }
                 header("Location: ./jour");
             	return;
             }
 
             if (Settings::get("fct_echange_resa") != 1){
+                if ($ajax) { $refuserAjax(); return; }
                 header("Location: ./jour");
             	return;
             }
@@ -89,6 +101,10 @@ final class ReservationExchangeController
 
             if (isset($_GET["id_alt"]))
                 $idAlt = intval($_GET['id_alt']);
+            elseif ($ajax) {
+                $refuserAjax();
+                return;
+            }
 
             $d['cssTypeResa'] = cssTypeResa();
 
@@ -96,11 +112,19 @@ final class ReservationExchangeController
             $resaDispo  = array(); // resa pouvant être échangé
             $resa2      = array(); // resa sélectionné pour échange
 
+            // refus : réponse JSON pour le drag&drop, sinon page d'accès refusé
+            $refuser = function (string $message = '', ?string $retour = null) use ($ajax, $refuserAjax): void {
+                if ($ajax)
+                    $refuserAjax($message);
+                else
+                    showAccessDenied($retour ?? page_accueil());
+            };
+
             // Contrôle des droits sur la réservation de base, à chaque étape
             $resa1 = mrbsGetEntryInfo($id);
             if (!$resa1)
             {
-                showAccessDenied(page_accueil()); // l'utilisateur ne peut accéder à cette réservation... on le renvoie vers la page d'accueil
+                $refuser(); // l'utilisateur ne peut accéder à cette réservation... on le renvoie vers la page d'accueil
                 return;
             }
             $back = (isset($_SERVER['HTTP_REFERER']))? htmlspecialchars_decode($_SERVER['HTTP_REFERER'], ENT_QUOTES) : page_accueil() ;
@@ -110,17 +134,17 @@ final class ReservationExchangeController
             $area  = mrbsGetRoomArea($resa1["room_id"]);
             if (SecuAccess::UserLevel($current_user, -1) < 1)
             {
-                showAccessDenied($back);
+                $refuser('', $back);
                 return;
             }
             if (!SecuAccess::IsAllowedToModifyResa($current_user, $id)) // droits de l'utilisateur connecté (et non du bénéficiaire)
             {
-                showAccessDenied($back);
+                $refuser(get_vocab('swap_entry_refus_modification'), $back);
                 return;
             }
             if (SecuAccess::UserArea($current_user, $area) == 0)
             {
-                showAccessDenied($back);
+                $refuser('', $back);
                 return;
             }
             // est-il encore temps, ou l'utilisateur peut-il modifier la réservation ?
@@ -129,11 +153,12 @@ final class ReservationExchangeController
             get_planning_area_values($area);
             if ((!(verif_booking_date($current_user, $id, $room_id, -1, $date_now, $enable_periods))) || ($can_delete_or_create != "y"))
             {
-                showAccessDenied($back);
+                $refuser(get_vocab('swap_entry_refus_delai'), $back);
                 return;
             }
 
             if ($resa1['start_time'] <= time()){ // pas d'échange dans le passé, y compris pour un administrateur
+                if ($ajax) { $refuserAjax(get_vocab('swap_entry_passe')); return; }
                 $d['etape'] = 5;
                 $_SESSION['ret_page'] = $back;
             }
@@ -142,6 +167,7 @@ final class ReservationExchangeController
                 // l'échange est-il (toujours) possible ? les paramètres viennent de l'URL et le planning a pu changer depuis l'étape 1
                 if (!$this->isExchangeable($current_user, $id, $resa1, $idAlt, $resa2))
                 {
+                    if ($ajax) { $refuserAjax(get_vocab('swap_entry_impossible')); return; }
                     $d['etape'] = 4; // échange impossible
                 }
                 elseif (isset($_GET['choix'])){ // Etape 3: la demande d'échange est confirmée
@@ -169,6 +195,13 @@ final class ReservationExchangeController
                     if ($res3 < 0 || $res4 < 0){
                         $_SESSION['session_message_error'] = grr_sql_error();
                     }
+                    if ($ajax) {
+                        if (($d['etape'] ?? 0) == 3)
+                            $repondreAjax(['statut' => 'ok']);
+                        else
+                            $refuserAjax(get_vocab('error'));
+                        return;
+                    }
                 }
                 else { // Etape 2: on demande confirmation
                     $d['etape'] = 2;
@@ -183,14 +216,30 @@ final class ReservationExchangeController
                     $resa2['apresDebut'] = time_date_string($nouv2['start_time'],$dformat);
                     $resa2['apresFin'] = time_date_string($nouv2['end_time'],$dformat);
                     $resa2['apresRessource'] = $this->roomDescription($nouv2['room_id']);
+
+                    if ($ajax) { // la popup de confirmation affiche les deux réservations, avant et après l'échange
+                        $resume = static fn (array $r): array => [
+                            'nom' => (string) $r['name'],
+                            'debut' => (string) $r['resaDebut'],
+                            'fin' => (string) $r['resaFin'],
+                            'ressource' => (string) $r['resaRessource'],
+                            'beneficiaire' => (string) $r['beneficiaire'],
+                            'type' => (string) $r['resaType'],
+                            'apresDebut' => (string) $r['apresDebut'],
+                            'apresFin' => (string) $r['apresFin'],
+                            'apresRessource' => (string) $r['apresRessource'],
+                        ];
+                        $repondreAjax(['statut' => 'ok', 'resa1' => $resume($resa1), 'resa2' => $resume($resa2)]);
+                        return;
+                    }
                 }
             }
             else { // Etape 1: on connaît $id de la réservation à échanger, on va en chercher une autre pour l'échange
                 // définit l'adresse de retour, à passer à swap_entry et à cancel
                 $room_back = isset($_GET['room_back'])? $_GET['room_back'] : $room_id ;
-                $_SESSION['ret_page'] = $page."?year=".$year."&amp;month=".$month."&amp;day=".$day."&amp;area=".$area;
+                $_SESSION['ret_page'] = $page."?year=".$year."&month=".$month."&day=".$day."&area=".$area; // "&" brut : échappé par Twig à l'affichage
                 if ((!strpos($page,"all"))&&($room_back != '0')){
-                   $_SESSION['ret_page'] .= "&amp;room=".intval($room_back);
+                   $_SESSION['ret_page'] .= "&room=".intval($room_back);
                 }
                 // recherche les réservations à venir, sur n'importe quelle ressource (y compris la même) et à n'importe quel horaire
                 // pas d'échange dans le passé : seules les réservations qui n'ont pas encore commencé sont proposées

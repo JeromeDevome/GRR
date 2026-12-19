@@ -181,6 +181,13 @@ final class ReservationEditSubmitController
                             $$colonne = $valeur;
                         }
                     }
+                    // bénéficiaire extérieur : beneficiaire_ext ("nom|email") est recalculé plus bas à partir de
+                    // benef_ext_nom et benef_ext_email, non transmis par le drag&drop => on les reconstitue
+                    if (!isset($benef_ext_nom) && !empty($row2['beneficiaire_ext'])) {
+                        $partiesBenefExt = explode('|', (string) $row2['beneficiaire_ext'], 2);
+                        $benef_ext_nom = $partiesBenefExt[0];
+                        $benef_ext_email = $partiesBenefExt[1] ?? '';
+                    }
                     // restauration des champs additionnels pour drag&drop : ces champs ne sont pas transmis
                     $areaDrag = mrbsGetRoomArea(isset($rooms[0]) ? $rooms[0] : intval($row2['room_id']));
                     if ($areaDrag) {

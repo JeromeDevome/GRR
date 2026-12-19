@@ -153,6 +153,10 @@
 
 {% macro dragAndDrop(settings, d) %}
 	{% if settings.fct_drag_drop == 1 and d.levelUser >= 2 %} <!-- Si le drag&drop est activé et que l'utilisateur est au minimum USAGER -->
+		<style>
+			/* case libre survolée pendant un déplacement : même cadre orange que la cible d'un échange */
+			.dragdrop.resa-deplacement-cible { outline: 3px solid #f0ad4e; outline-offset: -3px; box-shadow: inset 0 0 0 999px rgba(240,173,78,.25); }
+		</style>
         <script type="text/javascript">
 		$(function(){
 			// Réinitialiser le Drag&Drop dans un bloc propre (l'original peut contenir une erreur de syntaxe)
@@ -160,7 +164,9 @@
 				start:function(event,ui){ $(this).css('opacity',0.5); ui.helper.css('width', $(this).width()); },
 				stop:function(){ $(this).css('opacity',1); }
 			});
+			// cadre orange sur la case libre survolée (comme pour l'échange) ; jQuery UI 1.14 : passer par "classes"
 			$(".dragdrop").droppable({accept:".resadrag",tolerance:"pointer",
+				classes: {'ui-droppable-hover': 'resa-deplacement-cible'},
 				drop:function(event,ui){
 					var id      = ui.draggable.data('resa-id');
 					var target  = $(event.target).closest('.dragdrop');
@@ -304,6 +310,113 @@
 				}
 				$(document).on('pointermove.etirer', deplacer).on('pointerup.etirer pointercancel.etirer', terminer);
 			});
+		});
+		</script>
+	{% endif %}
+{% endmacro %}
+{% macro echangeResa(settings, d) %}
+	{% if settings.fct_drag_drop == 1 and settings.fct_echange_resa == 1 and d.levelUser >= 2 %} <!-- Échange de deux réservations par drag&drop (vues jour, semaine, semaine et mois toutes ressources, mois) -->
+		<style>
+			/* cibles possibles pendant le glisser, puis cible survolée */
+			table.jour .resadrag.resa-echange-possible, table.semaine .resadrag.resa-echange-possible, table.mois .resadrag.resa-echange-possible { outline: 2px dashed rgba(240,173,78,.7); outline-offset: -2px; }
+			table.jour .resadrag.resa-echange-cible, table.semaine .resadrag.resa-echange-cible, table.mois .resadrag.resa-echange-cible { outline: 3px solid #f0ad4e; outline-offset: -3px; box-shadow: inset 0 0 0 999px rgba(240,173,78,.25); }
+			/* semaine_all et mois : la réservation est un tableau dont la cellule colorée masquerait la teinte du tableau */
+			table.semaine table.resadrag.resa-echange-cible td, table.mois table.resadrag.resa-echange-cible td { box-shadow: inset 0 0 0 999px rgba(240,173,78,.25); }
+			#modalEchangeResa .table td, #modalEchangeResa .table th { font-size: .9em; }
+		</style>
+		{# pas de classe "fade" : le thème (règles Bootstrap 3) force .fade à opacity 0 tant que .in est absente, et Bootstrap 5 pose .show #}
+		<div class="modal" id="modalEchangeResa" tabindex="-1" aria-labelledby="modalEchangeResaTitre" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-centered">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="modalEchangeResaTitre"><i class="fa-solid fa-right-left"></i> {{ 'swap_entry'|trans }}</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'cancel'|trans }}"></button>
+					</div>
+					<div class="modal-body">
+						<p><strong>{{ 'swap_entry_confirm'|trans }}</strong></p>
+						<table class="table table-bordered"><thead><tr>
+							<th>{{ 'description'|trans }}</th><th>{{ 'date'|trans }}</th><th>{{ 'fin_reservation'|trans }}</th><th>{{ 'room'|trans }}</th><th>{{ 'sum_by_creator'|trans }}</th>
+						</tr></thead><tbody class="echange-resa1"></tbody></table>
+						<p><strong>{{ 'swap_entry_confirm1'|trans }}</strong></p>
+						<table class="table table-bordered"><thead><tr>
+							<th>{{ 'description'|trans }}</th><th>{{ 'date'|trans }}</th><th>{{ 'fin_reservation'|trans }}</th><th>{{ 'room'|trans }}</th><th>{{ 'sum_by_creator'|trans }}</th>
+						</tr></thead><tbody class="echange-resa2"></tbody></table>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-danger" data-bs-dismiss="modal">{{ 'cancel'|trans }}</button>
+						<button type="button" class="btn btn-primary" id="confirmerEchangeResa">{{ 'OK'|trans }}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script type="text/javascript">
+		$(function(){
+			var $modal = $('#modalEchangeResa');
+			var modal = (window.bootstrap && bootstrap.Modal) ? bootstrap.Modal.getOrCreateInstance($modal[0]) : null;
+			var echange = null; // {id, idAlt}
+
+			function ligneResa(r){
+				// avant l'échange, puis la position qu'elle prendra (ressource et heure de début de l'autre, même durée)
+				return [
+					$('<tr>').append(
+						$('<td>').text(r.nom),
+						$('<td>').text(r.debut),
+						$('<td>').text(r.fin),
+						$('<td>').text(r.ressource),
+						$('<td>').text(r.beneficiaire)
+					),
+					$('<tr class="table-light">').append(
+						$('<td>').append($('<em>').text('{{ 'swap_entry_apres'|trans|e('js') }}')),
+						$('<td>').text(r.apresDebut),
+						$('<td>').text(r.apresFin),
+						$('<td>').text(r.apresRessource),
+						$('<td>')
+					)
+				];
+			}
+			function erreurEchange(xhr){ alert((xhr && xhr.responseJSON && xhr.responseJSON.message) || '{{ 'error'|trans|e('js') }}'); }
+
+			// td.resadrag (jour, semaine) ou table.resadrag (semaine_all et mois, placé dans la cellule du jour)
+			$('table.jour .resadrag, table.semaine .resadrag, table.mois .resadrag').droppable({
+				tolerance: 'pointer',
+				greedy: true, // semaine_all : le dépôt sur une réservation ne doit pas aussi déclencher le déplacement vers la cellule du jour
+				// jQuery UI 1.14 ignore hoverClass/activeClass (uiBackCompat désactivé) : passer par classes
+				classes: {'ui-droppable-active': 'resa-echange-possible', 'ui-droppable-hover': 'resa-echange-cible'},
+				// une autre réservation, sur n'importe quelle ressource (y compris la même : échange des créneaux) ;
+				// le serveur (isExchangeable) vérifie conflits, droits et règles de réservation
+				accept: function($drag){
+					return $drag.is('.resadrag')
+						&& String($drag.data('resa-id')) !== String($(this).data('resa-id'));
+				},
+				drop: function(event, ui){
+					var id = ui.draggable.data('resa-id'), idAlt = $(this).data('resa-id');
+					$.ajax({url: 'echangeresa', dataType: 'json', data: {id: id, id_alt: idAlt, ajax: 1},
+						success: function(rep){
+							if (!rep || rep.statut !== 'ok') { alert((rep && rep.message) || '{{ 'error'|trans|e('js') }}'); return; }
+							echange = {id: id, idAlt: idAlt};
+							$modal.find('.echange-resa1').empty().append(ligneResa(rep.resa1));
+							$modal.find('.echange-resa2').empty().append(ligneResa(rep.resa2));
+							if (modal) modal.show();
+							else if (confirm('{{ 'swap_entry_confirm'|trans|e('js') }}' + rep.resa1.nom + '{{ 'swap_entry_confirm1'|trans|e('js') }}' + rep.resa2.nom + ' ?')) $('#confirmerEchangeResa').trigger('click');
+						},
+						error: erreurEchange
+					});
+				}
+			});
+
+			$('#confirmerEchangeResa').on('click', function(){
+				if (!echange) return;
+				var $btn = $(this).prop('disabled', true);
+				$.ajax({url: 'echangeresa', dataType: 'json', data: {id: echange.id, id_alt: echange.idAlt, choix: 1, ajax: 1},
+					success: function(rep){
+						if (rep && rep.statut === 'ok') { location.reload(); return; }
+						$btn.prop('disabled', false);
+						alert((rep && rep.message) || '{{ 'error'|trans|e('js') }}');
+					},
+					error: function(xhr){ $btn.prop('disabled', false); erreurEchange(xhr); }
+				});
+			});
+			$modal.on('hidden.bs.modal', function(){ echange = null; $('#confirmerEchangeResa').prop('disabled', false); });
 		});
 		</script>
 	{% endif %}

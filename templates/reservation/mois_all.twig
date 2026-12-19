@@ -6,6 +6,10 @@
 
 {% block css %}
 {{d.cssTypeResa |raw}}
+<style>
+	/* case « + » sous les réservations du jour : plus haute, plus facile à cliquer ou à viser pour un drag&drop */
+	table.mois .empty_cell a { display: flex; align-items: center; justify-content: center; min-height: 40px; font-size: 1.2em; border-radius: 4px; }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -123,7 +127,7 @@
 
 							<!-- Il reste une plage libre : On affiche le + -->
 							{% if cellule.plageLibre %}
-								<div class="empty_cell">
+								<div class="dragdrop empty_cell" data-day="{{cellule.numJour}}" data-month="{{d.gMonth}}" data-year="{{d.gYear}}" data-plage-libre="1">
 									<a href="editentree?room={{d.room}}&amp;page=mois&amp;year={{d.gYear}}&amp;month={{d.gMonth}}&amp;day={{cellule.numJour}}&amp;
 									{% if d.usePeriode == "y" %}
 										period=&amp;
@@ -170,6 +174,7 @@
 		{{ planning.erreurMailAuto(settings, d.sessionMessageErreur) }}
 		{{ planning.boutonRetourHaut() }}
 		{{ planning.dragAndDrop(settings, d) }}
+		{{ planning.echangeResa(settings, d) }}
 	{% endif %}
 	{% if d.popupMessage %}
 		{{ planning.popupMsg(settings, d.popupMessage, d.popupAffiche) }}

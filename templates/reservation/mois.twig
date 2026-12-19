@@ -6,6 +6,10 @@
 
 {% block css %}
 {{d.cssTypeResa |raw}}
+<style>
+	/* case « + » sous les réservations du jour : plus haute, plus facile à cliquer ou à viser pour un drag&drop */
+	table.mois .empty_cell a { display: flex; align-items: center; justify-content: center; min-height: 40px; font-size: 1.2em; border-radius: 4px; }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -191,6 +195,7 @@
 		{{ planning.erreurMailAuto(settings, d.sessionMessageErreur) }}
 		{{ planning.boutonRetourHaut() }}
 		{{ planning.dragAndDrop(settings, d) }}
+		{{ planning.echangeResa(settings, d) }}
 	{% endif %}
 	{% if d.popupMessage %}
 		{{ planning.popupMsg(settings, d.popupMessage, d.popupAffiche) }}

@@ -99,7 +99,7 @@
 									<i class="fa-solid fa-plus"></i>
 								</a>
 							{% elseif cellule.statut == 2 %} <!-- Possède une réservation -->
-								<td rowspan="{{cellule.rowspan}}" class="resadrag {{cellule.class}}" data-resa-id="{{cellule.idresa}}" data-hour="{{ligne.heure}}" data-minute="{{ligne.minute}}" data-day="{{d.gDay}}" data-month="{{d.gMonth}}" data-year="{{d.gYear}}" data-plage-libre="{{cellule.plageLibre ? '1' : '0'}}">
+								<td rowspan="{{cellule.rowspan}}" class="resadrag {{cellule.class}}" data-resa-id="{{cellule.idresa}}" data-ressource="{{cellule.ressource}}" data-hour="{{ligne.heure}}" data-minute="{{ligne.minute}}" data-day="{{d.gDay}}" data-month="{{d.gMonth}}" data-year="{{d.gYear}}" data-plage-libre="{{cellule.plageLibre ? '1' : '0'}}">
 								{% if cellule.ficheResa %}
 									{% if settings.display_level_view_entry == 0 %}
 										<a title="{{cellule.titre}}" data-width="675" onclick="request({{cellule.idresa}},{{d.gDay}},{{d.gMonth}},{{d.gYear}},{{d.room}},'jour',readData);" data-rel="popup_name" class="poplight lienCellule">
@@ -144,6 +144,7 @@
 		{{ planning.boutonRetourHaut() }}
 		{{ planning.dragAndDrop(settings, d) }}
 		{{ planning.etirerResa(settings, d) }}
+		{{ planning.echangeResa(settings, d) }}
 	{% endif %}
 	{% if d.popupMessage %}
 		{{ planning.popupMsg(settings, d.popupMessage, d.popupAffiche) }}

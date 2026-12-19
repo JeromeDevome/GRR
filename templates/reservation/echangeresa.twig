@@ -61,7 +61,7 @@
                 {% if resaDispo is not empty %}
                 <input class="btn btn-primary" type="submit" value="{{'OK'|trans}}" />
                 {% endif %}
-                <input type="button" class="btn btn-danger" value="{{'cancel'|trans}}" onclick="window.location.href='{{d.ret_page}}'"/>
+                <input type="button" class="btn btn-danger" value="{{'cancel'|trans}}" onclick="window.location.href='{{d.ret_page|e('js')}}'"/>
             </p>
 
         </form>
@@ -140,26 +140,26 @@
 
             <p style="text-align:center;">
                 <input class="btn btn-primary" type="submit" value="{{'OK'|trans}}" />
-                <input type="button" class="btn btn-danger" value="{{'cancel'|trans}}" onclick="window.location.href='{{d.ret_page}}'"/>
+                <input type="button" class="btn btn-danger" value="{{'cancel'|trans}}" onclick="window.location.href='{{d.ret_page|e('js')}}'"/>
             </p>
             </form>
 
     {% elseif d.etape == 4 %}
         <div class="alert alert-danger" role="alert">{{'swap_entry_impossible'|trans}}</div>
         <p style="text-align:center;">
-            <input type="button" class="btn btn-primary" value="{{'back'|trans}}" onclick="window.location.href='{{d.ret_page}}'"/>
+            <input type="button" class="btn btn-primary" value="{{'back'|trans}}" onclick="window.location.href='{{d.ret_page|e('js')}}'"/>
         </p>
 
     {% elseif d.etape == 5 %}
         <div class="alert alert-warning" role="alert">{{'swap_entry_passe'|trans}}</div>
         <p style="text-align:center;">
-            <input type="button" class="btn btn-primary" value="{{'back'|trans}}" onclick="window.location.href='{{d.ret_page}}'"/>
+            <input type="button" class="btn btn-primary" value="{{'back'|trans}}" onclick="window.location.href='{{d.ret_page|e('js')}}'"/>
         </p>
 
     {% elseif d.etape == 3 %}
         <script type="text/javascript">
             alert("Echange effectué correctement");
-            document.location.href='{{d.ret_page}}'
+            document.location.href='{{d.ret_page|e('js')}}'
         </script>
     {% endif %}
 	
