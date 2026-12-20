@@ -10,6 +10,7 @@ accesAnonyme: 'Anonym åtkomst.'
 accesLdapNonConfigure: 'Åtkomsten till LDAP-katalogen är inte konfigurerad.'
 access: 'Begränsad åtkomst'
 accessdenied: 'Åtkomst nekad'
+csrf_refus: 'Begäran nekad: säkerhetstoken saknas eller har gått ut. Ladda om sidan och försök igen.'
 accessdeniedtoomanybooking: 'Åtkomst nekad: Din bokningsbegäran har avvisats eftersom den skulle överskrida det högsta tillåtna antalet bokningar!'
 action: Åtgärd
 activ_no_activ: Status

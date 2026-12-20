@@ -37,7 +37,7 @@
 						<a href="?p=admin_nettoyage_bdd" class="btn btn-secondary">{{ d.confirmer ? trad.cancel : trad.back }}</a>
 					{% endif %}
 					{% if d.confirmer %}
-						<form method="post" action="?p=admin_open_mysql">
+						<form method="post" action="?p=admin_open_mysql">{{ csrf_champ() }}
 							<button type="submit" name="p_confirmer" value="1" class="btn btn-danger"
 								onclick="return confirm({{ trad.warning_restore|json_encode|e('html_attr') }});"><i class="fa fa-database"></i> {{ trad.Restaurer_la_sauvegarde }}</button>
 						</form>

@@ -19,7 +19,7 @@
 		{% endif %}
 
 		{% if d.etape == 'demande' %}
-			<form method="post" action="reinitmdp" autocomplete="off">
+			<form method="post" action="reinitmdp" autocomplete="off">{{ csrf_champ() }}
 				<p>{{ (d.emailLookup ? 'reinit_mdp_explain_login_email' : 'reinit_mdp_explain_login')|trans }}</p>
 
 				<div class="form-group mb-3">
@@ -40,7 +40,7 @@
 			</form>
 
 		{% elseif d.etape == 'nouveau' %}
-			<form method="post" action="reinitmdp" autocomplete="off">
+			<form method="post" action="reinitmdp" autocomplete="off">{{ csrf_champ() }}
 				<input type="hidden" name="token" value="{{ d.token }}" />
 				<p>{{ 'login'|trans }}{{ 'deux_points'|trans }}<b>{{ d.login }}</b></p>
 

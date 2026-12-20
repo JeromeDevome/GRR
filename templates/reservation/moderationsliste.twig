@@ -57,7 +57,7 @@
                                         </td>
                                         <td>{{ demande.sujet|nl2br }}</td>
                                         <td class="text-nowrap">
-                                            <form method="POST" class="d-inline" onsubmit="return confirm({{ 'demande_resa_confirmer_validation'|trans|json_encode }});">
+                                            <form method="POST" class="d-inline" onsubmit="return confirm({{ 'demande_resa_confirmer_validation'|trans|json_encode }});">{{ csrf_champ() }}
                                                 <input type="hidden" name="demande_id" value="{{ demande.id }}">
                                                 <button type="submit" name="action_demande" value="valider" class="btn btn-success btn-sm" {% if demande.conflit %}disabled title="{{ 'demande_resa_creneau_occupe'|trans }}"{% endif %}>
                                                     <i class="fas fa-check mr-1"></i> {{ 'demande_resa_valider'|trans }}
@@ -66,7 +66,7 @@
                                             <button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('refus{{ demande.id }}').classList.toggle('d-none');">
                                                 <i class="fas fa-times mr-1"></i> {{ 'demande_resa_refuser'|trans }}
                                             </button>
-                                            <form method="POST" id="refus{{ demande.id }}" class="d-none mt-2" onsubmit="return confirm({{ 'demande_resa_confirmer_refus'|trans|json_encode }});">
+                                            <form method="POST" id="refus{{ demande.id }}" class="d-none mt-2" onsubmit="return confirm({{ 'demande_resa_confirmer_refus'|trans|json_encode }});">{{ csrf_champ() }}
                                                 <input type="hidden" name="demande_id" value="{{ demande.id }}">
                                                 <textarea name="motif" class="form-control form-control-sm mb-1" rows="2" placeholder="{{ 'demande_resa_motif'|trans }}"></textarea>
                                                 <button type="submit" name="action_demande" value="refuser" class="btn btn-danger btn-sm">{{ 'demande_resa_confirmer_refus_bouton'|trans }}</button>
@@ -94,7 +94,7 @@
                     </div><!-- /.card-header -->
                     <div class="card-body">
                         <div class="tab-content p-0">
-                            <form method="POST" id="moderationForm">
+                            <form method="POST" id="moderationForm">{{ csrf_champ() }}
                                 <table class="table table-condensed">
                                     <thead>
                                         <tr>

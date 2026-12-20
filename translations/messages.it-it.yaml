@@ -9,6 +9,7 @@ accesAnonyme: 'Accesso anonimo.'
 accesLdapNonConfigure: "L'accesso alla directory LDAP non è configurato."
 access: 'Accesso ristretto'
 accessdenied: 'Accesso negato'
+csrf_refus: 'Richiesta rifiutata: il token di sicurezza è assente o scaduto. Ricaricare la pagina e riprovare.'
 accessdeniedtoomanybooking: 'Accesso negato: la vostra richiesta di prenotazione è stata respinta perché supererebbe il numero massimo di prenotazioni consentito!'
 action: Azione
 activ_no_activ: Stato

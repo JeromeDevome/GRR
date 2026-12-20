@@ -12,7 +12,7 @@
 
 	<p>{{ 'resa_menu_explain'|trans }}</p>
 
-	<form class="form-inline" action="./account?pc=mesreservations" method="POST">
+	<form class="form-inline" action="./account?pc=mesreservations" method="POST">{{ csrf_champ() }}
 		<label class="radio-inline"><input type="radio" name="choix" value="0" {% if d.choix == 0 %}checked{% endif %} />{{ 'resas_toutes'|trans }}</label>
 		<label class="radio-inline"><input type="radio" name="choix" value="1" {% if d.choix == 1 %}checked{% endif %} />{{ 'resas_a_venir'|trans }}</label>
 		<input class="btn btn-default" type="submit" value="{{ 'goto'|trans }}" />

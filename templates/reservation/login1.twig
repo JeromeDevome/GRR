@@ -48,7 +48,7 @@
                 <br><br><p><span class="avertissement">{{d.messageLogin|raw}}</span></p>
             {% endif %}
 
-            <form action="app.php" method="post" style="width: 100%; margin-top: 24px; margin-bottom: 48px;">
+            <form action="app.php" method="post" style="width: 100%; margin-top: 24px; margin-bottom: 48px;">{{ csrf_champ() }}
 
                 {% if d.url %}
                     <input type="hidden" name="url" value="{{d.url}}" />

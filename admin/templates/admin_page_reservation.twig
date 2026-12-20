@@ -58,9 +58,9 @@
 	{% set libellesStatut = {nc: trad.statut_non_connecte, vi: trad.statut_visitor, us: trad.statut_user, gr: trad.statut_user_gestionnaire, ad: trad.statut_administrator} %}
 
 	{# Synchronisation des préférences des utilisateurs : formulaire séparé, ses boutons sont dans le formulaire principal #}
-	<form id="form-sync" method="post" action="?p=admin_page_reservation"></form>
+	<form id="form-sync" method="post" action="?p=admin_page_reservation">{{ csrf_champ() }}</form>
 
-	<form action="?p=admin_page_reservation" method="post" id="form-reservation">
+	<form action="?p=admin_page_reservation" method="post" id="form-reservation">{{ csrf_champ() }}
 		<input type="hidden" name="p_submit" value="1">
 
 		<div class="row">

@@ -9,6 +9,7 @@ accesAnonyme: 'Accès anonyme.'
 accesLdapNonConfigure: "L'accès à l'annuaire LDAP n'est pas configuré."
 access: 'Accès restreint'
 accessdenied: 'Accès refusé'
+csrf_refus: 'Requête refusée : jeton de sécurité absent ou expiré. Rechargez la page puis recommencez.'
 accessdeniedtoomanybooking: 'Accès refusé : Votre demande de réservation est rejetée car elle dépasserait le maximum de réservations autorisé !'
 action: Action
 activ_no_activ: Etat

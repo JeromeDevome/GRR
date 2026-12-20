@@ -37,7 +37,7 @@
 					</ul>
 				</div>
 
-				<form action="?p=admin_reservation_bloc" method="post" id="form-bloc">
+				<form action="?p=admin_reservation_bloc" method="post" id="form-bloc">{{ csrf_champ() }}
 					<div class="card-body">
 
 						{% if d.etape == 1 %}

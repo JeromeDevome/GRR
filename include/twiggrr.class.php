@@ -2,6 +2,7 @@
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
+use Twig\TwigFunction;
 
 class TwigGRR extends AbstractExtension {
 
@@ -10,6 +11,14 @@ class TwigGRR extends AbstractExtension {
 			// Texte enregistré encodé par SecuChaine::CleanInput, à réafficher dans un champ de formulaire :
 			// le résultat n'est pas marqué sûr, l'échappement automatique de Twig s'applique donc ensuite
 			new TwigFilter('decode_saisie', ['SecuChaine', 'DecodeInput'])
+		];
+	}
+
+	public function getFunctions(){
+		return [
+			// Protection CSRF : champ caché à placer dans chaque formulaire POST, et jeton seul (balise meta pour les appels AJAX)
+			new TwigFunction('csrf_champ', ['SecuCsrf', 'Champ'], ['is_safe' => ['html']]),
+			new TwigFunction('csrf_jeton', ['SecuCsrf', 'Jeton'])
 		];
 	}
 

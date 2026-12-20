@@ -21,7 +21,7 @@
   {% endif %}
 
 <!--
-  <form id="main" method="post" action="app.php">
+  <form id="main" method="post" action="app.php">{{ csrf_champ() }}
     
     <input type="hidden" name="oldRessource" value="{{d.roomid}}">
     <input type="hidden" name="rep_id"    value="{{d.rep_id}}" />
@@ -42,7 +42,7 @@
     <div class="col col-sm-12 col-xs-12">
 
     {% if d.ex == "erreur" %}
-      <form method="post" action="editentree">
+      <form method="post" action="editentree">{{ csrf_champ() }}
         
         {{d.hiddenInputs|raw}}
         <input type="hidden" name="Err" value="yes" >
@@ -58,14 +58,14 @@
     {% elseif d.ex == "serie_vide" %} <!-- Tout est en conflit -->
       <h2>{{'sched_conflict'|trans}}</h2>
       <p>{{'all_entries_in_conflict'|trans}}</p>
-      <form method="post" action="editentree">
+      <form method="post" action="editentree">{{ csrf_champ() }}
         
         {{d.hiddenInputs|raw}}
         <input class="btn btn-primary" type="submit" value="{{'returnprev'|trans}}" />
       </form>
       <a href="{{d.page_ret}}" class="btn btn-warning">{{'cancel'|trans}}</a>
     {% elseif d.ex %} {# exception inattendue : jamais de page vide #}
-      <form method="post" action="editentree">
+      <form method="post" action="editentree">{{ csrf_champ() }}
         {{d.hiddenInputs|raw}}
         <input type="hidden" name="Err" value="yes" >
         <h2>{{'error'|trans}}</h2>

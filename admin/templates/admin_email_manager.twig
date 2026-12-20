@@ -20,7 +20,7 @@
 				<div class="card-header">
 					<h3 class="card-title"><i class="fa fa-envelope-open"></i> {{ trad.admin_email_manager }}</h3>
 				</div>
-				<form action="?p=admin_email_manager" method="post">
+				<form action="?p=admin_email_manager" method="post">{{ csrf_champ() }}
 					<div class="card-body">
 						<p>{{ trad.explain_automatic_mail3|raw }}</p>
 						<div class="form-check">
@@ -80,7 +80,7 @@
 					{# Ajout d'un utilisateur à prévenir pour la ressource #}
 					{% if d.idRessource > 0 %}
 						<hr>
-						<form action="?p=admin_email_manager" method="get" class="form-row align-items-center">
+						<form action="?p=admin_email_manager" method="post" class="form-row align-items-center">{{ csrf_champ() }}
 							<input type="hidden" name="p" value="admin_email_manager">
 							<input type="hidden" name="p_action" value="add_admin">
 							<input type="hidden" name="p_id_area" value="{{ d.idDomaine }}">
@@ -120,7 +120,7 @@
 								</thead>
 								<tbody>
 									{% for usernotif in utilisateursnotifier %}
-										{% set lienUser = lienRessource ~ '&p_reg_admin_login=' ~ usernotif.login|url_encode %}
+										{% set lienUser = lienRessource ~ '&csrf_jeton=' ~ csrf_jeton() ~ '&p_reg_admin_login=' ~ usernotif.login|url_encode %}
 										<tr>
 											<td>{{ usernotif.login }}</td>
 											<td>{{ usernotif.nom }}</td>

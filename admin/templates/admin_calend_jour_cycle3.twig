@@ -14,7 +14,7 @@
 
 			{# Modification de la journée sélectionnée #}
 			{% if d.selection is defined %}
-				<form action="?p=admin_calend_jour_cycle3&amp;p_date={{ d.selection.date }}" method="post" id="form-journee">
+				<form action="?p=admin_calend_jour_cycle3&amp;p_date={{ d.selection.date }}" method="post" id="form-journee">{{ csrf_champ() }}
 					<input type="hidden" name="p_action" value="1">
 					<input type="hidden" name="p_date" value="{{ d.selection.date }}">
 					<div class="card card-secondary mb-4">

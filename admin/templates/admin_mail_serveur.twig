@@ -16,7 +16,7 @@
             <div class="card card-primary card-outline card-tabs">
               <div class="card-body">
 				  <div class="tab-pane active" id="fa-icons">
-					<form action="?p=admin_mail_serveur" id="nom_formulaire" method="post">
+					<form action="?p=admin_mail_serveur" id="nom_formulaire" method="post">{{ csrf_champ() }}
 						<input type="hidden" name="p" value="admin_mail_serveur" />
 
 						<section id="mailauto">

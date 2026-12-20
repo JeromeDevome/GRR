@@ -8,7 +8,7 @@
 
 {% block content %}
 	<div class="row">
-        <form enctype="multipart/form-data" action="?p=admin_page_compte" method="post" class="col col-12">
+        <form enctype="multipart/form-data" action="?p=admin_page_compte" method="post" class="col col-12">{{ csrf_champ() }}
 			<input type="hidden" name="p" value="admin_page_compte" />
 			<input type="hidden" name="p_submit" value="1" />
 

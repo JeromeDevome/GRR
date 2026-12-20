@@ -20,7 +20,7 @@
 					<hr>
 
 					<div class="row">
-						<form class="col col-lg-6" id="area" action="?p=admin_right" method="post">
+						<form class="col col-lg-6" id="area" action="?p=admin_right" method="post">{{ csrf_champ() }}
 							<div class="form-group row">
 								<label class="col col-lg-3" for="f_area">{{ trad.areas }}</label>
 								<div class="col col-lg-9">
@@ -34,7 +34,7 @@
 							</div>
 						</form>
 
-						<form class="col col-lg-6" id="room" action="?p=admin_right" method="post">
+						<form class="col col-lg-6" id="room" action="?p=admin_right" method="post">{{ csrf_champ() }}
 							<div class="form-group row">
 								<label class="col col-lg-3" for="f_room">{{ trad.rooms }}</label>
 								<div class="col col-lg-9">
@@ -60,7 +60,7 @@
 		<div class="row">
 			<!-- Utilisateurs -->
 			<div class="col col-sm-12 col-lg-6">
-				<form name="utilisateurs" method="post">
+				<form name="utilisateurs" method="post">{{ csrf_champ() }}
 					<input type="hidden" name="p_action" value="1" />
 					<input type="hidden" name="p_id_site" value="{{ d.idSite }}" />
 					<div class="card">

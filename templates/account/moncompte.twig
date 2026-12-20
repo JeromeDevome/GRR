@@ -26,7 +26,7 @@
 		<div class="alert alert-warning">{{ 'nom_prenom_valides'|trans }}</div>
 	{% endif %}
 
-	<form id="param_account" action="./account?pc=moncompte" method="post">
+	<form id="param_account" action="./account?pc=moncompte" method="post">{{ csrf_champ() }}
 		<div class="row g-3">
 
 			{# ---- Identité ---- #}
@@ -214,7 +214,7 @@
 	</form>
 
 	{# Remise des préférences d'affichage aux valeurs par défaut (bouton dans la barre d'actions ci-dessus) #}
-	<form id="reset" action="./account?pc=moncompte" method="post">
+	<form id="reset" action="./account?pc=moncompte" method="post">{{ csrf_champ() }}
 		<input type="hidden" name="valid" value="reset">
 		<input type="hidden" name="day" value="{{ d.dDay }}">
 		<input type="hidden" name="month" value="{{ d.dMonth }}">

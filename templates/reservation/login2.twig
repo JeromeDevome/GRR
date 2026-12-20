@@ -102,7 +102,7 @@
 
                     <hr>
                     <!-- Connextion Interne -->
-                    <form action="app.php" method="post" style="margin-top: 24px">
+                    <form action="app.php" method="post" style="margin-top: 24px">{{ csrf_champ() }}
                         {% if d.url %}
                             <input type="hidden" name="url" value="{{d.url}}" />
                         {% endif %}

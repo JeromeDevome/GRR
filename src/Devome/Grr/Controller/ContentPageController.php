@@ -28,6 +28,7 @@ final class ContentPageController
         global $d;
 
         $bootstrap = $this->applicationContext->boot();
+        \SecuCsrf::ActiverGarde('app/page'); // écriture en GET : jeton exigé (lien ?csrf_jeton=… ou en-tête AJAX)
         $context = $bootstrap['context'];
         $d = $context['d'] ?? [];
 

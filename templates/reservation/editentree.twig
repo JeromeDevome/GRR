@@ -61,7 +61,7 @@
 	{% endif %}
 
 
-	<form id="main" method="post" action="editentreetrt" enctype="multipart/form-data">
+	<form id="main" method="post" action="editentreetrt" enctype="multipart/form-data">{{ csrf_champ() }}
 		<input type="hidden" name="p" value="editentreetrt">
 		<input type="hidden" name="oldRessource" value="{{d.roomid}}">
 		<input type="hidden" name="rep_id"    value="{{d.rep_id}}" />

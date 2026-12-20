@@ -14,7 +14,7 @@
 					<p class="text-muted mb-3">{{ trad.vacances_feries_description }}</p>
 
 					<div class="form-group row">
-						<form action="?p=admin_calend_vacances" method="POST" id="annee">
+						<form action="?p=admin_calend_vacances" method="POST" id="annee">{{ csrf_champ() }}
 							<input type="hidden" name="p" value="admin_calend_vacances" />
 							{{d.liste_annees |raw }}
 							<input class="btn btn-sm btn-primary" type="submit" value="{{ trad.OK }}" />&nbsp;
@@ -26,7 +26,7 @@
 					</div>
 				</div>
 				<div class="card-body p-0">
-					<form action="?p=admin_calend_vacances" method="post" id="formulaireV">
+					<form action="?p=admin_calend_vacances" method="post" id="formulaireV">{{ csrf_champ() }}
 						<input type="hidden" name="p" value="admin_calend_vacances" />
 						<input type="hidden" name="p_submitCalend" value="1" />
 						<input type="hidden" name="p_From_year" value="{{ d.From_year }}" />

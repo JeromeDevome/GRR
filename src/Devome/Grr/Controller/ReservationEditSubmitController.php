@@ -33,6 +33,7 @@ final class ReservationEditSubmitController
      */
     public function submitWithBootstrap(Request $request, array $bootstrap): Response
     {
+        \SecuCsrf::ActiverGarde('app/editentreetrt'); // écriture en GET : jeton exigé (formulaire POST ou en-tête AJAX)
         $context = $bootstrap['context'];
         foreach ($context as $name => $value) {
             $GLOBALS[$name] = $value;

@@ -63,7 +63,7 @@
 
                                 {% if d.restaureBBD == 1 %}
 
-                                    <form method="post" enctype="multipart/form-data" action="?p=admin_open_mysql">
+                                    <form method="post" enctype="multipart/form-data" action="?p=admin_open_mysql">{{ csrf_champ() }}
                                         <input type="hidden" name="p" value="admin_open_mysql" />
                                         <div class="card card-danger">
                                             <div class="card-header">
@@ -88,7 +88,7 @@
                                   <h3 class="card-title">{{trad.action }}</h3>
                                 </div>
                                 <div class="card-body">
-                                    <a class="btn btn-outline-warning btn-block btn-flat" href="?p=admin_nettoyage_bdd&amp;p_numaction=1"><i class="fa fa-check"></i> {{ trad.valide_toutes_moderation }}</a>
+                                    <a class="btn btn-outline-warning btn-block btn-flat" href="?p=admin_nettoyage_bdd&amp;p_numaction=1&amp;csrf_jeton={{ csrf_jeton() }}"><i class="fa fa-check"></i> {{ trad.valide_toutes_moderation }}</a>
                                 	{% if settings.ldap_statut != '' or settings.sso_statut != '' or settings.imap_statut != '' %}
                                         <a href="?p=admin_purge_accounts" class="btn btn-primary btn-block">{{ trad.admin_purge_accounts }}</a>
                                     {% endif %}
@@ -97,7 +97,7 @@
                             </div>
 
 
-                            <form class="form-horizontal" method="post" action="?p=admin_nettoyage_bdd">
+                            <form class="form-horizontal" method="post" action="?p=admin_nettoyage_bdd">{{ csrf_champ() }}
                                 <div class="card card-danger">
                                     
                                         <input type="hidden" name ="p" value="admin_nettoyage_bdd">
@@ -139,7 +139,7 @@
                                     
                                 </div>
                             </form>
-                            <form class="form-horizontal" method="post" action="?p=admin_nettoyage_bdd">
+                            <form class="form-horizontal" method="post" action="?p=admin_nettoyage_bdd">{{ csrf_champ() }}
                                 <div class="card card-danger">
 
                                

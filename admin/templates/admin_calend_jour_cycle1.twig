@@ -4,7 +4,7 @@
 {% import 'admin_calend_jour_cycle_macros.twig' as cycle %}
 
 {% block content %}
-	<form action="?p=admin_calend_jour_cycle1" method="post">
+	<form action="?p=admin_calend_jour_cycle1" method="post">{{ csrf_champ() }}
 		<input type="hidden" name="p_action" value="1">
 		<div class="card card-primary card-outline">
 			<div class="card-header">

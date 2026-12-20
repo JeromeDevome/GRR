@@ -31,6 +31,7 @@ final class ParticipationController
         }
 
         $bootstrap = $this->applicationContext->boot();
+        \SecuCsrf::ActiverGarde('app/participation'); // écriture en GET : jeton exigé (lien ?csrf_jeton=… ou en-tête AJAX)
         global $enable_periods, $can_delete_or_create;
 
         $entry = mrbsGetEntryInfo($entryId);

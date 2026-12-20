@@ -14,7 +14,7 @@
 					<div class="card-header">
 						<h3 class="card-title"><i class="fas fa-exclamation-triangle text-danger"></i> {{ trad.admin_delete_entry_confirmer }} : <strong>{{ d.periode }}</strong></h3>
 					</div>
-					<form action="?p=admin_delete_entry" method="post">
+					<form action="?p=admin_delete_entry" method="post">{{ csrf_champ() }}
 						<div class="card-body p-0">
 							<table class="table table-sm table-striped mb-0">
 								<thead>
@@ -60,7 +60,7 @@
 					<div class="card-header">
 						<h3 class="card-title">{{ trad.admin_delete_entry }}</h3>
 					</div>
-					<form action="?p=admin_delete_entry" method="post">
+					<form action="?p=admin_delete_entry" method="post">{{ csrf_champ() }}
 						<div class="card-body">
 							<p>{{ trad.admin_delete_entry_expl }}</p>
 							<div class="callout callout-warning py-2">

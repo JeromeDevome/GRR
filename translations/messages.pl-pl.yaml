@@ -10,6 +10,7 @@ accesAnonyme: 'Dostęp anonimowy.'
 accesLdapNonConfigure: 'Dostęp do katalogu LDAP nie jest skonfigurowany.'
 access: 'Dostęp ograniczony'
 accessdenied: 'Odmowa dostępu'
+csrf_refus: 'Żądanie odrzucone: brak tokenu bezpieczeństwa lub token wygasł. Odśwież stronę i spróbuj ponownie.'
 accessdeniedtoomanybooking: 'Odmowa dostępu: Twoja prośba o rezerwację została odrzucona, ponieważ przekroczyłaby maksymalną dozwoloną liczbę rezerwacji!'
 action: Akcja
 activ_no_activ: Stan

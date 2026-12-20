@@ -6,7 +6,7 @@
 {% block content %}
 	{% set optionsTexte = {classLabel: 'col-sm-4 col-form-label font-weight-normal', classDivInput: 'col-sm-8'} %}
 
-	<form action="?p=admin_config_ldap" method="post">
+	<form action="?p=admin_config_ldap" method="post">{{ csrf_champ() }}
 		<input type="hidden" name="p_etape" value="2">
 		<div class="card card-primary card-outline">
 			<div class="card-header">

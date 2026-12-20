@@ -47,7 +47,7 @@
 				<div class="card-header">
 					<h3 class="card-title"><i class="fa fa-plus"></i> {{ trad.admin_overload_ajout }}</h3>
 				</div>
-				<form id="champ-ajout" method="post" action="?p=admin_overload">
+				<form id="champ-ajout" method="post" action="?p=admin_overload">{{ csrf_champ() }}
 					<input type="hidden" name="p_action" value="add">
 					<div class="card-body">
 						<div class="form-row">
@@ -102,7 +102,7 @@
 					{% else %}
 						{# Un formulaire par champ, placé hors du tableau : les éléments de la ligne s'y rattachent par l'attribut form #}
 						{% for c in domaine.champs %}
-							<form id="champ-{{ c.id }}" method="post" action="?p=admin_overload">
+							<form id="champ-{{ c.id }}" method="post" action="?p=admin_overload">{{ csrf_champ() }}
 								<input type="hidden" name="p_id_overload" value="{{ c.id }}">
 							</form>
 						{% endfor %}

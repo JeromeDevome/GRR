@@ -32,7 +32,7 @@
 								<div class="box-body no-padding">
 									<p>{{trad.admin_couleurs_explications |raw}}</p>
 
-									<form class="form-horizontal" action='?p=admin_couleurs' method='POST'>
+									<form class="form-horizontal" action='?p=admin_couleurs' method='POST'>{{ csrf_champ() }}
 
 										<!-- page_header -->
 										<h3>{{trad.page_header}}</h3>
@@ -109,7 +109,7 @@
 											{{ form.colorpicker2('p_focus_btn_primary_bordcolor', trad.bordcolor, hexa.focus_btn_primary_bordcolor, {classLabel: 'col-sm-3', classDivInput: 'col-sm-3'}) }}
 
 										<div style="text-align:center;">
-											<a class="btn btn-danger" type="button" href="?p=admin_couleurs&amp;p_theme=defaut" style="font-variant: small-caps;"><i class="fas fa-undo"></i> {{trad.default}}</a>
+											<a class="btn btn-danger" type="button" href="?p=admin_couleurs&amp;p_theme=defaut&amp;csrf_jeton={{ csrf_jeton() }}" style="font-variant: small-caps;"><i class="fas fa-undo"></i> {{trad.default}}</a>
 											<button class="btn btn-primary" type="submit" name="p_record" value="1" style="font-variant: small-caps;"><i class="fas fa-save"></i> {{trad.save}}</button>
 										</div>
 									</form>
@@ -123,7 +123,7 @@
 					<div class="tab-pane fade" id="custom-tabs-one-profile" role="tabpanel" aria-labelledby="custom-tabs-one-profile-tab">
 						<div class="row">
         					<div class="col-md-12">
-								<form class="form-horizontal" action='?p=admin_couleurs' method='POST'>
+								<form class="form-horizontal" action='?p=admin_couleurs' method='POST'>{{ csrf_champ() }}
 									<div class="card card-outline card-info">
 										<div class="card-header">
 											<h3 class="card-title">{{ trad.admin_couleurs_css_perso }}</h3>
@@ -138,7 +138,7 @@
 										</div>
 										<div class="card-footer">
 											<div style="text-align:center;">
-												<a class="btn btn-danger" type="button" href="?p=admin_couleurs&amp;p_theme=csspersodefaut" style="font-variant: small-caps;"><i class="fas fa-undo"></i> {{trad.default}}</a>
+												<a class="btn btn-danger" type="button" href="?p=admin_couleurs&amp;p_theme=csspersodefaut&amp;csrf_jeton={{ csrf_jeton() }}" style="font-variant: small-caps;"><i class="fas fa-undo"></i> {{trad.default}}</a>
 												<button class="btn btn-primary" type="submit" name="p_cssperso" value="1" style="font-variant: small-caps;"><i class="fas fa-save"></i> {{trad.save}}</button>
 											</div>
            								</div>

@@ -52,7 +52,7 @@
 
 	<!-- popup modal -->
 	<div class="modal fade" id="modal-warning" style="display: none;" aria-hidden="true">
-		<form action="?p=admin_site" method="post" id="formmodal">
+		<form action="?p=admin_site" method="post" id="formmodal">{{ csrf_champ() }}
 			<input type="hidden" name="p" value="admin_site" />
 			<input type="hidden" name="p_action" value="4" />
 			<input type="hidden" name="p_idsite" id="p_idsite" value="" />

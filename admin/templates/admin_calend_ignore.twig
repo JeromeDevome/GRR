@@ -56,7 +56,7 @@
 						</div>
 
 
-						<form action="?p=admin_calend_ignore" method="post" id="annee">
+						<form action="?p=admin_calend_ignore" method="post" id="annee">{{ csrf_champ() }}
 							<input type="hidden" name="p" value="admin_calend_ignore" />
 							{{ trad.annee }} 
 							{{d.liste_annees |raw }}
@@ -64,7 +64,7 @@
 						</form>
 					</div>
 					<div class="card-body p-0">
-						<form action="?p=admin_calend_ignore" method="post" id="formulaire">
+						<form action="?p=admin_calend_ignore" method="post" id="formulaire">{{ csrf_champ() }}
 							<input type="hidden" name="p" value="admin_calend_ignore" />
 							<input type="hidden" name="p_From_year" value="{{ d.From_year }}" />
 							<input type="hidden" name="p_submit" value="1" />

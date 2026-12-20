@@ -19,7 +19,7 @@
 			<div class="col-lg-7">
 
 				{# Activation et réglages #}
-				<form action="?p=admin_config_ldap" method="post">
+				<form action="?p=admin_config_ldap" method="post">{{ csrf_champ() }}
 					<input type="hidden" name="p_etape" value="0">
 					<input type="hidden" name="p_action" value="{{ settings.ldap_statut != '' ? 2 : 1 }}">
 					<div class="card card-primary card-outline">
@@ -105,7 +105,7 @@
 						{% endif %}
 					</div>
 					<div class="card-footer">
-						<form action="?p=admin_config_ldap" method="post">
+						<form action="?p=admin_config_ldap" method="post">{{ csrf_champ() }}
 							<input type="hidden" name="p_etape" value="1">
 							<button type="submit" class="btn btn-warning"><i class="fas fa-cog"></i> {{ trad.configureLdap }}</button>
 							{% if d.config is defined %}<small class="text-muted ml-2">{{ trad.newLdapConfig }}</small>{% endif %}

@@ -20,6 +20,7 @@ final class ReservationDragDropController
     public function move(Request $request): Response
     {
         $bootstrap = $this->applicationContext->boot();
+        \SecuCsrf::ActiverGarde('app/deplacement'); // écriture en GET : jeton exigé (lien ?csrf_jeton=… ou en-tête AJAX)
         $context = $bootstrap['context'];
         global $gc_SessionName, $gc_SameSite, $room, $area, $id_site, $gc_modulesActifs, $vocab, $d;
         global $resolution, $morningstarts, $eveningends, $eveningends_minutes;

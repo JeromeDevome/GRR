@@ -21,7 +21,7 @@
 		</div>
 		<div class="card-footer">
 			{% if d.erreurs is not empty %}
-				<form action="?p=admin_config_ldap" method="post" class="d-inline">
+				<form action="?p=admin_config_ldap" method="post" class="d-inline">{{ csrf_champ() }}
 					<input type="hidden" name="p_etape" value="1">
 					<input type="hidden" name="p_retour" value="1">
 					<button type="submit" class="btn btn-default"><i class="fas fa-arrow-left"></i> {{ trad.back }}</button>

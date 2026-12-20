@@ -138,9 +138,9 @@
                 <div>
                     <h4>{{'participants'|trans}}{{'deux_points'|trans}}</h4>
                     {% if d.participationValidation == 1 %}
-                        <a class="btn btn-primary btn-xs" type="button" href="participation?id={{resa.id}}&amp;series=0&amp;page={{d.page}}&amp;room_back={{d.room_back}}" onclick="return confirm('{{'participant_confirm_validation'|trans}}');" />{{'participant_validation'|trans}}</a>
+                        <a class="btn btn-primary btn-xs" type="button" href="participation?id={{resa.id}}&amp;series=0&amp;page={{d.page}}&amp;room_back={{d.room_back}}&amp;csrf_jeton={{ csrf_jeton() }}" onclick="return confirm('{{'participant_confirm_validation'|trans}}');" />{{'participant_validation'|trans}}</a>
                     {% elseif d.participationAnnulation == 1 %}
-                        <a class="btn btn-primary btn-xs" type="button" href="participation?id={{resa.id}}&amp;series=0&amp;page={{d.page}}&amp;room_back={{d.room_back}}" onclick="return confirm('{{'participant_confirm_annulation'|trans}}');" />{{'participant_annulation'|trans}}</a>
+                        <a class="btn btn-primary btn-xs" type="button" href="participation?id={{resa.id}}&amp;series=0&amp;page={{d.page}}&amp;room_back={{d.room_back}}&amp;csrf_jeton={{ csrf_jeton() }}" onclick="return confirm('{{'participant_confirm_annulation'|trans}}');" />{{'participant_annulation'|trans}}</a>
                     {% endif %}
                 </div>
                 <div>
@@ -154,7 +154,7 @@
                         <button type='button' class='btn btn-primary btn-sm' id='btn_close_participe' style='display:none' onclick="toggle_visibility('form_participant');toggle_visibility('btn_participe');toggle_visibility('btn_close_participe');">{{'participant_register_form_hide'|trans}}</button>
                         <div id="form_participant" style="display:none">
                         <h3>{{'add_multiple_user_to_list'|trans}}{{'deux_points'|trans}}</h3>
-                        <form action="app.php" method="GET">
+                        <form action="app.php" method="GET">{{ csrf_champ() }}
                         <select id="avail_users" name="agent" size="8" style="width:200px;" class ="select2" multiple ondblclick="Deplacer(this.form.agent,this.form.elements['reg_participant[]'])">
                             {% for u in participantsDisponible %}
                                 <option value="{{u.login}}">{{u.nomPrenom}}</option>
@@ -182,7 +182,7 @@
             {% if d.uploadFile == 1 %}
                 <div class="upload">
                     <h4>Choisissez le fichier que vous allez insérer dans cette réservation :</h4>
-                    <form id="uploadForm" method="post" action="gestionfichier?action=1" enctype="multipart/form-data">
+                    <form id="uploadForm" method="post" action="gestionfichier?action=1" enctype="multipart/form-data">{{ csrf_champ() }}
                         <input type="file" id="hiddenfile" style="display:none" name="myFiles[]" onChange="getvalue();"/>
                         <input type="button" value="Parcourir..." onclick="getfile();"/>
                         <input type="text" id="selectedfile" name="selectedfile" value="Nom du fichier" />
@@ -206,7 +206,7 @@
                             {% for file in attached_files %}
                                 <tr>
                                     <td class="center"><a href="./personnalisation/{{d.gcDossierDoc}}/{{file.file_name}}" download="{{file.public_name}}">{{file.public_name}}</a></td>
-                                    <td class="center"><a href="gestionfichier?action=2&amp;id={{file.id}}&amp;area={{d.area}}&amp;room_id={{d.room_id}}"><i class="fa fa-trash"></i></a></td>
+                                    <td class="center"><a href="gestionfichier?action=2&amp;id={{file.id}}&amp;area={{d.area}}&amp;room_id={{d.room_id}}&amp;csrf_jeton={{ csrf_jeton() }}"><i class="fa fa-trash"></i></a></td>
                                 </tr>
                             {% endfor %}
                             </table>
@@ -304,7 +304,7 @@
         {% endif %}
 
         {% if d.fin_session == 'n' %}
-            <form action="app.php" method="get">
+            <form action="app.php" method="get">{{ csrf_champ() }}
                 <input type="hidden" name="p" value="vuereservation" />
                 <input type="hidden" name="id" value="{{resa.id}}" />
                 <input type="hidden" name="page" value="{{d.page}}" />

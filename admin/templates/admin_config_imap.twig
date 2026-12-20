@@ -30,7 +30,7 @@
 			<div class="col-lg-7">
 
 				{# Configuration #}
-				<form action="?p=admin_config_imap" method="post">
+				<form action="?p=admin_config_imap" method="post">{{ csrf_champ() }}
 					<input type="hidden" name="p_action" value="1">
 					<div class="card card-primary card-outline">
 						<div class="card-header">
@@ -87,7 +87,7 @@
 
 				{# Test de connexion #}
 				{% if d.testPossible %}
-					<form action="?p=admin_config_imap" method="post">
+					<form action="?p=admin_config_imap" method="post">{{ csrf_champ() }}
 						<input type="hidden" name="p_action" value="2">
 						<div class="card card-secondary card-outline">
 							<div class="card-header">

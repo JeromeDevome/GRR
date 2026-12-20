@@ -25,7 +25,7 @@
 
 		{{ d.CtnPage | raw }}
 
-		<form id="frmContact" method="post" action="contactresa">
+		<form id="frmContact" method="post" action="contactresa">{{ csrf_champ() }}
 			<div id="formContact">
 				<div class="row">
 					<fieldset>

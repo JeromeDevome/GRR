@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="csrf-token" content="{{ csrf_jeton() }}">
   <title>GRR Admin - {{ settings.company|raw }}</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
@@ -219,6 +220,7 @@ Font Awesome -->
  
  <!-- jQuery -->
 <script src="../jslib/jquery/jquery.min.js"></script>
+<script>$.ajaxSetup({ headers: { 'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') } });</script>
 <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
 <script>
 /*  $.widget.bridge('uibutton', $.ui.button)*/

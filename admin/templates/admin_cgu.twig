@@ -9,7 +9,7 @@
 {% block content %}
 	<div class="row">
         <div class="col col-12">
-			<form action="?p=admin_cgu" id="nom_formulaire" method="post">
+			<form action="?p=admin_cgu" id="nom_formulaire" method="post">{{ csrf_champ() }}
 				<input type="hidden" name="p_submit" value="1" />
 
 				<div class="card col-12">

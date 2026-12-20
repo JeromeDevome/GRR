@@ -32,6 +32,7 @@ final class ReservationViewController
         global $display_day, $nb_display_day, $description_breve, $description_complete, $locale;
         global $can_delete_or_create;
         $bootstrap = $this->applicationContext->boot();
+        \SecuCsrf::ActiverGarde('app/vuereservation'); // écriture en GET : jeton exigé (lien ?csrf_jeton=… ou en-tête AJAX)
         $context = $bootstrap['context'];
         $d = $context['d'] ?? [];
         $vocab = $context['vocab'] ?? [];
@@ -570,7 +571,7 @@ final class ReservationViewController
                     $d['lienEchanger'] = "echangeresa?id=$id&amp;page=$page&amp;room_back=$room_back";
                if (($can_delete_or_create == "y")&& $can_book)
                 {
-                    $d['lienSupprimer'] = "supreservation?id=".$id."&amp;series=0&amp;page=".$page."&amp;room_back=".$room_back;
+                    $d['lienSupprimer'] = "supreservation?id=".$id."&amp;csrf_jeton=".\SecuCsrf::Jeton()."&amp;series=0&amp;page=".$page."&amp;room_back=".$room_back;
                 }
         }
 
@@ -653,8 +654,8 @@ final class ReservationViewController
             if ((SecuAccess::IsAllowedToModifyResa($userName, $id)) && verif_booking_date($userName, $id, $room_id, -1, $date_now, $enable_periods) && verif_delais_min_resa_room($userName, $room_id, $row[10], $enable_periods) && (!$was_del))
         	{	
                 $d['lienPeriodeModifier'] = "editentree?id=".$id."&amp;edit_type=series&amp;day=".$day."&amp;month=".$month."&amp;year=".$year."&amp;page=".$page;
-                $d['lienPeriodeSupprimer'] = "supreservation?id=".$id."&amp;series=1&amp;day=".$day."&amp;month=".$month."&amp;year=".$year."&amp;page=".$page;
-                $d['lienPeriodeSupprimerPosterieure'] = "supreservation?id=".$id."&amp;series=2&amp;day=".$day."&amp;month=".$month."&amp;year=".$year."&amp;page=".$page;
+                $d['lienPeriodeSupprimer'] = "supreservation?id=".$id."&amp;csrf_jeton=".\SecuCsrf::Jeton()."&amp;series=1&amp;day=".$day."&amp;month=".$month."&amp;year=".$year."&amp;page=".$page;
+                $d['lienPeriodeSupprimerPosterieure'] = "supreservation?id=".$id."&amp;csrf_jeton=".\SecuCsrf::Jeton()."&amp;series=2&amp;day=".$day."&amp;month=".$month."&amp;year=".$year."&amp;page=".$page;
             }
         }
 

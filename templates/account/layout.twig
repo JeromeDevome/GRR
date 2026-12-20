@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="csrf-token" content="{{ csrf_jeton() }}">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="Robots" content="noindex" />
 		<title>GRR - {{ settings.company|raw }}</title>
@@ -44,6 +45,7 @@
 		
 
 		<script type="text/javascript" src="./jslib/jquery/jquery.min.js?v={{d.versionCache}}"></script>
+		<script>$.ajaxSetup({ headers: { 'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') } });</script>
 		<script type="text/javascript" src="./jslib/bootstrap/js/bootstrap.min.js?v={{d.versionCache}}"></script>
 		<script type="text/javascript" src="./jslib/_grr/popup.js?v={{d.versionCache}}" charset="utf-8"></script>
 		<script type="text/javascript" src="./jslib/_grr/functions.min.js?v={{d.versionCache}}" ></script>

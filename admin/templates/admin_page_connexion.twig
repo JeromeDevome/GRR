@@ -58,7 +58,7 @@
 
 {% block content %}
 	<div class="row">
-        <form enctype="multipart/form-data" action="?p=admin_page_connexion" method="post" class="col col-12">
+        <form enctype="multipart/form-data" action="?p=admin_page_connexion" method="post" class="col col-12">{{ csrf_champ() }}
 			<input type="hidden" name="p" value="admin_page_connexion" />
 			<input type="hidden" name="p_submit" value="1" />
 
@@ -192,7 +192,7 @@
 									</div>
 									<div class="input-group-append">
 										{% if settings.image_connexion != '' %}
-											<a href="?p=admin_page_connexion&amp;p_sup_img=1" class="btn btn-danger">
+											<a href="?p=admin_page_connexion&amp;p_sup_img=1&amp;csrf_jeton={{ csrf_jeton() }}" class="btn btn-danger">
 												{{ trad.delete }}
 											</a>
 										{% endif %}

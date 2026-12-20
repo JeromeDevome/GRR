@@ -10,6 +10,7 @@ accesAnonyme: 'Anonieme toegang.'
 accesLdapNonConfigure: 'De toegang tot de LDAP-directory is niet geconfigureerd.'
 access: 'Beperkte toegang'
 accessdenied: 'Toegang geweigerd'
+csrf_refus: 'Verzoek geweigerd: het beveiligingstoken ontbreekt of is verlopen. Laad de pagina opnieuw en probeer het nog eens.'
 accessdeniedtoomanybooking: 'Toegang geweigerd: uw reserveringsaanvraag is afgewezen omdat het maximaal toegestane aantal reserveringen zou worden overschreden!'
 action: Actie
 activ_no_activ: Status

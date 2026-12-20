@@ -15,7 +15,7 @@
 				<div class="card-header">
 					<a href="?p=admin_user_modify" class="btn btn-success"><i class="icon fa fa-plus"></i> {{ trad.display_add_user }}</a>
 				</div>
-				<form action="?p=admin_user" method="post" id="bulkUserForm">
+				<form action="?p=admin_user" method="post" id="bulkUserForm">{{ csrf_champ() }}
 					<div class="card-body p-0">
 						<div class="table-responsive">
 							<table id="tableuser" class="table table-bordered table-striped">
@@ -80,7 +80,7 @@
 	</div>
 
 	<div class="modal fade" id="modalWarningSupUser" style="display: none;" aria-hidden="true">
-		<form action="?p=admin_user" method="post">
+		<form action="?p=admin_user" method="post">{{ csrf_champ() }}
 			<input type="hidden" name="p_utilisateur" id="modal_user_del" value="">
 			<input type="hidden" name="p_action" value="1">
           <div class="modal-dialog">

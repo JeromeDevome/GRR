@@ -69,6 +69,8 @@ function grr_sql_echec($sql, $message = null, ?\Throwable $cause = null)
 */
 function grr_sql_command($sql, $types=NULL, $params=NULL)
 {
+    if (class_exists('SecuCsrf', false))
+        SecuCsrf::ControlerEcriture($sql);   // protection CSRF des écritures en GET (administration)
     $erreur = null;
     try{
         if(($types == NULL)&&($params == NULL)){
@@ -114,6 +116,8 @@ function grr_sql_command($sql, $types=NULL, $params=NULL)
  */
 function grr_sql_query1($sql, $types = NULL, $params = NULL)
 {
+    if (class_exists('SecuCsrf', false))
+        SecuCsrf::ControlerEcriture($sql);   // protection CSRF des écritures en GET (administration)
     $erreur = null;
     $r = -1;
     try{
@@ -165,6 +169,8 @@ function grr_sql_query1($sql, $types = NULL, $params = NULL)
 */
 function grr_sql_query($sql, $types = NULL, $params = NULL)
 {
+    if (class_exists('SecuCsrf', false))
+        SecuCsrf::ControlerEcriture($sql);   // protection CSRF des écritures en GET (administration)
     $erreur = null;
     $res = null;
     try{

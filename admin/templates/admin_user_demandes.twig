@@ -49,7 +49,7 @@
 									</td>
 									<td class="text-nowrap">
 										<button type="submit" form="{{ id_form }}" class="btn btn-success btn-xs" title="{{ trad.admin_user_demandes_accepter }}"><i class="icon fa fa-check"></i></button>
-										<a href="?p=admin_user_demandes&amp;p_iddemande={{ demande.id }}&amp;p_choix=2" class="btn btn-danger btn-xs" title="{{ trad.admin_user_demandes_refuser }}" onclick="return confirm({{ trad.admin_user_demandes_refuser_confirm|json_encode|e('html_attr') }});"><i class="icon fa fa-trash"></i></a>
+										<a href="?p=admin_user_demandes&amp;p_iddemande={{ demande.id }}&amp;p_choix=2&amp;csrf_jeton={{ csrf_jeton() }}" class="btn btn-danger btn-xs" title="{{ trad.admin_user_demandes_refuser }}" onclick="return confirm({{ trad.admin_user_demandes_refuser_confirm|json_encode|e('html_attr') }});"><i class="icon fa fa-trash"></i></a>
 									</td>
 								</tr>
 							{% endfor %}
@@ -58,7 +58,7 @@
 
 					{# Un formulaire par demande, hors du tableau (un <form> ne peut pas être enfant d'un <tr>) : les champs de la ligne s'y rattachent par l'attribut form #}
 					{% for demande in demandes %}
-						<form id="demande-{{ demande.id }}" action="?p=admin_user_demandes" method="get">
+						<form id="demande-{{ demande.id }}" action="?p=admin_user_demandes" method="post">{{ csrf_champ() }}
 							<input type="hidden" name="p" value="admin_user_demandes" />
 							<input type="hidden" name="p_iddemande" value="{{ demande.id }}" />
 							<input type="hidden" name="p_choix" value="1" />

@@ -78,7 +78,7 @@ if ($p_type == "room")
 		}
 		$d['titreConfirmation'] = get_vocab("sure");
 		$d['action1Confirmation'] = "<a href=\"?p=admin_room&amp;p_id_area=$p_id_area&amp;p_id_site=$p_id_site\" class=\"btn btn-outline pull-left\">".get_vocab("NO")."</a>";
-		$d['action2Confirmation'] = "<a href=\"?p=admin_room_del&amp;p_type=room&amp;p_room=$p_room&amp;p_confirm=1&amp;p_id_area=$p_id_area&amp;p_id_site=$p_id_site\" class=\"btn btn-danger pull-right\">".get_vocab("YES")."</a>";
+		$d['action2Confirmation'] = "<a href=\"?p=admin_room_del&amp;p_type=room&amp;p_room=$p_room&amp;p_confirm=1&amp;csrf_jeton=".SecuCsrf::Jeton()."&amp;p_id_area=$p_id_area&amp;p_id_site=$p_id_site\" class=\"btn btn-danger pull-right\">".get_vocab("YES")."</a>";
 	}
 }
 

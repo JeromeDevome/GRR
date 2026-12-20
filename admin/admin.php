@@ -151,6 +151,11 @@ foreach ($dossierLister as $fileinfo) {
 	}
 }
 
+// Protection CSRF : formulaires et appels AJAX en POST (pages d'administration des modules comprises)
+if (!SecuCsrf::Controler('admin/'.$page))
+	SecuCsrf::RefuserEtTerminer();
+SecuCsrf::ActiverGarde('admin/'.$page);
+
 if(in_array($page.".php",$listeFichiers))
 	include('controleurs/'.$page.'.php');
 else

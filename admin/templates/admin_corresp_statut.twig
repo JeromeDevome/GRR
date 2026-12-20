@@ -15,7 +15,7 @@
 		<div class="card-header">
 			<h3 class="card-title"><i class="fas fa-plus"></i> {{ trad.ajout_correspondance_profil_statut }}</h3>
 		</div>
-		<form action="?p=admin_corresp_statut" method="post">
+		<form action="?p=admin_corresp_statut" method="post">{{ csrf_champ() }}
 			<input type="hidden" name="p_action" value="1">
 			<div class="card-body">
 				<div class="form-row">
@@ -55,7 +55,7 @@
 			{% else %}
 				{# un formulaire par ligne, en dehors du tableau ; les champs y sont rattachés par l'attribut form #}
 				{% for c in d.correspondances %}
-					<form id="form-corresp-{{ c.id }}" method="post" action="?p=admin_corresp_statut">
+					<form id="form-corresp-{{ c.id }}" method="post" action="?p=admin_corresp_statut">{{ csrf_champ() }}
 						<input type="hidden" name="p_id" value="{{ c.id }}">
 					</form>
 				{% endfor %}

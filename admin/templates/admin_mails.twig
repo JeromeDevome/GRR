@@ -9,7 +9,7 @@
 {% block content %}
   <div class="row">
     <div class="col-12 col-sm-12">
-      <form action="?p=admin_mails" id="nom_formulaire" method="post">
+      <form action="?p=admin_mails" id="nom_formulaire" method="post">{{ csrf_champ() }}
         <div class="card card-primary card-outline card-tabs">
           <div class="card-header p-0 pt-1 border-bottom-0">
             <!-- Onglets pour les différentes langues -->
@@ -54,7 +54,7 @@
                               <p class="text-muted small"><i class="fas fa-info-circle"></i> {{ trad.mail_modele_vide_repli }}</p>
                             {% endif %}
                             {% if namform in mails_defaut %}
-                            <p class="text-end"><a class="btn btn-sm btn-outline-danger" href="?p=admin_mails&amp;p_reinit={{ namform|url_encode }}" onclick="return confirm({{ trad.mail_reinit_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.mail_reinit }}</a></p>
+                            <p class="text-end"><a class="btn btn-sm btn-outline-danger" href="?p=admin_mails&amp;p_reinit={{ namform|url_encode }}&amp;csrf_jeton={{ csrf_jeton() }}" onclick="return confirm({{ trad.mail_reinit_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.mail_reinit }}</a></p>
                             {% endif %}
                             <hr>
                           {% endfor %}
@@ -69,7 +69,7 @@
           </div>
 
           <div style="text-align:center;">
-            <a class="btn btn-danger" href="?p=admin_mails&amp;p_reinit=tous" onclick="return confirm({{ trad.mail_reinit_tous_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.default }}</a>
+            <a class="btn btn-danger" href="?p=admin_mails&amp;p_reinit=tous&amp;csrf_jeton={{ csrf_jeton() }}" onclick="return confirm({{ trad.mail_reinit_tous_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.default }}</a>
             <button class="btn btn-primary" type="submit" name="p_ok" value="1"><i class="fas fa-save"></i> {{ trad.save }}</button>
           </div>
         </div>

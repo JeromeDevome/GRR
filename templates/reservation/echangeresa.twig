@@ -12,7 +12,7 @@
         <p>{{'swap_entry_choose'|trans|raw}}</p>
         <p><em>{{'swap_entry_explain'|trans}}</em></p>
 
-        <form method="GET" action="app.php" >
+        <form method="GET" action="app.php" >{{ csrf_champ() }}
             <input type="hidden" name="p" value="echangeresa" />
             <input type="hidden" name="ret_page" value="{{d.ret_page}}" />
             <input type="hidden" name="id" value="{{resa1.resaId}}" />
@@ -131,7 +131,7 @@
             </tbody>
         </table>
 
-        <form method="GET" action="app.php" >
+        <form method="GET" action="app.php" >{{ csrf_champ() }}
             <input type="hidden" name="p" value="echangeresa" />
             <input type="hidden" name="ret_page" value="{{d.ret_page}}" />
             <input type="hidden" name="id" value="{{resa1.resaId}}" />

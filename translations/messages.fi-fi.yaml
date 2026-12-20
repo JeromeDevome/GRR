@@ -10,6 +10,7 @@ accesAnonyme: 'Anonyymi pääsy.'
 accesLdapNonConfigure: 'LDAP-hakemiston käyttöä ei ole määritetty.'
 access: 'Rajoitettu pääsy'
 accessdenied: 'Pääsy estetty'
+csrf_refus: 'Pyyntö hylätty: suojaustunniste puuttuu tai on vanhentunut. Lataa sivu uudelleen ja yritä uudestaan.'
 accessdeniedtoomanybooking: 'Pääsy estetty: varauspyyntösi hylättiin, koska se ylittäisi sallittujen varausten enimmäismäärän!'
 action: Toiminto
 activ_no_activ: Tila

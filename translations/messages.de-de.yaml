@@ -9,6 +9,7 @@ accesAnonyme: 'Anonymer Zugriff.'
 accesLdapNonConfigure: 'Der Zugriff auf das LDAP-Verzeichnis ist nicht konfiguriert.'
 access: 'Beschränkter Zugang'
 accessdenied: 'Zugang verweigert'
+csrf_refus: 'Anfrage abgelehnt: Das Sicherheitstoken fehlt oder ist abgelaufen. Laden Sie die Seite neu und versuchen Sie es erneut.'
 accessdeniedtoomanybooking: 'Zugang verweigert: Ihre Reservierungsanfrage ist zurückgewiesen worden, weil Sie das zulässige Reservierungsmaximum übersteigen!'
 action: Aktion
 activ_no_activ: Stand

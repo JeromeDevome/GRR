@@ -26,6 +26,7 @@ final class ReservationFileController
     public function manage(Request $request): Response
     {
         $bootstrap = $this->applicationContext->boot();
+        \SecuCsrf::ActiverGarde('app/gestionfichier'); // écriture en GET : jeton exigé (lien ?csrf_jeton=… ou en-tête AJAX)
         $context = $bootstrap['context'];
         foreach ($context as $name => $value) {
             $GLOBALS[$name] = $value;

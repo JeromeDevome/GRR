@@ -12,7 +12,7 @@
 		<div class="callout callout-info">{{trad.admin_type_explications}}</div>
 
 		<div class="card col-12">
-			<form class="form-horizontal" method="POST">
+			<form class="form-horizontal" method="POST">{{ csrf_champ() }}
 				<input type="hidden" name ="p" value="admin_type_modify">
 				<input type="hidden" name ="p_id_type" value="{{ type.id }}">
 

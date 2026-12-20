@@ -21,7 +21,7 @@
 		<div class="alert alert-warning">{{ 'user_change_pwd_obligatoire'|trans }}</div>
 	{% endif %}
 
-	<form id="form_changemdp" action="./account?pc=changemdp" method="post">
+	<form id="form_changemdp" action="./account?pc=changemdp" method="post">{{ csrf_champ() }}
 		<input type="hidden" name="valid" value="yes" />
 		<div class="card">
 			<div class="card-header"><i class="fa-solid fa-key"></i> {{ 'pwd_change'|trans }}</div>

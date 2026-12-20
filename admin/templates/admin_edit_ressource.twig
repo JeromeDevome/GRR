@@ -35,7 +35,7 @@
 	{% import _self as champ %}
 	{% set optionsNombre = {classGroup: '', classLabel: 'col-sm-7 col-form-label font-weight-normal', classDivInput: 'col-sm-5', type: 'number'} %}
 
-	<form enctype="multipart/form-data" action="?p=admin_edit_ressource" method="post" id="main">
+	<form enctype="multipart/form-data" action="?p=admin_edit_ressource" method="post" id="main">{{ csrf_champ() }}
 		<input type="hidden" name="p_action" value="{{ d.action }}">
 		<input type="hidden" name="p_room" value="{{ d.idRessource }}">
 		<input type="hidden" name="p_retour" value="{{ d.lienRetour }}">

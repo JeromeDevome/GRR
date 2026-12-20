@@ -16,7 +16,7 @@
 	<div class="row">
 		<div class="card col-12">
 
-			<form class="form-horizontal" method="post">
+			<form class="form-horizontal" method="post">{{ csrf_champ() }}
 				<input type="hidden" name ="p" value="admin_groupe_edit" />
 				<input type="hidden" name ="p_idgroupe" value="{{groupe.idgroupes}}" />
 
@@ -37,7 +37,7 @@
 	{% if groupe.idgroupes > 0 %}
 		<div class="row">
 			<div class="card col-12">
-				<form method="post">
+				<form method="post">{{ csrf_champ() }}
 					<input type="hidden" name="p" value="admin_groupe_edit" />
 					<input type="hidden" name="p_idgroupe" value="{{ groupe.idgroupes }}" />
 					<input type="hidden" name="p_membres_submit" value="1" />

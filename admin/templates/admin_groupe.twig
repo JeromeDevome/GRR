@@ -35,7 +35,7 @@
 										<td>
 											<div class="btn-group btn-group-sm" role="group">
 												<a href="?p=admin_groupe_edit&amp;p_idgroupe={{groupe.0}}" class="btn btn-primary"><i class="icon fa fa-edit"></i></a> 
-												<a href="?p=admin_groupe&amp;p_action=2&amp;p_groupe={{groupe.0}}" class="btn btn-warning"><i class="icon fa fa-sync"></i></a> 
+												<a href="?p=admin_groupe&amp;p_action=2&amp;p_groupe={{groupe.0}}&amp;csrf_jeton={{ csrf_jeton() }}" class="btn btn-warning"><i class="icon fa fa-sync"></i></a> 
 												<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalWarningSupUser" data-idsup="{{ groupe.0 }}" data-nom="{{ groupe.1 }}"><i class="icon fa fa-trash"></i></button>
 											</div>
 										</td>
@@ -61,7 +61,7 @@
 	</div>	
 
 	<div class="modal fade" id="modalWarningSupUser" tyle="display: none;" aria-hidden="true">
-		<form action="?p=admin_groupe" method="post">
+		<form action="?p=admin_groupe" method="post">{{ csrf_champ() }}
 			<input type="hidden" name="p_action" value="1">
 			<input type="hidden" name="p_groupe" id="modalidsup" value="">
         	<div class="modal-dialog">

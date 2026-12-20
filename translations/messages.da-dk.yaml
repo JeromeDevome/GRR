@@ -10,6 +10,7 @@ accesAnonyme: 'Anonym adgang.'
 accesLdapNonConfigure: 'Adgangen til LDAP-kataloget er ikke konfigureret.'
 access: 'Begrænset adgang'
 accessdenied: 'Adgang nægtet'
+csrf_refus: 'Anmodning afvist: sikkerhedstokenet mangler eller er udløbet. Genindlæs siden, og prøv igen.'
 accessdeniedtoomanybooking: 'Adgang nægtet: Din reservationsanmodning er afvist, da den ville overskride det maksimalt tilladte antal reservationer!'
 action: Handling
 activ_no_activ: Tilstand

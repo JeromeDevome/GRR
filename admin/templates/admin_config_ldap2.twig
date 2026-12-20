@@ -6,7 +6,7 @@
 {% block content %}
 	{% if d.erreurConnexion is defined %}
 		{# Connexion impossible : retour à l'étape 1 avec les valeurs saisies #}
-		<form action="?p=admin_config_ldap" method="post">
+		<form action="?p=admin_config_ldap" method="post">{{ csrf_champ() }}
 			<input type="hidden" name="p_etape" value="1">
 			<input type="hidden" name="p_retour" value="1">
 			<div class="card card-danger card-outline">
@@ -25,7 +25,7 @@
 			</div>
 		</form>
 	{% else %}
-		<form action="?p=admin_config_ldap" method="post">
+		<form action="?p=admin_config_ldap" method="post">{{ csrf_champ() }}
 			<input type="hidden" name="p_etape" value="3">
 			<div class="card card-primary card-outline">
 				<div class="card-header">
@@ -64,7 +64,7 @@
 				</div>
 			</div>
 		</form>
-		<form id="form-retour" action="?p=admin_config_ldap" method="post">
+		<form id="form-retour" action="?p=admin_config_ldap" method="post">{{ csrf_champ() }}
 			<input type="hidden" name="p_etape" value="1">
 			<input type="hidden" name="p_retour" value="1">
 		</form>

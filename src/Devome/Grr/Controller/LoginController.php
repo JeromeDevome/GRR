@@ -63,7 +63,12 @@ final class LoginController
         if ($request->request->has('login') && $request->request->has('password')) {
             $login = $this->stringParameter($request, 'login', true);
             $password = $this->stringParameter($request, 'password', true);
+            // Le jeton CSRF survit à la remise à zéro : en cas d'échec, le formulaire réaffiché doit rester valide
+            $jetonCsrf = $_SESSION[\SecuCsrf::CLE_SESSION] ?? null;
             $_SESSION = [];
+            if (is_string($jetonCsrf)) {
+                $_SESSION[\SecuCsrf::CLE_SESSION] = $jetonCsrf;
+            }
             $result = grr_opensession($login, SecuChaine::Unslashes($password));
             session_write_close();
 

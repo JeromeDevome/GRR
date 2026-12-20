@@ -815,7 +815,13 @@ function grr_resumeSession()
 	{
 		$test_session = grr_sql_query1("SELECT count(LOGIN) FROM ".TABLE_PREFIX."_log WHERE END > now() AND LOGIN = ?", "s", [(string)$_SESSION['login']]);
 		if ($test_session == 0)
+		{
+			// Session expirée : on garde le jeton CSRF, le formulaire encore affiché reste valide (retour vers la connexion)
+			$jetonCsrf = isset($_SESSION['grr_csrf_jeton']) ? $_SESSION['grr_csrf_jeton'] : null;	// SecuCsrf::CLE_SESSION
 			$_SESSION = array();
+			if ($jetonCsrf !== null)
+				$_SESSION['grr_csrf_jeton'] = $jetonCsrf;
+		}
 	}
 	if ((!isset($_SESSION)) or (!isset($_SESSION['login'])))
 		return (false);

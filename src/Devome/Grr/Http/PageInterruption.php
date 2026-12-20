@@ -21,8 +21,15 @@ final class PageInterruption extends \RuntimeException
     private function __construct(
         private readonly ?string $redirectUrl,
         private readonly string $content,
+        private readonly int $status = 200,
     ) {
         parent::__construct('Page GRR terminée avant la fin du contrôleur.');
+    }
+
+    /** Requête refusée (jeton CSRF absent ou invalide) : réponse 403 avec ce contenu */
+    public static function forbidden(string $content): self
+    {
+        return new self(null, $content, 403);
     }
 
     public static function redirect(string $url): self
@@ -52,6 +59,6 @@ final class PageInterruption extends \RuntimeException
     {
         return $this->redirectUrl !== null
             ? new RedirectResponse($this->redirectUrl)
-            : new Response($this->content);
+            : new Response($this->content, $this->status);
     }
 }

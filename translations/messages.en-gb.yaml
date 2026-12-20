@@ -9,6 +9,7 @@ accesAnonyme: 'Anonymous access.'
 accesLdapNonConfigure: 'Access to the LDAP directory is not configured.'
 access: 'Restricted access'
 accessdenied: 'Access denied'
+csrf_refus: 'Request refused: the security token is missing or has expired. Reload the page and try again.'
 accessdeniedtoomanybooking: 'Access denied: You have reached the maximum number of reservations allowed!'
 action: Action
 activ_no_activ: State

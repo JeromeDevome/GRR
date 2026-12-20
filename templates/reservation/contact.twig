@@ -12,7 +12,7 @@
 			{% if d.action == 'envoi' %}
 				<p style="text-align: center">{{d.resultat}}</p>
 			{% else %}
-			<form method="post" class="contact-us" id="doc" action="contact">
+			<form method="post" class="contact-us" id="doc" action="contact">{{ csrf_champ() }}
 
 				{% if d.UserNomPrenomEmail %}
 				<p>{{'Message_poste_par'|trans}}{{'deux_points'|trans}}<b>{{d.UserNomPrenomEmail}}</b></p>

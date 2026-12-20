@@ -15,7 +15,7 @@
 				<div class="card-header">
 					<p>{{ trad.required }}</p>
 				</div>
-				<form action="?p=admin_site&amp;p_action={{ d.action }}" method="post">
+				<form action="?p=admin_site&amp;p_action={{ d.action }}" method="post">{{ csrf_champ() }}
 					<div class="card-body no-padding">
 						<input type="hidden" name="p_idsite" value="{{ d.idsite }}" />
 						

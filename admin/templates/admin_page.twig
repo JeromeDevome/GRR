@@ -25,12 +25,12 @@
 				</div>
 				<div class="card-body table-responsive p-0">
 
-					<form id="{{ idAjout }}" method="post" action="?p=admin_page">
+					<form id="{{ idAjout }}" method="post" action="?p=admin_page">{{ csrf_champ() }}
 						<input type="hidden" name="p_action" value="add">
 						<input type="hidden" name="p_emplacement" value="{{ emplacement }}">
 					</form>
 					{% for page in pages %}
-						<form id="page-{{ page.nom }}" method="post" action="?p=admin_page">
+						<form id="page-{{ page.nom }}" method="post" action="?p=admin_page">{{ csrf_champ() }}
 							<input type="hidden" name="p_nom" value="{{ page.nom }}">
 						</form>
 					{% endfor %}

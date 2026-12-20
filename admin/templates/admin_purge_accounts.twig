@@ -22,7 +22,7 @@
 
 			{{ msgSyst.messageAlerte(trad.attention, trad.admin_backup_recommande) }}
 
-			<form action="?p=admin_purge_accounts" method="post">
+			<form action="?p=admin_purge_accounts" method="post">{{ csrf_champ() }}
 				{# Nettoyage des tables de liaison #}
 				<div class="card card-primary card-outline">
 					<div class="card-header">

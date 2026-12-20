@@ -28,7 +28,7 @@
 		</div>
 		{% endif %}
 
-		<form id="frmContact" method="post" action="creationcompte">
+		<form id="frmContact" method="post" action="creationcompte">{{ csrf_champ() }}
 			<div id="formContact">
 
 				<h2>Demande de création de compte</h2>

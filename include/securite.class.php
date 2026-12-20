@@ -1005,4 +1005,127 @@ class SecuCrypto {
 
 }
 
+/* SecuCsrf : protection des formulaires contre la falsification de requête inter-sites (CSRF)
+ * Un jeton aléatoire est conservé en session. Chaque formulaire POST le renvoie dans le champ caché « csrf_jeton »
+ * ({{ csrf_champ() }} dans Twig, SecuCsrf::Champ() en PHP), chaque appel AJAX dans l'en-tête « X-CSRF-Token »
+ * (ajouté par $.ajaxSetup dans les gabarits, à partir de la balise <meta name="csrf-token">).
+ * Le contrôle est fait de façon centrale : admin/admin.php et include/grr_application_bootstrap.inc.php.
+ * Mode réglé par $gc_csrf_mode (include/config.inc.php) : 0 désactivé, 1 journalisation seule, 2 blocage (refus en 403).
+*/
+class SecuCsrf {
+
+    const CLE_SESSION = 'grr_csrf_jeton';
+    const CHAMP = 'csrf_jeton';
+    const ENTETE = 'HTTP_X_CSRF_TOKEN';
+
+    const MODE_DESACTIVE = 0;
+    const MODE_JOURNAL = 1;
+    const MODE_BLOCAGE = 2;
+
+    /* Jeton de la session, créé au premier appel.
+     * Session déjà fermée (session_write_close) : jeton encore présent dans $_SESSION, sinon chaîne vide.
+    */
+    public static function Jeton(){
+        if (session_status() !== PHP_SESSION_ACTIVE)
+            return (isset($_SESSION[self::CLE_SESSION]) && is_string($_SESSION[self::CLE_SESSION])) ? $_SESSION[self::CLE_SESSION] : '';
+        if (empty($_SESSION[self::CLE_SESSION]) || !is_string($_SESSION[self::CLE_SESSION]))
+            $_SESSION[self::CLE_SESSION] = bin2hex(random_bytes(32));
+        return $_SESSION[self::CLE_SESSION];
+    }
+
+    /* Champ caché à placer dans chaque formulaire POST */
+    public static function Champ(){
+        return '<input type="hidden" name="'.self::CHAMP.'" value="'.htmlspecialchars(self::Jeton(), ENT_QUOTES).'" />';
+    }
+
+    /* Jeton reçu (champ du formulaire, sinon en-tête HTTP), comparé à celui de la session */
+    public static function Valide(){
+        $attendu = (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION[self::CLE_SESSION])) ? $_SESSION[self::CLE_SESSION] : '';
+        $recu = isset($_POST[self::CHAMP]) ? $_POST[self::CHAMP] : (isset($_SERVER[self::ENTETE]) ? $_SERVER[self::ENTETE] : (isset($_GET[self::CHAMP]) ? $_GET[self::CHAMP] : ''));
+        return is_string($attendu) && $attendu !== '' && is_string($recu) && hash_equals($attendu, $recu);
+    }
+
+    /* Requête modifiant des données : tout sauf GET, HEAD et OPTIONS */
+    public static function RequeteAControler(){
+        $methode = strtoupper(isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET');
+        return !in_array($methode, array('GET', 'HEAD', 'OPTIONS'), true);
+    }
+
+    /* Garde d'écriture : activée avant d'exécuter un contrôleur (admin/admin.php). Une requête GET sans jeton valide
+     * qui écrit en base (grr_sql_command, ou grr_sql_query / grr_sql_query1 avec INSERT, UPDATE, DELETE…) est signalée,
+     * et refusée en mode blocage. Les liens d'action en GET portent donc le jeton : ?…&csrf_jeton={{ csrf_jeton() }}
+    */
+    private static $garde = null;
+    private static $gardeSignalee = false;
+
+    public static function ActiverGarde($contexte){
+        self::$garde = (string) $contexte;
+    }
+
+    public static function ControlerEcriture($sql){
+        if (self::$garde === null || self::$gardeSignalee || self::Mode() === self::MODE_DESACTIVE || self::RequeteAControler())
+            return;
+        if (!preg_match('/^\s*(INSERT|UPDATE|DELETE|REPLACE|TRUNCATE|ALTER|DROP|CREATE|RENAME)\b/i', (string) $sql) || self::Valide())
+            return;
+        self::$gardeSignalee = true;    // une seule ligne de journal par requête
+        $utilisateur = (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['login'])) ? $_SESSION['login'] : '-';
+        error_log(sprintf('GRR CSRF : écriture sans jeton sur une requête GET - contexte=%s uri=%s utilisateur=%s referer=%s requete=%s',
+            self::$garde,
+            isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '-',
+            $utilisateur,
+            isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '-',
+            substr(preg_replace('/\s+/', ' ', trim((string) $sql)), 0, 120)));
+        if (self::Mode() === self::MODE_BLOCAGE)
+            self::RefuserEtTerminer();
+    }
+
+    /* Refus d'une requête dans une page hors Symfony (administration) : réponse 403 et fin du script */
+    public static function RefuserEtTerminer(){
+        if (!empty($GLOBALS['grr_symfony']))   // page servie par Symfony : réponse 403 rendue par le noyau
+            throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException(self::MessageRefus());
+        while (ob_get_level() > 0)
+            ob_end_clean();
+        http_response_code(403);
+        echo htmlspecialchars(self::MessageRefus());
+        exit();
+    }
+
+    public static function MessageRefus(){
+        $traducteur = isset($GLOBALS['grr_symfony_translator']) ? $GLOBALS['grr_symfony_translator'] : null;
+        if (is_object($traducteur) && method_exists($traducteur, 'trans'))
+            $message = (string) $traducteur->trans('csrf_refus');
+        else
+            $message = function_exists('get_vocab') ? get_vocab('csrf_refus') : '';
+        if ($message === 'csrf_refus')
+            $message = '';
+        if ($message === '' || $message === '(csrf_refus)')
+            $message = 'Requête refusée : jeton de sécurité absent ou expiré. Rechargez la page puis recommencez.';
+        return $message;
+    }
+
+    public static function Mode(){
+        global $gc_csrf_mode;
+        return isset($gc_csrf_mode) ? (int) $gc_csrf_mode : self::MODE_JOURNAL;
+    }
+
+    /* Contrôle de la requête en cours ; $contexte identifie le point d'entrée dans le journal.
+     * Retourne true si la requête peut être traitée. En mode journalisation, une requête sans jeton valide
+     * est seulement signalée dans le journal d'erreurs PHP (elle est toujours traitée).
+    */
+    public static function Controler($contexte){
+        if (self::Mode() === self::MODE_DESACTIVE || !self::RequeteAControler() || self::Valide())
+            return true;
+        $recu = isset($_POST[self::CHAMP]) || isset($_SERVER[self::ENTETE]);
+        $utilisateur = (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['login'])) ? $_SESSION['login'] : '-';
+        error_log(sprintf('GRR CSRF : jeton %s - contexte=%s methode=%s uri=%s utilisateur=%s referer=%s',
+            $recu ? 'invalide' : 'absent',
+            $contexte,
+            isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : '-',
+            isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '-',
+            $utilisateur,
+            isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '-'));
+        return self::Mode() !== self::MODE_BLOCAGE;
+    }
+}
+
 ?>

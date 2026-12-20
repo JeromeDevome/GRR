@@ -8,7 +8,7 @@
 
 {% block content %}
 
-	<form action="?p=admin_edit_domaine" method="post" id="main">
+	<form action="?p=admin_edit_domaine" method="post" id="main">{{ csrf_champ() }}
 		<input type="hidden" name="p" value="admin_edit_domaine" />
 		<input type="hidden" name="p_action" value="{{ d.action }}" />
 		<input type="hidden" name="p_id_area" value="{{ domaine.id }}" />

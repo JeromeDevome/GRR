@@ -13,7 +13,7 @@
 				<div class="alert alert-danger" role="alert">{{ d.erreurImportation }}</div>
 			{% endif %}
 			{% if d.etape == 1 %}
-				<form enctype="multipart/form-data" action="?p=admin_import" method="post" class="form-horizontal">
+				<form enctype="multipart/form-data" action="?p=admin_import" method="post" class="form-horizontal">{{ csrf_champ() }}
                     <input type="hidden" name="p_etape" value="2" />
 					<div class="card">
 						<div class="card-header">
@@ -137,7 +137,7 @@
 						{% else %}
 														<p class="text-muted">{{ trad.admin_import_separateur }} : <strong>{{ d.p_sepateur_champs }}</strong> - {{ trad.admin_import_separateur_multiples }} : <strong>{{ d.p_sepateur_multiples }}</strong></p>
 							<p class="text-muted">{{ trad.admin_import_fichier_apercu|replace({'%fichier%': '<strong>' ~ d.nomFichierApercu|e ~ '</strong>'})|raw }}</p>
-							<form action="?p=admin_import" method="post">
+							<form action="?p=admin_import" method="post">{{ csrf_champ() }}
 								<input type="hidden" name="p_etape" value="3" />
 								<input type="hidden" name="p_type" value="{{ d.p_type }}" />
 								<input type="hidden" name="p_format" value="{{ d.p_format }}" />
@@ -263,7 +263,7 @@
 									</tbody>
 								</table>
 							</div>
-							<form action="?p=admin_import" method="post" class="text-right">
+							<form action="?p=admin_import" method="post" class="text-right">{{ csrf_champ() }}
 								<input type="hidden" name="p_etape" value="4" />
 								<input type="hidden" name="p_type" value="{{ d.p_type }}" />
 								<input type="hidden" name="p_format" value="{{ d.p_format }}" />

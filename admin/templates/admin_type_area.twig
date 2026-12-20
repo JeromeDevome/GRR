@@ -16,7 +16,7 @@
 						<a class="btn pull-right bg-green" href="?p=admin_type_modify"><i class="icon fa fa-plus"></i> {{trad.display_add_type}}</a>
 					{% endif %}
 				</div>
-				<form action="?p=admin_type_area" id="type" method="post">
+				<form action="?p=admin_type_area" id="type" method="post">{{ csrf_champ() }}
 					<div class="card-body">
 
 						<input type="hidden" name="p" value="admin_type_area" />

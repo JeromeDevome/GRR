@@ -54,6 +54,11 @@ if ($page !== 'deconnexion') {
     grr_resumeSession();
 }
 
+// Protection CSRF : formulaires et appels AJAX en POST, avant tout traitement (connexion comprise)
+if (!SecuCsrf::Controler('app')) {
+    return \Devome\Grr\Http\PageInterruption::forbidden(htmlspecialchars(SecuCsrf::MessageRefus()));
+}
+
 include $projectDir.'/include/language.inc.php';
 include $projectDir.'/include/hook.class.php';
 

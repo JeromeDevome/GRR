@@ -9,7 +9,7 @@
 				<div class="card-header">
 					<h3 class="card-title"><i class="fas fa-exclamation-triangle text-warning"></i> {{ trad.admin_confirm_change_date_bookings }}</h3>
 				</div>
-				<form action="?p=admin_change_date_bookings" method="post">
+				<form action="?p=admin_change_date_bookings" method="post">{{ csrf_champ() }}
 					<div class="card-body">
 						<p><strong>{{ d.plageSelectionnee }}</strong></p>
 						<p class="mb-0">{{ trad.msg_del_bookings }}</p>

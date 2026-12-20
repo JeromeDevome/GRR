@@ -10,7 +10,7 @@
 
 {% block content %}
 	<div class="row">
-		<form enctype="multipart/form-data" action="?p=admin_page_generale" method="post" class="col col-12">
+		<form enctype="multipart/form-data" action="?p=admin_page_generale" method="post" class="col col-12">{{ csrf_champ() }}
 			<input type="hidden" name="p" value="admin_page_generale" />
 			<input type="hidden" name="p_submit" value="1" />
 
@@ -86,7 +86,7 @@
 								</div>
 								<div class="input-group-append">
 									{% if settings.logo != '' %}
-										<a href="?p=admin_page_generale&amp;p_sup_img=1" class="btn btn-danger">
+										<a href="?p=admin_page_generale&amp;p_sup_img=1&amp;csrf_jeton={{ csrf_jeton() }}" class="btn btn-danger">
 											{{ trad.delete }}
 										</a>
 									{% endif %}
@@ -231,7 +231,7 @@
 			  .done(function(data) {
 				$('#html').html(data);
 				$('#modal-warning').modal('hide');
-				document.location.href='?p=admin_page_generale&p_sync='+v;
+				document.location.href='?p=admin_page_generale&p_sync='+v+'&csrf_jeton={{ csrf_jeton() }}';
 			  })
 			  .fail(function() {
 				alert('Une erreur est survenue : GRRJS')

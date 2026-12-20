@@ -127,7 +127,13 @@ $gc_DebugPHPresa = 0;
 
 # Sécurité coockies "None", "Lax" ou "Strict" - Defaut "Strict"
 # Peut être nécessaire de mettre "None" si GRR est utilisé dans un contexte de cross-site (ex: GRR intégré dans une iframe sur un autre site), ou Connexion SSO
-$gc_SameSite = "Strict"; 
+$gc_SameSite = "Strict";
+
+# Protection des formulaires contre les requêtes inter-sites (jeton CSRF) || 0: désactivée ; 1: journalisation seule ; 2: blocage - Defaut 1
+# Sont contrôlés : les requêtes POST, et les écritures en base déclenchées par un lien (GET) dans l'administration et les pages d'action des réservations
+# En mode 1, une requête sans jeton valide est traitée normalement et signalée dans le journal d'erreurs PHP (« GRR CSRF : »)
+# En mode 2, elle est refusée (erreur 403). Passer en mode 2 une fois le journal sans signalement
+$gc_csrf_mode = 1;
 
 #Envois donnée stat sur le GRR sur le serveur grr.devome.com || 0: non ; 1: oui - Defaut 1
 # Les données envoyés sont la version de GRR, la langue par défaut, aucune donnée personnel n'est envoyé (pas d'ip, pas de mail...), elles sont anomymes et ne peuvent faire le lien avec votre GRR

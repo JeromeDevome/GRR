@@ -37,11 +37,11 @@
 										<td>{{ module.copyright|raw }}</td>
 										<td>
 											{% if module.activation == 1 %}<!-- Lien d'installation -->
-												<a href="?p=admin_module&amp;p_activation={{ module.lienActivation }}">{{ trad.Installer }}</a>
+												<a href="?p=admin_module&amp;p_activation={{ module.lienActivation }}&amp;csrf_jeton={{ csrf_jeton() }}">{{ trad.Installer }}</a>
 											{% elseif module.activation == 2 or module.activation == 3 %} <!-- Activation / désactivation -->
 											<div class="form-group">
 												<div class="custom-control custom-switch">
-												  <input type="checkbox" class="custom-control-input" id="{{ module.dossier }}" onclick='window.location.assign("?p=admin_module&amp;p_activation={{ module.lienActivation }}")' {% if module.activation == 3 %} checked {% endif %} > 
+												  <input type="checkbox" class="custom-control-input" id="{{ module.dossier }}" onclick='window.location.assign("?p=admin_module&amp;p_activation={{ module.lienActivation }}&amp;csrf_jeton={{ csrf_jeton() }}")' {% if module.activation == 3 %} checked {% endif %} > 
 												  <label class="custom-control-label" for="{{ module.dossier }}"></label>
 												</div>
 											  </div>
@@ -63,7 +63,7 @@
 									<h3 class="card-title">{{trad.Module_Ext_Import}}</h3>
 								</div>
 								<div class="card-body no-padding">
-									<form enctype="multipart/form-data" action="?p=admin_module" id="nom_formulaire" method="post">
+									<form enctype="multipart/form-data" action="?p=admin_module" id="nom_formulaire" method="post">{{ csrf_champ() }}
 										{{ trad.Module_Ext_Import_Description }}
 										<input type="hidden" name="p" value="admin_module" />
 										<input type="file" name="doc_file" />

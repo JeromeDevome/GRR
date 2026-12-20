@@ -58,7 +58,7 @@
 												<a class="btn btn-primary" href="?p=admin_edit_domaine&amp;p_id_site={{ d.idSite }}&amp;p_id_area={{ domaine.id }}&amp;p_action=3" title="{{ trad.edit }}"><span class="fa fa-edit"></span></a>
 												{% if domaine.droitsuser >= 5 %}
 													<a class="btn btn-success" href="?p=admin_edit_domaine&amp;p_id_area={{ domaine.id }}&amp;p_action=2" title="{{ trad.duplique_domaine }}"><span class="fa fa-copy"></span></a>
-													<a class="btn btn-danger" href="?p=admin_room_del&amp;p_id_site={{ d.idSite }}&amp;p_type=area&amp;p_id_area={{ domaine.id }}" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
+													<a class="btn btn-danger" href="?p=admin_room_del&amp;p_id_site={{ d.idSite }}&amp;csrf_jeton={{ csrf_jeton() }}&amp;p_type=area&amp;p_id_area={{ domaine.id }}" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
 												{% else %}
 													<a class="btn btn-secondary" href="#" title="{{ trad.duplique_domaine }}"><span class="fa fa-copy"></span></a>
 													<a class="btn btn-secondary" href="#" title="{{ trad.delete }}"><span class="fa fa-trash"></span></a>
@@ -131,7 +131,7 @@
 					<td>
 						<div class="form-group">
 							<div class="custom-control custom-switch">
-							<input type="checkbox" class="custom-control-input" id="p_module_multisite" onclick='window.location.assign("?p=admin_room&amp;p_module_multisite=1")' {% if settings.module_multisite == 1 %} checked {% endif %} > 
+							<input type="checkbox" class="custom-control-input" id="p_module_multisite" onclick='window.location.assign("?p=admin_room&amp;p_module_multisite=1&amp;csrf_jeton={{ csrf_jeton() }}")' {% if settings.module_multisite == 1 %} checked {% endif %} > 
 							<label class="custom-control-label" for="p_module_multisite"></label>
 							</div>
 						</div>

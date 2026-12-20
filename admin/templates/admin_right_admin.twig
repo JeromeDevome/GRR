@@ -19,7 +19,7 @@
 
 					<hr>
 
-					<form id="area" action="?p=admin_right_admin" method="post">
+					<form id="area" action="?p=admin_right_admin" method="post">{{ csrf_champ() }}
 
 						<div class="form-group">
 							<label class="col col-sm-3" for="f_area">{{ trad.areas }}</label>
@@ -45,7 +45,7 @@
 		<div class="row">
 			<!-- Utilisateurs -->
 			<div class="col col-sm-12 col-lg-6">
-				<form name="utilisateurs" method="post">
+				<form name="utilisateurs" method="post">{{ csrf_champ() }}
 					<input type="hidden" name="p_action" value="1" />
 					<input type="hidden" name="p_id_site" value="{{ d.idSite }}" />
 					<div class="card">
