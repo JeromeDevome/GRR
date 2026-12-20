@@ -3,7 +3,7 @@
  * admin_config_sso.php
  * Interface permettant l'activation de la prise en compte d'un environnement SSO
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:10$
+ * Dernière modification : $Date: 2026-12-19 14:23$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -163,15 +163,16 @@ $CAS = array('CAS_VERSION_1_0','CAS_VERSION_2_0','CAS_VERSION_3_0','SAML_VERSION
 $cas_version = Settings::get('cas_version');
 
 # print the page header
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
 affiche_pop_up($msg,'admin');
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
 echo "<div class='col-md-9 col-sm-8 col-xs-12'>";
 echo "<h2>".get_vocab("admin_config_sso")."</h2>\n";
 echo "<form action=\"admin_config_sso.php\" method=\"post\">\n";
-echo "<div>\n<input type=\"radio\" name=\"sso_statut\" value=\"no_sso\" ";
+echo "<div>\n<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"no_sso\" ";
 if (Settings::get("sso_statut") == '')
 	echo " checked ";
 echo "/>".get_vocab("Ne_pas_activer_Service_sso")."<br />\n";
@@ -195,13 +196,13 @@ echo "<br />".get_vocab("cas_proxy_port")." : <input type=\"text\" name=\"cas_pr
 if (Settings::get("sso_statut") != '')
 {
 	echo "<h2>".get_vocab("autres_parametres_sso")."</h2>\n";
-	echo "<input type=\"checkbox\" name=\"cacher_lien_deconnecter\" value=\"y\" ";
+	echo "<input type=\"checkbox\" class='form-check-input' name=\"cacher_lien_deconnecter\" value=\"y\" ";
 	if (Settings::get("cacher_lien_deconnecter") == "y")
 		echo " checked";
 	echo " />";
 	echo get_vocab("sso_actif_cacher_lien_deconnecter");
 	// Ajout Check Box empecher les utilisateurs externes de modifier leurs nom prenom et email
-	echo "<br /><br /><input type=\"checkbox\" name=\"sso_IsNotAllowedModify\" value=\"y\" ";
+	echo "<br /><br /><input type=\"checkbox\" class='form-check-input' name=\"sso_IsNotAllowedModify\" value=\"y\" ";
 	if (Settings::get("sso_IsNotAllowedModify") == "y")
 		echo " checked";
 	echo " />";
@@ -237,17 +238,17 @@ echo '</div>
 </div>';
 echo "<h3>".get_vocab("Statut_par_defaut_utilisateurs_importes")."</h3>\n";
 echo "<div>".get_vocab("choix_statut_CAS_SSO")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"cas_visiteur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"cas_visiteur\" ";
 if (Settings::get("sso_statut") == 'cas_visiteur')
 	echo " checked ";
 echo "/>".get_vocab("statut_visitor")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"cas_utilisateur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"cas_utilisateur\" ";
 if (Settings::get("sso_statut") == 'cas_utilisateur')
 	echo " checked ";
 echo "/>".get_vocab("statut_user")."<br />\n";
 // Forcer authentification ou rediriger vers la page d'accueil de GRR
 echo "<br />".get_vocab("sso_redirection_accueil_grr_text1");
-echo "<br /><input type=\"checkbox\" name=\"sso_redirection_accueil_grr\" value=\"y\" ";
+echo "<br /><input type=\"checkbox\" class='form-check-input' name=\"sso_redirection_accueil_grr\" value=\"y\" ";
 if (Settings::get("sso_redirection_accueil_grr") == "y")
 	echo " checked";
 echo " />";
@@ -259,7 +260,7 @@ $cas_logout = Settings::get("cas_logout");
 echo "<input type=\"text\" name=\"cas_logout\" size=\"40\" value =\"$cas_logout\"/>\n";
 // Afficher l'interface de mise en correspondance ldap <--> statut dans GRR.
 echo "<br /><br />".get_vocab("sso_active_correspondance_profil_statut_text");
-echo "<br /><input type=\"checkbox\" name=\"sso_active_correspondance_profil_statut\" value=\"y\" ";
+echo "<br /><input type=\"checkbox\" class='form-check-input' name=\"sso_active_correspondance_profil_statut\" value=\"y\" ";
 if (Settings::get("sso_ac_corr_profil_statut") == "y")
 	echo " checked";
 echo " />";
@@ -272,11 +273,11 @@ echo "<div><input type=\"hidden\" name=\"valid\" value=\"1\" /></div>\n";
 echo "<p>".get_vocab("lemon_SSO_explain")."</p>\n";
 echo "<h3>".get_vocab("Statut_par_defaut_utilisateurs_importes")."</h3>\n";
 echo "<div>".get_vocab("choix_statut_lemon_SSO")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"lemon_visiteur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"lemon_visiteur\" ";
 if (Settings::get("sso_statut") == 'lemon_visiteur')
 	echo " checked ";
 echo "/>".get_vocab("statut_visitor")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"lemon_utilisateur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"lemon_utilisateur\" ";
 if (Settings::get("sso_statut") == 'lemon_utilisateur')
 	echo " checked ";
 echo "/>".get_vocab("statut_user")."<br /></div>\n";
@@ -287,7 +288,7 @@ echo "<div><input type=\"hidden\" name=\"valid\" value=\"1\" /></div>\n";
 echo "<p>".get_vocab("lcs_SSO_explain")."</p>\n";
 echo "<h3>".get_vocab("Statut_par_defaut_utilisateurs_importes")."</h3>\n";
 echo "<div>".get_vocab("choix_statut_lcs_SSO")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"lcs\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"lcs\" ";
 if (Settings::get("sso_statut") == 'lcs')
 	echo " checked ";
 echo "/>".get_vocab("active_lcs")."<br /></div>\n";
@@ -334,11 +335,11 @@ echo "<div><input type=\"hidden\" name=\"valid\" value=\"1\" /></div>\n";
 echo "<p>".get_vocab("lasso_SSO_explain")."</p>\n";
 echo "<h3>".get_vocab("Statut_par_defaut_utilisateurs_importes")."</h3>\n";
 echo "<div>".get_vocab("choix_statut_lasso_SSO")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"lasso_visiteur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"lasso_visiteur\" ";
 if (Settings::get("sso_statut") == 'lasso_visiteur')
 	echo " checked ";
 echo "/>".get_vocab("statut_visitor")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"lasso_utilisateur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"lasso_utilisateur\" ";
 if (Settings::get("sso_statut") == 'lasso_utilisateur')
 	echo " checked ";
 echo "/>".get_vocab("statut_user")."<br /></div>\n";
@@ -349,11 +350,11 @@ echo "<div><input type=\"hidden\" name=\"valid\" value=\"1\" /></div>\n";
 echo "<p>".get_vocab("http_SSO_explain")."</p>\n";
 echo "<h3>".get_vocab("Statut_par_defaut_utilisateurs_importes")."</h3>\n";
 echo "<div>".get_vocab("choix_statut_http_SSO")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"http_visiteur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"http_visiteur\" ";
 if (Settings::get("sso_statut") == 'http_visiteur')
 	echo " checked ";
 echo "/>".get_vocab("statut_visitor")."<br />\n";
-echo "<input type=\"radio\" name=\"sso_statut\" value=\"http_utilisateur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"sso_statut\" value=\"http_utilisateur\" ";
 if (Settings::get("sso_statut") == 'http_utilisateur')
 	echo " checked ";
 echo "/>".get_vocab("statut_user")."<br /></div>\n";
@@ -379,11 +380,11 @@ if (Settings::get("http_sso_domain"))
 	echo "value=\"".Settings::get("http_sso_domain")."\" ";
 echo "/>";
 echo "<br />".get_vocab("statut").get_vocab("deux_points")."<br />";
-echo "<input type=\"radio\" name=\"http_sso_statut_domain\" value=\"visiteur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"http_sso_statut_domain\" value=\"visiteur\" ";
 if (Settings::get("http_sso_statut_domain") == 'visiteur')
 	echo " checked ";
 echo "/>".get_vocab("statut_visitor")."<br />\n";
-echo "<input type=\"radio\" name=\"http_sso_statut_domain\" value=\"utilisateur\" ";
+echo "<input type=\"radio\" class='form-check-input' name=\"http_sso_statut_domain\" value=\"utilisateur\" ";
 if (Settings::get("http_sso_statut_domain") == 'utilisateur')
 	echo " checked ";
 echo "/>".get_vocab("statut_user")."<br /></div>\n";
@@ -392,6 +393,7 @@ echo "<div class='center'><input type=\"submit\" name=\"Valider\" value=\"".get_
 echo "</form>\n";
 // fin de l'affichage de la colonne de droite
 echo "</div>\n";
+echo "</div>";
 // et de la page
 end_page();
 ?>

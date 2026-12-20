@@ -3,7 +3,7 @@
  * report.php
  * interface affichant un rapport des réservations
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-11-01 09:39$
+ * Dernière modification : $Date: 2026-12-19 14:58$
  * @author    Laurent Delineau & JeromeB & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -431,12 +431,12 @@ if (($summarize != 4) && ($summarize != 5) && ($summarize != 6))
     echo '</td></tr>';
     if (!isset($_GET["condition_et_ou"]) || ($_GET["condition_et_ou"] != "OR"))
       $_GET["condition_et_ou"] = "AND";
-    echo "<tr><td class=\"CR\"><input type=\"radio\" name=\"condition_et_ou\" value=\"AND\" ";
+    echo "<tr><td class=\"CR\"><input type=\"radio\" class=\"form-check-input\" name=\"condition_et_ou\" value=\"AND\" ";
     if ($_GET["condition_et_ou"] == "AND")
       echo "checked ";
     echo " /></td>\n";
     echo "<td class='CL'>".get_vocab("valide_toutes_les_conditions_suivantes")."</td></tr>";
-    echo "<tr><td class=\"CR\"><input type=\"radio\" name=\"condition_et_ou\" value=\"OR\" ";
+    echo "<tr><td class=\"CR\"><input type=\"radio\" class=\"form-check-input\" name=\"condition_et_ou\" value=\"OR\" ";
     if ($_GET["condition_et_ou"] != "AND")
       echo "checked ";
     echo " /></td>\n";
@@ -449,8 +449,8 @@ if (($summarize != 4) && ($summarize != 5) && ($summarize != 6))
     while ($k < $nb_ligne)
     {
       echo '<tr><td></td><td><div class="col col-xs-12">'.PHP_EOL;
-      echo '<div class="form-inline">'.PHP_EOL;
-      echo "<div class=\"form-group\"><select class=\"form-control\" name=\"champ[]\" size=\"1\">\n";
+      echo '<div class="row">'.PHP_EOL;
+      echo "<div class=\"col\"><select class=\"form-select\" name=\"champ[]\" size=\"1\">\n";
       echo "<option value=''>".get_vocab("choose")."</option>\n";
       echo "<option value='area' ";
       if (isset($champ[$k]) && ($champ[$k] == "area"))
@@ -490,7 +490,9 @@ if (($summarize != 4) && ($summarize != 5) && ($summarize != 6))
         }
       }
       echo "</select>";
-      echo "<select class=\"form-control\" name=\"type_recherche[]\" size=\"1\">\n";
+      echo "</div>";
+      echo "<div class='col'>";
+      echo "<select class=\"form-select\" name=\"type_recherche[]\" size=\"1\">\n";
       echo "<option value=\"1\" ";
       if (isset($type_recherche[$k]) && ($type_recherche[$k] == "1"))
         echo " selected  ";
@@ -500,28 +502,30 @@ if (($summarize != 4) && ($summarize != 5) && ($summarize != 6))
         echo " selected  ";
       echo ">".get_vocab("ne contient pas").get_vocab("deux_points")."</option>\n";
       echo "</select>";
+      echo "</div>";
+      echo "<div class='col'>";
       if (!isset($texte_default[$k])) $texte_default[$k] ="";
-        echo "<input class=\"form-control\" type=\"text\" name=\"texte[]\" value=\"".$texte_default[$k]."\" size=\"20\" /></div></div></td></tr>";
+        echo "<input class=\"form-control\" type=\"text\" name=\"texte[]\" value=\"".$texte_default[$k]."\" size=\"20\" /></div></div></div></td></tr>";
       $k++;
     }
     echo '<tr><td class="CR">'.get_vocab("include").get_vocab("deux_points").'</td>';
     echo '<td class="CL">';
-    echo '<input type="radio" name="summarize" value="1"';
+    echo '<input type="radio" class="form-check-input" name="summarize" value="1"';
     if ($summarize == 1) echo " checked ";
     echo " />" . get_vocab("report_only")."&nbsp;";
-    echo '<input type="radio" name="summarize" value="2"';
+    echo '<input type="radio" class="form-check-input" name="summarize" value="2"';
     if ($summarize == 2) echo " checked ";
     echo " />" . get_vocab("summary_only")."&nbsp;";
-    echo '<input type="radio" name="summarize" value="3"';
+    echo '<input type="radio" class="form-check-input" name="summarize" value="3"';
     if ($summarize == 3) echo " checked ";
     echo " />" . get_vocab("report_and_summary");
-    echo '<br /><input type="radio" name="summarize" value="4"';
+    echo '<br /><input type="radio" class="form-check-input" name="summarize" value="4"';
     if ($summarize == 4) echo " checked ";
     echo " />" . get_vocab("dlrapportcsv")."&nbsp;";
-    echo '<input type="radio" name="summarize" value="5"';
+    echo '<input type="radio" class="form-check-input" name="summarize" value="5"';
     if ($summarize == 5) echo " checked ";
     echo " />" . get_vocab("dlresumecsv")."&nbsp;";
-    echo '<input type="radio" name="summarize" value="6"';
+    echo '<input type="radio" class="form-check-input" name="summarize" value="6"';
     if ($summarize == 6) echo " checked ";
     echo " />" . get_vocab("dlcsv2");
     echo '<br />';

@@ -3,7 +3,7 @@
  * admin_config_imap.php
  * Interface permettant l'activation de la configuration de l'authentification pop/imap  
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-26 17:08$
+ * Dernière modification : $Date: 2026-12-19 14:34$
  * @author    Laurent Delineau & JeromeB & Gilles Martin & Yan Naessens
  * @copyright Copyright 2003-2026 Team DEVOME - JeromeB
  * @link      http://www.gnu.org/licenses/licenses.html
@@ -122,7 +122,8 @@ if ($etape == 1)
   }
 }
 // début de la page HTML
-start_page_w_header("", "", "", $type="with_session");
+start_page_w_header("", "", "", $type="with_session",1);
+echo "<div class='row'>";
 // Affichage de la colonne de gauche
 include "admin_col_gauche2.php";
 // colonne de droite
@@ -233,16 +234,16 @@ else if ($etape ==0)
 		echo "<input type=\"hidden\" name=\"valid\" value=\"$valid\" />";
 		echo encode_message_utf8("<h3>".get_vocab('imapActive')."</h3>");
 		echo encode_message_utf8("<h3>".get_vocab('statutDefaut')."</h3>");
-		echo "<input type=\"radio\" name=\"imap_statut\" value=\"visiteur\" ";
+		echo "<input type=\"radio\" class='form-check-input' name=\"imap_statut\" value=\"visiteur\" ";
 		if (Settings::get("imap_statut") == 'visiteur')
 			echo "checked ";
 		echo "/>".get_vocab('statut_visitor')."<br />";
-		echo "<input type=\"radio\" name=\"imap_statut\" value=\"utilisateur\" ";
+		echo "<input type=\"radio\" class='form-check-input' name=\"imap_statut\" value=\"utilisateur\" ";
 		if (Settings::get("imap_statut") == 'utilisateur')
 			echo "checked ";
 		echo "/>".get_vocab('statut_user')."<br />";
 		echo get_vocab('Ou_bien')." <br />";
-		echo "<input type=\"radio\" name=\"imap_statut\" value=\"no_imap\" />".encode_message_utf8(get_vocab('imapDesactiver'))."<br />";
+		echo "<input type=\"radio\" class='form-check-input' name=\"imap_statut\" value=\"no_imap\" />".encode_message_utf8(get_vocab('imapDesactiver'))."<br />";
 		echo "<div style=\"text-align:center;\"><input type=\"submit\" value=\"".get_vocab('OK')."\" /></div></div></form>";
 		if (@file_exists("../include/config_imap.inc.php"))
 		{
@@ -312,9 +313,9 @@ else if ($etape ==0)
 		echo encode_message_utf8("<h3>".get_vocab('imapInactive')."</h3>");
 		echo encode_message_utf8("<b>".get_vocab('imapImpossible')."</b> ".get_vocab('imapActiverExplain')."<br />");
 		echo "<form action=\"admin_config_imap.php\" method=\"post\"><div>\n";
-		echo "<input type=\"radio\" name=\"imap_statut\" value=\"visiteur\" />".get_vocab('statut_visitor')."<br />\n";
-		echo "<input type=\"radio\" name=\"imap_statut\" value=\"utilisateur\" />".get_vocab('statut_user')."<br />\n";
-		echo "<input type=\"radio\" name=\"imap_statut\" value=\"no_imap\" checked />".get_vocab('nonActive')."<br />\n";
+		echo "<input type=\"radio\" class='form-check-input' name=\"imap_statut\" value=\"visiteur\" />".get_vocab('statut_visitor')."<br />\n";
+		echo "<input type=\"radio\" class='form-check-input' name=\"imap_statut\" value=\"utilisateur\" />".get_vocab('statut_user')."<br />\n";
+		echo "<input type=\"radio\" class='form-check-input' name=\"imap_statut\" value=\"no_imap\" checked />".get_vocab('nonActive')."<br />\n";
 		echo "<input type=\"hidden\" name=\"valid\" value=\"$valid\" />\n";
 		echo "<div style=\"text-align:center;\"><input type=\"submit\" name=\"Valider2\" value=\"".get_vocab('OK')."\"  /></div>\n";
 		echo "</div></form>";
@@ -323,6 +324,7 @@ else if ($etape ==0)
 // fin de l'affichage de la colonne de droite
 if ($valid == 'no')
 	echo "</div>";
+echo "</div>";
 // et de la page
 end_page();
 ?>
