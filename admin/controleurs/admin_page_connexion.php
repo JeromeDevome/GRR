@@ -40,6 +40,8 @@ $form_vars = array(
     'p_horaireconnexiona'      => array('string', ''),
     'p_sessionMaxLength'       => array('int', 30),     // en minutes
     'p_url_disconnect'         => array('string', ''),
+    'p_connexion_echecs_max'   => array('int', 5),      // 0 : pas de blocage
+    'p_connexion_duree_blocage'=> array('int', 15),     // en minutes
     'p_login_template'         => array('int', 1),
     'p_title_home_page'        => array('', ''), // HTML permis (affiché tel quel), comme en 4.6
     'p_message_home_page'      => array('', ''), // HTML permis (affiché tel quel sur la page de connexion), comme en 4.6
@@ -85,6 +87,17 @@ foreach($form_vars as $var => $params)
 
         // URL de déconnexion
         $settings_results[] = Settings::set2("url_disconnect", $p_url_disconnect, true);
+
+        // Blocage après plusieurs échecs de connexion : nombre d'échecs (0 à 100, 0 = pas de blocage) et durée (1 à 1440 minutes)
+        if ($p_connexion_echecs_max >= 0 && $p_connexion_echecs_max <= 100)
+            $settings_results[] = Settings::set2("connexion_echecs_max", $p_connexion_echecs_max);
+        else
+            $settings_results[] = array(4, $trad['connexion_echecs_max_erreur']);
+
+        if ($p_connexion_duree_blocage >= 1 && $p_connexion_duree_blocage <= 1440)
+            $settings_results[] = Settings::set2("connexion_duree_blocage", $p_connexion_duree_blocage);
+        else
+            $settings_results[] = array(4, $trad['connexion_duree_blocage_erreur']);
 
     }
 

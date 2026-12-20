@@ -11,6 +11,7 @@ accesLdapNonConfigure: 'Adgangen til LDAP-kataloget er ikke konfigureret.'
 access: 'Begrænset adgang'
 accessdenied: 'Adgang nægtet'
 csrf_refus: 'Anmodning afvist: sikkerhedstokenet mangler eller er udløbet. Genindlæs siden, og prøv igen.'
+compte_bloque_echecs: 'For mange mislykkede logins: dette brugernavn er spærret fra din adresse i %duree% minutter. Prøv igen senere, eller bed en administrator om at nulstille din adgangskode.'
 accessdeniedtoomanybooking: 'Adgang nægtet: Din reservationsanmodning er afvist, da den ville overskride det maksimalt tilladte antal reservationer!'
 action: Handling
 activ_no_activ: Tilstand
@@ -2306,6 +2307,11 @@ mail_type_reinit_mdp: 'Glemt adgangskode'
 mail_desc_reinit_mdp: 'E-mail sendt til den bruger, der anmoder om nulstilling af sin adgangskode. Tilgængelige koder: %identifiant%, %nom%, %prenom%, %lienreinit% (nulstillingslink), %dureevalidite% (i minutter), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
 reinit_mdp_admin_duree: 'Linkets gyldighedsperiode (i minutter, fra 5 til 1440)'
 reinit_mdp_admin_duree_erreur: 'Linkets gyldighedsperiode skal ligge mellem 5 og 1440 minutter.'
+connexion_echecs_max: 'Antal mislykkede login før spærring (0 = ingen spærring)'
+connexion_duree_blocage: 'Spærringens varighed (i minutter, fra 1 til 1440)'
+connexion_blocage_explain: 'Efter dette antal mislykkede login (lokal database, LDAP, IMAP) spærres brugernavnet i den angivne tid, kun fra den IP-adresse, de mislykkede forsøg kommer fra: brugeren kan stadig logge ind fra en anden adresse.'
+connexion_echecs_max_erreur: 'Antallet af mislykkede login før spærring skal ligge mellem 0 og 100.'
+connexion_duree_blocage_erreur: 'Spærringens varighed skal ligge mellem 1 og 1440 minutter.'
 api_admin_titre: REST-API
 api_admin_explain: "REST-API'en giver applikationer (mobilapp, interne værktøjer…) mulighed for at se planerne og administrere reservationer på vegne af en bruger med vedkommendes rettigheder. Hver applikation får et token med brugerens GRR-brugernavn og -adgangskode."
 api_admin_activer: "Aktivér REST-API'en"

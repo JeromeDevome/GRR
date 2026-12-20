@@ -90,6 +90,18 @@ CREATE TABLE grr_calendrier_vacances (
 	`DAY` int(11) NOT NULL DEFAULT '0'
 );
 
+-- grr_connexion_echec
+DROP TABLE IF EXISTS grr_connexion_echec;
+CREATE TABLE grr_connexion_echec (
+	`ip` varchar(45) NOT NULL default '',
+	`login` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '',
+	`nb` smallint NOT NULL default '0',
+	`date_dernier` int(11) NOT NULL default '0',
+	`date_blocage` int(11) NOT NULL default '0',
+	PRIMARY KEY (`ip`, `login`),
+	KEY `login` (`login`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- grr_correspondance_statut
 DROP TABLE IF EXISTS grr_correspondance_statut;
 CREATE TABLE grr_correspondance_statut (

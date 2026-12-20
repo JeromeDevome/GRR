@@ -10,6 +10,7 @@ accesLdapNonConfigure: "L'accès à l'annuaire LDAP n'est pas configuré."
 access: 'Accès restreint'
 accessdenied: 'Accès refusé'
 csrf_refus: 'Requête refusée : jeton de sécurité absent ou expiré. Rechargez la page puis recommencez.'
+compte_bloque_echecs: 'Trop d''échecs de connexion : cet identifiant est bloqué depuis votre adresse pendant %duree% minutes. Réessayez plus tard ou demandez à un administrateur de réinitialiser votre mot de passe.'
 accessdeniedtoomanybooking: 'Accès refusé : Votre demande de réservation est rejetée car elle dépasserait le maximum de réservations autorisé !'
 action: Action
 activ_no_activ: Etat
@@ -2206,6 +2207,11 @@ mail_type_reinit_mdp: 'Mot de passe oublié'
 mail_desc_reinit_mdp: "Mail envoyé à l'utilisateur qui demande la réinitialisation de son mot de passe. Codes disponibles : %identifiant%, %nom%, %prenom%, %lienreinit% (lien de réinitialisation), %dureevalidite% (en minutes), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
 reinit_mdp_admin_duree: 'Durée de validité du lien (en minutes, de 5 à 1440)'
 reinit_mdp_admin_duree_erreur: 'La durée de validité du lien doit être comprise entre 5 et 1440 minutes.'
+connexion_echecs_max: 'Nombre d''échecs de connexion avant blocage (0 = pas de blocage)'
+connexion_duree_blocage: 'Durée du blocage (en minutes, de 1 à 1440)'
+connexion_blocage_explain: 'Après ce nombre d''échecs de connexion (base locale, LDAP, IMAP), l''identifiant est bloqué pendant la durée indiquée, uniquement depuis l''adresse IP d''où viennent les échecs : l''utilisateur peut toujours se connecter depuis une autre adresse.'
+connexion_echecs_max_erreur: 'Le nombre d''échecs de connexion avant blocage doit être compris entre 0 et 100.'
+connexion_duree_blocage_erreur: 'La durée du blocage doit être comprise entre 1 et 1440 minutes.'
 api_admin_titre: 'API REST'
 api_admin_explain: 'L''API REST permet à des applications (application mobile, outils internes…) de consulter les plannings et de gérer les réservations au nom d''un utilisateur, avec ses droits. Chaque application obtient un jeton avec l''identifiant et le mot de passe GRR de l''utilisateur.'
 api_admin_activer: 'Activer l''API REST'

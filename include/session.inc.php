@@ -72,7 +72,86 @@ function grr_session_inserer_utilisateur_ext($login, $nom, $prenom, $email, $sta
  * @param string _password
  * @return string
  */
+/* Blocage temporaire après plusieurs échecs de connexion, par couple adresse IP + identifiant (table _connexion_echec)
+ * Un identifiant n'est bloqué que depuis l'adresse d'où viennent les échecs : un tiers ne peut pas bloquer l'utilisateur légitime.
+ * Réglages dans Administration > Page de connexion : connexion_echecs_max (0 = pas de blocage) et connexion_duree_blocage (minutes).
+*/
+function grr_connexion_echecs_max()
+{
+	$valeur = Settings::get('connexion_echecs_max');
+	return ($valeur === null || $valeur === '') ? 5 : max(0, (int) $valeur);
+}
+function grr_connexion_duree_blocage()
+{
+	$valeur = Settings::get('connexion_duree_blocage');
+	return ($valeur === null || $valeur === '') ? 15 : max(1, (int) $valeur);
+}
+// Couple [adresse IP, identifiant normalisé] de la tentative en cours
+function grr_connexion_couple($login)
+{
+	$ip = isset($_SERVER['REMOTE_ADDR']) ? substr((string) $_SERVER['REMOTE_ADDR'], 0, 45) : '';
+	return [$ip, substr(strtoupper(trim((string) $login)), 0, 190)];
+}
+// true si ce couple adresse + identifiant est bloqué en ce moment
+function grr_connexion_bloquee($login)
+{
+	if (grr_connexion_echecs_max() == 0)
+		return false;
+	[$ip, $login] = grr_connexion_couple($login);
+	$bloque = grr_sql_query1("SELECT date_blocage FROM ".TABLE_PREFIX."_connexion_echec WHERE ip = ? AND login = ?", "ss", [$ip, $login]);
+	return (int) $bloque > time();
+}
+// Échec d'identification : un échec de plus pour ce couple ; au seuil, il est bloqué et le compteur repart de zéro.
+// Le compteur repart aussi de zéro quand le dernier échec date de plus de la durée de blocage.
+function grr_connexion_echec($login)
+{
+	$max = grr_connexion_echecs_max();
+	if ($max == 0)
+		return;
+	[$ip, $login] = grr_connexion_couple($login);
+	$maintenant = time();
+	$fenetre = grr_connexion_duree_blocage() * 60;
+	grr_sql_command("DELETE FROM ".TABLE_PREFIX."_connexion_echec WHERE date_dernier < ? AND date_blocage < ?", "ii", [$maintenant - $fenetre, $maintenant]);
+	grr_sql_command("INSERT INTO ".TABLE_PREFIX."_connexion_echec (ip, login, nb, date_dernier, date_blocage) VALUES (?, ?, 1, ?, 0)
+		ON DUPLICATE KEY UPDATE nb = LEAST(nb + 1, 1000), date_dernier = VALUES(date_dernier)", "ssi", [$ip, $login, $maintenant]);
+	$nb = (int) grr_sql_query1("SELECT nb FROM ".TABLE_PREFIX."_connexion_echec WHERE ip = ? AND login = ?", "ss", [$ip, $login]);
+	if ($nb >= $max)
+	{
+		grr_sql_command("UPDATE ".TABLE_PREFIX."_connexion_echec SET nb = 0, date_blocage = ? WHERE ip = ? AND login = ?", "iss", [$maintenant + $fenetre, $ip, $login]);
+		error_log(sprintf('GRR : identifiant « %s » bloqué %d minutes depuis l\'adresse %s après %d échecs de connexion', $login, grr_connexion_duree_blocage(), $ip, $nb));
+	}
+}
+// Connexion réussie : on oublie les échecs de ce couple
+function grr_connexion_reussie($login)
+{
+	[$ip, $login] = grr_connexion_couple($login);
+	grr_sql_command("DELETE FROM ".TABLE_PREFIX."_connexion_echec WHERE ip = ? AND login = ?", "ss", [$ip, $login]);
+}
+// Mot de passe changé (par un administrateur ou par réinitialisation) : levée des blocages de cet identifiant, toutes adresses
+function grr_connexion_debloquer($login)
+{
+	grr_sql_command("DELETE FROM ".TABLE_PREFIX."_connexion_echec WHERE login = ?", "s", [substr(strtoupper(trim((string) $login)), 0, 190)]);
+}
+
+/* Ouverture de session : vérifie d'abord le blocage par adresse IP + identifiant (connexion par identifiant et mot de passe
+ * uniquement, pas en SSO), puis compte les échecs d'identification (2 : base locale, 4 : LDAP, 10 : IMAP).
+ * Code renvoyé en plus de ceux de grr_opensession_verifier() : 15 = bloqué après trop d'échecs.
+*/
 function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_login = array(), $tab_groups = array())
+{
+	if ($_user_ext_authentifie != '')
+		return grr_opensession_verifier($_login, $_password, $_user_ext_authentifie, $tab_login, $tab_groups);
+	if (grr_connexion_bloquee($_login))
+		return "15";
+	$resultat = (string) grr_opensession_verifier($_login, $_password, $_user_ext_authentifie, $tab_login, $tab_groups);
+	if (in_array($resultat, ["2", "4", "10"], true))
+		grr_connexion_echec($_login);
+	elseif ($resultat === "1" || $resultat === "12")	// 12 : mot de passe correct, mais à changer
+		grr_connexion_reussie($_login);
+	return $resultat;
+}
+
+function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = '', $tab_login = array(), $tab_groups = array())
 {
 	global $gc_motDePasseConfig, $gc_SessionName, $gc_SameSite;
 	// Initialisation de $auth_ldap
@@ -663,7 +742,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 		$httpreferer = substr($_SERVER["HTTP_REFERER"],0,254);
 	else
 		$httpreferer = '';
-	$ua = $_SERVER['HTTP_USER_AGENT'];
+	$ua = isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
 	$ua = explode(' ', $ua);
 	$count = count($ua);
 	for ($i = 0; $i < $count; $i++)

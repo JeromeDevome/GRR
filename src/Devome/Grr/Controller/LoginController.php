@@ -188,6 +188,7 @@ final class LoginController
             '9' => $message.'<br />'.$this->translator->trans('connexion_a_grr_non_autorisee').'<br />'.$this->translator->trans('echec_authentification_ldap').'<br />'.$this->translator->trans('ldap_doublon_identifiant'),
             '10' => $message.'<br />'.$this->translator->trans('connexion_a_grr_non_autorisee').'<br />'.$this->translator->trans('echec_authentification_imap'),
             '11' => $message.'<br />'.$this->translator->trans('echec_authentification_ip'),
+            '15' => $message.'<br />'.$this->translator->trans('compte_bloque_echecs', ['%duree%' => grr_connexion_duree_blocage()]),
             '13' => $message.'<br />'.$this->translator->trans('echec_authentification_horaire').' '.Settings::get('horaireconnexionde').' - '.Settings::get('horaireconnexiona'),
             '14' => null,
             default => null,

@@ -340,6 +340,9 @@ $user_etat = '';
 					{
 						fatal_error(0, get_vocab("message_records_error") . grr_sql_error());
 					}
+					// Nouveau mot de passe : levée des blocages après échecs de connexion
+					if ($p_source == "local" && $p_password_c != '')
+						grr_connexion_debloquer($p_user_login);
 
 					// Cas où on a déclaré un utilisateur inactif, on le supprime dans les tables ".TABLE_PREFIX."_j_user_area,  ".TABLE_PREFIX."_j_mailuser_room
 					if ($p_etat != 'actif')

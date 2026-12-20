@@ -100,6 +100,12 @@
 							<i>{{ trad.Url_de_deconnexion_explain }}</i>
 							<p><i>{{ trad.Url_de_deconnexion_explain2 }}</i></p>
 						</section>
+						<hr>
+						<section id="blocageconnexion">
+							{{ form.input('p_connexion_echecs_max', trad.connexion_echecs_max, settings.connexion_echecs_max|default(5), {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min: 0, max: 100, require: 1, exposant: '(1)'}) }}
+							{{ form.input('p_connexion_duree_blocage', trad.connexion_duree_blocage, settings.connexion_duree_blocage|default(15), {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min: 1, max: 1440, require: 1, exposant: '(1)'}) }}
+							<i><sup>(1)</sup> {{ trad.connexion_blocage_explain }}</i>
+						</section>
 					</div>
 				</div>
 

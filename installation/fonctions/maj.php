@@ -1516,6 +1516,7 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 
 		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_api_token (id int(11) NOT NULL AUTO_INCREMENT, login varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', token_hash char(64) NOT NULL, empreinte char(64) NOT NULL default '', nom varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', date_creation int(11) NOT NULL default '0', date_utilisation int(11) NOT NULL default '0', date_expiration int(11) NOT NULL default '0', ip varchar(45) NOT NULL default '', PRIMARY KEY (id), UNIQUE KEY token_hash (token_hash), KEY login (login));");
 		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_api_echec (ip varchar(45) NOT NULL default '', date int(11) NOT NULL default '0', KEY ip_date (ip, date));");
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_connexion_echec (ip varchar(45) NOT NULL default '', login varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', nb smallint NOT NULL default '0', date_dernier int(11) NOT NULL default '0', date_blocage int(11) NOT NULL default '0', PRIMARY KEY (ip, login), KEY login (login)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;");
 
 		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_repeat LIKE 'vacances'"));
 		if ($exists == 0)

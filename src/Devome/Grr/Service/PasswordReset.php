@@ -123,6 +123,9 @@ final class PasswordReset
         if (grr_sql_command($sql, 'ss', [password_hash($newPassword, PASSWORD_DEFAULT), $login]) < 0) {
             throw new \RuntimeException('Unable to reset the password: '.grr_sql_error());
         }
+        if (function_exists('grr_connexion_debloquer')) {
+            grr_connexion_debloquer($login); // nouveau mot de passe : levée des blocages après échecs de connexion
+        }
     }
 
     private function signature(string $login, int $expires, string $passwordHash): string

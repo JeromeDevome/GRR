@@ -25,6 +25,7 @@ final class AuthController
         '12' => ['password_change_required', 'Vous devez changer votre mot de passe depuis l\'interface web avant d\'utiliser l\'API.'],
         '13' => ['outside_login_hours', 'Connexion interdite à cette heure.'],
         '14' => ['login_disabled', 'Les connexions sont temporairement désactivées.'],
+        '15' => ['account_locked', 'Identifiant bloqué temporairement depuis cette adresse après trop d\'échecs de connexion : réessayez plus tard.'],
     ];
 
     public function __construct(
