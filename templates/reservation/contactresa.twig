@@ -23,7 +23,7 @@
 			<br>{{ msgSyst.messageSuccess("", d.msgOk) }}
 		{% endif %}
 
-		{{ d.CtnPage | raw }}
+		{{ d.CtnPage|html_sur }}
 
 		<form id="frmContact" method="post" action="contactresa">{{ csrf_champ() }}
 			<div id="formContact">

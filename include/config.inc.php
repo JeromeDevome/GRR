@@ -133,7 +133,7 @@ $gc_SameSite = "Strict";
 # Sont contrôlés : les requêtes POST, et les écritures en base déclenchées par un lien (GET) dans l'administration et les pages d'action des réservations
 # En mode 1, une requête sans jeton valide est traitée normalement et signalée dans le journal d'erreurs PHP (« GRR CSRF : »)
 # En mode 2, elle est refusée (erreur 403). Passer en mode 2 une fois le journal sans signalement
-$gc_csrf_mode = 1;
+$gc_csrf_mode = 2;
 
 #Envois donnée stat sur le GRR sur le serveur grr.devome.com || 0: non ; 1: oui - Defaut 1
 # Les données envoyés sont la version de GRR, la langue par défaut, aucune donnée personnel n'est envoyé (pas d'ip, pas de mail...), elles sont anomymes et ne peuvent faire le lien avec votre GRR
@@ -212,10 +212,6 @@ $gc_id_room_autorise = array();
 # Mettre ci-dessous $gc_desactive_bandeau_sup = 0;  pour ne pas désactiver le bandeau supérieur pour les simples visiteurs.
 $gc_desactive_bandeau_sup = 0;
 
-##################################################
-# Cas d'une authentification via config.inc.php  #
-##################################################
-$gc_motDePasseConfig = ""; // vide = ignoré
 
 ###################################
 # Cas d'une authentification SSO  #

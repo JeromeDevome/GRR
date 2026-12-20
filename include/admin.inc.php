@@ -34,6 +34,8 @@ require_once("settings.class.php");
 //Chargement des valeurs de la table settingS
 if (!Settings::load())
 	die("Erreur chargement settings");
+// Affichage dans un cadre (iframe) : seulement les sites autorisés
+SecuCadre::EnvoyerEntetes();
 // Session related functions
 require_once("session.inc.php");
 // Resume session

@@ -272,6 +272,7 @@ $gm_liste_settings = array(
 	"holidays_zone" => "A",
 	"horaireconnexiona" => "",
 	"horaireconnexionde" => "",
+	"iframe_sites_autorises" => "",
 	"imprimante" => "1",
 	"ip_autorise" => "",
 	"javascript_info_admin_disabled" => "0",

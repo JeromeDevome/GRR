@@ -38,7 +38,7 @@
 
 			{% if d.visuDescriptionComplete == 1 %}
 				<h3>{{'match_descr'|trans}}</h3>
-				<p>{{ressource.comment_room | raw}}</p>
+				<p>{{ ressource.comment_room|html_sur }}</p>
 			{% endif %}
 
 			{% if ressource.capacity > 0 %}

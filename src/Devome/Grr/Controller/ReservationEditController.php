@@ -849,11 +849,11 @@ final class ReservationEditController
                   $results[$row2['area_id']][] = [$row2['id'], $row2['room_name']];
                 }
                 foreach($results as $areaId => $rows2) {
-                  $d['complementJSchangeRooms'] .= "      case \"".$areaId."\":\n";
+                  $d['complementJSchangeRooms'] .= "      case ".json_encode((string) $areaId, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).":\n";
                   $d['complementJSchangeRooms'] .= "roomsObj.size=" . min($longueur_liste_ressources_max, count($rows2)) . ";\n";
                   $i = 0;
                   foreach($rows2 as $row2) {
-                    $d['complementJSchangeRooms'] .= "roomsObj.options[$i] = new Option(\"".str_replace('"','\\"',$row2[1])."\",".$row2[0] .")\n";
+                    $d['complementJSchangeRooms'] .= "roomsObj.options[$i] = new Option(".json_encode((string) $row2[1], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).",".(int) $row2[0].")\n";
                     $i++;
                   }
                   $d['complementJSchangeRooms'] .= "roomsObj.options[0].selected = true\n";

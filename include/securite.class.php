@@ -1127,5 +1127,67 @@ class SecuCsrf {
         return self::Mode() !== self::MODE_BLOCAGE;
     }
 }
+/* Affichage de GRR dans un cadre (iframe) sur un autre site : protection contre le clickjacking.
+ * Réglage propre à chaque base (paramètre iframe_sites_autorises), donc à chaque client même si le répertoire est partagé :
+ *  - vide : GRR ne peut être affiché dans un cadre que par lui-même (X-Frame-Options SAMEORIGIN + frame-ancestors 'self') ;
+ *  - liste d'adresses (https://www.client.fr https://*.client.fr) : ces sites peuvent afficher GRR dans un cadre ;
+ *  - * : tous les sites (aucune protection, déconseillé).
+*/
+class SecuCadre {
+
+    const PARAMETRE = 'iframe_sites_autorises';
+    const MAX_SITES = 20;
+
+    /* Vérifie et normalise une saisie : renvoie [valide, valeur à enregistrer, adresses refusées]
+     * Séparateurs acceptés : espace, virgule, point-virgule, retour à la ligne. Chemin et barre finale retirés.
+    */
+    public static function Normaliser($saisie){
+        $saisie = trim((string) $saisie);
+        if ($saisie === '')
+            return [true, '', []];
+        if ($saisie === '*')
+            return [true, '*', []];
+        $sites = [];
+        $refuses = [];
+        foreach (preg_split('/[\s,;]+/', $saisie, -1, PREG_SPLIT_NO_EMPTY) as $site) {
+            $site = strtolower(rtrim($site, '/'));
+            if (preg_match('#^(https?://(?:\*\.)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*(?::[0-9]{1,5})?)(?:/.*)?$#', $site, $m))
+                $sites[$m[1]] = true;
+            else
+                $refuses[] = $site;
+        }
+        if ($refuses || count($sites) > self::MAX_SITES)
+            return [false, '', $refuses];
+        return [true, implode(' ', array_keys($sites)), []];
+    }
+
+    /* Valeur enregistrée, revalidée (rien d'autre qu'une adresse ne peut arriver dans l'en-tête) */
+    public static function Sites(){
+        list($valide, $valeur) = self::Normaliser(class_exists('Settings') ? Settings::get(self::PARAMETRE) : '');
+        return $valide ? $valeur : '';
+    }
+
+    /* true si d'autres sites que GRR lui-même peuvent l'afficher dans un cadre */
+    public static function AutresSitesAutorises(){
+        return self::Sites() !== '';
+    }
+
+    /* Envoie les en-têtes de protection : à appeler une fois les paramètres chargés, avant tout affichage */
+    public static function EnvoyerEntetes(){
+        if (headers_sent())
+            return;
+        $sites = self::Sites();
+        if ($sites === '*')
+            return;
+        if ($sites === '') {
+            header('X-Frame-Options: SAMEORIGIN');
+            header("Content-Security-Policy: frame-ancestors 'self'");
+        } else {
+            // X-Frame-Options ne sait pas autoriser plusieurs sites : seul frame-ancestors est envoyé
+            header_remove('X-Frame-Options');
+            header("Content-Security-Policy: frame-ancestors 'self' ".$sites);
+        }
+    }
+}
 
 ?>

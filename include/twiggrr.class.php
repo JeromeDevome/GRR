@@ -10,7 +10,11 @@ class TwigGRR extends AbstractExtension {
 		return [
 			// Texte enregistré encodé par SecuChaine::CleanInput, à réafficher dans un champ de formulaire :
 			// le résultat n'est pas marqué sûr, l'échappement automatique de Twig s'applique donc ensuite
-			new TwigFilter('decode_saisie', ['SecuChaine', 'DecodeInput'])
+			new TwigFilter('decode_saisie', ['SecuChaine', 'DecodeInput']),
+			// HTML saisi volontairement, nettoyé par liste blanche (à la place de |raw), et texte seul tiré de ce HTML.
+			// Sous Symfony, ces filtres sont fournis par Devome\Grr\Twig\HtmlSurExtension. Voir docs/securite-affichage-twig.md
+			new TwigFilter('html_sur', ['Devome\Grr\Securite\HtmlSur', 'nettoyer'], ['is_safe' => ['html']]),
+			new TwigFilter('html_texte', ['Devome\Grr\Securite\HtmlSur', 'texte'])
 		];
 	}
 

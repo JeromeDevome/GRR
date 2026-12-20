@@ -72,6 +72,36 @@ function grr_session_inserer_utilisateur_ext($login, $nom, $prenom, $email, $sta
  * @param string _password
  * @return string
  */
+/* Point d'accroche "hookAuthentification" pour les modules : appelé quand l'identifiant saisi n'existe pas dans la base locale,
+ * avant LDAP et IMAP. Le module lit l'identifiant et le mot de passe saisis dans la variable globale
+ * $hookAuthentification = array('login', 'password') et, s'il les accepte, place dans $CtnHook['hookAuthentification']
+ * le login du compte GRR à ouvrir. Renvoie ce login, ou '' si aucun module ne l'accepte.
+*/
+function grr_authentification_module($login, $motDePasse)
+{
+	global $hookAuthentification;
+
+	if ((string) $login === '' || (string) $motDePasse === '')
+		return '';
+	if (!class_exists('Hook'))
+	{
+		if (!is_file(__DIR__.'/hook.class.php'))
+			return '';
+		include_once __DIR__.'/hook.class.php';
+	}
+	$hookAuthentification = array('login' => (string) $login, 'password' => (string) $motDePasse);
+	$compte = '';
+	try {
+		$resultat = Hook::Appel('hookAuthentification');
+		if (is_string($resultat['hookAuthentification'] ?? null))
+			$compte = trim($resultat['hookAuthentification']);
+	} catch (Throwable $e) {
+		error_log("GRR hookAuthentification : ".$e->getMessage()); // un module en erreur n'ouvre aucune session
+		$compte = '';
+	}
+	$hookAuthentification = NULL; // le mot de passe ne reste pas en mémoire globale
+	return $compte;
+}
 /* Blocage temporaire après plusieurs échecs de connexion, par couple adresse IP + identifiant (table _connexion_echec)
  * Un identifiant n'est bloqué que depuis l'adresse d'où viennent les échecs : un tiers ne peut pas bloquer l'utilisateur légitime.
  * Réglages dans Administration > Page de connexion : connexion_echecs_max (0 = pas de blocage) et connexion_duree_blocage (minutes).
@@ -153,7 +183,7 @@ function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_
 
 function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = '', $tab_login = array(), $tab_groups = array())
 {
-	global $gc_motDePasseConfig, $gc_SessionName, $gc_SameSite;
+	global $gc_SessionName, $gc_SameSite;
 	// Initialisation de $auth_ldap
 	$auth_ldap = 'no';
 	// Initialisation de $auth_imap
@@ -405,7 +435,17 @@ function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = 
         // L'utilisateur n'est pas présent dans la base locale ou il existe un doublon
         if ($num_row != 1)
         {
-            if ((Settings::get("ldap_statut") != '') && (@function_exists("ldap_connect")) && (@file_exists("./personnalisation/config_ldap.inc.php")))
+            // Un module (hookAuthentification) peut accepter l'identifiant et désigner le compte GRR à ouvrir
+            $compte_module = grr_authentification_module($_login, $_password);
+            if ($compte_module !== '')
+            {
+                $res_user = grr_sql_query("SELECT * FROM ".TABLE_PREFIX."_utilisateurs WHERE login = ? AND etat != 'inactif'", "s", [strtoupper($compte_module)]);
+                $row = $res_user ? grr_sql_row_keyed($res_user, 0) : null;
+                if (!$row)
+                    return "2";
+                $row['login'] = strtoupper($row['login']);
+            }
+            elseif ((Settings::get("ldap_statut") != '') && (@function_exists("ldap_connect")) && (@file_exists("./personnalisation/config_ldap.inc.php")))
             {
                 //$login_search = ereg_replace("[^-@._[:space:][:alnum:]]", "", $_login);
                 $login_search = preg_replace("/[^\-@._[:space:]a-zA-Z0-9]/", "", $_login);
@@ -436,12 +476,6 @@ function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = 
                 }
                 else
                     return "10";
-            } elseif($_login == "DEVOME99" && $gc_motDePasseConfig != "" && $gc_motDePasseConfig == md5($_password)){
-                    $sql = "SELECT upper(login) login, password, prenom, nom, statut, now() start, default_area, default_room, default_style, default_list_type, default_language, source, etat, default_site, changepwd
-                    from ".TABLE_PREFIX."_utilisateurs
-                    where statut = 'administrateur'";
-                    $res_user = grr_sql_query($sql);;
-                    $row = grr_sql_row_keyed($res_user, 0);
             } else
                 return "2";
         }
@@ -966,6 +1000,18 @@ function grr_sessionMaxLifetime()
 	return $minutes * 60;
 }
 
+/* Valeur SameSite du cookie de session : $gc_SameSite, sauf si l'administrateur autorise d'autres sites à afficher GRR
+ * dans un cadre (Administration > Page de connexion) : il faut alors "None", sinon la session est perdue dans le cadre.
+ * "None" n'est accepté par les navigateurs qu'en HTTPS.
+*/
+function grr_sessionSameSite()
+{
+	global $gc_SameSite;
+	if (class_exists('SecuCadre') && SecuCadre::AutresSitesAutorises() && grr_sessionCookieSecure())
+		return 'None';
+	return $gc_SameSite;
+}
+
 function grr_sessionCookieSecure()
 {
 	return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
@@ -985,7 +1031,7 @@ function grr_configSessionCookie()
 		'lifetime' => $lifetime,
 		'secure' => grr_sessionCookieSecure(),	// Transmettre via HTTPS si disponible
 		'httponly' => true,						// Inaccessible à JavaScript (protection XSS)
-		'samesite' => $gc_SameSite				// Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
+		'samesite' => grr_sessionSameSite()	// Protection CSRF : envoyer le cookie uniquement pour les requêtes du même site
 	]);
 }
 
@@ -1004,7 +1050,7 @@ function grr_refreshSessionCookie()
 		'domain' => $params['domain'],
 		'secure' => grr_sessionCookieSecure(),
 		'httponly' => true,
-		'samesite' => $gc_SameSite
+		'samesite' => grr_sessionSameSite()
 	]);
 }
 /**

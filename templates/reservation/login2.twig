@@ -7,7 +7,7 @@
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="Robots" content="noindex" />
-		<title>GRR - {{ settings.company|raw }}</title>
+		<title>GRR - {{ settings.company|html_texte }}</title>
 		<link rel="manifest" href="./manifest.webmanifest">
 		<meta name="theme-color" content="#1f5f8b">
 		<link rel="stylesheet" href="./css/pwa-install.css">
@@ -73,11 +73,11 @@
                     {% if settings.login_logo == "1" and settings.logo != ""  %}
                         <center><img src="{{d.logo}}" alt="logo" style="max-height:150px;"/></center>
                     {% endif %}
-                    <h3>{{settings.title_home_page|raw}}</h3>
+                    <h3>{{ settings.title_home_page|html_sur }}</h3>
                     {% if settings.login_nom == 1 %}
-                        <h4>{{settings.company|raw}}</h4>
+                        <h4>{{ settings.company|html_sur }}</h4>
                     {% endif %}
-                    <p>{{settings.message_home_page|raw}}</p>
+                    <p>{{ settings.message_home_page|html_sur }}</p>
 
                     {% if settings.disable_login == 1 %}
                         <br><br><p><span class="avertissement">{{'msg_login3'|trans}}</span></p>

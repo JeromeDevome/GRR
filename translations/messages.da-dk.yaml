@@ -2312,6 +2312,10 @@ connexion_duree_blocage: 'Spærringens varighed (i minutter, fra 1 til 1440)'
 connexion_blocage_explain: 'Efter dette antal mislykkede login (lokal database, LDAP, IMAP) spærres brugernavnet i den angivne tid, kun fra den IP-adresse, de mislykkede forsøg kommer fra: brugeren kan stadig logge ind fra en anden adresse.'
 connexion_echecs_max_erreur: 'Antallet af mislykkede login før spærring skal ligge mellem 0 og 100.'
 connexion_duree_blocage_erreur: 'Spærringens varighed skal ligge mellem 1 og 1440 minutter.'
+iframe_sites: 'Websteder, der må vise GRR i en ramme (iframe)'
+iframe_sites_explain: 'Lad feltet stå tomt for at forhindre, at GRR vises i en ramme på et andet websted (beskyttelse mod clickjacking). Angiv ellers adresserne på de tilladte websteder adskilt af mellemrum, for eksempel: https://www.mit-websted.dk https://*.mit-websted.dk. * tillader alle websteder. Når andre websteder er tilladt, og GRR kører via HTTPS, sættes sessionscookien til SameSite=None, så login virker i rammen.'
+iframe_sites_erreur: 'Ugyldig(e) webstedsadresse(r), indstillingen blev ikke gemt (forventet format: https://www.mit-websted.dk, højst 20 websteder):'
+iframe_sites_tous: 'Alle websteder kan vise GRR i en ramme: ingen beskyttelse mod clickjacking.'
 api_admin_titre: REST-API
 api_admin_explain: "REST-API'en giver applikationer (mobilapp, interne værktøjer…) mulighed for at se planerne og administrere reservationer på vegne af en bruger med vedkommendes rettigheder. Hver applikation får et token med brugerens GRR-brugernavn og -adgangskode."
 api_admin_activer: "Aktivér REST-API'en"

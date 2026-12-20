@@ -105,6 +105,8 @@ require_once("./include/settings.class.php");
 //Chargement des valeurs de la table settingS
 if (!Settings::load())
 	die("Erreur chargement settings");
+// Affichage dans un cadre (iframe) : seulement les sites autorisés
+SecuCadre::EnvoyerEntetes();
 $cook = session_get_cookie_params();
 // Cas d'une authentification CAS
 if ((Settings::get('sso_statut') == 'cas_visiteur') || (Settings::get('sso_statut') == 'cas_utilisateur'))

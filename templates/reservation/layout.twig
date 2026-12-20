@@ -6,7 +6,7 @@
 		<meta name="csrf-token" content="{{ csrf_jeton() }}">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="Robots" content="noindex" />
-		<title>GRR - {{ settings.company|raw }}</title>
+		<title>GRR - {{ settings.company|html_texte }}</title>
 		<link rel="manifest" href="./manifest.webmanifest">
 		<meta name="theme-color" content="#1f5f8b">
 		<link rel="stylesheet" href="./css/pwa-install.css">

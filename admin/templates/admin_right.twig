@@ -96,9 +96,9 @@
 	<script type="text/javascript">
 		{% if d.enregistrement %}
 			{% if d.enregistrement == 1 %}
-				toastr.success("{{d.msgToast|raw}}")
+				toastr.success({{ d.msgToast|json_encode|raw }})
 			{% else %}
-				toastr.warning("{{d.msgToast|raw}}")
+				toastr.warning({{ d.msgToast|json_encode|raw }})
 			{% endif %}
 		{% endif %}
 

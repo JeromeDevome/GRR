@@ -51,9 +51,9 @@
 		{%if d.enregistrement == 1 %}
 			toastr.success("{{trad.message_records}}")
 		{% elseif d.enregistrement == 2 %}
-			toastr.warning("{{d.enregistrement|raw}}")
+			toastr.warning({{ d.enregistrement|json_encode|raw }})
 		{% elseif d.enregistrement == 3 %}
-			toastr.warning("{{d.enregistrement|raw}}")
+			toastr.warning({{ d.enregistrement|json_encode|raw }})
 		{% endif %}
 	});
 

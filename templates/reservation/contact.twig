@@ -19,7 +19,7 @@
 				{% endif %}
 
 				<p>{{'webmaster_name'|trans}}{{'deux_points'|trans}}<b>{{settings.webmaster_name}}</b></p>
-				<p>{{'company'|trans}}{{'deux_points'|trans}}<b>{{settings.company|raw}}</b></p>
+				<p>{{'company'|trans}}{{'deux_points'|trans}}<b>{{ settings.company|html_sur }}</b></p>
 
 				<input type="hidden" name="action" value="envoi" />
 				<input type="hidden" name="cible" value="{{d.cible}}" />

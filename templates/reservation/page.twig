@@ -14,7 +14,7 @@
 	<div class="container" style="word-wrap: break-word; overflow-wrap: break-word; max-width: 100%; box-sizing: border-box;">
 		<h1>{{d.TitrePage|raw}}</h1>
 		<div style="word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; max-width: 100%; box-sizing: border-box;">
-{{d.CtnPage|raw}}
+{{ d.CtnPage|html_sur }}
 		</div>
 
 		{% if d.nomPage == 'popup' %}

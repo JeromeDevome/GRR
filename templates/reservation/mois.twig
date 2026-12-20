@@ -81,7 +81,7 @@
 				{{d.ressourceEmpruntee|raw}}
 
 				{% if d.commentaireRessource %}
-					<div style="text-align:center;">{{d.commentaireRessource|raw}}</div>
+					<div style="text-align:center;">{{ d.commentaireRessource|html_sur }}</div>
 				{% endif %}
 
 			</div>

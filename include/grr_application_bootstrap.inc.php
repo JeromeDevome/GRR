@@ -48,6 +48,8 @@ require_once $projectDir.'/include/settings.class.php';
 if (!Settings::load()) {
     throw new \RuntimeException('GRR : chargement des réglages impossible (table _setting).');
 }
+// Affichage dans un cadre (iframe) : seulement les sites autorisés
+SecuCadre::EnvoyerEntetes();
 require_once $projectDir.'/include/session.inc.php';
 
 if ($page !== 'deconnexion') {

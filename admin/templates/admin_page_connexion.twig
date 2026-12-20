@@ -312,7 +312,7 @@
 				{%if d.enregistrement == 1 %}
 					toastr.success("{{trad.message_records}}")
 				{% else %}
-					toastr.warning("{{d.enregistrement|raw}}")
+					toastr.warning({{ d.enregistrement|json_encode|raw }})
 				{%endif%}
 			{%endif%}
 

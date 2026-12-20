@@ -24,7 +24,8 @@
         "symfony/framework-bundle": "~7.4",
         "symfony/twig-bundle": "~7.4",
         "symfony/yaml": "~7.4",
-        "symfony/translation": "~7.4"
+        "symfony/translation": "~7.4",
+        "symfony/html-sanitizer": "~7.4"
     },
     "scripts": {
         "test": [

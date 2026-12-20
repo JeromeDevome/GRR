@@ -28,6 +28,12 @@
 						<i>{{ trad.authentification_obli0 }}</i>
 						{{ form.switch('p_redirection_https', trad.redirection_https, settings.redirection_https, {classGroup: 'col-12 custom-switch-off-warning custom-switch-on-warning', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 						<i class="text-danger">{{ trad.admin_generale_https_avertissement }}</i>
+						<hr>
+						<section id="iframesites">
+							{{ form.input('p_iframe_sites_autorises', trad.iframe_sites, settings.iframe_sites_autorises, {classGroup: 'col-sm-12', classLabel: 'col-sm-4', classDivInput: 'col-sm-8 control-label'}) }}
+							<i>{{ trad.iframe_sites_explain }}</i>
+							{% if settings.iframe_sites_autorises == '*' %}<p class="text-danger"><b>{{ trad.iframe_sites_tous }}</b></p>{% endif %}
+						</section>
 					</div>
 				</div>
 

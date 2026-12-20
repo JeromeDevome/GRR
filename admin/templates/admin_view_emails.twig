@@ -25,7 +25,7 @@
 				</div>
 				{% endif %}
 				<div class="mailbox-read-message">
-					<p>{{ visuMail.message|raw }}</p>
+					<p>{{ visuMail.message|html_sur }}</p>
 				</div>
 				<div class="mailbox-controls with-border text-center">
 				    <hr>

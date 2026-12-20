@@ -37,6 +37,7 @@ $form_vars = array(
 	'p_sup_img'                       => array('int', 0),            // 1 : suppression du logo
 	'p_authentification_obli'         => array('int', 0),
 	'p_redirection_https'             => array('int', 0),
+	'p_iframe_sites_autorises'        => array('', ''),              // contrôlé par SecuCadre::Normaliser
 	'p_company'                       => array('', ''), // HTML permis (affiché tel quel), comme en 4.6
 	'p_grr_url'                       => array('string', ''),
 	'p_use_grr_url'                   => array('int', 0),
@@ -59,6 +60,13 @@ foreach($form_vars as $var => $params)
     if ($p_submit == 1) {
          $settings_results[] = Settings::set2("authentification_obli", $p_authentification_obli);
          $settings_results[] = Settings::set2("redirection_https", $p_redirection_https);
+
+         // Sites autorisés à afficher GRR dans un cadre (iframe)
+         list($iframeValide, $iframeSites, $iframeRefuses) = SecuCadre::Normaliser($p_iframe_sites_autorises);
+         if ($iframeValide)
+             $settings_results[] = Settings::set2("iframe_sites_autorises", $iframeSites);
+         else
+             $settings_results[] = array(4, get_vocab('iframe_sites_erreur').' '.htmlspecialchars(implode(' ', $iframeRefuses), ENT_QUOTES));
     }
 
 /** Configuration **/

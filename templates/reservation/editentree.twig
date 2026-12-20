@@ -876,7 +876,7 @@
 		( "" ? ";secure" : "") +
 		"; SameSite=Strict";
 	}
-	insertBeneficiaires({{d.domaine}},{{d.roomid}},"{{d.beneficiaire|raw}}",{{d.idresa}});
+	insertBeneficiaires({{d.domaine}},{{d.roomid}},{{ d.beneficiaire|default('')|json_encode|raw }},{{d.idresa}});
 	insertChampsAdd({{d.domaine}},{{d.idresa}},{{d.roomid}});
 	insertTypes({{d.domaine}},{{d.roomid}})
 /*

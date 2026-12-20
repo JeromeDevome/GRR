@@ -7,7 +7,7 @@
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="Robots" content="noindex" />
-		<title>GRR - {{ settings.company|raw }}</title>
+		<title>GRR - {{ settings.company|html_texte }}</title>
 		<link rel="manifest" href="./manifest.webmanifest">
 		<meta name="theme-color" content="#1f5f8b">
 		<link rel="stylesheet" href="./css/pwa-install.css">
@@ -36,9 +36,9 @@
             {% endif %}
             <h1>{{settings.title_home_page}}</h1>
             {% if settings.login_nom == 1 %}
-                <h2>{{settings.company|raw}}</h2>
+                <h2>{{ settings.company|html_sur }}</h2>
             {% endif %}
-            <p>{{settings.message_home_page|raw}}</p>
+            <p>{{ settings.message_home_page|html_sur }}</p>
 
             {% if settings.disable_login == 1 %}
                 <br><br><p><span class="avertissement">{{'msg_login3'|trans}}</span></p>
@@ -128,7 +128,7 @@
             {{ d.liensPerso2|raw }}
             <p>{{d.contactAdmin|raw}}{% if settings.mail_etat_destinataire|default(0) == 1 %}[<a href="contactresa">{{ 'formulaire_reservation'|trans }}</a>] {% endif %}[<a href="page?pageaffiche=cgu" target="_blank">{{'cgu'|trans}}</a>]</p>
 
-            <a href="javascript:history.back()">{{'previous'|trans}} - <b>{{settings.company|raw}}</b></a>
+            <a href="javascript:history.back()">{{'previous'|trans}} - <b>{{ settings.company|html_sur }}</b></a>
             <br><br>
             <p class="small">{{'msg_login1'|trans|raw}}<a href="{{d.lienGRR}}">{{d.lienGRR}}</a></p>
         </div>

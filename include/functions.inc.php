@@ -233,7 +233,7 @@ function checkPassword($pwd, $pwd_hash, $login, $test_rehash = TRUE){
         }
     }
     /* sinon $pwd_hash est censé être issu de MD5 */
-    elseif (md5($pwd) == $pwd_hash)
+    elseif (hash_equals((string) $pwd_hash, md5($pwd)))
     {
         $result = true;
         // si la base est 3.5.1+, on mettra à jour le mot de passe
@@ -241,7 +241,7 @@ function checkPassword($pwd, $pwd_hash, $login, $test_rehash = TRUE){
         if($ver >= 400000)
         	$do_rehash = $test_rehash;
     }
-	elseif(hash($gc_algoPwd, Settings::get("hashpwd2").$pwd) == $pwd_hash) 	// Controle de l'algo V4.0.0
+	elseif(hash_equals((string) $pwd_hash, hash($gc_algoPwd, Settings::get("hashpwd2").$pwd))) 	// Controle de l'algo V4.0.0
 	{
 			$result = true;
             $do_rehash = $test_rehash;
