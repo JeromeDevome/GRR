@@ -1062,6 +1062,19 @@ class SecuCsrf {
         self::$garde = (string) $contexte;
     }
 
+    /* Exécute une écriture technique sans la garde : prolongation de la session, faite à chaque page y compris en GET.
+     * Ne jamais l'utiliser pour une action demandée par l'utilisateur.
+    */
+    public static function SansGarde(callable $ecriture){
+        $garde = self::$garde;
+        self::$garde = null;
+        try {
+            return $ecriture();
+        } finally {
+            self::$garde = $garde;
+        }
+    }
+
     public static function ControlerEcriture($sql){
         if (self::$garde === null || self::$gardeSignalee || self::Mode() === self::MODE_DESACTIVE || self::RequeteAControler())
             return;

@@ -981,7 +981,7 @@ function grr_resumeSession()
 	else
 	{
 		$sql = "UPDATE ".TABLE_PREFIX."_log SET END = now() + INTERVAL ? MINUTE WHERE SESSION_ID = ? AND START = ?";
-		if (grr_sql_command($sql, "iss", [intval($_SESSION['maxLength']), session_id(), $start]) < 0)
+		if (SecuCsrf::SansGarde(fn() => grr_sql_command($sql, "iss", [intval($_SESSION['maxLength']), session_id(), $start])) < 0)
 			fatal_error(0, 'erreur mysql' . grr_sql_error());
 		// Prolonge le cookie : sans cela il expire à heure fixe après la connexion, quelle que soit l'activité
 		grr_refreshSessionCookie();
