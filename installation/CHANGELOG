@@ -16,6 +16,7 @@ Version 5.0.0 - En développement
 [Modification] Gestion des paramètre settings - @JeromeDevome
 [Modification] Update libraires JS - @JeromeDevome
 [Modification] Update libraires PHP - @JeromeDevome
+[Modification] Gestion des salles par courrier : TCPDF remplacé par Dompdf, nouvelle mise en page du courrier - @JeromeDevome
 
 Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
 [Ajout] Modules : hook "hookReservation" appelé à chaque événement d'une réservation (création, modification, suppression, modération, retard) - 239460c63 - @JeromeDevome

@@ -186,6 +186,37 @@ if (!\Devome\Grr\Service\MailUnsubscribe::appliesTo('mails_resa_1_2_fr-fr')
 ) {
     throw new RuntimeException('The unsubscribe link must only be offered in notification emails.');
 }
+// PDF de confirmation : le modèle doit être converti par Dompdf, sur une seule page
+$confirmationHtml = $symfonyTwig->render('pdfconfirmation.twig', ['d' => [
+    'logo' => \Devome\Grr\Service\PdfRenderer::imageDataUri($projectDir.'/img_grr/pwa-icon-192.png'),
+    'etat' => 'Mairie', 'nom' => 'Zoé Łukasz', 'adresse' => '1 rue de l\'Église', 'adresse2' => '', 'cp' => '75000', 'ville' => 'Paris',
+    'period' => 0, 'date' => 'lundi 1 juin', 'salle' => '<b>Salle</b>', 'jour' => 'mardi', 'heure' => '09:00', 'jour2' => 'mardi', 'heure2' => '10:00',
+]]);
+$confirmationPdf = (new \Devome\Grr\Service\PdfRenderer($kernel->getCacheDir()))->render($confirmationHtml, 'Reservation 1');
+if (!str_starts_with($confirmationPdf, '%PDF-') || preg_match('~/Count 1\b~', $confirmationPdf) !== 1
+    || !str_contains($confirmationPdf, '/Subtype /Image') || str_contains($confirmationHtml, '<b><b>')
+) {
+    throw new RuntimeException('The reservation confirmation PDF was not generated as expected.');
+}
+// Garde CSRF des écritures en GET : la prolongation de session passe, toute autre écriture reste refusée ensuite
+require_once $projectDir.'/include/securite.class.php';
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$gc_csrf_mode = SecuCsrf::MODE_BLOCAGE;
+$GLOBALS['grr_symfony'] = true;
+SecuCsrf::ActiverGarde('test');
+SecuCsrf::SansGarde(static fn () => SecuCsrf::ControlerEcriture('UPDATE grr_log SET END = now()'));
+$ecritureRefusee = false;
+$journalErreurs = ini_set('error_log', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null');
+try {
+    SecuCsrf::ControlerEcriture('UPDATE grr_entry SET name = 1');
+} catch (\Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException) {
+    $ecritureRefusee = true;
+}
+ini_set('error_log', (string) $journalErreurs);
+unset($GLOBALS['grr_symfony'], $_SERVER['REQUEST_METHOD'], $gc_csrf_mode);
+if (!$ecritureRefusee) {
+    throw new RuntimeException('The CSRF guard must still refuse GET writes after SecuCsrf::SansGarde().');
+}
 $ajaxUrl = $router->generate('symfony_reservation_ajax', ['action' => 'captcha.inc.php']);
 if ($ajaxUrl !== '/reservation/ajax/captcha.inc.php') {
     throw new RuntimeException('Symfony did not generate the expected reservation AJAX endpoint URL.');

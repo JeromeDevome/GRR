@@ -16,7 +16,6 @@
         "php": ">=8.3",
         "twig/twig": "^3.22",
         "phpmailer/phpmailer": "^7.0",
-        "tecnickcom/tcpdf": "^6.10",
         "apereo/phpcas": "^1.6",
         "gregwar/captcha-bundle": "^2.4",
         "psr/container": "^2.0",
@@ -25,7 +24,8 @@
         "symfony/twig-bundle": "~7.4",
         "symfony/yaml": "~7.4",
         "symfony/translation": "~7.4",
-        "symfony/html-sanitizer": "~7.4"
+        "symfony/html-sanitizer": "~7.4",
+        "dompdf/dompdf": "^3.1.6"
     },
     "scripts": {
         "test": [

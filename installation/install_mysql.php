@@ -538,7 +538,7 @@ $d['mysqlmaxi'] = $gm_mysql_maxi;
 $d['mysqltest'] = $gm_mysql_max_valide;
 
 $d['extensions'] = array();
-foreach (array('fileinfo', 'mbstring', 'mysqli', 'mysqlnd', 'xml', 'gd', 'intl') as $extension)
+foreach (array('fileinfo', 'mbstring', 'mysqli', 'mysqlnd', 'xml', 'dom', 'gd', 'intl') as $extension)
 	$d['extensions'][$extension] = extension_loaded($extension);
 
 afficher_installation($twig, $d);

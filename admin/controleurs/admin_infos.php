@@ -61,6 +61,7 @@ $d['phpmbstring'] = extension_loaded("mbstring");
 $d['phpmysqli'] = extension_loaded("mysqli");
 $d['phpmysqlnd'] = extension_loaded("mysqlnd");
 $d['phpxml'] = extension_loaded("xml");
+$d['phpdom'] = extension_loaded("dom");
 $d['phpintl'] = extension_loaded("intl");
 $d['phpgd'] = extension_loaded("gd");
 

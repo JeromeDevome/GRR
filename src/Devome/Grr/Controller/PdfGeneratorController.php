@@ -3,13 +3,14 @@
 namespace Devome\Grr\Controller;
 
 use Devome\Grr\Service\GrrApplicationContext;
+use Devome\Grr\Service\PdfRenderer;
+use SecuChaine;
 use Settings;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use TCPDF;
 use Twig\Environment;
 
 final class PdfGeneratorController
@@ -17,6 +18,7 @@ final class PdfGeneratorController
     public function __construct(
         private readonly Environment $twig,
         private readonly GrrApplicationContext $applicationContext,
+        private readonly PdfRenderer $pdfRenderer,
     ) {
     }
 
@@ -55,33 +57,19 @@ final class PdfGeneratorController
                 if (!is_scalar($value)) {
                     throw new BadRequestHttpException(sprintf('The "%s" field must be a scalar value.', $key));
                 }
-                $pdfData[$key] = (string) $value;
+                // Valeurs de la base déjà encodées HTML (« L&#039;atelier ») : décodées ici, Twig les échappe à l'affichage
+                $pdfData[$key] = SecuChaine::DecodeInput($value);
             }
 
             $imageDirectory = $context['gc_DossierImg'] ?? '';
-            $logoFile = './personnalisation/'.$imageDirectory.'/logos/'.Settings::get('logo');
-            $pdfData['logo'] = is_file(dirname(__DIR__, 4).'/'.$logoFile) ? $logoFile : '';
+            $pdfData['logo'] = PdfRenderer::imageDataUri(dirname(__DIR__, 4).'/personnalisation/'.$imageDirectory.'/logos/'.Settings::get('logo'));
             $pdfData['id'] = $id;
-            $pdfData['versionCache'] = $d['versionCache'] ?? '';
-
-            require_once dirname(__DIR__, 4).'/vendor/tecnickcom/tcpdf/tcpdf.php';
-            $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
-            $pdf->SetCreator(PDF_CREATOR);
-            $pdf->SetTitle('Reservation '.$id);
-            $pdf->setPrintHeader(false);
-            $pdf->setPrintFooter(false);
-            $pdf->SetMargins(PDF_MARGIN_LEFT, 1, PDF_MARGIN_RIGHT);
-            $pdf->SetAutoPageBreak(true, PDF_MARGIN_BOTTOM);
-            $pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
-            $pdf->AddPage();
 
             $html = $this->twig->render('pdfconfirmation.twig', [
                 'd' => $pdfData,
                 'settings' => $context['AllSettings'] ?? [],
             ]);
-            $pdf->writeHTML($html, true, false, true, false, '');
-            $pdf->lastPage();
-            $content = $pdf->Output('reservation'.$id.'.pdf', 'S');
+            $content = $this->pdfRenderer->render($html, 'Reservation '.$id);
             $headers = $bootstrap['headers'];
             $headers['Content-Type'] = 'application/pdf';
             $headers['Content-Disposition'] = 'inline; filename="reservation'.$id.'.pdf"';
