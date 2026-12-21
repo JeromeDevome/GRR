@@ -171,6 +171,21 @@ $htaccess = (string) file_get_contents($projectDir.'/.htaccess');
 if (!str_contains($htaccess, 'RewriteRule ^(?:'.\Devome\Grr\Routing\Pages::ROUTE_REQUIREMENT.')$ public/index.php [QSA,L]')) {
     throw new RuntimeException('The .htaccess clean page rewrite rule is out of sync with Devome\Grr\Routing\Pages.');
 }
+// Désinscription des mails : jeton lié à l'adresse et à la clé de la base
+$unsubscribeToken = \Devome\Grr\Service\MailUnsubscribe::createToken('a.b+c@example.org', 'cle');
+if (\Devome\Grr\Service\MailUnsubscribe::readToken($unsubscribeToken, 'cle') !== 'a.b+c@example.org'
+    || \Devome\Grr\Service\MailUnsubscribe::readToken($unsubscribeToken, 'autre') !== null
+    || \Devome\Grr\Service\MailUnsubscribe::readToken($unsubscribeToken, '') !== null
+    || \Devome\Grr\Service\MailUnsubscribe::readToken('eA'.strstr($unsubscribeToken, '.'), 'cle') !== null
+    || rawurlencode($unsubscribeToken) !== $unsubscribeToken
+) {
+    throw new RuntimeException('The mail unsubscribe token is not correctly signed or verified.');
+}
+if (!\Devome\Grr\Service\MailUnsubscribe::appliesTo('mails_resa_1_2_fr-fr')
+    || \Devome\Grr\Service\MailUnsubscribe::appliesTo('mails_reinitmdp_fr-fr')
+) {
+    throw new RuntimeException('The unsubscribe link must only be offered in notification emails.');
+}
 $ajaxUrl = $router->generate('symfony_reservation_ajax', ['action' => 'captcha.inc.php']);
 if ($ajaxUrl !== '/reservation/ajax/captcha.inc.php') {
     throw new RuntimeException('Symfony did not generate the expected reservation AJAX endpoint URL.');

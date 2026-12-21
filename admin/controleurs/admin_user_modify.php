@@ -102,7 +102,7 @@ function envoiMailCreationCompte($login, $nom, $prenom, $email, $motdepasse, $la
 	$sujet = str_replace(array_keys($codes), $codes, $modele[0]);
 	$message = str_replace(array_keys($codes), $codes, $modele[1]);
 
-	$resultat = Email::Envois($email, $sujet, $message, Settings::get('webmaster_email'), '', '', '', $nomModele);
+	$resultat = Email::Envois($email, $sujet, $message, Settings::get('webmaster_email'), '', '', '', 'mails_creationcompte_'.$langue);
 	if (is_array($resultat) && !empty($resultat['success']))
 		return array('etat' => 1, 'message' => get_vocab('admin_user_mail_creation_envoye').' '.$email);
 	return array('etat' => 2, 'message' => get_vocab('admin_user_mail_creation_erreur').((is_array($resultat) && !empty($resultat['error'])) ? ' : '.$resultat['error'] : ''));

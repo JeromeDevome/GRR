@@ -38,6 +38,9 @@ foreach($form_vars as $var => $params)
 // Modèles de mails modifiables, regroupés par onglet : identifiant de l'onglet => (libellé de l'onglet, modèles => description du destinataire)
 // Chaque modèle a, par langue, un titre p_<code>_titre_<langue> et un contenu p_<code>_<langue>
 $mails_onglets = array(
+	'entetepied' => array('titre' => 'mail_type_entete_pied', 'mails' => array(
+		'mails_entete' => 'mail_desc_entete',
+		'mails_pied' => 'mail_desc_pied')),
 	'mailtest' => array('titre' => 'mail_type_adm_test', 'mails' => array(
 		'mails_test' => 'mail_desc_admin_test')),
 	'resacreation' => array('titre' => 'mail_type_resa_creation', 'mails' => array(
@@ -78,6 +81,8 @@ $mails_onglets = array(
 	'reinitmdp' => array('titre' => 'mail_type_reinit_mdp', 'mails' => array(
 		'mails_reinitmdp' => 'mail_desc_reinit_mdp')),
 );
+// En-tête et pied : sans titre, et n'affichent rien si leur contenu est vide
+$mails_habillage = array('mails_entete', 'mails_pied');
 $mails_codes = array();
 foreach ($mails_onglets as $onglet)
 	$mails_codes = array_merge($mails_codes, array_keys($onglet['mails']));
@@ -100,6 +105,9 @@ if ($p_ok == 1)
         {
             // Contenu HTML (summernote) et titre lus bruts : htmlspecialchars casserait le HTML, Pages::set protège le SQL
             $contenu = SecuChaine::GetFormVarSecure('p_'.$code.'_'.$langue, '', NULL);
+            // En-tête ou pied jamais renseigné dans une langue sans modèle par défaut (ex : fr-ca) : resté vide, il continue de suivre la langue principale
+            if (in_array($code, $mails_habillage) && Pages::get($code.'_'.$langue) === null && !isset(Pages::mailsDefaut()[$code.'_'.$langue]) && trim(strip_tags((string)$contenu, '<img>')) === '')
+                continue;
             if (isset($contenu)) {
                 $titre = SecuChaine::GetFormVarSecure('p_'.$code.'_titre_'.$langue, '', '');
                 if (!Pages::set($code."_".$langue, (string)$titre, (string)$contenu))
@@ -147,7 +155,13 @@ elseif ($p_reinit != '')
 }
 
 $pages = Pages::getAll();
+// Modèles pas encore en base (GRR mis à jour sans passer par la mise à jour de la base) : valeur par défaut, celle utilisée à l'envoi
+foreach (Pages::mailsDefaut() as $mail_nom => $mail)
+{
+    if (!isset($pages[$mail_nom]))
+        $pages[$mail_nom] = array($mail['titre'], $mail['valeur'], 1, 0);
+}
 
-echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'pages' => $pages, 'liste_language' => $langues_mails, 'mails_onglets' => $mails_onglets, 'mails_defaut' => array_keys(Pages::mailsDefaut())));
+echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'pages' => $pages, 'liste_language' => $langues_mails, 'mails_onglets' => $mails_onglets, 'mails_habillage' => $mails_habillage, 'mails_defaut' => array_keys(Pages::mailsDefaut())));
 
 ?>

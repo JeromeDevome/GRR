@@ -48,10 +48,12 @@
                             {% set titreform = code ~'_titre_'~ langue %}
 
                             <p>{{ trad[description] }}</p>
+                            {% if code not in mails_habillage %}
                             {{ form.input('p_'~titreform, "", pages[namform][0], {classGroup: 'col-sm-12', classLabel: 'col-sm-0', classDivInput: 'col-sm-12 control-label'}) }}
+                            {% endif %}
                             {{ form.summernote('p_'~namform, '', pages[namform][1], {classGroup: 'col-sm-12', classDivInput: 'col-sm-12', name: 'p_'~namform, classEditeur: 'summernote-differe'}) }}
                             {% if pages[namform][1]|default('')|striptags|trim == '' %}
-                              <p class="text-muted small"><i class="fas fa-info-circle"></i> {{ trad.mail_modele_vide_repli }}</p>
+                              <p class="text-muted small"><i class="fas fa-info-circle"></i> {{ code in mails_habillage and pages[namform] is defined ? trad.mail_habillage_vide : trad.mail_modele_vide_repli }}</p>
                             {% endif %}
                             {% if namform in mails_defaut %}
                             <p class="text-end"><a class="btn btn-sm btn-outline-danger" href="?p=admin_mails&amp;p_reinit={{ namform|url_encode }}&amp;csrf_jeton={{ csrf_jeton() }}" onclick="return confirm({{ trad.mail_reinit_confirm|json_encode|e('html_attr') }});"><i class="fas fa-undo"></i> {{ trad.mail_reinit }}</a></p>

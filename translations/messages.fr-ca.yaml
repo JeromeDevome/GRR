@@ -28,6 +28,8 @@ attention_mail_desactive: "ATTENTION: le serveur d'envoi de courriels est actuel
 cacher_page_login: "Vous pouvez spécifier ci-dessous un lien (http://...) afin d'empêcher l'accès à la page de connexion en dirigeant l'utilisateur non authentifié vers l'adresse spécifiée ci-dessous.\r\nRemarque : il sera toujours possible d'accéder à la page de connexion par une adresse du type http://.../grr/login.php?local :"
 cgu_grr: 'Vous pouvez modifier la page CGU. Vous êtes responsable du contenu. Pour informations légales de GRR : Ni GRR, ni les developpeurs ne sont responsables du contenu. GRR est un logiciel Open Source sous la licence GPL. Aucune donnée n''est récupéré de votre GRR par l''éditeur. Les mots de passe des utilisateurs sont cryptés. Les informations personnelles des utilisateurs sont limitées au nom, prénom et adresse courriel, consultables dans la page "Gérer mon compte"'
 configuration_liens_adresses: 'Configuration des liens courriel'
+desinscription_lien: 'Se désinscrire des notifications par courriel'
+desinscription_titre: 'Désinscription des notifications par courriel'
 display_level_email_msg1: 'Affichage des liens courriel dans les fiches détaillées de réservation'
 display_level_email_msg2: "Dans les fiches détaillées de réservation, des \"liens courriel\" permettent de contacter par courriel les auteurs de la réservation.\r\nIndiquez ci-dessous qui bénéficie de cette fonctionnalité."
 display_mail_destinataire: 'Adresse courriel du destinataire :'
@@ -71,7 +73,10 @@ mail_desc_dest_adm: "Courriel pour les personnes notifiées via l'administration
 mail_desc_dest_beneficiaire: 'Courriel au bénéficiaire de la réservation.'
 mail_desc_dest_gestionnaire: 'Courriel au gestionnaire de la ressource'
 mail_desc_dest_supauto: "Courriel de supression automatique pour le bénéficiaire et les personnes notifiées via l'administration et/ou un champ additionnel."
+mail_desc_entete: 'En-tête ajouté au début de tous les courriels. Codes disponibles : %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%, %liendesinscription%.'
+mail_desc_pied: 'Pied ajouté à la fin de tous les courriels. Codes disponibles : %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%, %liendesinscription% (lien permettant au destinataire de se désinscrire sans se connecter ; affiché seulement dans les notifications de réservation et le rappel hebdomadaire envoyés à un utilisateur de GRR).'
 mail_desc_reinit_mdp: "Courriel envoyé à l'utilisateur qui demande la réinitialisation de son mot de passe. Codes disponibles : %identifiant%, %nom%, %prenom%, %lienreinit% (lien de réinitialisation), %dureevalidite% (en minutes), %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%."
+mail_habillage_vide: 'Contenu vide : rien n''est ajouté aux courriels dans cette langue.'
 mail_modele_vide_repli: 'Modèle vide : le courriel sera envoyé avec le modèle de la langue principale (ex : fr-fr pour fr-ca), à défaut de la langue par défaut du site.'
 mail_raison_1: 'Vous recevez ce courriel car vous êtes le gestionnaire de la ressource.'
 mail_raison_2: "Vous recevez ce courriel car vous êtes administrateur du domaine et aucun gestionnaire de ressource n'est défini avec une adresse courriel."
@@ -83,6 +88,7 @@ mail_reinit_confirm: 'Remettre ce modèle de courriel à sa valeur par défaut ?
 mail_reinit_tous_confirm: 'Remettre tous les modèles de courriels, dans toutes les langues, à leur valeur par défaut ? Les textes actuels seront perdus.'
 mail_sending_impossible: "L'envoi de messages est impossible car l'adresse courriel du destinataire n'a pas été renseignée."
 mail_test: 'Courriel de test'
+mail_type_entete_pied: 'En-tête et pied de courriel'
 mail_user: Courriel
 mail_user_list: 'Liste des utilisateurs prévenus par courriel :'
 mail_user_obligatoire: "L'adresse courriel est obligatoire dans le compte utilisateur"

@@ -4443,7 +4443,7 @@ function mail_hebdo()
           //echo "Mail envoyé<br>";
           //echo $to."<br>.$subject."<br>.$message."<br>";
 
-          Email::Envois($to, $subject, $message, Settings::get('grr_mail_from'), '', '');
+          Email::Envois($to, $subject, $message, Settings::get('grr_mail_from'), '', '', '', 'mails_hebdo');
         }
 
       }

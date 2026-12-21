@@ -127,6 +127,20 @@ class Pages {
 	}
 
 
+	/* En-tête ou pied de mail (mails_entete, mails_pied) : contrairement aux autres modèles, un contenu vidé dans
+	 * l'administration n'est pas remplacé par une autre langue ; rien n'est alors affiché.
+	 * @return string : contenu HTML
+	 */
+	static function getHabillageMail($_base, $_locale)
+	{
+		$modele = self::get($_base.'_'.$_locale);
+		if (!is_array($modele))
+			$modele = self::getMail($_base, $_locale);
+		$contenu = is_array($modele) ? (string)$modele[1] : '';
+		return (trim(strip_tags($contenu, '<img>')) === '') ? '' : $contenu;
+	}
+
+
 	/* Modèles de mails par défaut (include/mails_defaut.inc.php)
 	 * @return array : nom de la page => array('titre' => ..., 'valeur' => ...)
 	 */

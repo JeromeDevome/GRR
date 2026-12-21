@@ -17,6 +17,102 @@
 
 // nom de la page => array('titre' => ..., 'valeur' => ...)
 $liste_mails_defaut = array(
+	'mails_entete_da-dk' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_de-de' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_el-gr' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_en-gb' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_es-es' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_fi-fi' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_fr-fr' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_it-it' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_nl-nl' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_pl-pl' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_pt-pt' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_entete_sv-se' => array(
+		'titre' => '',
+		'valeur' => '<p><strong>%nomdusite%</strong></p><hr>',
+	),
+	'mails_pied_da-dk' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_de-de' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_el-gr' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_en-gb' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_es-es' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_fi-fi' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_fr-fr' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_it-it' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_nl-nl' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_pl-pl' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_pt-pt' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
+	'mails_pied_sv-se' => array(
+		'titre' => '',
+		'valeur' => '<hr><p><small>%nomdusite% - %urlgrr%</small></p><p><small>%liendesinscription%</small></p>',
+	),
 	'mails_creationcompte_da-dk' => array(
 		'titre' => '[%nomdusite%] Oprettelse af din konto',
 		'valeur' => '<p>Hej %prenom% %nom%,</p><p>Der er oprettet en konto til dig på %urlgrr%.</p><p>Brugernavn: %identifiant%<br>Adgangskode: %motdepasse%</p><p>Af sikkerhedshensyn anbefaler vi, at du ændrer din adgangskode efter dit første login.</p><p>---</p><p>Svar venligst ikke på denne e-mail.</p>',
