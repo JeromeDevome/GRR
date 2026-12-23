@@ -1,0 +1,88 @@
+{% extends '@account/layout.twig' %}
+
+{% block css %}
+{% endblock %}
+
+{% block content %}
+
+<div>
+	<h3>{{ 'double_auth_titre'|trans }}</h3>
+	<p>{{ 'double_auth_compte_explication'|trans }}</p>
+
+	{% if erreur %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endif %}
+	{% if succes %}<div class="alert alert-success" role="alert">{{ succes }}</div>{% endif %}
+
+	{% if active %}
+		<p><i class="fa-solid fa-check text-success"></i> {{ 'double_auth_active'|trans }} <b>{{ methodes[active].libelle }}</b></p>
+	{% else %}
+		<p><i class="fa-solid fa-xmark text-danger"></i> {{ (obligatoire ? 'double_auth_impossible' : 'double_auth_inactive')|trans }}</p>
+	{% endif %}
+	{% if obligatoire %}<p>{{ 'double_auth_obligatoire'|trans }}</p>{% endif %}
+
+	{% if codeEnvoye %}
+		<form method="post" action="./account?pc=doubleauth" autocomplete="off">{{ csrf_champ() }}
+			<input type="hidden" name="action_double_auth" value="confirmer">
+			<p>{{ 'double_auth_explication_mail'|trans({'%nb%': longueur, '%email%': email|decode_saisie, '%duree%': duree}) }}</p>
+			<div class="mb-3">
+				<label for="code">{{ 'double_auth_code'|trans }}</label>
+				<input class="form-control" style="max-width: 200px;" type="text" id="code" name="code" maxlength="20" inputmode="numeric" autocomplete="one-time-code" required autofocus>
+			</div>
+			<button class="btn btn-primary" type="submit">{{ 'double_auth_valider'|trans }}</button>
+		</form>
+	{% else %}
+		{% for code, methode in methodes %}
+			{% if code != active and methode.configuree %}
+				<form method="post" action="./account?pc=doubleauth" style="margin-bottom: 10px;">{{ csrf_champ() }}
+					<input type="hidden" name="action_double_auth" value="{{ code == 'mail' ? 'activer' : 'methode' }}">
+					<input type="hidden" name="methode" value="{{ code }}">
+					<button class="btn btn-primary" type="submit">{{ 'double_auth_utiliser'|trans }} {{ methode.libelle }}</button>
+				</form>
+			{% endif %}
+		{% endfor %}
+		{% if choisie and not obligatoire %}
+			<form method="post" action="./account?pc=doubleauth">{{ csrf_champ() }}
+				<input type="hidden" name="action_double_auth" value="desactiver">
+				<button class="btn btn-danger" type="submit">{{ 'double_auth_desactiver'|trans }}</button>
+			</form>
+		{% endif %}
+	{% endif %}
+
+	{# HTML produit par les modules (hookDoubleAuthCompte), à eux d'échapper leurs données #}
+	{{ contenuModules|raw }}
+
+	{% if joursConfiance > 0 and active %}
+		<hr>
+		<h4>{{ 'double_auth_appareils'|trans }}</h4>
+		{% if appareils %}
+			<table class="table-bordered">
+				<thead>
+					<tr>
+						<th class="col">{{ 'begining_of_session'|trans }}</th>
+						<th class="col">{{ 'end_of_session'|trans }}</th>
+						<th class="col">{{ 'ip_adress'|trans }}</th>
+						<th class="col">{{ 'navigator'|trans }}</th>
+					</tr>
+				</thead>
+				<tbody>
+				{% for appareil in appareils %}
+					<tr>
+						<td>{{ appareil.date_creation|date('d/m/Y H:i') }}</td>
+						<td>{{ appareil.date_expiration|date('d/m/Y H:i') }}</td>
+						<td>{{ appareil.ip }}</td>
+						<td>{{ appareil.navigateur }}</td>
+					</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+			<br>
+			<form method="post" action="./account?pc=doubleauth">{{ csrf_champ() }}
+				<input type="hidden" name="action_double_auth" value="oublier">
+				<button class="btn btn-default" type="submit">{{ 'double_auth_appareils_oublier'|trans }}</button>
+			</form>
+		{% else %}
+			<p>{{ 'double_auth_appareils_aucun'|trans }}</p>
+		{% endif %}
+	{% endif %}
+</div>
+
+{% endblock %}

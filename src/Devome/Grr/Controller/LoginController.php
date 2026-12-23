@@ -2,6 +2,7 @@
 
 namespace Devome\Grr\Controller;
 
+use Devome\Grr\Service\DoubleAuth;
 use Devome\Grr\Service\GrrApplicationContext;
 use Devome\Grr\Service\PasswordReset;
 use Hook;
@@ -70,9 +71,24 @@ final class LoginController
                 $_SESSION[\SecuCsrf::CLE_SESSION] = $jetonCsrf;
             }
             $result = grr_opensession($login, SecuChaine::Unslashes($password));
+            $message = $this->loginErrorMessage((string) $result);
+            if ((string) $result === '16') {
+                // Mot de passe correct : le code est demandé sur une page dédiée, la session n'est pas encore ouverte
+                $demande = DoubleAuth::demarrer((string) ($GLOBALS['grr_double_auth_login'] ?? ''));
+                if ($demande['erreur'] === '') {
+                    session_regenerate_id(true);
+                    $_SESSION[DoubleAuthController::CLE_SESSION] = [
+                        'cle' => $demande['cle'],
+                        'url' => $request->request->has('url') ? rawurldecode($this->stringParameter($request, 'url', true)) : '',
+                    ];
+                    session_write_close();
+
+                    return $this->redirect('./doubleauth', $bootstrap);
+                }
+                $message = $this->translator->trans('echec_connexion_GRR').'<br />'.$this->translator->trans($demande['erreur']);
+            }
             session_write_close();
 
-            $message = $this->loginErrorMessage((string) $result);
             if ($message !== null) {
                 $d['messageLogin'] = $message;
             } elseif ((string) $result === '12') {

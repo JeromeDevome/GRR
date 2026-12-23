@@ -1536,6 +1536,13 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_utilisateurs ADD telephone_fixe VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' AFTER telephone_mobile;");
 
+		// Double authentification : méthode choisie par compte, demandes de code en cours, appareils de confiance
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_utilisateurs LIKE 'double_auth'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_utilisateurs ADD double_auth VARCHAR(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' AFTER date_blocage;");
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_double_auth_code (id char(64) NOT NULL, login varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', methode varchar(50) NOT NULL default '', code_hash varchar(255) NOT NULL default '', date_creation int(11) NOT NULL default '0', date_expiration int(11) NOT NULL default '0', date_envoi int(11) NOT NULL default '0', essais smallint NOT NULL default '0', envois smallint NOT NULL default '0', PRIMARY KEY (id), KEY login (login)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;");
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_double_auth_appareil (id char(64) NOT NULL, login varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', empreinte char(64) NOT NULL default '', date_creation int(11) NOT NULL default '0', date_expiration int(11) NOT NULL default '0', ip varchar(45) NOT NULL default '', navigateur varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '', PRIMARY KEY (id), KEY login (login)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;");
+
 		// Disposition personnalisée du tableau de bord d'administration (JSON)
 		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_utilisateurs LIKE 'admin_tdb'"));
 		if ($exists == 0)

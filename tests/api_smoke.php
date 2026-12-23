@@ -49,6 +49,7 @@ $router = $kernel->getContainer()->get('router');
 echo "Routes".PHP_EOL;
 foreach ([
     ['POST', '/api/v1/auth/token', 'grr_api_auth_token'],
+    ['POST', '/api/v1/auth/token/verify', 'grr_api_auth_token_verify'],
     ['DELETE', '/api/v1/auth/token', 'grr_api_auth_revoke'],
     ['GET', '/api/v1/me/entries', 'grr_api_me_entries'],
     ['GET', '/api/v1/areas/12/rooms', 'grr_api_area_rooms'],

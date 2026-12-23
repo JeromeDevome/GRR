@@ -293,6 +293,32 @@
 					</div>
 				</div>
 
+				<!-- Double authentification -->
+				<div class="card col-12">
+					<div class="card-header">
+						<h3 class="card-title">
+							<i class="fas fa-shield-alt"></i> {{ trad.double_auth_titre }}
+						</h3>
+					</div>
+					<div class="card-body">
+						<p>{{ trad.double_auth_admin_explication }}</p>
+						{% if settings.grr_mail_method == 'bloque' or settings.grr_mail_method == '' %}
+							<p class="text-danger"><b>{{ trad.reinit_mdp_admin_avert_mail }}</b> - <a href="?p=admin_mail_serveur">{{ trad.reinit_mdp_admin_config_mail }}</a></p>
+						{% endif %}
+						<div class="form-group row">
+							<label class="col-sm-6" for="p_double_auth">{{ trad.double_auth_titre }}</label>
+							<div class="col-sm-6">
+								<select class="form-control" name="p_double_auth" id="p_double_auth">
+									{% for mode in 0..3 %}
+										<option value="{{ mode }}" {% if settings.double_auth|default(0) == mode %}selected{% endif %}>{{ attribute(trad, 'double_auth_admin_mode_' ~ mode) }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+						{{ form.input('p_double_auth_confiance', trad.double_auth_admin_confiance, settings.double_auth_confiance|default(30), {classGroup: 'col-sm-12', classLabel: 'col-sm-6', classDivInput: 'col-sm-6 control-label', type: 'number', min: 0, max: 365, require: 1}) }}
+					</div>
+				</div>
+
 			</div><!-- /.col 12 -->
 
 			<!-- Enregistrer -->

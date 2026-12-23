@@ -29,6 +29,7 @@ Class Adm_Suppression
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE login=?", "s", [(string)$identifiant]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE login=?", "s", [(string)$identifiant]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login=?", "s", [(string)$identifiant]);
+		\Devome\Grr\Service\DoubleAuth::purgerComptesSupprimes();
 
 
 

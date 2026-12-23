@@ -49,6 +49,7 @@ $form_vars = array(
 	'p_area_list_format' => array('string', 'item'),
 	'p_default_language' => array('string', 'fr-fr'),
 	'p_groupes' => array('array', array()),
+	'p_reinit_double_auth' => array('int', 0), // 1 : remettre à zéro la double authentification (modification uniquement)
 	'p_envoi_mail_creation' => array('int', 0), // 1 : envoyer le mail de création de compte (création uniquement)
 );
 // récupération des valeurs des variables passées en paramètres
@@ -343,6 +344,8 @@ $user_etat = '';
 					// Nouveau mot de passe : levée des blocages après échecs de connexion
 					if ($p_source == "local" && $p_password_c != '')
 						grr_connexion_debloquer($p_user_login);
+					if ($p_reinit_double_auth == 1)
+						\Devome\Grr\Service\DoubleAuth::reinitialiser($p_user_login);
 
 					// Cas où on a déclaré un utilisateur inactif, on le supprime dans les tables ".TABLE_PREFIX."_j_user_area,  ".TABLE_PREFIX."_j_mailuser_room
 					if ($p_etat != 'actif')
@@ -480,6 +483,8 @@ $user_etat = '';
 		// Création : l'utilisateur devra changer son mot de passe à la première connexion (décochable)
 		$utilisateur['changepwd'] = 1;
 	}
+
+	$d['doubleAuth'] = (\Devome\Grr\Service\DoubleAuth::mode() > 0) ? 1 : 0;
 
 	// Liste des sites
 	if (Settings::get('module_multisite') == 1) {

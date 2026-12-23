@@ -3,7 +3,9 @@
 namespace Devome\Grr\Controller;
 
 use Devome\Grr\Service\AccountReservations;
+use Devome\Grr\Service\DoubleAuth;
 use Devome\Grr\Service\GrrApplicationContext;
+use Hook;
 use SecuAccess;
 use SecuChaine;
 use Settings;
@@ -31,7 +33,7 @@ final class AccountController
         }
 
         $page = $this->queryString($request, 'pc', 'moncompte');
-        if (!in_array($page, ['moncompte', 'changemdp', 'mesreservations', 'mesconnexions'], true)) {
+        if (!in_array($page, ['moncompte', 'changemdp', 'mesreservations', 'mesconnexions', 'doubleauth'], true)) {
             throw new NotFoundHttpException();
         }
 
@@ -50,6 +52,7 @@ final class AccountController
             'changemdp' => $this->changePassword($request, $bootstrap),
             'mesreservations' => $this->reservations($request, $bootstrap),
             'mesconnexions' => $this->connections($bootstrap),
+            'doubleauth' => $this->doubleAuth($request, $bootstrap),
         };
     }
 
@@ -435,6 +438,95 @@ final class AccountController
         ]);
     }
 
+    /** Sans objet pour une session ouverte par SSO : le second facteur n'y est jamais demandé. */
+    private function doubleAuthAvailable(): bool
+    {
+        return DoubleAuth::mode() !== DoubleAuth::MODE_DESACTIVE && !isset($_SESSION['est_authentifie_sso']);
+    }
+
+    private function doubleAuth(Request $request, array $bootstrap): Response
+    {
+        global $d, $vocab;
+
+        $context = $bootstrap['context'];
+        $d = $context['d'] ?? [];
+        $vocab = $context['vocab'] ?? [];
+        $login = (string) getUserName();
+        $user = $this->doubleAuthAvailable() ? DoubleAuth::utilisateur($login) : null;
+        if ($user === null) {
+            return new RedirectResponse('account?pc=moncompte', Response::HTTP_FOUND, $bootstrap['headers']);
+        }
+
+        $sessionKey = 'grr_double_auth_activation';
+        $error = '';
+        $success = '';
+        $codeSent = false;
+        $mandatory = DoubleAuth::obligatoire($user['statut']);
+        if ($request->isMethod('POST')) {
+            VerifyModeDemo();
+            switch ($this->postString($request, 'action_double_auth')) {
+                case 'activer': // par mail : le code reçu prouve que l'adresse du compte est la bonne
+                    $demand = DoubleAuth::demarrer($login, DoubleAuth::METHODE_MAIL);
+                    $error = $demand['erreur'];
+                    $_SESSION[$sessionKey] = $demand['cle'];
+                    $codeSent = $error === '';
+                    break;
+                case 'confirmer':
+                    $result = DoubleAuth::verifier((string) ($_SESSION[$sessionKey] ?? ''), $this->postString($request, 'code'));
+                    $error = $result['erreur'];
+                    if ($error === '' && strcasecmp($result['login'], $login) === 0) {
+                        DoubleAuth::definirMethode($login, DoubleAuth::METHODE_MAIL);
+                        $success = 'message_records';
+                    }
+                    $codeSent = $error === 'double_auth_incorrect';
+                    if (!$codeSent) {
+                        unset($_SESSION[$sessionKey]);
+                    }
+                    break;
+                case 'methode': // méthode d'un module, déjà activée par ce compte
+                    $method = $this->postString($request, 'methode');
+                    if ($method !== DoubleAuth::METHODE_MAIL && (DoubleAuth::methodes($user)[$method]['configuree'] ?? false)) {
+                        DoubleAuth::definirMethode($login, $method);
+                        $success = 'message_records';
+                    }
+                    break;
+                case 'desactiver':
+                    if (!$mandatory) {
+                        DoubleAuth::definirMethode($login, '');
+                        $success = 'message_records';
+                    }
+                    break;
+                case 'oublier':
+                    DoubleAuth::oublierAppareils($login);
+                    $success = 'message_records';
+                    break;
+            }
+        }
+
+        // Les modules traitent leur propre formulaire ici, avant la lecture de l'état du compte
+        $hook = Hook::Appel('hookDoubleAuthCompte');
+        $user = DoubleAuth::utilisateur($login) ?? $user;
+        $methods = DoubleAuth::methodes($user);
+        $active = $user['double_auth'] !== '' || $mandatory ? DoubleAuth::methodeActive($user, $methods) : null;
+
+        return $this->render('doubleauth.twig', $bootstrap, [
+            'd' => $d,
+            'erreur' => $error === '' ? '' : $this->translator->trans($error, ['%duree%' => grr_connexion_duree_blocage()]),
+            'succes' => $success === '' ? '' : $this->translator->trans($success),
+            'codeEnvoye' => $codeSent,
+            'obligatoire' => $mandatory,
+            'methodes' => $methods,
+            'active' => $active,
+            'choisie' => $user['double_auth'],
+            'email' => DoubleAuth::masquerEmail($user['email']),
+            'longueur' => DoubleAuth::LONGUEUR_CODE,
+            'duree' => DoubleAuth::VALIDITE_MINUTES,
+            'joursConfiance' => DoubleAuth::joursConfiance(),
+            'appareils' => DoubleAuth::appareils($login),
+            'contenuModules' => (string) ($hook['hookDoubleAuthCompte'] ?? ''),
+        ]);
+    }
+
     private function accountLists(Request $request): Response
     {
         $bootstrap = $this->boot($request, 'account');
@@ -674,6 +766,7 @@ final class AccountController
             'd' => $context['d'] ?? [],
             'settings' => $context['AllSettings'] ?? [],
         ];
+        $data['d']['doubleAuth'] = $this->doubleAuthAvailable();
         $body = $this->twig->render('@account/'.$template, $data).($data['popup'] ?? '');
 
         return new Response($body, $bootstrap['status'], $bootstrap['headers']);

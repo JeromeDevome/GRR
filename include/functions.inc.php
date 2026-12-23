@@ -5569,6 +5569,7 @@ function supprimerReservationsUtilisateursEXT($avec_resa,$avec_privileges)
 		}
 		echo "<p class='avertissement'>".get_vocab("table_utilisateurs").get_vocab("deux_points").$n.get_vocab("entres_supprimees")."</p>\n";
 	}
+	\Devome\Grr\Service\DoubleAuth::purgerComptesSupprimes();
 }
 
 if (!function_exists('htmlspecialchars_decode'))

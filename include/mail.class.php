@@ -88,7 +88,7 @@ class Email{
 		return array_values($envois);
 	}
 
-	public static function Envois ($A, $sujet, $message, $DE, $cc1='', $cc2='', $repondre='', $template='', $id_entry = null, $type_destinataire = null) {
+	public static function Envois ($A, $sujet, $message, $DE, $cc1='', $cc2='', $repondre='', $template='', $id_entry = null, $type_destinataire = null, $secret = '') {
 		global $gc_NbMail, $gc_MaxMail, $gc_MailExpediteur;
 
 		if($gc_NbMail < $gc_MaxMail || $gc_MaxMail == -1){
@@ -247,10 +247,12 @@ class Email{
 			$error = implode("\n", $erreursDistinctes);
 
 			/** Log email **/
+			// $secret (code de connexion à usage unique) : jamais enregistré dans le journal des mails
+			$masque = function ($texte) use ($secret) { return ($secret !== '') ? str_replace($secret, '******', (string)$texte) : (string)$texte; };
 			foreach ($envois as $n => $unEnvoi) {
 				$sql = "INSERT INTO ".TABLE_PREFIX."_log_mail (date, de, a, sujet, message, template, idresa, type, erreur) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 				grr_sql_command($sql, "isssssiis", [
-					time(), (string)$DE, (string)$unEnvoi['a'], (string)$sujet, (string)$unEnvoi['message'], (string)$template,
+					time(), (string)$DE, (string)$unEnvoi['a'], $masque($sujet), $masque($unEnvoi['message']), (string)$template,
 					($id_entry === '' || $id_entry === null) ? null : (int)$id_entry,
 					($type_destinataire === '' || $type_destinataire === null) ? null : (int)$type_destinataire,
 					(string)($erreurs[$n] ?? '')

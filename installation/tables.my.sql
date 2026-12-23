@@ -112,6 +112,36 @@ CREATE TABLE grr_correspondance_statut (
 	PRIMARY KEY (`id`)
 );
 
+-- grr_double_auth_appareil
+DROP TABLE IF EXISTS grr_double_auth_appareil;
+CREATE TABLE grr_double_auth_appareil (
+	`id` char(64) NOT NULL,
+	`login` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '',
+	`empreinte` char(64) NOT NULL default '',
+	`date_creation` int(11) NOT NULL default '0',
+	`date_expiration` int(11) NOT NULL default '0',
+	`ip` varchar(45) NOT NULL default '',
+	`navigateur` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '',
+	PRIMARY KEY (`id`),
+	KEY `login` (`login`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- grr_double_auth_code
+DROP TABLE IF EXISTS grr_double_auth_code;
+CREATE TABLE grr_double_auth_code (
+	`id` char(64) NOT NULL,
+	`login` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '',
+	`methode` varchar(50) NOT NULL default '',
+	`code_hash` varchar(255) NOT NULL default '',
+	`date_creation` int(11) NOT NULL default '0',
+	`date_expiration` int(11) NOT NULL default '0',
+	`date_envoi` int(11) NOT NULL default '0',
+	`essais` smallint NOT NULL default '0',
+	`envois` smallint NOT NULL default '0',
+	PRIMARY KEY (`id`),
+	KEY `login` (`login`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- grr_entry
 DROP TABLE IF EXISTS grr_entry;
 CREATE TABLE grr_entry (
@@ -519,6 +549,7 @@ CREATE TABLE grr_utilisateurs (
 	`desactive_mail` tinyint NOT NULL DEFAULT '0',
 	`nb_tentative` tinyint NOT NULL DEFAULT '0',
 	`date_blocage` int NOT NULL DEFAULT '0',
+	`double_auth` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '',
 	`popup` tinyint NOT NULL DEFAULT '0',
 	`admin_tdb` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
 	PRIMARY KEY (`login`)

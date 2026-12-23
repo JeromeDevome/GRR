@@ -16,6 +16,8 @@
  * (at your option) any later version.
  */
 
+use Devome\Grr\Service\DoubleAuth;
+
 require_once("settings.class.php");
 $settings = new Settings();
 /**
@@ -166,6 +168,8 @@ function grr_connexion_debloquer($login)
 /* Ouverture de session : vérifie d'abord le blocage par adresse IP + identifiant (connexion par identifiant et mot de passe
  * uniquement, pas en SSO), puis compte les échecs d'identification (2 : base locale, 4 : LDAP, 10 : IMAP).
  * Code renvoyé en plus de ceux de grr_opensession_verifier() : 15 = bloqué après trop d'échecs.
+ * 16 : mot de passe correct, code de double authentification attendu pour le compte $GLOBALS['grr_double_auth_login'] ;
+ * les échecs déjà comptés ne sont alors pas oubliés, ils le seront une fois le code vérifié.
 */
 function grr_opensession($_login, $_password, $_user_ext_authentifie = '', $tab_login = array(), $tab_groups = array())
 {
@@ -699,6 +703,31 @@ function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = 
 		}
 	}
 	
+	// Double authentification (jamais en SSO) : la session n'est ouverte qu'après vérification du code, par grr_session_double_auth()
+	if (!$est_authentifie_sso && DoubleAuth::requise((string)$row['login']))
+	{
+		$GLOBALS['grr_double_auth_login'] = (string)$row['login'];
+		return "16";
+	}
+
+	return grr_session_ouvrir($row, $_login, $est_authentifie_sso);
+}
+
+/* Ouvre la session d'un utilisateur dont le code de double authentification vient d'être vérifié ; renvoie "1" ou "12" */
+function grr_session_double_auth($login)
+{
+	$res = grr_session_lire_utilisateur($login, "etat != 'inactif'");
+	$row = $res ? grr_sql_row_keyed($res, 0) : null;
+	if (!$row)
+		return "2";
+	grr_connexion_reussie($login);
+	return grr_session_ouvrir($row, $row['login'], false);
+}
+
+/* Etablit la session : l'identité a déjà été vérifiée par l'appelant */
+function grr_session_ouvrir($row, $_login, $est_authentifie_sso)
+{
+	global $gc_SessionName, $gc_SameSite;
 	//
 	// A ce stade, on dispose dans tous les cas d'un tableau $row contenant les informations nécessaires à l'établissement d'une session
 	//

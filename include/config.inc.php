@@ -255,6 +255,10 @@ $gc_sso_super_admin = false;
  // Liste des mots de passe faciles à éviter pour les comptes utilisateurs, en plus de ceux définis dans le fichier "most_used_passwords.txt"
  $gc_MdpFacile = array("", "devome", "grr", "mygrr", "grradmin", "grradmin123", "grr123", "admin", "admin123", "administrateur", "administrateur123", "administrator", "administrator123");
 
+// Secours : true désactive la double authentification, quel que soit le réglage de l'administration
+// (à placer dans personnalisation/configperso.inc.php si plus aucun administrateur ne reçoit son code)
+ $gc_double_auth_desactive = false;
+
 #####################################################
 # Paramètres propres à une authentification SSO LASSO
 #####################################################

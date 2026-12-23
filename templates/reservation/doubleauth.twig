@@ -1,0 +1,47 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+
+<div id="page-resa" class="col-lg-12 col-md-12 col-xs-12">
+	<div class="container" style="max-width: 640px;">
+
+		<h2>{{ 'double_auth_titre'|trans }}</h2>
+
+		{% if erreur %}
+			<div class="alert alert-danger" role="alert">{{ erreur }}</div>
+		{% endif %}
+		{% if info %}
+			<div class="alert alert-success" role="alert">{{ info }}</div>
+		{% endif %}
+
+		{% if saisie %}
+			{% if parMail %}
+				<p>{{ 'double_auth_explication_mail'|trans({'%nb%': longueur, '%email%': email|decode_saisie, '%duree%': duree}) }}</p>
+			{% elseif consigne %}
+				<p>{{ consigne }}</p>
+			{% endif %}
+
+			<form method="post" action="doubleauth" autocomplete="off">{{ csrf_champ() }}
+				<div class="form-group mb-3">
+					<label for="code">{{ 'double_auth_code'|trans }}</label>
+					<input class="form-control" type="text" id="code" name="code" maxlength="20" autocomplete="one-time-code" {% if parMail %}inputmode="numeric" {% endif %}required autofocus />
+				</div>
+				{% if joursConfiance > 0 %}
+					<div class="form-group mb-3">
+						<label><input type="checkbox" name="confiance" value="1" /> {{ 'double_auth_confiance'|trans({'%jours%': joursConfiance}) }}</label>
+					</div>
+				{% endif %}
+				<button class="btn btn-primary" type="submit" name="action" value="verifier">{{ 'double_auth_valider'|trans }}</button>
+				{% if parMail %}
+					<button class="btn btn-default" type="submit" name="action" value="renvoyer" formnovalidate>{{ 'double_auth_renvoyer'|trans }}</button>
+				{% endif %}
+				<a class="btn btn-secondary" href="login">{{ 'reinit_mdp_retour_login'|trans }}</a>
+			</form>
+		{% else %}
+			<a class="btn btn-primary" href="login">{{ 'reinit_mdp_retour_login'|trans }}</a>
+		{% endif %}
+
+	</div>
+</div>
+
+{% endblock %}

@@ -305,6 +305,54 @@ $liste_mails_defaut = array(
 		'titre' => 'Ansökan om konto %formnom% %formprenom%',
 		'valeur' => '<p>%nometablissement% - Automatiskt meddelande från GRR-webbplatsen: %urlgrr%</p><p>Ansökan om konto för: %formnom% %formprenom%<br>E-post: %formemail%<br>Telefon: %formtelephone%<br>Kommentar: %formcommentaire%</p><p><br></p><p>---</p><p>Svara inte på det här meddelandet.<br></p>',
 	),
+	'mails_doubleauth_da-dk' => array(
+		'titre' => '[%nomdusite%] Din loginkode',
+		'valeur' => '<p>Hej %prenom% %nom%,</p><p>Her er din loginkode til %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Den er gyldig i %dureevalidite% minutter og kan kun bruges én gang. Del den ikke med nogen.</p><p>Hvis du ikke har forsøgt at logge ind, skal du ændre din adgangskode.</p><p>---</p><p>Svar venligst ikke på denne e-mail.</p>',
+	),
+	'mails_doubleauth_de-de' => array(
+		'titre' => '[%nomdusite%] Ihr Anmeldecode',
+		'valeur' => '<p>Guten Tag %prenom% %nom%,</p><p>Hier ist Ihr Anmeldecode für %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Er ist %dureevalidite% Minuten gültig und kann nur einmal verwendet werden. Geben Sie ihn an niemanden weiter.</p><p>Wenn Sie sich nicht anmelden wollten, ändern Sie Ihr Passwort.</p><p>---</p><p>Bitte antworten Sie nicht auf diese E-Mail.</p>',
+	),
+	'mails_doubleauth_el-gr' => array(
+		'titre' => '[%nomdusite%] Ο κωδικός σύνδεσής σας',
+		'valeur' => '<p>Γεια σας %prenom% %nom%,</p><p>Αυτός είναι ο κωδικός σύνδεσής σας στο %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Ισχύει για %dureevalidite% λεπτά και μπορεί να χρησιμοποιηθεί μόνο μία φορά. Μην τον κοινοποιήσετε σε κανέναν.</p><p>Αν δεν προσπαθήσατε να συνδεθείτε, αλλάξτε τον κωδικό πρόσβασής σας.</p><p>---</p><p>Παρακαλούμε μην απαντήσετε σε αυτό το email.</p>',
+	),
+	'mails_doubleauth_en-gb' => array(
+		'titre' => '[%nomdusite%] Your login code',
+		'valeur' => '<p>Hello %prenom% %nom%,</p><p>Here is your login code for %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>It is valid for %dureevalidite% minutes and can only be used once. Do not share it with anyone.</p><p>If you did not attempt to log in, change your password.</p><p>---</p><p>Please do not reply to this email.</p>',
+	),
+	'mails_doubleauth_es-es' => array(
+		'titre' => '[%nomdusite%] Su código de acceso',
+		'valeur' => '<p>Hola %prenom% %nom%,</p><p>Este es su código de acceso a %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Es válido durante %dureevalidite% minutos y solo puede utilizarse una vez. No lo comparta con nadie.</p><p>Si no ha intentado iniciar sesión, cambie su contraseña.</p><p>---</p><p>Por favor, no responda a este correo.</p>',
+	),
+	'mails_doubleauth_fi-fi' => array(
+		'titre' => '[%nomdusite%] Kirjautumiskoodisi',
+		'valeur' => '<p>Hei %prenom% %nom%,</p><p>Tässä on kirjautumiskoodisi palveluun %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Se on voimassa %dureevalidite% minuuttia, ja sitä voi käyttää vain kerran. Älä anna sitä kenellekään.</p><p>Jos et yrittänyt kirjautua, vaihda salasanasi.</p><p>---</p><p>Älä vastaa tähän viestiin.</p>',
+	),
+	'mails_doubleauth_fr-fr' => array(
+		'titre' => '[%nomdusite%] Votre code de connexion',
+		'valeur' => '<p>Bonjour %prenom% %nom%,</p><p>Voici votre code de connexion à %urlgrr% :</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Il est valable %dureevalidite% minutes et ne peut être utilisé qu\'une seule fois. Ne le communiquez à personne.</p><p>Si vous n\'êtes pas à l\'origine de cette connexion, changez votre mot de passe.</p><p>---</p><p>Veuillez ne pas répondre à ce mail.</p>',
+	),
+	'mails_doubleauth_it-it' => array(
+		'titre' => '[%nomdusite%] Il tuo codice di accesso',
+		'valeur' => '<p>Buongiorno %prenom% %nom%,</p><p>Ecco il tuo codice di accesso a %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>È valido per %dureevalidite% minuti e può essere utilizzato una sola volta. Non comunicarlo a nessuno.</p><p>Se non hai tentato di accedere, cambia la tua password.</p><p>---</p><p>Per favore non rispondere a questa email.</p>',
+	),
+	'mails_doubleauth_nl-nl' => array(
+		'titre' => '[%nomdusite%] Uw aanmeldcode',
+		'valeur' => '<p>Beste %prenom% %nom%,</p><p>Dit is uw aanmeldcode voor %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>De code is %dureevalidite% minuten geldig en kan maar één keer worden gebruikt. Deel de code met niemand.</p><p>Als u niet hebt geprobeerd u aan te melden, wijzig dan uw wachtwoord.</p><p>---</p><p>Gelieve niet op deze e-mail te antwoorden.</p>',
+	),
+	'mails_doubleauth_pl-pl' => array(
+		'titre' => '[%nomdusite%] Twój kod logowania',
+		'valeur' => '<p>Dzień dobry %prenom% %nom%,</p><p>Oto Twój kod logowania do %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Jest ważny przez %dureevalidite% minut i można go użyć tylko raz. Nie udostępniaj go nikomu.</p><p>Jeśli to nie Ty próbujesz się zalogować, zmień hasło.</p><p>---</p><p>Prosimy nie odpowiadać na tę wiadomość.</p>',
+	),
+	'mails_doubleauth_pt-pt' => array(
+		'titre' => '[%nomdusite%] O seu código de acesso',
+		'valeur' => '<p>Olá %prenom% %nom%,</p><p>Este é o seu código de acesso a %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>É válido durante %dureevalidite% minutos e só pode ser utilizado uma vez. Não o partilhe com ninguém.</p><p>Se não tentou iniciar sessão, altere a sua palavra-passe.</p><p>---</p><p>Por favor, não responda a este e-mail.</p>',
+	),
+	'mails_doubleauth_sv-se' => array(
+		'titre' => '[%nomdusite%] Din inloggningskod',
+		'valeur' => '<p>Hej %prenom% %nom%,</p><p>Här är din inloggningskod för %urlgrr%:</p><p style="font-size:24px;letter-spacing:4px;"><b>%code%</b></p><p>Den är giltig i %dureevalidite% minuter och kan bara användas en gång. Dela den inte med någon.</p><p>Om du inte har försökt logga in bör du byta lösenord.</p><p>---</p><p>Svara inte på det här meddelandet.</p>',
+	),
 	'mails_reinitmdp_da-dk' => array(
 		'titre' => '[%nomdusite%] Nulstilling af din adgangskode',
 		'valeur' => '<p>Hej %prenom% %nom%,</p><p>Der er anmodet om nulstilling af adgangskoden til din konto <b>%identifiant%</b> på %urlgrr%.</p><p>Klik på følgende link for at vælge en ny adgangskode:<br>%lienreinit%</p><p>Linket er gyldigt i %dureevalidite% minutter og kan kun bruges én gang. Hvis du ikke selv har bedt om dette, kan du se bort fra denne e-mail: din adgangskode bliver ikke ændret.</p><p>---</p><p>Svar venligst ikke på denne e-mail.</p>',

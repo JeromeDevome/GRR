@@ -13,7 +13,7 @@ final class Pages
 {
     /** Liste des pages, sous forme d'expression régulière utilisable dans #[Route(requirements: …)]. */
     public const ROUTE_REQUIREMENT = 'account|annee|annee_all|contact|contactresa|creationcompte|deconnexion|desinscription'
-        .'|dragdrop|echangeresa|editentree|editentreetrt|gestionfichier|jour|login|moderationsliste'
+        .'|doubleauth|dragdrop|echangeresa|editentree|editentreetrt|gestionfichier|jour|login|moderationsliste'
         .'|mois|mois2_all|mois_all|page|participation|pdfgenerator|reinitmdp|report|resahistorique|ressourcefiche'
         .'|semaine|semaine_all|supreservation|vuedroitsdomaine|vuedroitsressource|vuereservation';
 

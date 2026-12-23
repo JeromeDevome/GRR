@@ -110,6 +110,11 @@
 
 						{{ form.switch('p_desactive_mail', "Désactiver l'envoi de mail à cet utilisateur", utilisateur.desactive_mail, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 
+						{% if utilisateur.reg_login != '' and d.doubleAuth == 1 %}
+							{{ form.switch('p_reinit_double_auth', trad.double_auth_admin_reinit, 0, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							<p class="small text-muted">{{ trad.double_auth_admin_reinit_explication }}</p>
+						{% endif %}
+
 						{# Création uniquement : envoi d'un mail à l'utilisateur (modèle paramétrable dans Notifications > Mails) #}
 						{% if utilisateur.reg_login == '' %}
 							{{ form.switch('p_envoi_mail_creation', trad.admin_user_envoi_mail_creation, 0, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}

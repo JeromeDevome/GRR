@@ -80,6 +80,8 @@ $mails_onglets = array(
 		'mails_demanderesa3' => 'mail_desc_resa_demande_refusee')),
 	'reinitmdp' => array('titre' => 'mail_type_reinit_mdp', 'mails' => array(
 		'mails_reinitmdp' => 'mail_desc_reinit_mdp')),
+	'doubleauth' => array('titre' => 'double_auth_titre', 'mails' => array(
+		'mails_doubleauth' => 'mails_desc_double_auth')),
 );
 // En-tête et pied : sans titre, et n'affichent rien si leur contenu est vide
 $mails_habillage = array('mails_entete', 'mails_pied');

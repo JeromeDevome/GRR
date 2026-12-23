@@ -16,6 +16,8 @@
  * (at your option) any later version.
  */
 
+use Devome\Grr\Service\DoubleAuth;
+
 $grr_script_name = 'admin_page_connexion.php';
 
 // Accès à la page
@@ -54,7 +56,9 @@ $form_vars = array(
     'p_fct_crea_cpt_captcha'   => array('int', 0),
     'p_fct_reinit_mdp'         => array('int', 0),
     'p_fct_reinit_mdp_captcha' => array('int', 0),
-    'p_fct_reinit_mdp_duree'   => array('int', 60)      // en minutes
+    'p_fct_reinit_mdp_duree'   => array('int', 60),     // en minutes
+    'p_double_auth'            => array('int', 0),      // 0 : désactivée, 1 : facultative, 2 : administrateurs, 3 : tous
+    'p_double_auth_confiance'  => array('int', 30)      // en jours, 0 : pas d'appareil de confiance
 );
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
@@ -177,6 +181,30 @@ foreach($form_vars as $var => $params)
             $settings_results[] = Settings::set2("fct_reinit_mdp_duree", $p_fct_reinit_mdp_duree);
         else
             $settings_results[] = array(4, $trad['reinit_mdp_admin_duree_erreur']);
+    }
+
+/** Double authentification **/
+    if ($p_submit == 1) {
+        $doubleAuthOk = ($p_double_auth >= 0 && $p_double_auth <= 3);
+        // Activation : un mail de contrôle doit partir, sinon plus personne ne pourrait se connecter
+        if ($doubleAuthOk && $p_double_auth > 0 && (int)Settings::get('double_auth') === 0) {
+            $compteAdmin = DoubleAuth::utilisateur(getUserName());
+            if ($compteAdmin === null || $compteAdmin['email'] === '') {
+                $doubleAuthOk = false;
+                $settings_results[] = array(4, $trad['double_auth_admin_sans_email']);
+            } elseif (!DoubleAuth::testerEnvoi($compteAdmin['email'])) {
+                $doubleAuthOk = false;
+                $settings_results[] = array(4, $trad['double_auth_admin_test_erreur']);
+            } else
+                $settings_results[] = array(2, str_replace('%email%', $compteAdmin['email'], $trad['double_auth_admin_test_ok']));
+        }
+        if ($doubleAuthOk)
+            $settings_results[] = Settings::set2("double_auth", $p_double_auth, true);
+
+        if ($p_double_auth_confiance >= 0 && $p_double_auth_confiance <= DoubleAuth::CONFIANCE_MAX)
+            $settings_results[] = Settings::set2("double_auth_confiance", $p_double_auth_confiance);
+        else
+            $settings_results[] = array(4, $trad['double_auth_admin_confiance_erreur']);
     }
 
 /** Résultat de l'enregistrement **/

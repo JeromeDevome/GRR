@@ -106,6 +106,7 @@ class PurgeComptes
 			if ($s > 0)
 				$nbUtilisateurs += $s;
 		}
+		\Devome\Grr\Service\DoubleAuth::purgerComptesSupprimes();
 
 		if ($avec_resa)
 			$resultat[] = self::ligneResultat("tables_reservations", $nbResa);
