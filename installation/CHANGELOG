@@ -5,9 +5,41 @@ Version 5.0.0 - En développement
 [Ajout] Sélection des préférences à la création de l'utilisateur - f86383a92 - @JeromeDevome
 [Ajout] Affichage des sites restreints avec ajout d'un lien - 2a722a2ac - @JeromeDevome
 [Ajout] Possibilité de rendre l'adresse mail obligatoirement unique - 496a12538 - @JeromeDevome
-[Ajout] Possibilité de bloqué l'accès à l'udtilisateur la page "Mes connexions" - 60c7fc1cd - @JeromeDevome
-[Ajout] Possibilité de bloqué l'accès à l'udtilisateur la page "Mes réservations" - 60c7fc1cd - @JeromeDevome
+[Ajout] Possibilité de bloqué l'accès à l'utilisateur la page "Mes connexions" - 60c7fc1cd - @JeromeDevome
+[Ajout] Possibilité de bloqué l'accès à l'utilisateur la page "Mes réservations" - 60c7fc1cd - @JeromeDevome
 [Ajout] Thème sombre - @JeromeDevome
+[Ajout] API REST (/api/v1) : consultation des plannings et gestion des réservations par des applications externes, avec jetons d'accès - f4650b639 - @JeromeDevome
+[Ajout] Double authentification par code envoyé par mail (au choix de l'utilisateur, obligatoire pour les administrateurs ou pour tous) avec appareils de confiance - b5e1c3e1e - @JeromeDevome
+[Ajout] Blocage temporaire d'un identifiant après plusieurs échecs de connexion depuis une même adresse IP - 2fe598e8d - @JeromeDevome
+[Ajout] Réinitialisation du mot de passe par l'utilisateur ("Mot de passe oublié ?") - 121ebd40f - @JeromeDevome
+[Ajout] Affichage en direct des critères du mot de passe lors de la saisie - 36420f250 & eeb13059b - @JeromeDevome
+[Ajout] Possibilité d'envoyer un mail à l'utilisateur lors de la création de son compte par un administrateur - 99c69da4c - @JeromeDevome
+[Ajout] Téléphones mobile et fixe dans la fiche utilisateur - 45b5a5303 - @JeromeDevome
+[Ajout] Gestion des membres d'un groupe par sélection multiple - 58505ff9f - @JeromeDevome
+[Ajout] Demandes de réservation enregistrées, à valider ou refuser par un gestionnaire - da0e960d0 - @JeromeDevome
+[Ajout] Formulaire de réservation : vérification des conflits et des erreurs de saisie en direct - 513a4072c - @JeromeDevome
+[Ajout] Formulaire de réservation : option d'affichage centré - 65874fdcf & cd7326ea9 - @anteldan & @JeromeDevome
+[Ajout] Périodicité : options "Hors vacances scolaires" et "Hors jours fériés" - 84bea1c39 & 0814437a9 - @JeromeDevome
+[Ajout] Périodicité : durée maximale en jours définie par domaine - 65afccd78 - @JeromeDevome
+[Ajout] Drag&Drop : étirer une réservation pour modifier son heure de début ou de fin (vues jour et semaine) - 56ce144fe - @JeromeDevome
+[Ajout] Drag&Drop : échange de deux réservations - 2e9e38d38 - @JeromeDevome
+[Ajout] Couleur propre à une ressource dans les plannings - 327caaf18 - @JeromeDevome
+[Ajout] Légende des icônes dans les plannings - a1b7ec8b1 - @JeromeDevome
+[Ajout] Plusieurs images par ressource - 8fff83939 - @JeromeDevome
+[Ajout] Photo et description de la ressource sous son planning hebdomadaire - 44b94a6af - @Andrianarivelo
+[Ajout] Mails : en-tête et pied de page personnalisables, lien de désinscription des notifications - 0badc8616 - @JeromeDevome
+[Ajout] Langues : portugais, grec, polonais, néerlandais, danois, finnois, suédois et variantes du français (Belgique, Canada, Luxembourg, Suisse) - f239d2ca0 & 49ee828bb - @JeromeDevome
+[Ajout] Choix du fuseau horaire dans l'administration - 15bbd05c8 - @JeromeDevome
+[Ajout] Installation : traduction dans toutes les langues, choix de la langue et du fuseau horaire - 4fd8f6713 - @JeromeDevome
+[Ajout] Administration : tableau de bord personnalisable (widgets) - 7d39f415d - @JeromeDevome
+[Ajout] Administration : recherche de paramètres - 96fbea1d1 - @JeromeDevome
+[Ajout] Administration : Configuration durée de rétention des mails - d89da50aa - @JeromeDevome
+[Ajout] Lien proposant à l'administrateur d'ouvrir les dates de réservation lorsqu'elles sont fermées - ede402bd0 - @JeromeDevome
+[Ajout] Sécurité : protection CSRF des formulaires et des actions - bc5d7bd95 - @JeromeDevome
+[Ajout] Sécurité : chiffrement des mots de passe enregistrés dans les paramètres (clé secrète à définir dans connect.inc.php) - 98d092d6f - @JeromeDevome
+[Ajout] Sécurité : choix des sites autorisés à afficher GRR dans un cadre (iframe) - e9c26b196 - @JeromeDevome
+[Correction] Délai d'inactivité : la session expirait à heure fixe malgré l'activité de l'utilisateur - 8f2af6dfa - @JeromeDevome
+[Correction] Suppression du dernier type de réservation désormais impossible - 882f8daab - @JeromeDevome
 [Modification] La gestion de la brève description et la description complète son désormais géré au niveau du domaine au lieu de générale - @JeromeDevome
 [Modification] Séparation du calendrier jours fériés et des vacances - @JeromeDevome
 [Modification] Réorganisation des fonctions dans l'administration - @JeromeDevome
@@ -17,6 +49,15 @@ Version 5.0.0 - En développement
 [Modification] Update libraires JS - @JeromeDevome
 [Modification] Update libraires PHP - @JeromeDevome
 [Modification] Gestion des salles par courrier : TCPDF remplacé par Dompdf, nouvelle mise en page du courrier - @JeromeDevome
+[Modification] Passage sous le framework Symfony 7.4 - a6e74c43e - @JeromeDevome
+[Modification] PHP 8.3 minimum - @JeromeDevome
+[Modification] Traductions : fichiers YAML uniques dans le dossier "translations" - a6e74c43e - @JeromeDevome
+[Modification] Requêtes SQL passées en requêtes préparées - 473876da2 - @JeromeDevome
+[Modification] Suppression du fichier vacances.xml et du choix de la zone : l'import des vacances scolaires se fait désormais par un module - 91e4429b8 & 8fb3fdecb - @JeromeDevome
+[Modification] Personnalisation des mails : refonte de la page, possibilité de rétablir le modèle par défaut - 05b252ed9 - @JeromeDevome
+[Modification] Réorganisation de la page "Mon compte" - b37171065 - @JeromeDevome
+[Modification] Amélioration du formulaire de demande de réservation - deac7713b - @JeromeDevome
+[Modification] Administration : affichage des journaux (réservations, connexions) et des types de réservation - c3435f450 & 53e5efa08 & 22cb5ce75 - @Larsene
 
 Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
 [Ajout] Modules : hook "hookReservation" appelé à chaque événement d'une réservation (création, modification, suppression, modération, retard) - 239460c63 - @JeromeDevome
