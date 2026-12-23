@@ -2276,3 +2276,5 @@ double_auth_admin_sans_email: 'La double authentification n''a pas été activé
 double_auth_admin_reinit: 'Réinitialiser la double authentification'
 double_auth_admin_reinit_explication: 'Efface la méthode choisie et les appareils de confiance de cet utilisateur (téléphone perdu, par exemple).'
 mails_desc_double_auth: 'Mail contenant le code de double authentification. Codes disponibles : %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Durée de conservation des logs des mails, en jours (0 = durée maximale de la configuration)'
+log_mail_jours_max: 'La durée de conservation des logs des mails ne peut pas dépasser %max% jours (limite fixée par la configuration).'

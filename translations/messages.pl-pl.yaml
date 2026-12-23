@@ -2376,3 +2376,5 @@ double_auth_admin_sans_email: 'Uwierzytelnianie dwuskładnikowe nie zostało wł
 double_auth_admin_reinit: 'Zresetuj uwierzytelnianie dwuskładnikowe'
 double_auth_admin_reinit_explication: 'Usuwa wybraną metodę i zaufane urządzenia tego użytkownika (na przykład po utracie telefonu).'
 mails_desc_double_auth: 'Wiadomość zawierająca kod uwierzytelniania dwuskładnikowego. Dostępne kody: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Okres przechowywania dziennika wiadomości e-mail, w dniach (0 = maksimum z konfiguracji)'
+log_mail_jours_max: 'Okres przechowywania dziennika wiadomości e-mail nie może przekraczać %max% dni (limit określony w konfiguracji).'

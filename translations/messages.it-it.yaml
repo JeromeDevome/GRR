@@ -2277,3 +2277,5 @@ double_auth_admin_sans_email: 'L''autenticazione a due fattori non è stata atti
 double_auth_admin_reinit: 'Reimposta l''autenticazione a due fattori'
 double_auth_admin_reinit_explication: 'Cancella il metodo scelto e i dispositivi attendibili di questo utente (ad esempio in caso di telefono smarrito).'
 mails_desc_double_auth: 'Email contenente il codice di autenticazione a due fattori. Codici disponibili: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Durata di conservazione dei log delle email, in giorni (0 = durata massima della configurazione)'
+log_mail_jours_max: 'La durata di conservazione dei log delle email non può superare %max% giorni (limite fissato dalla configurazione).'

@@ -2376,3 +2376,5 @@ double_auth_admin_sans_email: 'Totrinsbekræftelse blev ikke slået til: din kon
 double_auth_admin_reinit: 'Nulstil totrinsbekræftelse'
 double_auth_admin_reinit_explication: 'Sletter den valgte metode og de betroede enheder for denne bruger (f.eks. ved mistet telefon).'
 mails_desc_double_auth: 'E-mail med koden til totrinsbekræftelse. Tilgængelige koder: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Opbevaringstid for e-mailloggen, i dage (0 = konfigurationens maksimum)'
+log_mail_jours_max: 'Opbevaringstiden for e-mailloggen må ikke overstige %max% dage (grænse fastsat i konfigurationen).'

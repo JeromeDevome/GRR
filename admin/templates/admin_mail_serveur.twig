@@ -114,6 +114,11 @@
 							{{ form.input('p_mail_test', trad.mail_test, '', {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label', type: 'email'}) }}<br>
 							{{ form.switch('p_grr_mail_Bcc', trad.copie_cachee, settings.grr_mail_Bcc, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
 							{{ form.switch('p_log_mail', trad.Activer_log_email, settings.log_mail, {classGroup: 'col-12', classLabel: 'col-10', classDivInput: 'col-2'}) }}
+							{% set optionsLogJours = {classGroup: 'col col-sm-12', classLabel: 'col col-sm-6', classDivInput: 'col col-sm-6 control-label', type: 'number', min: 0} %}
+							{% if d.logMailJoursMax %}
+								{% set optionsLogJours = optionsLogJours|merge({max: d.logMailJoursMax, infobulle: d.logMailJoursInfo}) %}
+							{% endif %}
+							{{ form.input('p_log_mail_jours', trad.log_mail_jours, d.logMailJours, optionsLogJours) }}
 						</section>
 
 						<div style="text-align:center;">

@@ -121,3 +121,5 @@ un_email_envoye: "Un courriel notifiant le retard a été envoyé à l'adresse "
 utilisateurs_mail_automatique: 'Les utilisateurs suivants sont avertis par courriel :'
 warning_message_mail: "Certains hébergeurs désactivent l'envoi automatique de courriels depuis leurs serveurs. Dans ce cas, la fonctionnalité suivante ne fonctionnera pas."
 webmaster_email: 'Adresse courriel du gestionnaire du site'
+log_mail_jours: 'Durée de conservation des logs des courriels, en jours (0 = durée maximale de la configuration)'
+log_mail_jours_max: 'La durée de conservation des logs des courriels ne peut pas dépasser %max% jours (limite fixée par la configuration).'

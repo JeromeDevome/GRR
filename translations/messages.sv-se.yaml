@@ -2376,3 +2376,5 @@ double_auth_admin_sans_email: 'Tvåfaktorsautentisering aktiverades inte: ditt k
 double_auth_admin_reinit: 'Återställ tvåfaktorsautentisering'
 double_auth_admin_reinit_explication: 'Raderar den valda metoden och de betrodda enheterna för den här användaren (till exempel vid borttappad telefon).'
 mails_desc_double_auth: 'E-post med koden för tvåfaktorsautentisering. Tillgängliga koder: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Lagringstid för e-postloggen, i dagar (0 = konfigurationens maxvärde)'
+log_mail_jours_max: 'Lagringstiden för e-postloggen får inte överstiga %max% dagar (gräns som anges i konfigurationen).'

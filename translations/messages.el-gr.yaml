@@ -2265,3 +2265,5 @@ double_auth_admin_sans_email: 'Ο έλεγχος ταυτότητας δύο π�
 double_auth_admin_reinit: 'Επαναφορά του ελέγχου ταυτότητας δύο παραγόντων'
 double_auth_admin_reinit_explication: 'Διαγράφει τη μέθοδο που επιλέχθηκε και τις αξιόπιστες συσκευές αυτού του χρήστη (για παράδειγμα, σε απώλεια τηλεφώνου).'
 mails_desc_double_auth: 'Email που περιέχει τον κωδικό ελέγχου ταυτότητας δύο παραγόντων. Διαθέσιμοι κωδικοί: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Διάρκεια διατήρησης του αρχείου καταγραφής email, σε ημέρες (0 = μέγιστη διάρκεια της ρύθμισης)'
+log_mail_jours_max: 'Η διάρκεια διατήρησης του αρχείου καταγραφής email δεν μπορεί να υπερβαίνει τις %max% ημέρες (όριο που ορίζεται στη ρύθμιση).'

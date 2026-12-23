@@ -2376,3 +2376,5 @@ double_auth_admin_sans_email: 'Tweestapsverificatie is niet ingeschakeld: uw acc
 double_auth_admin_reinit: 'Tweestapsverificatie opnieuw instellen'
 double_auth_admin_reinit_explication: 'Wist de gekozen methode en de vertrouwde apparaten van deze gebruiker (bijvoorbeeld bij een verloren telefoon).'
 mails_desc_double_auth: 'E-mail met de code voor tweestapsverificatie. Beschikbare codes: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Bewaartermijn van het e-maillogboek, in dagen (0 = maximum van de configuratie)'
+log_mail_jours_max: 'De bewaartermijn van het e-maillogboek mag niet langer zijn dan %max% dagen (limiet ingesteld in de configuratie).'

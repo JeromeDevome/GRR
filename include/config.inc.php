@@ -164,6 +164,7 @@ $gc_modulesActifs = array();
 $gc_nbMaxJoursLogConnexion = 365;
 
 # Nb de jour maximum que l'on garde les logs des mails envoyés, 0 = aucune limite
+# L'administration (Serveur mail) permet de choisir une durée plus courte, jamais plus longue
 $gc_nbMaxJoursLogEmail = 365;
 
 # Algorithme de cryptage des comptes utilisateur, ne pas changer après installation sauf si reset des mots de passes. Défaut : ripemd320

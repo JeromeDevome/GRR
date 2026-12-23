@@ -2265,3 +2265,5 @@ double_auth_admin_sans_email: 'Two-factor authentication was not enabled: your a
 double_auth_admin_reinit: 'Reset two-factor authentication'
 double_auth_admin_reinit_explication: 'Clears this user''s chosen method and trusted devices (lost phone, for example).'
 mails_desc_double_auth: 'Email containing the two-factor authentication code. Available codes: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Email log retention period, in days (0 = maximum set in the configuration)'
+log_mail_jours_max: 'The email log retention period cannot exceed %max% days (limit set in the configuration).'

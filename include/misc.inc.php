@@ -294,6 +294,7 @@ $gm_liste_settings = array(
 	"admin_tdb_defaut" => "",
 	"lien_aide" => "",
 	"log_mail" => "0",
+	"log_mail_jours" => "0",
 	"login_logo" => "1",
 	"login_nom" => "1",
 	"login_template" => "1",

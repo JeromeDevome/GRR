@@ -2269,3 +2269,5 @@ double_auth_admin_sans_email: 'La autenticación de dos factores no se ha activa
 double_auth_admin_reinit: 'Restablecer la autenticación de dos factores'
 double_auth_admin_reinit_explication: 'Borra el método elegido y los dispositivos de confianza de este usuario (por ejemplo, si ha perdido el teléfono).'
 mails_desc_double_auth: 'Correo que contiene el código de autenticación de dos factores. Códigos disponibles: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Tiempo de conservación de los registros de correos, en días (0 = máximo de la configuración)'
+log_mail_jours_max: 'El tiempo de conservación de los registros de correos no puede superar los %max% días (límite fijado en la configuración).'

@@ -2263,3 +2263,5 @@ double_auth_admin_sans_email: 'Die Zwei-Faktor-Authentifizierung wurde nicht akt
 double_auth_admin_reinit: 'Zwei-Faktor-Authentifizierung zurücksetzen'
 double_auth_admin_reinit_explication: 'Löscht die gewählte Methode und die vertrauenswürdigen Geräte dieses Benutzers (z. B. bei verlorenem Telefon).'
 mails_desc_double_auth: 'E-Mail mit dem Code für die Zwei-Faktor-Authentifizierung. Verfügbare Codes: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Aufbewahrungsdauer der E-Mail-Protokolle in Tagen (0 = Höchstdauer der Konfiguration)'
+log_mail_jours_max: 'Die Aufbewahrungsdauer der E-Mail-Protokolle darf %max% Tage nicht überschreiten (in der Konfiguration festgelegte Grenze).'

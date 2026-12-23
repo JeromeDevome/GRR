@@ -2376,3 +2376,5 @@ double_auth_admin_sans_email: 'Kaksivaiheista tunnistautumista ei otettu käytt�
 double_auth_admin_reinit: 'Nollaa kaksivaiheinen tunnistautuminen'
 double_auth_admin_reinit_explication: 'Poistaa tämän käyttäjän valitseman menetelmän ja luotetut laitteet (esimerkiksi puhelimen kadottua).'
 mails_desc_double_auth: 'Sähköposti, joka sisältää kaksivaiheisen tunnistautumisen koodin. Käytettävissä olevat koodit: %code%, %dureevalidite%, %identifiant%, %nom%, %prenom%, %nomdusite%, %nometablissement%, %urlgrr%, %webmasteremail%.'
+log_mail_jours: 'Sähköpostilokin säilytysaika päivinä (0 = asetustiedoston enimmäisaika)'
+log_mail_jours_max: 'Sähköpostilokin säilytysaika ei voi ylittää %max% päivää (asetustiedostossa määritetty raja).'

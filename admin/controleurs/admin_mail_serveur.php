@@ -41,6 +41,7 @@ $form_vars = array(
     'p_smtp_verify_depth' => array('int', 3),
     'p_grr_mail_Bcc' => array('int', 0),
     'p_log_mail' => array('int', 1),
+    'p_log_mail_jours' => array('int', 0), // 0 : durée de la configuration
     'p_mail_test' => array('string', '')
 );
 // récupération des valeurs des variables passées en paramètres
@@ -50,6 +51,8 @@ foreach($form_vars as $var => $params)
 $p_grr_mail_Password = (isset($_POST['p_grr_mail_Password']) && is_string($_POST['p_grr_mail_Password'])) ? $_POST['p_grr_mail_Password'] : '';
 
 $trad['TitrePage'] = get_vocab('admin_mail_serveur');
+// Durée maximale de conservation des logs des mails, fixée par la configuration (0 : aucune limite)
+$logMailJoursMax = max(0, (int)$gc_nbMaxJoursLogEmail);
 
 /** Enregistrement **/
 	if($p_submit == 1)
@@ -75,6 +78,10 @@ $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 		$settings_results[] = Settings::set2("smtp_verify_depth", $p_smtp_verify_depth);
 		$settings_results[] = Settings::set2("grr_mail_Bcc", $p_grr_mail_Bcc);
 		$settings_results[] = Settings::set2("log_mail", $p_log_mail);
+		if ($logMailJoursMax > 0 && $p_log_mail_jours > $logMailJoursMax)
+			$d['message'] = str_replace('%max%', $logMailJoursMax, get_vocab('log_mail_jours_max'))."<br />";
+		else
+			$settings_results[] = Settings::set2("log_mail_jours", max(0, $p_log_mail_jours));
 	}
 
 
@@ -111,6 +118,14 @@ $trad['TitrePage'] = get_vocab('admin_mail_serveur');
 	unset($AllSettings['grr_mail_Password']);
 	$d['gMailExpediteur'] = $gc_MailExpediteur;
 	$d['fctMailRestriction'] = $gc_fonction_mail_restrictions;
+	// Réglage affiché ramené à la limite si la configuration a été abaissée depuis
+	$d['logMailJours'] = (int)($AllSettings['log_mail_jours'] ?? 0);
+	if ($logMailJoursMax > 0)
+	{
+		$d['logMailJours'] = min($d['logMailJours'], $logMailJoursMax);
+		$d['logMailJoursMax'] = $logMailJoursMax;
+		$d['logMailJoursInfo'] = str_replace('%max%', $logMailJoursMax, get_vocab('log_mail_jours_max'));
+	}
 
 	echo $twig->render($page.'.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings));
 

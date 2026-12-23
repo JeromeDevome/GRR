@@ -5595,10 +5595,25 @@ function nettoieLogConnexion($delai){
     }
 }
 /*
-* @param integer $delai : nombre de jours de rétention des logs de connexion
-* nettoieLogConnexion efface les entrées de la table _log antérieures au jour courant moins le délai
+* @param integer $max : durée maximale fixée par la configuration ($gc_nbMaxJoursLogEmail), 0 = aucune limite
+* dureeRetentionLogEmail renvoie le nombre de jours de rétention des logs des mails : le réglage de l'administration
+* (log_mail_jours, 0 = durée de la configuration), sans jamais dépasser la configuration. 0 = aucune limite
 */
-function nettoieLogEmail($delai){
+function dureeRetentionLogEmail($max){
+    $max = max(0, (int)$max);
+    $jours = max(0, (int)Settings::get('log_mail_jours'));
+    if ($jours == 0)
+        return $max;
+    return ($max > 0) ? min($jours, $max) : $jours;
+}
+/*
+* @param integer $max : durée maximale de rétention des logs des mails fixée par la configuration, 0 = aucune limite
+* nettoieLogEmail efface les entrées de la table _log_mail antérieures au jour courant moins la durée de rétention
+*/
+function nettoieLogEmail($max){
+    $delai = dureeRetentionLogEmail($max);
+    if ($delai == 0)
+        return;
     // est-ce un administrateur ?
     if (SecuAccess::UserLevel(getUserName(), -1) >= 6){
         $dateMax = new DateTime('NOW');
