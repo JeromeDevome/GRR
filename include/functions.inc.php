@@ -2011,6 +2011,22 @@ function show_icon_keyTwig($area_id)
 	return $affichage;
 }
 
+/**
+ * Groupes donnant l'administration d'au moins un site ou un domaine.
+ * Seul un administrateur général peut en changer les membres, sinon un gestionnaire d'utilisateurs pourrait s'attribuer ces droits.
+ *
+ * @return int[] identifiants des groupes
+ */
+function groupes_administration()
+{
+	$groupes = array();
+	$res = grr_sql_query("SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_site UNION SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_area");
+	if ($res)
+		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
+			$groupes[] = (int)$row[0];
+	return $groupes;
+}
+
 function synchro_groupe($idGroupe, $action)
 {
 	// idgroupes = 0 désigne les droits attribués individuellement : ne jamais les synchroniser (ils seraient supprimés)
@@ -2044,6 +2060,20 @@ function synchro_groupe($idGroupe, $action)
 			}
 		}
 
+		// Administration des sites (réservée aux statuts pouvant administrer, comme pour les droits individuels)
+		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE idgroupes = ?";
+		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
+			fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
+
+		$sql2 = "INSERT INTO ".TABLE_PREFIX."_j_useradmin_site (login, id_site, idgroupes)
+			SELECT DISTINCT u.login, jg.id_site, jg.idgroupes
+			FROM ".TABLE_PREFIX."_j_groupadmin_site jg
+			JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes
+			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login
+			WHERE jg.idgroupes = ? AND u.statut IN ('utilisateur', 'gestionnaire_utilisateur')";
+		if (grr_sql_command($sql2, "i", [$idGroupe]) < 0)
+			fatal_error(1, "<p>" . grr_sql_error());
+
 		// Domaines restreints
 		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE idgroupes = ?";
 		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
@@ -2067,6 +2097,20 @@ function synchro_groupe($idGroupe, $action)
 				}
 			}
 		}
+
+		// Administration des domaines (mêmes statuts que pour les droits individuels)
+		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE idgroupes = ?";
+		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
+			fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
+
+		$sql2 = "INSERT INTO ".TABLE_PREFIX."_j_useradmin_area (login, id_area, idgroupes)
+			SELECT DISTINCT u.login, jg.id_area, jg.idgroupes
+			FROM ".TABLE_PREFIX."_j_groupadmin_area jg
+			JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes
+			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login
+			WHERE jg.idgroupes = ? AND u.statut IN ('utilisateur', 'gestionnaire_utilisateur', 'administrateur')";
+		if (grr_sql_command($sql2, "i", [$idGroupe]) < 0)
+			fatal_error(1, "<p>" . grr_sql_error());
 
 		// Ressources restreintes
 		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE idgroupes = ?";
@@ -4529,7 +4573,7 @@ function find_active_user_room ($id_room)
 	if (count($emails) == 0)
 	{
 		$id_area = mrbsGetAreaIdFromRoomId($id_room);
-		$sql_admin = grr_sql_query("select email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_useradmin_area
+		$sql_admin = grr_sql_query("select distinct email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_useradmin_area
 			where ".TABLE_PREFIX."_utilisateurs.etat = 'actif' AND ".TABLE_PREFIX."_utilisateurs.desactive_mail = 0 AND 
 			".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_useradmin_area.login and ".TABLE_PREFIX."_j_useradmin_area.id_area = ?", "i", [(int)$id_area]);
 		if ($sql_admin)
@@ -4551,7 +4595,7 @@ function find_active_user_room ($id_room)
 		{
 			$id_area = mrbsGetAreaIdFromRoomId($id_room);
 			$id_site = mrbsGetAreaSite($id_area);
-			$sql_admin = grr_sql_query("select email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_useradmin_site
+			$sql_admin = grr_sql_query("select distinct email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_useradmin_site
 				where ".TABLE_PREFIX."_utilisateurs.etat = 'actif' AND ".TABLE_PREFIX."_utilisateurs.desactive_mail = 0 AND 
 				".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_useradmin_site.login and ".TABLE_PREFIX."_j_useradmin_site.id_site = ?", "i", [(int)$id_site]);
 			if ($sql_admin)

@@ -31,13 +31,15 @@ $form_vars = array(
 // récupération des valeurs des variables passées en paramètres
 foreach($form_vars as $var => $params)
     $$var = SecuChaine::GetFormVarSecure($var, $params[0], $params[1]);
+// Identifiants de groupes : entiers strictement positifs uniquement (le type array ne filtre pas les éléments)
+$p_groupes = array_values(array_filter(array_map('intval', (array)$p_groupes), function($g) { return $g > 0; }));
 
 
 /** Actions **/
 	if($p_action == 1 && $p_id_area != -1) // Mise à jour des utilisateurs
 	{
-		// On efface tout les utilisateurs ayant les droits sur le site avant de les remettres
-		$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area = ?";
+		// On efface les droits individuels sur le domaine avant de les remettre (ceux issus d'un groupe sont conservés)
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area = ? AND idgroupes = 0";
 		if (grr_sql_command($sql, "i", [(int)$p_id_area]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 		else
@@ -46,7 +48,7 @@ foreach($form_vars as $var => $params)
 
 			foreach ($selectedUsers as $selectedUser)
 			{
-				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login = ? AND id_area = ?)";
+				$sql = "SELECT * FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (login = ? AND id_area = ? AND idgroupes = 0)";
 				$res = grr_sql_query($sql, "si", [(string)$selectedUser, (int)$p_id_area]);
 				$test = grr_sql_count($res);
 				if ($test == 0)
@@ -68,7 +70,30 @@ foreach($form_vars as $var => $params)
 	}
 	elseif($p_action == 2 && $p_id_area != -1) // Mise à jour des groupes
 	{
-		//TODO : à développer
+		// Groupes à resynchroniser : ceux qui administraient le domaine et ceux qui viennent d'être sélectionnés
+		$groupesASynchroniser = $p_groupes;
+		$res = grr_sql_query("SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_area WHERE id_area = ?", "i", [(int)$p_id_area]);
+		if ($res)
+			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
+				$groupesASynchroniser[] = (int)$row[0];
+
+		$sql = "DELETE FROM ".TABLE_PREFIX."_j_groupadmin_area WHERE id_area = ?";
+		if (grr_sql_command($sql, "i", [(int)$p_id_area]) < 0)
+			fatal_error(1, "<p>" . grr_sql_error());
+
+		foreach (array_unique($p_groupes) as $selectGroup)
+		{
+			$sql = "INSERT INTO ".TABLE_PREFIX."_j_groupadmin_area SET idgroupes = ?, id_area = ?";
+			if (grr_sql_command($sql, "ii", [(int)$selectGroup, (int)$p_id_area]) < 0)
+				fatal_error(1, "<p>" . grr_sql_error());
+		}
+
+		// Répercute les droits sur les membres des groupes ajoutés, conservés ou retirés
+		foreach (array_unique($groupesASynchroniser) as $groupe)
+			synchro_groupe($groupe, 1);
+
+		$d['enregistrement'] = 1;
+		$d['msgToast'] = get_vocab("message_records");
 	}
 
 
@@ -79,6 +104,8 @@ foreach($form_vars as $var => $params)
 
 	$utilisateursAdmin = array ();
 	$utilisateursAjoutable = array ();
+	$groupesAdmin = array ();
+	$groupesAjoutable = array ();
 
 	// Liste des domaines
 	$sql = "select id, area_name from ".TABLE_PREFIX."_area ORDER BY order_display";
@@ -90,17 +117,11 @@ foreach($form_vars as $var => $params)
 	}
 
 	// Utilisateurs état admin du domaine
-	$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE (statut='utilisateur' OR statut='gestionnaire_utilisateur' OR statut='administrateur')";
-	$res = grr_sql_query($sql);
-
-	if ($res) for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
-	{
-		$sql3 = "SELECT login FROM ".TABLE_PREFIX."_j_useradmin_area WHERE (id_area=? AND login=?)";
-		$res3 = grr_sql_query($sql3, "is", [(int)$p_id_area, (string)$row2[0]]);
-		$nombre = grr_sql_count($res3);
-		if ($nombre != 0)
-			$utilisateursAdmin[] = array('login' => $row2[0], 'nom' => $row2[1], 'prenom' => $row2[2]);
-	}
+	$sql = "SELECT u.login, u.nom, u.prenom, j.idgroupes, g.nom FROM ".TABLE_PREFIX."_utilisateurs u INNER JOIN ".TABLE_PREFIX."_j_useradmin_area j ON u.login = j.login LEFT JOIN ".TABLE_PREFIX."_groupes g ON j.idgroupes = g.idgroupes WHERE j.id_area = ? AND (u.statut='utilisateur' OR u.statut='gestionnaire_utilisateur' OR u.statut='administrateur') ORDER BY u.nom, u.prenom";
+	$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
+	if ($res)
+		for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
+			$utilisateursAdmin[] = array('login' => $row2[0], 'nom' => $row2[1], 'prenom' => $row2[2], 'groupeid' => $row2[3], 'groupenom' => $row2[4]);
 
 	// Utilisateurs pouvant être ajouté
 	$sql = "SELECT login, nom, prenom FROM ".TABLE_PREFIX."_utilisateurs WHERE etat!='inactif' AND (statut='utilisateur' OR statut='administrateur' OR statut='gestionnaire_utilisateur') ORDER BY nom, prenom";
@@ -122,6 +143,19 @@ foreach($form_vars as $var => $params)
 			}
 	}
 
+	// Groupes administrateurs du domaine
+	$sql = "SELECT g.idgroupes, g.nom FROM ".TABLE_PREFIX."_groupes g INNER JOIN ".TABLE_PREFIX."_j_groupadmin_area j ON g.idgroupes = j.idgroupes WHERE j.id_area = ? ORDER BY g.nom";
+	$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
+	if ($res)
+		for ($i = 0; ($row2 = grr_sql_row($res, $i)); $i++)
+			$groupesAdmin[] = array('idgroupe' => $row2[0], 'nom' => $row2[1]);
 
-	echo $twig->render('admin_right_admin.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'domaines' => $domaines, 'utilisateursadmin' => $utilisateursAdmin, 'utilisateursajoutable' => $utilisateursAjoutable));
+	// Groupes pouvant être ajoutés
+	$sql = "SELECT idgroupes, nom FROM ".TABLE_PREFIX."_groupes WHERE archive = 0 AND idgroupes NOT IN (SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_area WHERE id_area = ?) ORDER BY nom";
+	$res = grr_sql_query($sql, "i", [(int)$p_id_area]);
+	if ($res)
+		for ($i = 0; ($row3 = grr_sql_row($res, $i)); $i++)
+			$groupesAjoutable[] = array('idgroupe' => $row3[0], 'nom' => $row3[1]);
+
+	echo $twig->render('admin_right_admin.twig', array('liensMenu' => $menuAdminT, 'liensMenuN2' => $menuAdminTN2, 'd' => $d, 'trad' => $trad, 'settings' => $AllSettings, 'domaines' => $domaines, 'utilisateursadmin' => $utilisateursAdmin, 'utilisateursajoutable' => $utilisateursAjoutable, 'groupesadmin' => $groupesAdmin, 'groupesajoutable' => $groupesAjoutable));
 ?>

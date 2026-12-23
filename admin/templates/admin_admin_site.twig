@@ -56,7 +56,35 @@
 														<option value="{{ user.login }}">{{ user.nom }} {{ user.prenom }}</option>
 													{% endfor %}
 													{% for useradmin in utilisateursadmin %}
-														<option value="{{ useradmin.login }}" {% if useradmin.groupeid > 0 %}disabled{% endif %} selected>{{useradmin.idgroupes}}{{ useradmin.nom }} {{ useradmin.prenom }}{% if useradmin.groupeid > 0 %} ({{useradmin.groupenom}}){% endif %}</option>
+														<option value="{{ useradmin.login }}" {% if useradmin.groupeid > 0 %}disabled{% endif %} selected>{{ useradmin.nom }} {{ useradmin.prenom }}{% if useradmin.groupeid > 0 %} ({{useradmin.groupenom}}){% endif %}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+										<div class="card-footer">
+											<center><button type="submit" name="p_submit" value="1" class="btn btn-primary btn-md" /><i class="fas fa-save"></i> {{ trad.save }}</button></center>
+										</div>
+									</div>
+								</form>
+							</div>
+
+							<!-- Groupes -->
+							<div class="col col-sm-12 col-lg-6">
+								<form name="groupes" method="post">{{ csrf_champ() }}
+									<input type="hidden" name="p_action" value="2" />
+									<input type="hidden" name="p_id_site" value="{{ d.idSite }}" />
+									<div class="card">
+										<div class="card-header">
+											<h3 class="card-title"><i class="fas fa-user-group"></i> {{ trad.groupes }}</h3>
+										</div>
+										<div class="card-body no-padding">
+											<div class="form-group">
+												<select name="p_groupes[]" id="p_groupes" class="duallistbox" multiple="multiple">
+													{% for groupe in groupesajoutable %}
+														<option value="{{ groupe.idgroupe }}">{{ groupe.nom }}</option>
+													{% endfor %}
+													{% for groupeadmin in groupesadmin %}
+														<option value="{{ groupeadmin.idgroupe }}" selected>{{ groupeadmin.nom }}</option>
 													{% endfor %}
 												</select>
 											</div>

@@ -893,9 +893,11 @@ function grr_session_ouvrir($row, $_login, $est_authentifie_sso)
 				$area_se3 = (int)$resgrp['id_area_room'];
 				// Nom de table et de colonne choisis uniquement dans cette liste fixe (ils ne peuvent pas être des paramètres liés)
 				$table_user_se3 = null;
+				$filtre_se3 = '';
 				if ($statut_se3 == 'administrateur')
 				{
 					$table_user_se3 = "".TABLE_PREFIX."_j_useradmin_area"; $type_res = 'id_area';
+					$filtre_se3 = ' AND idgroupes = 0'; // Conserve les droits issus d'un groupe GRR
 				}
 				if ($statut_se3 == 'acces_restreint')
 				{
@@ -910,7 +912,7 @@ function grr_session_ouvrir($row, $_login, $est_authentifie_sso)
 				if (se3_grp_members($resgrp['groupe'],$_login)=="oui")
 					@grr_sql_command("INSERT INTO `".$table_user_se3."` (login, `".$type_res."`) VALUES (?, ?)", "si", [(string)$_login, $area_se3]);
 				else
-					@grr_sql_command("DELETE FROM `".$table_user_se3."` WHERE `login` = ? AND `".$type_res."` = ?", "si", [(string)$_login, $area_se3]);
+					@grr_sql_command("DELETE FROM `".$table_user_se3."` WHERE `login` = ? AND `".$type_res."` = ?".$filtre_se3, "si", [(string)$_login, $area_se3]);
 			}
 		}
 		// Note : Il reste à gérer finement l'interface graphique et à déduire l'incompatibilité éventuelle entre le domaine par défaut et les domaines autorisés pour chaque utilisateur

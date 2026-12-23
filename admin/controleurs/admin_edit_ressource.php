@@ -132,7 +132,7 @@ if ($gestionnaireDomaine && $enablePeriods == 'n')
 		$res = grr_sql_query("SELECT DISTINCT a.id, a.area_name FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_site_area j, ".TABLE_PREFIX."_j_useradmin_site u
 			WHERE a.id = j.id_area AND u.id_site = j.id_site AND u.login = ? AND a.enable_periods = 'n' ORDER BY a.area_name ASC", "s", [$user_id]);
 	else
-		$res = grr_sql_query("SELECT a.id, a.area_name FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_useradmin_area u
+		$res = grr_sql_query("SELECT DISTINCT a.id, a.area_name FROM ".TABLE_PREFIX."_area a, ".TABLE_PREFIX."_j_useradmin_area u
 			WHERE a.id = u.id_area AND u.login = ? AND a.enable_periods = 'n' ORDER BY a.area_name ASC", "s", [$user_id]);
 	if ($res)
 	{

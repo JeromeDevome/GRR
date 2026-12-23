@@ -71,6 +71,21 @@ if (isset($p_user_login) && (SecuAccess::UserLevel(getUserName(),-1,'user') ==  
 	}
 }
 
+// Groupes administrant un site ou un domaine : seul un administrateur général peut y ajouter ou en retirer un utilisateur
+if ($p_type > 0 && SecuAccess::UserLevel(getUserName(), -1) < 6)
+{
+	$groupesProteges = groupes_administration();
+	$p_groupes = array_diff($p_groupes, $groupesProteges);
+	if ($p_type == 2)
+	{
+		$res = grr_sql_query("SELECT idgroupes FROM ".TABLE_PREFIX."_utilisateurs_groupes WHERE login = ?", "s", [(string)$p_user_login]);
+		if ($res)
+			for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
+				if (in_array((int)$row[0], $groupesProteges, true))
+					$p_groupes[] = (int)$row[0];
+	}
+}
+
 /* Envoi du mail de création de compte (modèle mails_creationcompte_<langue>, paramétrable dans Notifications > Mails)
  * Les valeurs reçues sont déjà encodées HTML (CleanInput), comme le contenu du modèle.
  * @return array('etat' => 1 envoyé | 2 erreur | 3 pas d'adresse, 'message' => texte à afficher)
@@ -238,6 +253,7 @@ $user_etat = '';
 										$sql = "INSERT INTO ".TABLE_PREFIX."_utilisateurs_groupes SET login= ?, idgroupes = ?";
 										if (grr_sql_command($sql, "si", [(string)$p_user_login, (int)$valeur]) < 0)
 											fatal_error(1, "<p>" . grr_sql_error());
+										synchro_groupe($valeur, 0);
 									}
 								}
 							}

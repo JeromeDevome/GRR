@@ -1565,6 +1565,18 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_room ADD couleur_icone VARCHAR(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '#000000' AFTER couleur_texte;");
 
+		// Administration des sites par groupe (idgroupes = 0 : droit attribué individuellement)
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_j_groupadmin_site (`idgroupes` int NOT NULL, `id_site` int NOT NULL DEFAULT '0', PRIMARY KEY (`idgroupes`,`id_site`));");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_j_useradmin_site LIKE 'idgroupes'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_j_useradmin_site ADD idgroupes INT NOT NULL DEFAULT '0' AFTER id_site, DROP PRIMARY KEY, ADD PRIMARY KEY (login, id_site, idgroupes);");
+
+		// Administration des domaines par groupe (idgroupes = 0 : droit attribué individuellement)
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_j_groupadmin_area (`idgroupes` int NOT NULL, `id_area` int NOT NULL DEFAULT '0', PRIMARY KEY (`idgroupes`,`id_area`));");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_j_useradmin_area LIKE 'idgroupes'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_j_useradmin_area ADD idgroupes INT NOT NULL DEFAULT '0' AFTER id_area, DROP PRIMARY KEY, ADD PRIMARY KEY (login, id_area, idgroupes);");
+
 		if ($result_inter == '')
 			$result .= formatresult("Ok !","<span style='color:green;'>","</span>");
 		else

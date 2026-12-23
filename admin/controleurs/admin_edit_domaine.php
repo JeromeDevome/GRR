@@ -291,7 +291,7 @@ if (SecuAccess::UserLevel(getUserName(),-1) < 6)
 					FROM ".TABLE_PREFIX."_site
 					ORDER BY sitename ASC");
 		else
-			$res = grr_sql_query("SELECT id,sitecode,sitename
+			$res = grr_sql_query("SELECT DISTINCT id,sitecode,sitename
 					FROM ".TABLE_PREFIX."_site s,  ".TABLE_PREFIX."_j_useradmin_site u
 					WHERE s.id=u.id_site and u.login=?
 					ORDER BY s.sitename ASC", "s", [getUserName()]);

@@ -112,6 +112,7 @@ if ($p_type == "area")
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area WHERE id=?", "i", [(int)$p_id_area]);
 		grr_sql_command("update ".TABLE_PREFIX."_utilisateurs set default_area = '-1', default_room = '-1' WHERE default_area=?", "i", [(int)$p_id_area]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_area_periodes WHERE id_area=?", "i", [(int)$p_id_area]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_groupadmin_area WHERE id_area=?", "i", [(int)$p_id_area]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE id_area=?", "i", [(int)$p_id_area]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_type_area WHERE id_area=?", "i", [(int)$p_id_area]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_area WHERE id_area=?", "i", [(int)$p_id_area]);

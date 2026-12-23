@@ -49,7 +49,7 @@ final class AccessRightsController
         }
 
         $domainAdmins = $this->loadUsers(
-            'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
+            'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_useradmin_area j ON u.login=j.login '
             .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
         );
@@ -104,7 +104,7 @@ final class AccessRightsController
         $d['area_access'] = grr_sql_query1('SELECT access FROM '.TABLE_PREFIX.'_area WHERE id=?', 'i', [(int) $areaId]);
 
         $domainAdmins = $this->loadUsers(
-            'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
+            'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_useradmin_area j ON u.login=j.login '
             .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
         );

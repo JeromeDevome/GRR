@@ -190,6 +190,7 @@ Class Adm_Site
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_site where id=?", "i", [(int)$id]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_site_area where id_site=?", "i", [(int)$id]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_group_site where id_site=?", "i", [(int)$id]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_groupadmin_site where id_site=?", "i", [(int)$id]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site where id_site=?", "i", [(int)$id]);
 		grr_sql_command("UPDATE ".TABLE_PREFIX."_utilisateurs SET default_site = '-1' WHERE default_site=?", "i", [(int)$id]);
 		$test = grr_sql_query1("SELECT VALUE FROM ".TABLE_PREFIX."_setting WHERE NAME='default_site'");

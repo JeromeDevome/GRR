@@ -136,6 +136,13 @@ $retry = false;
 		{
 			VerifyModeDemo();
 
+			// Groupe administrant un site ou un domaine : membres modifiables par un administrateur général uniquement
+			if (SecuAccess::UserLevel(getUserName(), -1) < 6 && in_array((int)$p_idgroupe, groupes_administration(), true))
+			{
+				showAccessDenied($back);
+				exit();
+			}
+
 			// Seuls les logins proposés dans la liste sont pris en compte
 			$selection = array_intersect(array_unique(array_map(array('SecuChaine', 'CleanLogin'), $p_utilisateurs)), array_keys($utilisateurs));
 			$membresActuels = array_keys(array_filter($utilisateurs, function ($u) { return $u['membre']; }));

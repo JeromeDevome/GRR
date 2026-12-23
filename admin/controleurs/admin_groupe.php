@@ -50,6 +50,15 @@ foreach($form_vars as $var => $params)
 		}
 		else
 		{
+			// Les membres perdent l'administration des sites et des domaines obtenue par ce groupe
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_groupadmin_site WHERE idgroupes=?", "i", [(int)$p_groupe]);
+			grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_groupadmin_area WHERE idgroupes=?", "i", [(int)$p_groupe]);
+			if ($p_groupe > 0) // 0 : droits individuels
+			{
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE idgroupes=?", "i", [(int)$p_groupe]);
+				grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_useradmin_area WHERE idgroupes=?", "i", [(int)$p_groupe]);
+			}
+
 			$d['enregistrement'] = 1;
 			$d['msgToast'] = get_vocab('del_group_succeed');
 		}

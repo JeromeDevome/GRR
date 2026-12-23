@@ -16,6 +16,7 @@ Version 5.0.0 - En développement
 [Ajout] Possibilité d'envoyer un mail à l'utilisateur lors de la création de son compte par un administrateur - 99c69da4c - @JeromeDevome
 [Ajout] Téléphones mobile et fixe dans la fiche utilisateur - 45b5a5303 - @JeromeDevome
 [Ajout] Gestion des membres d'un groupe par sélection multiple - 58505ff9f - @JeromeDevome
+[Ajout] Administration des sites et des domaines : attribution des droits par groupe - @JeromeDevome
 [Ajout] Demandes de réservation enregistrées, à valider ou refuser par un gestionnaire - da0e960d0 - @JeromeDevome
 [Ajout] Formulaire de réservation : vérification des conflits et des erreurs de saisie en direct - 513a4072c - @JeromeDevome
 [Ajout] Formulaire de réservation : option d'affichage centré - 65874fdcf & cd7326ea9 - @anteldan & @JeromeDevome
