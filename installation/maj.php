@@ -74,7 +74,7 @@ if(!$majscript)
 	echo '<meta http-equiv="content-type" content="text/html; charset=';
 	echo $charset_html;
     echo '>';
-	echo '<link rel="stylesheet" href="../themes/default/css/style.css?v='.$gm_version_grr.'" type="text/css">';
+	echo '<link rel="stylesheet" href="../css/themes/default/css/style.css?v='.$gm_version_grr.'" type="text/css">';
 	echo '<link rel="shortcut icon" href="favicon.ico">';
 	echo '<title>GRR</title>';
 	echo '</head>';

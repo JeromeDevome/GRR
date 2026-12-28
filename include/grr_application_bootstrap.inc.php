@@ -127,7 +127,7 @@ $AllSettings = Settings::getAll();
 $d['gNomUser'] = getUserName();
 $d['versionGRR'] = $gm_version_grr;
 // Clé de cache des fichiers statiques : change aussi quand la feuille du thème ou celle par défaut est modifiée
-$grrDateThemes = @filemtime($projectDir.'/themes/default/css/style.css').'-'.@filemtime($projectDir.'/'.strtok((string) ($d['sheetcss'] ?? ''), '?'));
+$grrDateThemes = @filemtime($projectDir.'/css/themes/default/css/style.css').'-'.@filemtime($projectDir.'/'.strtok((string) ($d['sheetcss'] ?? ''), '?'));
 $d['versionCache'] = hash('sha256', $gm_version_grr.Settings::get('tokenpublic').$grrDateThemes);
 unset($grrDateThemes);
 $d['liensPerso1'] = liensPerso(1, $d['levelUser']);

@@ -64,7 +64,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{{ 'titre'|trans }}</title>
 	<link rel="stylesheet" href="../jslib/fontawesome-free/css/all.min.css">
-	<link rel="stylesheet" href="../themes/adminlte/adminlte.min.css">
+	<link rel="stylesheet" href="../css/adminlte/adminlte.min.css">
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -79,7 +79,7 @@
 		<ul class="navbar-nav ml-auto">
 			<li class="nav-item">
 				<span class="nav-link" title="{{ 'langue_titre'|trans }}">
-					<img src="../img_grr/{{ d.langue }}_dp.png" alt="" width="20" height="13"> {{ d.langues[d.langue]|default(d.langue) }}
+					<img src="../images/drapeaux/{{ d.langue }}_dp.png" alt="" width="20" height="13"> {{ d.langues[d.langue]|default(d.langue) }}
 				</span>
 			</li>
 			<li class="nav-item"><a class="nav-link" href="https://grr.devome.com/DOC/" target="_blank" rel="noopener">{{ 'documentation'|trans }}</a></li>
@@ -162,7 +162,7 @@
 								{% for code, nom in d.langues %}
 									<div class="col-6 col-md-4 col-lg-3 mb-2">
 										<button type="submit" name="langue" value="{{ code }}" class="btn btn-block text-left {{ code == d.langue ? 'btn-primary' : 'btn-outline-secondary' }}"{% if code == d.langue %} aria-pressed="true"{% endif %} lang="{{ code|slice(0, 2) }}">
-											<img src="../img_grr/{{ code }}_dp.png" alt="" width="20" height="13" class="mr-1"> {{ nom }}
+											<img src="../images/drapeaux/{{ code }}_dp.png" alt="" width="20" height="13" class="mr-1"> {{ nom }}
 										</button>
 									</div>
 								{% endfor %}

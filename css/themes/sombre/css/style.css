@@ -1,5 +1,5 @@
 /* Thème GRR - MODE SOMBRE
- * Chargé après Bootstrap 5 et themes/default/css/style.css (qui embarque des règles Bootstrap 3 à fond blanc).
+ * Chargé après Bootstrap 5 et css/themes/default/css/style.css (qui embarque des règles Bootstrap 3 à fond blanc).
  * 1. Palette et variables lues par les autres feuilles (bandeau grr-header.css, calendriers, plannings)
  * 2. Variables Bootstrap 5 : cartes, modales, menus, formulaires, tableaux passent en sombre
  * 3. Neutralisation des fonds clairs de Bootstrap 3 / GRR
@@ -129,7 +129,7 @@ legend, fieldset{border-color: var(--sombre-bord); color: var(--sombre-texte);}
 .alert-danger{background-color: var(--bs-danger-bg-subtle); border-color: var(--bs-danger-border-subtle); color: var(--bs-danger-text-emphasis);}
 .alert a, .alert .alert-link{color: inherit;}
 
-/* 3. Fonds clairs imposés par Bootstrap 3 (themes/default) */
+/* 3. Fonds clairs imposés par Bootstrap 3 (css/themes/default) */
 .form-control, .form-select, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="tel"], input[type="date"], input[type="time"], input[type="search"], input[type="url"]{
     background-color: var(--sombre-surface-2); color: var(--sombre-texte); border-color: var(--sombre-bord);
 }

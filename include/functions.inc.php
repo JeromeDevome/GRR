@@ -1055,11 +1055,11 @@ function begin_page($title, $page = "with_session")
 	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css?v='.$gm_version_grr.'" />'.PHP_EOL;
 	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/jquery-ui.css?v='.$gm_version_grr.'" />'.PHP_EOL;
 	$a .= '<link rel="stylesheet" type="text/css" href="bootstrap/css/jquery-ui-timepicker-addon.css?v='.$gm_version_grr.'" >'.PHP_EOL;
-	$a .= '<link rel="stylesheet" type="text/css" href="themes/default/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL; // le style par défaut
+	$a .= '<link rel="stylesheet" type="text/css" href="css/themes/default/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL; // le style par défaut
 	$a .= '<link rel="stylesheet" type="text/css" href="./jslib/fontawesome-free/css/all.min.css">';
 	if ((isset($_GET['pview'])) && ($_GET['pview'] == 1))
-		$a .= '<link rel="stylesheet" type="text/css" href="themes/print/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL;
-		$a .= '<link rel="stylesheet" type="text/css" href="themes/'.$sheetcss.'/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL; // le style couleurs prédéfinis
+		$a .= '<link rel="stylesheet" type="text/css" href="css/print.css?v='.$gm_version_grr.'" />'.PHP_EOL;
+		$a .= '<link rel="stylesheet" type="text/css" href="css/themes/'.$sheetcss.'/css/style.css?v='.$gm_version_grr.'" />'.PHP_EOL; // le style couleurs prédéfinis
 	if($sheetcss == "perso" && file_exists("personnalisation/".$gc_DossierCss."/perso.css"))
 		$a .= "<link rel=\"stylesheet\" type=\"text/css\" href=\"personnalisation/".$gc_DossierCss."/perso.css?".Settings::get("sp_time")."\" />".PHP_EOL; // style perso via admin
 	if(file_exists("personnalisation/".$gc_DossierCss."/perso-css.css"))
@@ -1117,10 +1117,10 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 			if($_SESSION['default_style'] == "perso" && file_exists($racine."personnalisation/".$gc_DossierCss."/perso.css"))
 				$d['sheetcssperso'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gc_DossierCss."/perso.css?".Settings::get("sp_time")."\" />";
 
-			$d['sheetcss'] = 'themes/'.$_SESSION['default_style'].'/css/style.css';
+			$d['sheetcss'] = 'css/themes/'.$_SESSION['default_style'].'/css/style.css';
 		}
 		else
-			$d['sheetcss'] = 'themes/default/css/style.css'; // utilise le thème par défaut s'il n'a pas été défini... à voir YN le 11/04/2018
+			$d['sheetcss'] = 'css/themes/default/css/style.css'; // utilise le thème par défaut s'il n'a pas été défini... à voir YN le 11/04/2018
 	}
 	else
 	{
@@ -1129,10 +1129,10 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
 			if (Settings::get("default_css") == "perso" && file_exists($racine."personnalisation/".$gc_DossierCss."/perso.css"))
 				$d['sheetcssperso'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"".$racine."personnalisation/".$gc_DossierCss."/perso.css?".Settings::get("sp_time")."\" />";
 
-			$d['sheetcss'] = 'themes/'.Settings::get("default_css").'/css/style.css?'.Settings::get("sp_time");
+			$d['sheetcss'] = 'css/themes/'.Settings::get("default_css").'/css/style.css?'.Settings::get("sp_time");
 		}
 		else
-			$d['sheetcss'] = 'themes/default/css/style.css';
+			$d['sheetcss'] = 'css/themes/default/css/style.css';
 	}
 
 	if (isset($_GET['default_language']))

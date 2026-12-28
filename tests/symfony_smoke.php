@@ -188,7 +188,7 @@ if (!\Devome\Grr\Service\MailUnsubscribe::appliesTo('mails_resa_1_2_fr-fr')
 }
 // PDF de confirmation : le modèle doit être converti par Dompdf, sur une seule page
 $confirmationHtml = $symfonyTwig->render('pdfconfirmation.twig', ['d' => [
-    'logo' => \Devome\Grr\Service\PdfRenderer::imageDataUri($projectDir.'/img_grr/pwa-icon-192.png'),
+    'logo' => \Devome\Grr\Service\PdfRenderer::imageDataUri($projectDir.'/images/pwa-icon-192.png'),
     'etat' => 'Mairie', 'nom' => 'Zoé Łukasz', 'adresse' => '1 rue de l\'Église', 'adresse2' => '', 'cp' => '75000', 'ville' => 'Paris',
     'period' => 0, 'date' => 'lundi 1 juin', 'salle' => '<b>Salle</b>', 'jour' => 'mardi', 'heure' => '09:00', 'jour2' => 'mardi', 'heure2' => '10:00',
 ]]);

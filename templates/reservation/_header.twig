@@ -103,14 +103,14 @@
 					{# Menu des langues : drapeau de la langue courante, liste au clic #}
 					<div class="grr-dropdown grr-dropdown--end grr-header__languages">
 						<button type="button" class="grr-header__link grr-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="grr-language-menu" title="{{ d.nomsLangues[currentLangue]|default(currentLangue) }}">
-							<img src="./img_grr/{{ currentLangue }}_dp.png" alt="" width="20" height="13">
+							<img src="./images/drapeaux/{{ currentLangue }}_dp.png" alt="" width="20" height="13">
 							<span class="grr-header__language-code">{{ currentLangue|split('-')|first|upper }}</span>
 							<i class="fa-solid fa-chevron-down grr-dropdown__caret" aria-hidden="true"></i>
 						</button>
 						<div id="grr-language-menu" class="grr-dropdown__menu">
 							{% for langue in langues %}
 								<a class="grr-dropdown__item{% if langue == currentLangue %} is-current{% endif %}" href="{{ d.urlChangementLangue|default('./app.php?') }}default_language={{ langue }}" lang="{{ langue }}"{% if langue == currentLangue %} aria-current="true"{% endif %}>
-									<img src="./img_grr/{{ langue }}_dp.png" alt="" width="20" height="13">{{ d.nomsLangues[langue]|default(langue) }}
+									<img src="./images/drapeaux/{{ langue }}_dp.png" alt="" width="20" height="13">{{ d.nomsLangues[langue]|default(langue) }}
 									{% if langue == currentLangue %}<i class="fa-solid fa-check grr-dropdown__check" aria-hidden="true"></i>{% endif %}
 								</a>
 							{% endfor %}
