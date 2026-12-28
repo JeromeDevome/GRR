@@ -4816,6 +4816,29 @@ function affichage_champ_add_mails($id_resa)
 	return $affichage;
 }
 /*
+Nom du créateur d'une réservation à afficher sur les plannings, ou "" s'il ne doit pas être affiché
+$resa = ligne de réservation des plannings ([4] : bénéficiaire, [20] : confidentiel_resa, [21] : create_by)
+$modes = valeurs admises du réglage display_creator_xx : 1 = affiché, 2 = info-bulle
+*/
+function affichage_createur($resa, $UserLevel, $modes)
+{
+	if (!createur_visible($UserLevel, $modes))
+		return "";
+	// Si résa confidentielle, on n'affiche le créateur qu'au bénéficiaire ou aux gestionnaires
+	if ($resa[20] != 0 && getUserName() != $resa[4] && $UserLevel < 3)
+		return "";
+	return affiche_nom_prenom_email($resa[21], "", "nomail");
+}
+/*
+Indique si le réglage display_creator_xx du niveau d'utilisateur fait partie des modes demandés
+*/
+function createur_visible($UserLevel, $modes)
+{
+	$statuts = array(0 => 'nc', 1 => 'vi', 2 => 'us', 3 => 'gr');
+	$statut = ($UserLevel >= 4) ? 'ad' : ($statuts[(int)$UserLevel] ?? 'nc');
+	return in_array((int)Settings::get('display_creator_'.$statut), $modes, true);
+}
+/*
 Construit les informations à afficher sur les plannings week_all, month ou month_all
 $vue = 1 pour une ressource / 2 vue multiple ressource
 $ofl = overload fields list, ne dépend que du domaine, donc est constant dans la boucle d'affichage
@@ -4854,6 +4877,11 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		if($resa[19] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche le bénéficiaire qu'à l'auteur de la résa ou aux gestionnaires
 			$affichage .= affiche_nom_prenom_email($resa[4], $resa[12], "nomail")."<br>";
 	}
+
+	// Créateur
+	$createur = affichage_createur($resa, $UserLevel, [1]);
+	if ($createur != "")
+		$affichage .= $createur."<br>";
 
 	// Type
 	if( ($UserLevel == 0 && Settings::get("display_type_nc") == 1) || 
@@ -5021,6 +5049,11 @@ function affichage_resa_info_bulle($ofl, $vue, $resa, $heures)
 		$affichage .= affiche_nom_prenom_email($resa[4], $resa[12], "nomail")."\n";
 	}
 
+	// Créateur
+	$createur = affichage_createur($resa, $UserLevel, [2]);
+	if ($createur != "")
+		$affichage .= $createur."\n";
+
 	// Type
 	if( ($UserLevel == 0 && Settings::get("display_type_nc") == 2) || 
 		($UserLevel == 1 && Settings::get("display_type_vi") == 2) ||
@@ -5105,6 +5138,11 @@ function titre_compact($ofl, $resa, $heures)
 		$affichage .= "\n".affiche_nom_prenom_email($resa[4], $resa[12], "nomail");
 	}
 
+	// Créateur
+	$createur = affichage_createur($resa, $UserLevel, [1, 2]);
+	if ($createur != "")
+		$affichage .= "\n".$createur;
+
 	// Type
 	if( ($UserLevel == 0 && Settings::get("display_type_nc") >= 1) || 
 		($UserLevel == 1 && Settings::get("display_type_vi") >= 1) ||
@@ -5171,6 +5209,11 @@ function lien_compact($resa)
 		($UserLevel >= 4 && Settings::get("display_beneficiaire_ad") == 1)  
 	  )
 		$affichage .= affiche_nom_prenom_email($resa[4], $resa[12], "nomail");
+
+	// Créateur
+	$createur = affichage_createur($resa, $UserLevel, [1]);
+	if ($createur != "")
+		$affichage .= $createur;
 
 	// Brève description ou le numéro de la réservation
 	if( (($UserLevel == 0 && Settings::get("display_short_description_nc") == 1) || 

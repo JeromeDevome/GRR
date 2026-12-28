@@ -100,7 +100,7 @@ $reglages = array(
 );
 
 // Affichage des informations des réservations dans les plannings, par statut
-$infosPlanning = array('beneficiaire', 'horaires', 'short_description', 'full_description', 'type', 'participants');
+$infosPlanning = array('beneficiaire', 'creator', 'horaires', 'short_description', 'full_description', 'type', 'participants');
 $statutsPlanning = array('nc', 'vi', 'us', 'gr', 'ad');
 foreach ($infosPlanning as $info)
 	foreach ($statutsPlanning as $statut)

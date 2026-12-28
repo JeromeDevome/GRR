@@ -54,7 +54,7 @@
 {% endblock %}
 
 {% block content %}
-	{% set libellesPlanning = {beneficiaire: trad.sum_by_creator, horaires: trad.horaires, short_description: trad.namebooker, full_description: trad.match_descr, type: trad.type, participants: trad.participants} %}
+	{% set libellesPlanning = {beneficiaire: trad.sum_by_creator, creator: trad.created_by, horaires: trad.horaires, short_description: trad.namebooker, full_description: trad.match_descr, type: trad.type, participants: trad.participants} %}
 	{% set libellesStatut = {nc: trad.statut_non_connecte, vi: trad.statut_visitor, us: trad.statut_user, gr: trad.statut_user_gestionnaire, ad: trad.statut_administrator} %}
 
 	{# Synchronisation des préférences des utilisateurs : formulaire séparé, ses boutons sont dans le formulaire principal #}

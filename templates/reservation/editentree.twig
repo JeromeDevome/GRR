@@ -126,6 +126,14 @@
 					<input type="hidden" name="beneficiaire" value="{{d.gNomUser}}" />
 				{% endif %}
 
+				<!-- Créateur (modification seulement) -->
+				{% if d.idresa != 0 and d.copier != 1 and d.createur != '' %}
+					<div class="ligne-champ">
+						<label for="createur" class="libelle">{{ 'created_by'|trans }}</label>
+						<input id="createur" class="form-control" type="text" disabled value="{{ d.createur|decode_saisie }}" />
+					</div>
+				{% endif %}
+
 				<label for="name">{{ 'namebooker'|trans }}{% if d.description_breve != 0 %} <span class="text-danger">*</span>{% endif %}{{ 'deux_points'|trans }}</label>
 				<input id="name" class="pleine form-control" name="name" maxlength="80" size="60" autocomplete="on" value="{{d.resaBreveDescription|decode_saisie}}" />
 

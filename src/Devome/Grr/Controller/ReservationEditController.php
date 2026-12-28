@@ -1003,6 +1003,8 @@ final class ReservationEditController
             $d['room_back'] = $room_back;
             $d['page_ret'] = $page_ret;
             $d['create_by'] = $create_by;
+            // Nom du créateur, soumis aux mêmes droits d'affichage que dans les plannings
+            $d['createur'] = createur_visible($d['levelUserRessource'], [1, 2]) ? affiche_nom_prenom_email($create_by, '', 'nomail') : '';
             $d['type_affichage_reser'] = $type_affichage_reser;
             $d['rep_day'] = $rep_day;
             $d['rep_num_weeks'] = $rep_num_weeks;
