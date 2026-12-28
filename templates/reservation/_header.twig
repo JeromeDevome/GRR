@@ -28,7 +28,7 @@
 				{# Éléments à traiter : lien direct s'il n'y en a qu'un, sinon menu regroupé avec compteur global #}
 				{% set aTraiter = [] %}
 				{% if d.mess_resa|default('') %}
-					{% set aTraiter = aTraiter|merge([{url: './moderationsliste' ~ (d.area|default('') ? '&area=' ~ d.area : ''), icon: 'fa-bell', label: d.mess_resa}]) %}
+					{% set aTraiter = aTraiter|merge([{url: './moderationsliste' ~ (d.area|default('') ? '?area=' ~ d.area : ''), icon: 'fa-bell', label: d.mess_resa}]) %}
 				{% endif %}
 				{% if d.mess_demandes|default('') %}
 					{% set aTraiter = aTraiter|merge([{url: './moderationsliste', icon: 'fa-envelope-open-text', label: d.mess_demandes}]) %}
