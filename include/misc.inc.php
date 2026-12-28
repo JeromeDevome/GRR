@@ -42,7 +42,7 @@ $gm_versionReposite = "Release-v".$gm_version_grr.$gm_gitHub;
 // Version PHP minimum
 $gm_php_mini = "8.3.0";
 // Version PHP maximum testé et validé par : JeromeB
-$gm_php_max_valide = "8.5.14";
+$gm_php_max_valide = "8.6.1";
 // Version PHP maximum qui est sensé fonctionné, si compatible avec toutes les versions à ce jour laisser vide
 $gm_php_maxi = "";
 

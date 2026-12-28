@@ -17,10 +17,14 @@ permissions:
 jobs:
   symfony-tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.6']
     steps:
     - uses: shivammathur/setup-php@v2
       with:
-        php-version: '8.3'
+        php-version: ${{ matrix.php }}
     - uses: actions/checkout@v4
     - name: Cache Composer packages
       id: composer-cache

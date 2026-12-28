@@ -20,7 +20,7 @@ class Pages {
 
 	public function __construct()
 	{
-		return self::load();
+		self::load();
 	}
 
 
