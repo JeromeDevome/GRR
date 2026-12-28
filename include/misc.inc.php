@@ -29,7 +29,7 @@ $gm_grr_devel_url = "https://grr.devome.com/";
 
 // Numéro de version actuel
 # Format X.X.XRCX | exemples : 4.4.0a (alpha) ou 4.4.0b (beta) 4.4.0RC1 (Release Candidate) ou 4.4.0 (version OK)
-$gm_version_grr = "4.6.7";
+$gm_version_grr = "5.0.0a";
 # Version BDD, deux premirs chiffres = version majeur, les deux suivant la version, évolution de GRR, les 3 derniers une incrémentation à chaque changement
 # Ex 0400003 : 3eme modification sur la branche 4.X.X
 $gm_version_bdd = "0500000";
@@ -42,7 +42,7 @@ $gm_versionReposite = "Release-v".$gm_version_grr.$gm_gitHub;
 // Version PHP minimum
 $gm_php_mini = "8.3.0";
 // Version PHP maximum testé et validé par : JeromeB
-$gm_php_max_valide = "8.5.8";
+$gm_php_max_valide = "8.5.14";
 // Version PHP maximum qui est sensé fonctionné, si compatible avec toutes les versions à ce jour laisser vide
 $gm_php_maxi = "";
 

@@ -17,7 +17,7 @@ Version 5.0.0 - En développement
 [Ajout] Téléphones mobile et fixe dans la fiche utilisateur - 45b5a5303 - @JeromeDevome
 [Ajout] Gestion des membres d'un groupe par sélection multiple - 58505ff9f - @JeromeDevome
 [Ajout] Administration des sites et des domaines : attribution des droits par groupe - 0455832a3 - @JeromeDevome
-[Ajout] Gestion des ressources : attribution des droits par groupe, sur une ressource ou toutes celles d'un domaine - @JeromeDevome
+[Ajout] Gestion des ressources : attribution des droits par groupe, sur une ressource ou toutes celles d'un domaine - 42821b8e2- @JeromeDevome
 [Ajout] Demandes de réservation enregistrées, à valider ou refuser par un gestionnaire - da0e960d0 - @JeromeDevome
 [Ajout] Formulaire de réservation : vérification des conflits et des erreurs de saisie en direct - 513a4072c - @JeromeDevome
 [Ajout] Formulaire de réservation : option d'affichage centré - 65874fdcf & cd7326ea9 - @anteldan & @JeromeDevome
