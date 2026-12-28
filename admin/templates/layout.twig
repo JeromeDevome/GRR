@@ -274,7 +274,7 @@ Font Awesome -->
 			}).slice(0, 20);
 			var html = trouves.map(function(e) {
 				return '<a class="dropdown-item text-wrap" href="' + echapper(e.u) + '">' + echapper(e.l)
-					+ (e.s ? '<br><small class="text-muted">' + echapper(e.s) + '</small>' : '') + '</a>';
+					+ (e.s ? '<br><small class="text-muted">' + echapper((e.m ? e.m + ' › ' : '') + e.s) + '</small>' : '') + '</a>';
 			}).join('');
 			$resultats.html(html || '<span class="dropdown-item-text text-muted">' + echapper(aucun) + '</span>').addClass('show');
 		}

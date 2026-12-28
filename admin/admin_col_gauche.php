@@ -161,12 +161,6 @@ if ($gestionUser && (Settings::get('fct_crea_cpt') == 1))
 }
 if ($gestionUser)
 	$liste[] = 'admin_groupe';
-if ($gestionUser)
-{
-	$liste[] = '-';
-	$liste[] = 'admin_view_connexions';
-}
-
 ajoutePagesModules($liste, $gc_menuAdminComplNiv2User);
 afficheLienNiveau2("admin_menu_user", "fa fa-users", $liste, $iN2++);
 
@@ -249,6 +243,11 @@ if ( ($niveauArea >= 6) && ((!isset($gc_sso_restrictions)) || ($gc_imap_restrict
 ajoutePagesModules($liste, $gc_menuAdminComplNiv2Connexions);
 if ( (Settings::get("sso_ac_corr_profil_statut") == 1) && ($niveauArea >= 5) )
 	$liste[] = 'admin_corresp_statut';
+if ($gestionUser)
+{
+	$liste[] = '-';
+	$liste[] = 'admin_view_connexions';
+}
 afficheLienNiveau2("admin_menu_connexion_externe", "fa fa-key", $liste, $iN2++);
 
 // Système
@@ -294,6 +293,7 @@ function indexRechercheAdmin($menuAdminT, $menuAdminTN2)
 		if (empty($lien['separateur']))
 			$pages[substr($lien['lien'], 3)] = array($lien['nom'], $sections[$lien['niveau1']] ?? '');
 
+	// l : libellé, s : page (ou section, pour une page), m : section du menu, affichée mais non cherchée, u : lien
 	$index = array();
 	$dossier = __DIR__.'/templates/';
 	foreach ($pages as $page => list($nomPage, $section)) {
@@ -320,7 +320,7 @@ function indexRechercheAdmin($menuAdminT, $menuAdminTN2)
 				if ($libelle === '')
 					continue;
 				$vus[$champ] = true;
-				$index[] = array('l' => $libelle, 's' => texteRechercheAdmin($nomPage), 'u' => '?p='.$page.'#'.$champ);
+				$index[] = array('l' => $libelle, 's' => texteRechercheAdmin($nomPage), 'm' => texteRechercheAdmin($section), 'u' => '?p='.$page.'#'.$champ);
 			}
 		}
 	}
