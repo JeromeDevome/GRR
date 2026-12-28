@@ -4874,7 +4874,7 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		($UserLevel >= 4 && Settings::get("display_beneficiaire_ad") == 1)  
 	  )
 	{
-		if($resa[19] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche le bénéficiaire qu'à l'auteur de la résa ou aux gestionnaires
+		if($resa[20] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche le bénéficiaire qu'à l'auteur de la résa ou aux gestionnaires
 			$affichage .= affiche_nom_prenom_email($resa[4], $resa[12], "nomail")."<br>";
 	}
 
@@ -4905,7 +4905,7 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		$resa[3] != ""
 	  )
 	{
-		if($resa[19] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche la description qu'à l'auteur de la résa ou aux gestionnaires
+		if($resa[20] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche la description qu'à l'auteur de la résa ou aux gestionnaires
 			$affichage .= htmlspecialchars($resa[3],ENT_NOQUOTES)."<br>";
 	}
 	else
@@ -4920,7 +4920,7 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		$resa[8] != ""
 	  )
 	{
-		if($resa[19] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche la description qu'à l'auteur de la résa ou aux gestionnaires
+		if($resa[20] == 0 || getUserName() == $resa[4] || $UserLevel >= 3) // Si résa confidentielle, on n'affiche la description qu'à l'auteur de la résa ou aux gestionnaires
 			$affichage .= htmlspecialchars($resa[8],ENT_NOQUOTES)."<br>";
 	}
 
@@ -5201,12 +5201,15 @@ function lien_compact($resa)
 
 	$UserLevel = SecuAccess::UserLevel(getUserName(), $room);
 
+	// Si résa confidentielle, seuls le bénéficiaire et les gestionnaires voient le bénéficiaire et les descriptions
+	$visible = ($resa[20] == 0 || getUserName() == $resa[4] || $UserLevel >= 3);
+
 	// Bénéficiaire
-	if( ($UserLevel == 0 && Settings::get("display_beneficiaire_nc") == 1) || 
+	if( $visible && (($UserLevel == 0 && Settings::get("display_beneficiaire_nc") == 1) || 
 		($UserLevel == 1 && Settings::get("display_beneficiaire_vi") == 1) ||
 		($UserLevel == 2 && Settings::get("display_beneficiaire_us") == 1) || 
 		($UserLevel == 3 && Settings::get("display_beneficiaire_gr") == 1) || 
-		($UserLevel >= 4 && Settings::get("display_beneficiaire_ad") == 1)  
+		($UserLevel >= 4 && Settings::get("display_beneficiaire_ad") == 1))  
 	  )
 		$affichage .= affiche_nom_prenom_email($resa[4], $resa[12], "nomail");
 
@@ -5221,7 +5224,7 @@ function lien_compact($resa)
 		($UserLevel == 2 && Settings::get("display_short_description_us") == 1) || 
 		($UserLevel == 3 && Settings::get("display_short_description_gr") == 1) || 
 		($UserLevel >= 4 && Settings::get("display_short_description_ad") == 1)) &&
-		$resa[3] != ""
+		$resa[3] != "" && $visible
 	  )
 		$affichage .= htmlspecialchars($resa[3],ENT_NOQUOTES);
 	else
@@ -5233,7 +5236,7 @@ function lien_compact($resa)
 		($UserLevel == 2 && Settings::get("display_full_description_us") == 1) || 
 		($UserLevel == 3 && Settings::get("display_full_description_gr") == 1) || 
 		($UserLevel >= 4 && Settings::get("display_full_description_ad") == 1)) &&
-		$resa[8] != ""
+		$resa[8] != "" && $visible
 	  )
 		$affichage .= htmlspecialchars($resa[8],ENT_NOQUOTES);
     // on coupe aux quatre premiers caractères
