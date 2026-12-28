@@ -60,6 +60,7 @@ Version 5.0.0 - En développement
 [Modification] Réorganisation de la page "Mon compte" - b37171065 - @JeromeDevome
 [Modification] Amélioration du formulaire de demande de réservation - deac7713b - @JeromeDevome
 [Modification] Administration : affichage des journaux (réservations, connexions) et des types de réservation - c3435f450 & 53e5efa08 & 22cb5ce75 - @Larsene
+[Suppression] Authentification SSO Lasso (SAML / Liberty), obsolète : utiliser le SSO HTTP avec un module Apache (mod_auth_mellon...) - @JeromeDevome
 
 Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
 [Ajout] Modules : hook "hookReservation" appelé à chaque événement d'une réservation (création, modification, suppression, modération, retard) - 239460c63 - @JeromeDevome

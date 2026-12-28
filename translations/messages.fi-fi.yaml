@@ -787,7 +787,6 @@ authentification_base_externe: 'Ulkoinen (SSO, LDAP, ...)'
 authentification_base_locale: 'Paikallinen (GRR-tietokanta)'
 authentification_CAS: 'Kirjaudu CAS SSO:n kautta'
 authentification_http: 'Kirjaudu palvelimelle HTTP:n kautta'
-authentification_lasso: 'Kirjaudu identiteetintarjoajan Lasso kautta'
 authentification_lcs: 'Kirjaudu suoraan omaan LCS-tilaasi'
 authentification_lemon: 'Kirjaudu LemonLdap-todennuspalvelun kautta'
 authentification_locale: 'Tai kirjaudu alla GRR:ään paikallisella tilillä'
@@ -888,7 +887,6 @@ choisir_image_logo: 'Valitse yläpalkin vasemmassa kulmassa näytettävä logo (
 choisir_image_ressource: 'Lisää yksi tai useampi resurssin kuva esittelykorttiin (vain png, jpg, gif ja webp).'
 choix_statut_CAS_SSO: 'Ota CAS-palvelu käyttöön valitsemalla alla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa CAS-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
 choix_statut_http_SSO: 'Ota HTTP-todennuspalvelu käyttöön valitsemalla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa tämän palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
-choix_statut_lasso_SSO: 'Ota Lasso-palvelu käyttöön valitsemalla alla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa Lasso-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
 choix_statut_lcs_SSO: 'Ota LCS:n SSO-palvelu käyttöön ja valitse alla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa CAS-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
 choix_statut_lemon_SSO: 'Ota Lemonldap-palvelu käyttöön valitsemalla tila, joka annetaan henkilöille, kun he kirjautuvat GRR:ään ensimmäistä kertaa lemonldap-palvelun kautta. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
 choixStatutDefaut: 'Valitse tila, joka annetaan LDAP-hakemistossa oleville henkilöille heidän kirjautuessaan ensimmäistä kertaa. Voit myöhemmin muuttaa arvoa kullekin käyttäjälle.'
@@ -927,7 +925,6 @@ compte_theme: Teema
 config_cas_attributs: 'Haettavat CAS-attribuutit, jotka yhdistetään GRR-tietokannan kenttiin (jotta CAS-palvelu toimisi, myös CAS-palvelin on määritettävä):'
 config_cas_title: 'CAS-ympäristön (SSO) käyttö'
 config_http_title: 'HTTP-todennuksen käyttö'
-config_lasso_title: 'Lasso-ympäristön (SSO) käyttö'
 config_lcs_title: 'LCS-palvelimen SSO-ympäristön käyttö'
 config_lemon_title: 'Lemonldap-ympäristön (SSO) käyttö'
 configuration_liens_adresses: 'Sähköpostilinkkien asetukset'
@@ -1403,15 +1400,6 @@ langue_nl-nl: Hollanti
 langue_pl-pl: Puola
 langue_pt-pt: Portugali
 langue_sv-se: Ruotsi
-lasso_already_federated: 'Olet jo federoitu.'
-lasso_defederate_this_account: 'Pura tämän tilin federointi Lassoon'
-lasso_defederated: 'Federointisi on purettu.'
-lasso_federate_this_account: 'Federoi tämä tili Lassoon'
-lasso_federated: 'Olet federoitu.'
-lasso_local_user: 'Paikallinen käyttäjä'
-lasso_nameid_for_idp: 'Identiteetintarjoajan NameID'
-lasso_please_connect: 'Kirjaudu GRR:ään.'
-lasso_SSO_explain: 'Jos käytössäsi on Lasso-ympäristö (ID-FF 1.2 tai SAML 2.0), voit ottaa tämän palvelun käyttöön GRR:ssä alla. Lisätietoja löydät GRR:n dokumentaatiosta.'
 last_name: Sukunimi
 lastofmonth: viimeinen
 lastupdate: 'Viimeisin päivitys'

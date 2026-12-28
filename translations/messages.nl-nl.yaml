@@ -787,7 +787,6 @@ authentification_base_externe: 'Extern (SSO, LDAP, ...)'
 authentification_base_locale: 'Lokaal (GRR-database)'
 authentification_CAS: 'Aanmelden via CAS SSO'
 authentification_http: 'Aanmelden via HTTP bij de server'
-authentification_lasso: 'Aanmelden bij de identiteitsprovider Lasso'
 authentification_lcs: 'Rechtstreeks aanmelden bij uw persoonlijke LCS-ruimte'
 authentification_lemon: 'Aanmelden bij de authenticatiedienst LemonLdap'
 authentification_locale: 'Of meld u hieronder aan bij GRR met een lokaal account'
@@ -888,7 +887,6 @@ choisir_image_logo: 'Kies een logo dat in de linkerhoek van de bovenste balk wor
 choisir_image_ressource: 'Een of meer afbeeldingen van het middel toevoegen voor de presentatiefiche (alleen png, jpg, gif en webp).'
 choix_statut_CAS_SSO: 'Schakel de CAS-dienst in door hieronder de status te kiezen die wordt toegekend aan personen die zich voor het eerst via de CAS-dienst bij GRR aanmelden. U kunt deze waarde later per gebruiker wijzigen.'
 choix_statut_http_SSO: 'Schakel de HTTP-authenticatiedienst in door de status te kiezen die wordt toegekend aan personen die zich voor het eerst via deze dienst bij GRR aanmelden. U kunt deze waarde later per gebruiker wijzigen.'
-choix_statut_lasso_SSO: 'Schakel de Lasso-dienst in door hieronder de status te kiezen die wordt toegekend aan personen die zich voor het eerst via de Lasso-dienst bij GRR aanmelden. U kunt deze waarde later per gebruiker wijzigen.'
 choix_statut_lcs_SSO: 'Schakel de SSO-dienst van LCS in en kies hieronder de status die wordt toegekend aan personen die zich voor het eerst via de CAS-dienst bij GRR aanmelden. U kunt deze waarde later per gebruiker wijzigen.'
 choix_statut_lemon_SSO: 'Schakel de Lemonldap-dienst in door de status te kiezen die wordt toegekend aan personen die zich voor het eerst via de lemonldap-dienst bij GRR aanmelden. U kunt deze waarde later per gebruiker wijzigen.'
 choixStatutDefaut: 'Kies de status die wordt toegekend aan personen uit de LDAP-directory wanneer zij zich voor het eerst aanmelden. U kunt deze waarde later per gebruiker wijzigen.'
@@ -927,7 +925,6 @@ compte_theme: Thema
 config_cas_attributs: 'Op te halen CAS-attributen die aan de velden van de GRR-database worden gekoppeld (om de CAS-dienst te laten werken, moet u ook uw CAS-server configureren):'
 config_cas_title: 'Ondersteuning van een CAS-omgeving (SSO)'
 config_http_title: 'Ondersteuning van een HTTP-authenticatie'
-config_lasso_title: 'Ondersteuning van een Lasso-omgeving (SSO)'
 config_lcs_title: 'Ondersteuning van een SSO-omgeving van een LCS-server'
 config_lemon_title: 'Ondersteuning van een Lemonldap-omgeving (SSO)'
 configuration_liens_adresses: 'Configuratie van de e-maillinks'
@@ -1403,15 +1400,6 @@ langue_nl-nl: Nederlands
 langue_pl-pl: Pools
 langue_pt-pt: Portugees
 langue_sv-se: Zweeds
-lasso_already_federated: 'U bent al gefedereerd.'
-lasso_defederate_this_account: 'De federatie van dit account met Lasso opheffen'
-lasso_defederated: 'Uw federatie is opgeheven.'
-lasso_federate_this_account: 'Dit account met Lasso federeren'
-lasso_federated: 'U bent gefedereerd.'
-lasso_local_user: 'Lokale gebruiker'
-lasso_nameid_for_idp: 'NameID voor de identiteitsprovider'
-lasso_please_connect: 'Meld u aan bij GRR.'
-lasso_SSO_explain: 'Als u over een Lasso-omgeving (ID-FF 1.2 of SAML 2.0) beschikt, kunt u hieronder het gebruik van deze dienst door GRR inschakelen. Raadpleeg de documentatie van GRR voor meer informatie.'
 last_name: Naam
 lastofmonth: laatste
 lastupdate: 'Laatste update'

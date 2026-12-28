@@ -39,7 +39,6 @@
 													<option value="0" {% if settings.sso_statut == 'no_sso' or settings.sso_statut == '' %} selected {% endif %}></option>
 													<option value="card-cas" {% if settings.sso_statut == 'cas_visiteur' or settings.sso_statut == 'cas_utilisateur' %} selected {% endif %}>{{ trad.config_cas_title }}</option>
 													<option value="card-lemonldap" {% if settings.sso_statut == 'lemon_visiteur' or settings.sso_statut == 'lemon_utilisateur' %} selected {% endif %}>{{ trad.config_lemon_title }}</option>
-													<option value="card-lasso" {% if settings.sso_statut == 'lasso_visiteur' or settings.sso_statut == 'lasso_utilisateur' %} selected {% endif %}>{{ trad.config_lasso_title }}</option>
 													<option value="card-http" {% if settings.sso_statut == 'http_visiteur' or settings.sso_statut == 'http_utilisateur' %} selected {% endif %}>{{ trad.config_http_title }}</option>
 												</select>
 											</div>
@@ -137,25 +136,6 @@
 								</div>
 
 
-								<!-- Cas du Lasso -->
-								<div class="card card-danger" id="card-lasso" style="display: none;">
-									<div class="card-header">
-										<h3 class="card-title">{{ trad.config_lasso_title }}</h3>
-									</div>
-									
-									<div class="card-body">
-										<p>{{ trad.lasso_SSO_explain }}</p>
-
-										<h4>{{ trad.Statut_par_defaut_utilisateurs_importes }}</h4>
-										<p>{{ trad.choix_statut_lasso_SSO }}</p>
-										<div class="form-group row col-sm-12">
-											<input type="radio" name="p_sso_statut" value="lasso_visiteur" id="label_1g" {% if settings.sso_statut == 'lasso_visiteur' %}checked{% endif %} /> <label for="label_1g">{{ trad.statut_visitor }}</label><br>
-											<input type="radio" name="p_sso_statut" value="lasso_utilisateur" id="label_1h" {% if settings.sso_statut == 'lasso_utilisateur' %}checked{% endif %} /> <label for="label_1h">{{ trad.statut_user }}</label><br>
-										</div>
-									</div>
-								</div>
-
-
 								<!-- Cas du HTTP -->
 								<div class="card card-danger" id="card-http" style="display: none;">
 									<div class="card-header">
@@ -228,7 +208,6 @@
 	function afficherEnvironnement(element){
 		document.getElementById('card-cas').style.display = "none";
 		document.getElementById('card-lemonldap').style.display = "none";
-		document.getElementById('card-lasso').style.display = "none";
 		document.getElementById('card-http').style.display = "none";
 
 		var carte = document.getElementById(element.value);

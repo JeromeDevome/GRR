@@ -66,7 +66,7 @@ $trad['TitrePage']     = get_vocab('admin_menu_connexion_externe');
 $trad['SousTitrePage'] = get_vocab('admin_titre_config_sso');
 
 // Valeurs proposées par le formulaire
-$statutsSso = array('cas_visiteur', 'cas_utilisateur', 'lemon_visiteur', 'lemon_utilisateur', 'lasso_visiteur', 'lasso_utilisateur', 'http_visiteur', 'http_utilisateur');
+$statutsSso = array('cas_visiteur', 'cas_utilisateur', 'lemon_visiteur', 'lemon_utilisateur', 'http_visiteur', 'http_utilisateur');
 $versionsCas = array('CAS_VERSION_1_0', 'CAS_VERSION_2_0', 'CAS_VERSION_3_0', 'SAML_VERSION_1_1');
 
 /** Enregistrement **/

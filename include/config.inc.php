@@ -260,13 +260,6 @@ $gc_sso_super_admin = false;
 // (à placer dans personnalisation/configperso.inc.php si plus aucun administrateur ne reçoit son code)
  $gc_double_auth_desactive = false;
 
-#####################################################
-# Paramètres propres à une authentification SSO LASSO
-#####################################################
-// Indiquez ci-dessous le répertoire d'installation du package spkitlasso
-// (la valeur par défaut le cherche dans le 'include_path' de PHP)
-define('SPKITLASSO',"spkitlasso");
-
 ###################
 # Database settings
 ###################

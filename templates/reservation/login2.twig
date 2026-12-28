@@ -94,8 +94,6 @@
                         <a class="btn btn-primary" type="submit" name="submit" href="index.php?force_authentification" style="font-variant: small-caps; width: 100%;" /><i class="fa-solid fa-address-card"></i> {{'authentification_CAS'|trans}}</a>
                     {% elseif settings.sso_statut == "lemon_visiteur" or settings.sso_statut == "lemon_utilisateur" %}
                         <a class="btn btn-primary" type="submit" name="submit" href="index.php" style="font-variant: small-caps; width: 100%;" /><i class="fa-solid fa-address-card"></i> {{'authentification_lemon'|trans}}</a>
-                    {% elseif settings.sso_statut == "lasso_visiteur" or settings.sso_statut == "lasso_utilisateur" %}
-                        <a class="btn btn-primary" type="submit" name="submit" href="index.php" style="font-variant: small-caps; width: 100%;" /><i class="fa-solid fa-address-card"></i> {{'authentification_lasso'|trans}}</a>
                     {% elseif settings.sso_statut == "http_visiteur" or settings.sso_statut == "http_utilisateur" %}
                         <a class="btn btn-primary" type="submit" name="submit" href="index.php" style="font-variant: small-caps; width: 100%;" /><i class="fa-solid fa-address-card"></i> {{'authentification_http'|trans}}</a>
                     {% endif %}

@@ -740,7 +740,6 @@ authentification_base_externe: 'Externe (SSO, LDAP, ...)'
 authentification_base_locale: 'Locale (base GRR)'
 authentification_CAS: "S'authentifier par CAS SSO"
 authentification_http: "S'authentifier par HTTP auprès du serveur"
-authentification_lasso: "S'authentifier auprès du fournisseur d'identité Lasso"
 authentification_lcs: "S'authentifier directement à votre espace perso LCS"
 authentification_lemon: "S'authentifier auprès du Service d'Authentification LemonLdap"
 authentification_locale: 'Ou bien se connecter ci-dessous à GRR avec un compte local'
@@ -835,7 +834,6 @@ choisir_image_logo: 'Choisir un logo à faire apparaître dans le coin gauche du
 choisir_image_ressource: 'Ajouter une ou plusieurs images de la ressource pour la fiche de présentation (png, jpg, gif et webp uniquement).'
 choix_statut_CAS_SSO: "Activez la prise en compte du service CAS en choisissant ci-dessous le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant le service CAS. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
 choix_statut_http_SSO: "Activez la prise en compte du service d'authentification HTTP en choisissant le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant ce service. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
-choix_statut_lasso_SSO: "Activez la prise en compte du service Lasso en choisissant ci-dessous le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant le service Lasso. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
 choix_statut_lcs_SSO: "Activez la prise en compte du service SSO de LCS et choisissez ci-dessous le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant le service CAS. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
 choix_statut_lemon_SSO: "Activez la prise en compte du service Lemonldap en choisissant le statut qui sera attribué aux personnes lorsqu'elles se connectent à GRR pour la première fois en utilisant le service lemonldap. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
 choixStatutDefaut: "Choisissez le statut qui sera attribué aux personnes présentes dans l'annuaire LDAP lorsqu'elles se connectent pour la première fois. Vous pourrez par la suite modifier cette valeur pour chaque utilisateur."
@@ -872,7 +870,6 @@ compte_theme: 'Thème'
 config_cas_attributs: 'Attributs CAS à récupérer et à faire correspondre avec les champs de la base GRR (pour que la prise en compte du service CAS soit opérationnelle, il est nécessaire de configurer également votre serveur CAS) :'
 config_cas_title: "Prise en compte d'un environnement CAS (SSO)"
 config_http_title: "Prise en compte d'une authentification HTTP"
-config_lasso_title: "Prise en compte d'un environnement Lasso (SSO)"
 config_lcs_title: "Prise en compte d'un environnement SSO d'un serveur LCS"
 config_lemon_title: "Prise en compte d'un environnement Lemonldap (SSO)"
 configuration_liens_adresses: 'Configuration des liens email'
@@ -1319,15 +1316,6 @@ langue_nl-nl: Néerlandais
 langue_pl-pl: Polonais
 langue_pt-pt: Portugais
 langue_sv-se: Suédois
-lasso_already_federated: 'Vous êtes déjà fédéré.'
-lasso_defederate_this_account: 'Défédérer ce compte de Lasso'
-lasso_defederated: 'Vous êtes défédéré.'
-lasso_federate_this_account: 'Fédérer ce compte à Lasso'
-lasso_federated: 'Vous êtes fédéré.'
-lasso_local_user: 'Utilisateur local'
-lasso_nameid_for_idp: "NameID pour le fournisseur d'identité"
-lasso_please_connect: 'Veuillez vous connecter dans GRR.'
-lasso_SSO_explain: "Si vous disposez d'un environnement Lasso (ID-FF 1.2 ou SAML 2.0), vous pouvez activer la prise en compte de ce service par GRR ci-dessous. Reportez-vous à la documentation de GRR pour en savoir plus."
 last_name: Nom
 lastofmonth: dernier
 lastupdate: 'Dernière mise à jour'

@@ -28,23 +28,11 @@ final class LogoutController
 
         $bootstrap = $this->applicationContext->boot();
         $context = $bootstrap['context'];
-        global $d, $vocab, $gc_SessionName;
+        global $d, $vocab;
         $d = $context['d'] ?? [];
         $vocab = $context['vocab'] ?? [];
 
         $auto = $request->query->getInt('auto');
-        if (in_array(Settings::get('sso_statut'), ['lasso_visiteur', 'lasso_utilisateur'], true)) {
-            require_once SPKITLASSO.'/lassospkit_public_api.inc.php';
-            session_name($gc_SessionName);
-            session_start();
-            if (!empty($_SESSION['lasso_nameid'])) {
-                lassospkit_set_userid(getUserName());
-                lassospkit_set_nameid($_SESSION['lasso_nameid']);
-                lassospkit_soap_logout();
-                lassospkit_clean();
-            }
-        }
-
         grr_closeSession($auto);
 
         $headers = $this->captureHeaders($bootstrap['headers']);

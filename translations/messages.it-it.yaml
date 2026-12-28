@@ -739,7 +739,6 @@ authentification_base_externe: 'Esterna (SSO, LDAP, ...)'
 authentification_base_locale: 'Locale (database GRR)'
 authentification_CAS: 'Autenticarsi tramite CAS SSO'
 authentification_http: 'Autenticarsi tramite HTTP presso il server'
-authentification_lasso: 'Autenticarsi presso il fornitore di identità Lasso'
 authentification_lcs: 'Autenticare direttamente Si al vostro spazio perso LCS'
 authentification_lemon: 'Autenticarsi presso il Servizio di Autenticazione LemonLdap'
 authentification_locale: 'Oppure connettersi qui sotto a GRR con un account locale'
@@ -834,7 +833,6 @@ choisir_image_logo: "Scegliere un logo da far apparire nell'angolo sinistro dell
 choisir_image_ressource: "Aggiungere una o più immagini della risorsa per la scheda di presentazione (solo png, jpg, gif e webp)."
 choix_statut_CAS_SSO: 'Attivare il supporto del servizio CAS scegliendo qui sotto lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando il servizio CAS. Sarà possibile in seguito modificare questo valore per ogni utente.'
 choix_statut_http_SSO: 'Attivare il supporto del servizio di autenticazione HTTP scegliendo lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando questo servizio. Sarà possibile in seguito modificare questo valore per ogni utente.'
-choix_statut_lasso_SSO: 'Attivare il supporto del servizio Lasso scegliendo qui sotto lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando il servizio Lasso. Sarà possibile in seguito modificare questo valore per ogni utente.'
 choix_statut_lcs_SSO: 'Attivate la presa in conto del servizio SSO di LCS e scegliete sotto lo statuto che sarà attribuito alle persone quando si connettono a GRR per la prima volta utilizzando il servizio Caso. Potrete modificare questo valore per ogni utente in seguito.'
 choix_statut_lemon_SSO: 'Attivare il supporto del servizio Lemonldap scegliendo lo stato che verrà assegnato alle persone quando si connettono a GRR per la prima volta utilizzando il servizio lemonldap. Sarà possibile in seguito modificare questo valore per ogni utente.'
 choixStatutDefaut: 'Scegli lo stato che verrà assegnato alle persone nella directory LDAP quando accedono per la prima volta. Puoi modificare questo valore in seguito per ciascun utente.'
@@ -871,7 +869,6 @@ compte_theme: 'Tema'
 config_cas_attributs: 'Attributi CAS da recuperare e far corrispondere con i campi del database GRR (affinché il supporto del servizio CAS sia operativo, è necessario configurare anche il server CAS):'
 config_cas_title: 'Supporto di un ambiente CAS (SSO)'
 config_http_title: "Supporto di un'autenticazione HTTP"
-config_lasso_title: 'Supporto di un ambiente Lasso (SSO)'
 config_lcs_title: 'Prende in conto di un ambiente naturale SSO di un server LCS'
 config_lemon_title: 'Supporto di un ambiente Lemonldap (SSO)'
 configuration_liens_adresses: 'Configurazione dei link email'
@@ -1318,15 +1315,6 @@ langue_nl-nl: Olandese
 langue_pl-pl: Polacco
 langue_pt-pt: Portoghese
 langue_sv-se: Svedese
-lasso_already_federated: 'Sei già federato.'
-lasso_defederate_this_account: 'Defederare questo account da Lasso'
-lasso_defederated: 'Sei defederato.'
-lasso_federate_this_account: 'Federare questo account a Lasso'
-lasso_federated: 'Sei federato.'
-lasso_local_user: 'Utente locale'
-lasso_nameid_for_idp: 'NameID per il provider di identità'
-lasso_please_connect: 'Accedi a GRR.'
-lasso_SSO_explain: 'Se disponi di un ambiente Lasso (ID-FF 1.2 o SAML 2.0), puoi attivare il supporto di questo servizio da parte di GRR qui sotto. Fai riferimento alla documentazione di GRR per saperne di più.'
 last_name: Cognome
 lastofmonth: ultimo
 lastupdate: 'Ultimo aggiornamento'

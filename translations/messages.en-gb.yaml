@@ -732,7 +732,6 @@ authentification_base_externe: 'External (SSO, LDAP, ...)'
 authentification_base_locale: 'Local (GRR data base)'
 authentification_CAS: 'Authenticate to the Central Authentication Service (SSO)'
 authentification_http: 'Authenticate with HTTP'
-authentification_lasso: 'Authenticate with Lasso ID provider'
 authentification_lcs: 'Authenticate directly to your personal space LCS'
 authentification_lemon: 'Authenticate with LemonLdap service'
 authentification_locale: 'Or connect below to GRR with a local account'
@@ -828,7 +827,6 @@ choisir_image_logo: 'Choose a logo to show in the left corner of the superior ba
 choisir_image_ressource: 'Add one or more images of the resource for the presentation card (png, jpg, gif and webp only)'
 choix_statut_CAS_SSO: 'Enable the CAS service, and choose under which session default users will be authentificated as upon their first log in. You will then be able to change their status for each user accordingly, if necessary.'
 choix_statut_http_SSO: 'Enable the HTTP authentication method, and choose under which session default users will be authentificated as upon their first log in. You will then be able to change their status for each user accordingly, if necessary.'
-choix_statut_lasso_SSO: 'Enable the Lasso service, and choose under which session default users will be authentificated as upon their first log in. You will then be able to change their status for each user accordingly, if necessary.'
 choix_statut_lcs_SSO: 'Enable the SSO service of LCS and choose under which session default users will be authentificated as upon their first log in. You will then be able to change their status for each user accordingly, if necessary.'
 choix_statut_lemon_SSO: 'Enable the Lemonldap service, and choose under which session default users will be authentificated as upon their first log in. You will then be able to change their status for each user accordingly, if necessary.'
 choixStatutDefaut: 'Choose the status which will be assigned to the people present in the LDAP directory when they connect for the first time. You can then modify this value for each user.'
@@ -865,7 +863,6 @@ compte_theme: 'Theme'
 config_cas_attributs: 'CAS attributes to retrieve and match with the fields in the GRR database (for the CAS service to be operational, it is also necessary to configure your CAS server):'
 config_cas_title: 'Consideration of a CAS environment (SSO)'
 config_http_title: 'Consideration of a HTTP authentification'
-config_lasso_title: 'Consideration of a Lasso environment (SSO)'
 config_lcs_title: 'Consideration of a SSO environment of a LCS server'
 config_lemon_title: 'Consideration of a Lemonladp environment (SSO)'
 configuration_liens_adresses: 'email links configuration'
@@ -1311,15 +1308,6 @@ langue_nl-nl: Dutch
 langue_pl-pl: Polish
 langue_pt-pt: Portuguese
 langue_sv-se: Swedish
-lasso_already_federated: "You're already federated"
-lasso_defederate_this_account: 'Disconnect this account of Lasso'
-lasso_defederated: "You're not federated"
-lasso_federate_this_account: 'Federate this account to Lasso'
-lasso_federated: "You're federated"
-lasso_local_user: 'Local user'
-lasso_nameid_for_idp: 'NameID for the provider of identity'
-lasso_please_connect: 'Please connect in GRR'
-lasso_SSO_explain: 'If you have a Lasso environment (ID-FF 1.2 or SAML 2.0), you can activate below the consideration of this service by GRR. Refer to the documentation of GRR to know more about it.'
 last_name: Name
 lastofmonth: last
 lastupdate: 'Latest update'

@@ -214,14 +214,7 @@ function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = 
 			$_statut = "visiteur";
 		else if ($sso == "http_utilisateur")
 			$_statut = "utilisateur";
-		else if ($sso == "lasso_visiteur")
-			$_statut = "visiteur";
-		else if ($sso == "lasso_utilisateur")
-			$_statut = "utilisateur";
-		if ($_user_ext_authentifie != 'lasso')
-			$res_user = grr_session_lire_utilisateur($_login, "password = '' AND etat != 'inactif'");
-		else
-			$res_user = grr_session_lire_utilisateur($_login, "etat != 'inactif'");
+		$res_user = grr_session_lire_utilisateur($_login, "password = '' AND etat != 'inactif'");
 		$num_row = grr_sql_count($res_user);
 		if ($num_row == 1)
 		{
@@ -275,20 +268,9 @@ function grr_opensession_verifier($_login, $_password, $_user_ext_authentifie = 
             else
             {
             //Aucun utilisateur dans la base locale ne porte le même login. On peut continuer la procédure d'importation
-                //1er cas : SSO lasso.
-                if ($sso == "lasso_visiteur" or $sso == "lasso_utilisateur")
-                {
-                    if (!empty($tab_login))
-                    {
-                        $nom_user = $tab_login["nom"];
-                        $email_user = $tab_login["email"];
-                        $prenom_user = $tab_login["fullname"];
-                    }
-                
-                }
-				//2ème cas : LDAP avec SSO CAS ou avec SSO Lemonldap ou avec authentification Apache
+				//LDAP avec SSO CAS ou avec SSO Lemonldap ou avec authentification Apache
 				//on tente de récupérer des infos dans l'annuaire avant d'importer le profil dans GRR
-				else if ((Settings::get("ldap_statut") != '') && (@function_exists("ldap_connect")) && (@file_exists("./personnalisation/config_ldap.inc.php")) && ($_user_ext_authentifie == 'cas' || $_user_ext_authentifie == 'apache'))
+				if ((Settings::get("ldap_statut") != '') && (@function_exists("ldap_connect")) && (@file_exists("./personnalisation/config_ldap.inc.php")) && ($_user_ext_authentifie == 'cas' || $_user_ext_authentifie == 'apache'))
                 {
                 // On initialise au cas où on ne réussit pas à récupérer les infos dans l'annuaire.
                     $l_nom = $_login;

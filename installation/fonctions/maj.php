@@ -1583,6 +1583,11 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_j_user_room ADD idgroupes INT NOT NULL DEFAULT '0' AFTER id_room, DROP PRIMARY KEY, ADD PRIMARY KEY (login, id_room, idgroupes);");
 
+		// SSO Lasso supprimé : retour à l'authentification locale si ce mode était encore actif
+		$exists = grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_setting WHERE NAME='sso_statut' AND VALUE IN ('lasso_visiteur', 'lasso_utilisateur')");
+		if ($exists > 0)
+			$result_inter .= traiteRequete("DELETE FROM ".TABLE_PREFIX."_setting WHERE NAME='sso_statut' AND VALUE IN ('lasso_visiteur', 'lasso_utilisateur')");
+
 		if ($result_inter == '')
 			$result .= formatresult("Ok !","<span style='color:green;'>","</span>");
 		else

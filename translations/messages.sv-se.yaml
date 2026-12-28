@@ -787,7 +787,6 @@ authentification_base_externe: 'Extern (SSO, LDAP, ...)'
 authentification_base_locale: 'Lokal (GRR-databas)'
 authentification_CAS: 'Logga in via CAS SSO'
 authentification_http: 'Logga in via HTTP mot servern'
-authentification_lasso: 'Logga in hos identitetsleverantören Lasso'
 authentification_lcs: 'Logga in direkt på ditt personliga LCS-utrymme'
 authentification_lemon: 'Logga in hos autentiseringstjänsten LemonLdap'
 authentification_locale: 'Eller logga in i GRR nedan med ett lokalt konto'
@@ -888,7 +887,6 @@ choisir_image_logo: 'Välj en logotyp som ska visas i vänstra hörnet av den ö
 choisir_image_ressource: 'Lägg till en eller flera bilder av resursen för presentationsbladet (endast png, jpg, gif och webp).'
 choix_statut_CAS_SSO: 'Aktivera CAS-tjänsten genom att nedan välja den status som tilldelas personer när de loggar in i GRR för första gången via CAS-tjänsten. Du kan senare ändra värdet för varje användare.'
 choix_statut_http_SSO: 'Aktivera HTTP-autentiseringstjänsten genom att välja den status som tilldelas personer när de loggar in i GRR för första gången via denna tjänst. Du kan senare ändra värdet för varje användare.'
-choix_statut_lasso_SSO: 'Aktivera Lasso-tjänsten genom att nedan välja den status som tilldelas personer när de loggar in i GRR för första gången via Lasso-tjänsten. Du kan senare ändra värdet för varje användare.'
 choix_statut_lcs_SSO: 'Aktivera LCS SSO-tjänst och välj nedan den status som tilldelas personer när de loggar in i GRR för första gången via CAS-tjänsten. Du kan senare ändra värdet för varje användare.'
 choix_statut_lemon_SSO: 'Aktivera Lemonldap-tjänsten genom att välja den status som tilldelas personer när de loggar in i GRR för första gången via lemonldap-tjänsten. Du kan senare ändra värdet för varje användare.'
 choixStatutDefaut: 'Välj den status som tilldelas personer i LDAP-katalogen när de loggar in för första gången. Du kan senare ändra värdet för varje användare.'
@@ -927,7 +925,6 @@ compte_theme: Tema
 config_cas_attributs: 'CAS-attribut som ska hämtas och mappas mot fälten i GRR-databasen (för att CAS-tjänsten ska fungera måste du också konfigurera din CAS-server):'
 config_cas_title: 'Användning av en CAS-miljö (SSO)'
 config_http_title: 'Användning av HTTP-autentisering'
-config_lasso_title: 'Användning av en Lasso-miljö (SSO)'
 config_lcs_title: 'Användning av en SSO-miljö från en LCS-server'
 config_lemon_title: 'Användning av en Lemonldap-miljö (SSO)'
 configuration_liens_adresses: 'Konfiguration av e-postlänkar'
@@ -1403,15 +1400,6 @@ langue_nl-nl: Nederländska
 langue_pl-pl: Polska
 langue_pt-pt: Portugisiska
 langue_sv-se: Svenska
-lasso_already_federated: 'Du är redan federerad.'
-lasso_defederate_this_account: 'Avfederera detta konto från Lasso'
-lasso_defederated: 'Du är avfedererad.'
-lasso_federate_this_account: 'Federera detta konto med Lasso'
-lasso_federated: 'Du är federerad.'
-lasso_local_user: 'Lokal användare'
-lasso_nameid_for_idp: 'NameID för identitetsleverantören'
-lasso_please_connect: 'Logga in i GRR.'
-lasso_SSO_explain: 'Om du har en Lasso-miljö (ID-FF 1.2 eller SAML 2.0) kan du nedan aktivera GRR:s stöd för denna tjänst. Se GRR:s dokumentation för mer information.'
 last_name: Efternamn
 lastofmonth: sista
 lastupdate: 'Senaste uppdatering'
