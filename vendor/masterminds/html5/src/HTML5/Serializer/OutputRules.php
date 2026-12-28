@@ -10,6 +10,7 @@
 namespace Masterminds\HTML5\Serializer;
 
 use Masterminds\HTML5\Elements;
+use Masterminds\HTML5\Parser\DOMTreeBuilder;
 
 /**
  * Generate the output html5 based on element rules.
@@ -56,6 +57,11 @@ class OutputRules implements RulesInterface
     protected $outputMode;
 
     private $xpath;
+
+    /**
+     * The number of noscript elements around the node being written.
+     */
+    private $noscriptDepth = 0;
 
     protected $nonBooleanAttributes = array(
         /*
@@ -210,42 +216,126 @@ class OutputRules implements RulesInterface
         }
 
         // If we are in SVG or MathML there is special handling.
-        // Using if/elseif instead of switch because it's faster in PHP.
-        if ('svg' == $name) {
-            $this->outputMode = static::IM_IN_SVG;
+        $previousMode = $this->outputMode;
+        // Checked here to spare plain HTML elements the method call
+        if (static::IM_IN_HTML !== $previousMode || 'svg' === $name || 'math' === $name || 'mglyph' === $name || 'malignmark' === $name) {
+            $this->outputMode = $this->elementMode($ele, $name);
+        }
+        if ('svg' === $name) {
             $name = Elements::normalizeSvgElement($name);
-        } elseif ('math' == $name) {
-            $this->outputMode = static::IM_IN_MATHML;
         }
 
+        $isNoscript = 0 === strcasecmp($ele->localName, 'noscript');
+
         $this->openTag($ele);
+        // Counted after the opening tag, attrs() takes care of the ones of noscript itself.
+        if ($isNoscript) {
+            ++$this->noscriptDepth;
+        }
         // The tag is already self-closed (`<svg />` or `<math />`) in `openTag` if there are no child nodes.
         $handledAsVoidTag = $this->outputMode !== static::IM_IN_HTML && !$ele->hasChildNodes();
 
-        if (Elements::isA($name, Elements::TEXT_RAW)) {
+        if (Elements::isA($name, Elements::TEXT_RAW) && $this->isHtmlContent($ele)) {
             foreach ($ele->childNodes as $child) {
                 if ($child instanceof \DOMCharacterData) {
-                    $this->wr($child->data);
+                    $this->wr($this->keepInNoscript($child->data));
                 } elseif ($child instanceof \DOMElement) {
                     $this->element($child);
                 }
             }
         } else {
+            $mode = $this->outputMode;
+            if (static::IM_IN_HTML !== $mode && Elements::isHtmlIntegrationPoint(
+                static::IM_IN_SVG === $mode, $name, $ele->hasAttribute('encoding') ? $ele->getAttribute('encoding') : null
+            )) {
+                $this->outputMode = static::IM_IN_HTML;
+            }
+
+            // The parser ignores the first newline in these elements, so write another one to keep the one in the content.
+            if (static::IM_IN_HTML === $this->outputMode && Elements::isA($name, Elements::IGNORE_FIRST_NEWLINE)
+                && $ele->firstChild instanceof \DOMText && "\n" === substr($ele->firstChild->data, 0, 1)
+            ) {
+                $this->wr("\n");
+            }
+
             // Handle children.
             if ($ele->hasChildNodes()) {
                 $this->traverser->children($ele->childNodes);
             }
 
-            // Close out the SVG or MathML special handling.
-            if ('svg' == $name || 'math' == $name) {
-                $this->outputMode = static::IM_IN_HTML;
-            }
+            $this->outputMode = $mode;
+        }
+
+        if ($isNoscript) {
+            --$this->noscriptDepth;
         }
 
         // If not unary, add a closing tag.
         if (!$handledAsVoidTag && !Elements::isA($name, Elements::VOID_TAG)) {
             $this->closeTag($ele);
         }
+
+        // Close out the SVG or MathML special handling.
+        $this->outputMode = $previousMode;
+    }
+
+    /**
+     * The output mode of an element, given the one of its parent.
+     */
+    private function elementMode(\DOMElement $ele, string $name): int
+    {
+        if (static::IM_IN_HTML !== $this->outputMode) {
+            return 'svg' === $name && $ele->parentNode instanceof \DOMElement && 'annotation-xml' === $ele->parentNode->localName
+                ? static::IM_IN_SVG : $this->outputMode;
+        }
+
+        if ('svg' === $name) {
+            return static::IM_IN_SVG;
+        }
+
+        if ('math' === $name || (('mglyph' === $name || 'malignmark' === $name)
+            && DOMTreeBuilder::NAMESPACE_MATHML === $ele->namespaceURI
+            && $ele->parentNode instanceof \DOMElement && Elements::isMathMlTextIntegrationPoint($ele->parentNode->localName))) {
+            return static::IM_IN_MATHML;
+        }
+
+        return static::IM_IN_HTML;
+    }
+
+    /**
+     * Whether a browser reads the content of an element as HTML, not as SVG or MathML. Only HTML elements have raw text.
+     *
+     * The output mode tells how a browser reads the output, the namespace covers
+     * elements which are serialized without their ancestors.
+     */
+    private function isHtmlContent(\DOMNode $ele): bool
+    {
+        return static::IM_IN_HTML === $this->outputMode
+            && DOMTreeBuilder::NAMESPACE_SVG !== $ele->namespaceURI
+            && DOMTreeBuilder::NAMESPACE_MATHML !== $ele->namespaceURI;
+    }
+
+    /**
+     * Whether a CDATA section written in HTML mode has to be written as text.
+     *
+     * @param \DOMNode|null $parent The parent of the section.
+     */
+    private function isCdataMarkup($parent): bool
+    {
+        if (!$parent instanceof \DOMElement) {
+            return true;
+        }
+
+        if ($this->isHtmlContent($parent)) {
+            return !Elements::isA($parent->localName, Elements::TEXT_RAW);
+        }
+
+        // An SVG or MathML parent, the content of an integration point is still HTML
+        return Elements::isHtmlIntegrationPoint(
+            DOMTreeBuilder::NAMESPACE_SVG === $parent->namespaceURI,
+            $parent->localName,
+            $parent->hasAttribute('encoding') ? $parent->getAttribute('encoding') : null
+        );
     }
 
     /**
@@ -255,8 +345,8 @@ class OutputRules implements RulesInterface
      */
     public function text($ele)
     {
-        if (isset($ele->parentNode) && isset($ele->parentNode->tagName) && Elements::isA($ele->parentNode->localName, Elements::TEXT_RAW)) {
-            $this->wr($ele->data);
+        if (isset($ele->parentNode) && isset($ele->parentNode->tagName) && Elements::isA($ele->parentNode->localName, Elements::TEXT_RAW) && $this->isHtmlContent($ele->parentNode)) {
+            $this->wr($this->keepInNoscript($ele->data));
 
             return;
         }
@@ -267,15 +357,23 @@ class OutputRules implements RulesInterface
 
     public function cdata($ele)
     {
+        // HTML content has no CDATA sections: browsers read one as a comment which ends at the first ">",
+        // so the rest of it would be markup. Write the content as text then.
+        if (static::IM_IN_HTML === $this->outputMode && false !== strpos($ele->data, '>') && $this->isCdataMarkup($ele->parentNode)) {
+            $this->wr($this->enc($ele->data));
+
+            return;
+        }
+
         // This encodes CDATA.
-        $this->wr($ele->ownerDocument->saveXML($ele));
+        $this->wr($this->keepInNoscript($ele->ownerDocument->saveXML($ele)));
     }
 
     public function comment($ele)
     {
         // These produce identical output.
         // $this->wr('<!--')->wr($ele->data)->wr('-->');
-        $this->wr($ele->ownerDocument->saveXML($ele));
+        $this->wr($this->keepInNoscript($ele->ownerDocument->saveXML($ele)));
     }
 
     /**
@@ -297,7 +395,7 @@ class OutputRules implements RulesInterface
         $this->wr('<?')
             ->wr($ele->target)
             ->wr(' ')
-            ->wr($ele->data)
+            ->wr($this->keepInNoscript($ele->data))
             ->wr('?>');
     }
 
@@ -314,7 +412,12 @@ class OutputRules implements RulesInterface
 
         foreach ($this->xpath->query('namespace::*[not(.=../../namespace::*)]', $ele) as $nsNode) {
             if (!in_array($nsNode->nodeValue, $this->implicitNamespaces)) {
-                $this->wr(' ')->wr($nsNode->nodeName)->wr('="')->wr($this->enc((string) $nsNode->nodeValue, true))->wr('"');
+                $val = $this->enc((string) $nsNode->nodeValue, true);
+                if ($this->noscriptDepth || 0 === strcasecmp($ele->localName, 'noscript')) {
+                    $val = str_replace('<', '&lt;', $val);
+                }
+
+                $this->wr(' ')->wr($nsNode->nodeName)->wr('="')->wr($val)->wr('"');
             }
         }
     }
@@ -357,10 +460,14 @@ class OutputRules implements RulesInterface
         // TODO: Currently, this always writes name="value", and does not do
         // value-less attributes.
         $map = $ele->attributes;
+        $inNoscript = $this->noscriptDepth || 0 === strcasecmp($ele->localName, 'noscript');
         $len = $map->length;
         for ($i = 0; $i < $len; ++$i) {
             $node = $map->item($i);
             $val = $this->enc($node->value, true);
+            if ($inNoscript) {
+                $val = str_replace('<', '&lt;', $val);
+            }
 
             // XXX: The spec says that we need to ensure that anything in
             // the XML, XMLNS, or XLink NS's should use the canonical
@@ -446,6 +553,20 @@ class OutputRules implements RulesInterface
         if ($this->outputMode == static::IM_IN_HTML || $ele->hasChildNodes()) {
             $this->wr('</')->wr($this->traverser->isLocalElement($ele) ? $ele->localName : $ele->tagName)->wr('>');
         }
+    }
+
+    /**
+     * Stop content that is written unescaped from closing a surrounding noscript.
+     *
+     * With scripting enabled, a browser reads noscript as raw text: it ends at the first "</noscript".
+     */
+    private function keepInNoscript(string $data): string
+    {
+        if (!$this->noscriptDepth) {
+            return $data;
+        }
+
+        return preg_replace('~</(?=noscript)~i', '<\\/', $data);
     }
 
     /**
