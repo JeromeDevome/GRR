@@ -2012,7 +2012,7 @@ function show_icon_keyTwig($area_id)
 }
 
 /**
- * Groupes donnant l'administration d'au moins un site ou un domaine.
+ * Groupes donnant l'administration d'au moins un site ou un domaine, ou la gestion d'au moins une ressource.
  * Seul un administrateur général peut en changer les membres, sinon un gestionnaire d'utilisateurs pourrait s'attribuer ces droits.
  *
  * @return int[] identifiants des groupes
@@ -2020,7 +2020,7 @@ function show_icon_keyTwig($area_id)
 function groupes_administration()
 {
 	$groupes = array();
-	$res = grr_sql_query("SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_site UNION SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_area");
+	$res = grr_sql_query("SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_site UNION SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_area UNION SELECT idgroupes FROM ".TABLE_PREFIX."_j_groupadmin_room");
 	if ($res)
 		for ($i = 0; ($row = grr_sql_row($res, $i)); $i++)
 			$groupes[] = (int)$row[0];
@@ -2060,6 +2060,7 @@ function synchro_groupe($idGroupe, $action)
 			}
 		}
 
+		// COLLATE dans les requêtes ci-dessous : selon l'historique des mises à jour, les deux colonnes login n'ont pas la même collation
 		// Administration des sites (réservée aux statuts pouvant administrer, comme pour les droits individuels)
 		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_useradmin_site WHERE idgroupes = ?";
 		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
@@ -2069,7 +2070,7 @@ function synchro_groupe($idGroupe, $action)
 			SELECT DISTINCT u.login, jg.id_site, jg.idgroupes
 			FROM ".TABLE_PREFIX."_j_groupadmin_site jg
 			JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes
-			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login
+			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login COLLATE utf8mb4_general_ci
 			WHERE jg.idgroupes = ? AND u.statut IN ('utilisateur', 'gestionnaire_utilisateur')";
 		if (grr_sql_command($sql2, "i", [$idGroupe]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
@@ -2107,8 +2108,22 @@ function synchro_groupe($idGroupe, $action)
 			SELECT DISTINCT u.login, jg.id_area, jg.idgroupes
 			FROM ".TABLE_PREFIX."_j_groupadmin_area jg
 			JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes
-			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login
+			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login COLLATE utf8mb4_general_ci
 			WHERE jg.idgroupes = ? AND u.statut IN ('utilisateur', 'gestionnaire_utilisateur', 'administrateur')";
+		if (grr_sql_command($sql2, "i", [$idGroupe]) < 0)
+			fatal_error(1, "<p>" . grr_sql_error());
+
+		// Gestion des ressources (réservée aux statuts pouvant gérer, comme pour les droits individuels)
+		$sql1 = "DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE idgroupes = ?";
+		if (grr_sql_command($sql1, "i", [$idGroupe]) < 0)
+			fatal_error(0, get_vocab('message_records_error') . grr_sql_error());
+
+		$sql2 = "INSERT INTO ".TABLE_PREFIX."_j_user_room (login, id_room, idgroupes)
+			SELECT DISTINCT u.login, jg.id_room, jg.idgroupes
+			FROM ".TABLE_PREFIX."_j_groupadmin_room jg
+			JOIN ".TABLE_PREFIX."_utilisateurs_groupes ug ON jg.idgroupes = ug.idgroupes
+			JOIN ".TABLE_PREFIX."_utilisateurs u ON u.login = ug.login COLLATE utf8mb4_general_ci
+			WHERE jg.idgroupes = ? AND u.statut IN ('utilisateur', 'gestionnaire_utilisateur')";
 		if (grr_sql_command($sql2, "i", [$idGroupe]) < 0)
 			fatal_error(1, "<p>" . grr_sql_error());
 
@@ -4553,7 +4568,7 @@ function find_active_user_room ($id_room)
 
 	// Raison : 1:Gestionnaire de la ressource; 2:Admin du domaine; 3:Admin site; 4:Admins
 	$emails = array ();
-	$sql = "select email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_user_room
+	$sql = "select distinct email from ".TABLE_PREFIX."_utilisateurs, ".TABLE_PREFIX."_j_user_room
 	where ".TABLE_PREFIX."_utilisateurs.etat = 'actif' AND ".TABLE_PREFIX."_utilisateurs.desactive_mail = 0 AND 
 	".TABLE_PREFIX."_utilisateurs.login = ".TABLE_PREFIX."_j_user_room.login and 
 	id_room = ?";

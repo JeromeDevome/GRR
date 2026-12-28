@@ -109,7 +109,7 @@ final class AccessRightsController
             .'WHERE j.id_area=? ORDER BY u.nom, u.prenom', (int) $areaId
         );
         $resourceAdmins = $this->loadUsers(
-            'SELECT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
+            'SELECT DISTINCT u.login, u.nom, u.prenom, u.etat FROM '.TABLE_PREFIX.'_utilisateurs u '
             .'LEFT JOIN '.TABLE_PREFIX.'_j_user_room j ON u.login=j.login '
             .'WHERE j.id_room=? ORDER BY u.nom, u.prenom', (int) $roomId
         );

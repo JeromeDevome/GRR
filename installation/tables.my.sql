@@ -252,6 +252,14 @@ CREATE TABLE grr_j_groupadmin_area (
 	PRIMARY KEY (`idgroupes`, `id_area`)
 );
 
+-- grr_j_groupadmin_room
+DROP TABLE IF EXISTS grr_j_groupadmin_room;
+CREATE TABLE grr_j_groupadmin_room (
+	`idgroupes` int NOT NULL,
+	`id_room` int NOT NULL DEFAULT '0',
+	PRIMARY KEY (`idgroupes`, `id_room`)
+);
+
 -- grr_j_groupadmin_site
 DROP TABLE IF EXISTS grr_j_groupadmin_site;
 CREATE TABLE grr_j_groupadmin_site (
@@ -299,7 +307,8 @@ DROP TABLE IF EXISTS grr_j_user_room;
 CREATE TABLE grr_j_user_room (
 	`login` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL default '',
 	`id_room` int(11) NOT NULL default '0',
-	PRIMARY KEY (`login`, `id_room`)
+	`idgroupes` int(11) NOT NULL default '0',
+	PRIMARY KEY (`login`, `id_room`, `idgroupes`)
 );
 
 -- grr_j_user_site

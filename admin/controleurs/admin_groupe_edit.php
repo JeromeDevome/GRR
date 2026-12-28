@@ -136,7 +136,7 @@ $retry = false;
 		{
 			VerifyModeDemo();
 
-			// Groupe administrant un site ou un domaine : membres modifiables par un administrateur général uniquement
+			// Groupe administrant un site ou un domaine, ou gérant une ressource : membres modifiables par un administrateur général uniquement
 			if (SecuAccess::UserLevel(getUserName(), -1) < 6 && in_array((int)$p_idgroupe, groupes_administration(), true))
 			{
 				showAccessDenied($back);

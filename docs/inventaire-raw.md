@@ -3,7 +3,7 @@
 Fichier généré par `php bin/inventaire_raw.php > docs/inventaire-raw.md` : ne pas le modifier à la main.
 Règles et marche à suivre : [securite-affichage-twig.md](securite-affichage-twig.md).
 
-Total : **267** sorties.
+Total : **268** sorties.
 
 | Famille | Nombre | Signification |
 |---|---|---|
@@ -13,7 +13,7 @@ Total : **267** sorties.
 | `RICHE` | 0 | HTML saisi volontairement (éditeur, administrateur) encore en \|raw : à passer en \|html_sur |
 | `MODULE` | 6 | HTML produit par un module installé : le module est du code, il est de confiance comme lui |
 | `MSG` | 21 | Message construit par le code : vérifier que les valeurs insérées sont échappées |
-| `CODE` | 111 | HTML, CSS ou URL construit par le code : vérifier le PHP qui le construit |
+| `CODE` | 112 | HTML, CSS ou URL construit par le code : vérifier le PHP qui le construit |
 | `TRAD` | 26 | Traduction (fichiers translations/) : sûr |
 | `JSON` | 68 | JavaScript avec json_encode : sûr |
 
@@ -74,8 +74,8 @@ Total : **267** sorties.
 |---|---|---|---|
 | admin/templates/admin_infos.twig | 30 | html | `d.maj_bdd \|raw` |
 | admin/templates/admin_infos.twig | 31 | html | `d.maj_SiteGRR \|raw` |
-| admin/templates/admin_infos.twig | 87 | html | `infosPHP \|raw` |
-| admin/templates/admin_infos.twig | 95 | html | `d.infosConfigVar \|raw` |
+| admin/templates/admin_infos.twig | 88 | html | `infosPHP \|raw` |
+| admin/templates/admin_infos.twig | 96 | html | `d.infosConfigVar \|raw` |
 | admin/templates/admin_mail_serveur.twig | 11 | html | `msgSyst.messageInfo(trad.admin_email_manager, d.message\|raw)` |
 | admin/templates/confirmation.twig | 11 | html | `d.messageConfirmation \|raw` |
 | admin/templates/confirmation.twig | 13 | html | `d.action1Confirmation \|raw` |
@@ -104,17 +104,18 @@ Total : **267** sorties.
 | admin/templates/admin_calend_ignore.twig | 72 | html | `d.calendrier \|raw` |
 | admin/templates/admin_calend_vacances.twig | 19 | html | `d.liste_annees \|raw` |
 | admin/templates/admin_calend_vacances.twig | 34 | html | `d.calendrier \|raw` |
-| admin/templates/admin_user_modify.twig | 165 | html | `d.optionSite \| raw` |
-| admin/templates/admin_user_modify.twig | 180 | html | `d.optionTheme \| raw` |
-| admin/templates/admin_user_modify.twig | 190 | html | `d.optionLangue \| raw` |
-| admin/templates/admin_user_modify.twig | 217 | html | `d.AdministrateurSite \|raw` |
-| admin/templates/admin_user_modify.twig | 218 | html | `d.AdministrateurDomaine \|raw` |
-| admin/templates/admin_user_modify.twig | 219 | html | `d.ressoureceRestreinte \|raw` |
-| admin/templates/admin_user_modify.twig | 220 | html | `d.AdministrateurOuRien \|raw` |
+| admin/templates/admin_user_modify.twig | 170 | html | `d.optionSite \| raw` |
+| admin/templates/admin_user_modify.twig | 185 | html | `d.optionTheme \| raw` |
+| admin/templates/admin_user_modify.twig | 195 | html | `d.optionLangue \| raw` |
+| admin/templates/admin_user_modify.twig | 222 | html | `d.AdministrateurSite \|raw` |
+| admin/templates/admin_user_modify.twig | 223 | html | `d.AdministrateurDomaine \|raw` |
+| admin/templates/admin_user_modify.twig | 224 | html | `d.ressoureceRestreinte \|raw` |
+| admin/templates/admin_user_modify.twig | 225 | html | `d.AdministrateurOuRien \|raw` |
 | admin/templates/layout.twig | 70 | attr | `d.lienCompte\|raw` |
+| templates/account/doubleauth.twig | 51 | html | `contenuModules\|raw` |
 | templates/account/layout.twig | 18 | html | `d.sheetcssperso\|raw` |
 | templates/account/layout.twig | 21 | html | `d.sheetcsspersocss\|raw` |
-| templates/account/layout.twig | 36 | attr | `d.pageAccueil\|raw` |
+| templates/account/layout.twig | 39 | attr | `d.pageAccueil\|raw` |
 | templates/account/moncompte.twig | 174 | html | `domainOptions\|raw` |
 | templates/account/moncompte.twig | 175 | html | `resourceOptions\|raw` |
 | templates/reservation/_header.twig | 12 | attr | `d.pageAccueil\|raw` |
@@ -271,9 +272,9 @@ Total : **267** sorties.
 | admin/templates/admin_email_manager.twig | 166 | js | `d.enregistrement\|json_encode\|raw` |
 | admin/templates/admin_email_manager.twig | 170 | js | `d.msgToast\|json_encode\|raw` |
 | admin/templates/admin_import.twig | 448 | js | `d.langueUser\|default('fr')\|slice(0, 2)\|json_encode\|raw` |
-| admin/templates/admin_mail_serveur.twig | 139 | js | `d.enregistrement\|json_encode\|raw` |
-| admin/templates/admin_mails.twig | 87 | js | `trad.message_records\|json_encode\|raw` |
-| admin/templates/admin_mails.twig | 89 | js | `d.enregistrement\|json_encode\|raw` |
+| admin/templates/admin_mail_serveur.twig | 144 | js | `d.enregistrement\|json_encode\|raw` |
+| admin/templates/admin_mails.twig | 89 | js | `trad.message_records\|json_encode\|raw` |
+| admin/templates/admin_mails.twig | 91 | js | `d.enregistrement\|json_encode\|raw` |
 | admin/templates/admin_module_config.twig | 24 | js | `d.moduleMessage\|json_encode\|raw` |
 | admin/templates/admin_module_config.twig | 26 | js | `d.moduleMessage\|json_encode\|raw` |
 | admin/templates/admin_nettoyage_bdd.twig | 230 | js | `trad.message_records\|json_encode\|raw` |
@@ -282,7 +283,7 @@ Total : **267** sorties.
 | admin/templates/admin_overload.twig | 161 | js | `d.enregistrement\|json_encode\|raw` |
 | admin/templates/admin_page.twig | 113 | js | `trad.message_records\|json_encode\|raw` |
 | admin/templates/admin_page.twig | 115 | js | `d.enregistrement\|json_encode\|raw` |
-| admin/templates/admin_page_connexion.twig | 315 | js | `d.enregistrement\|json_encode\|raw` |
+| admin/templates/admin_page_connexion.twig | 341 | js | `d.enregistrement\|json_encode\|raw` |
 | admin/templates/admin_page_reservation.twig | 350 | js | `settings.default_area\|json_encode\|raw` |
 | admin/templates/admin_page_reservation.twig | 351 | js | `d.nomUtilisateur\|json_encode\|raw` |
 | admin/templates/admin_page_reservation.twig | 352 | js | `settings.module_multisite\|json_encode\|raw` |
@@ -294,15 +295,15 @@ Total : **267** sorties.
 | admin/templates/admin_page_reservation.twig | 429 | js | `d.enregistrement\|json_encode\|raw` |
 | admin/templates/admin_reservation_bloc.twig | 274 | js | `d.erreur\|json_encode\|raw` |
 | admin/templates/admin_reservation_bloc.twig | 276 | js | `trad.message_records\|json_encode\|raw` |
-| admin/templates/admin_right.twig | 99 | js | `d.msgToast\|json_encode\|raw` |
-| admin/templates/admin_right.twig | 101 | js | `d.msgToast\|json_encode\|raw` |
+| admin/templates/admin_right.twig | 129 | js | `d.msgToast\|json_encode\|raw` |
+| admin/templates/admin_right.twig | 131 | js | `d.msgToast\|json_encode\|raw` |
 | admin/templates/admin_room.twig | 171 | js | `d.msgToast\|json_encode\|raw` |
 | admin/templates/admin_room.twig | 173 | js | `d.msgToast\|json_encode\|raw` |
 | admin/templates/admin_user_demandes.twig | 94 | js | `trad.message_records\|json_encode\|raw` |
 | admin/templates/admin_user_demandes.twig | 96 | js | `d.enregistrement\|json_encode\|raw` |
-| admin/templates/admin_user_modify.twig | 337 | js | `d.enregistrement\|json_encode\|raw` |
-| admin/templates/admin_user_modify.twig | 342 | js | `d.mailCreation.message\|json_encode\|raw` |
-| admin/templates/admin_user_modify.twig | 344 | js | `d.mailCreation.message\|json_encode\|raw` |
+| admin/templates/admin_user_modify.twig | 342 | js | `d.enregistrement\|json_encode\|raw` |
+| admin/templates/admin_user_modify.twig | 347 | js | `d.mailCreation.message\|json_encode\|raw` |
+| admin/templates/admin_user_modify.twig | 349 | js | `d.mailCreation.message\|json_encode\|raw` |
 | admin/templates/champs.twig | 78 | js | `options.config\|default('{}')\|raw` |
 | admin/templates/layout.twig | 254 | js | `rechercheAdmin\|default([])\|json_encode\|raw` |
 | admin/templates/layout.twig | 360 | js | `result[1]\|json_encode\|raw` |

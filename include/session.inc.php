@@ -906,6 +906,7 @@ function grr_session_ouvrir($row, $_login, $est_authentifie_sso)
 				if ($statut_se3 == 'gestionnaire')
 				{
 					$table_user_se3 = "".TABLE_PREFIX."_j_user_room"; $type_res = 'id_room';
+					$filtre_se3 = ' AND idgroupes = 0'; // Conserve les droits issus d'un groupe GRR
 				}
 				if ($table_user_se3 === null)
 					continue;

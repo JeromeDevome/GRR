@@ -48,6 +48,7 @@ if ($p_type == "room")
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry WHERE room_id=?", "i", [(int)$p_room]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_entry_moderate WHERE room_id=?", "i", [(int)$p_room]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_mailuser_room  WHERE id_room=?", "i", [(int)$p_room]);
+		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_groupadmin_room WHERE id_room=?", "i", [(int)$p_room]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_user_room WHERE id_room=?", "i", [(int)$p_room]);
 		grr_sql_command("DELETE FROM ".TABLE_PREFIX."_j_userbook_room WHERE id_room=?", "i", [(int)$p_room]);
 		//Now take out the room itself

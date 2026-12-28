@@ -1577,6 +1577,12 @@ function execute_maj4($version_old_bdd, $gm_version_grr_bdd)
 		if ($exists == 0)
 			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_j_useradmin_area ADD idgroupes INT NOT NULL DEFAULT '0' AFTER id_area, DROP PRIMARY KEY, ADD PRIMARY KEY (login, id_area, idgroupes);");
 
+		// Gestion des ressources par groupe (idgroupes = 0 : droit attribué individuellement)
+		$result_inter .= traiteRequete("CREATE TABLE IF NOT EXISTS ".TABLE_PREFIX."_j_groupadmin_room (`idgroupes` int NOT NULL, `id_room` int NOT NULL DEFAULT '0', PRIMARY KEY (`idgroupes`,`id_room`));");
+		$exists = grr_sql_count(grr_sql_query("SHOW COLUMNS FROM ".TABLE_PREFIX."_j_user_room LIKE 'idgroupes'"));
+		if ($exists == 0)
+			$result_inter .= traiteRequete("ALTER TABLE ".TABLE_PREFIX."_j_user_room ADD idgroupes INT NOT NULL DEFAULT '0' AFTER id_room, DROP PRIMARY KEY, ADD PRIMARY KEY (login, id_room, idgroupes);");
+
 		if ($result_inter == '')
 			$result .= formatresult("Ok !","<span style='color:green;'>","</span>");
 		else

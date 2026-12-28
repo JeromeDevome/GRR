@@ -71,7 +71,7 @@ if (isset($p_user_login) && (SecuAccess::UserLevel(getUserName(),-1,'user') ==  
 	}
 }
 
-// Groupes administrant un site ou un domaine : seul un administrateur général peut y ajouter ou en retirer un utilisateur
+// Groupes administrant un site ou un domaine, ou gérant une ressource : seul un administrateur général peut y ajouter ou en retirer un utilisateur
 if ($p_type > 0 && SecuAccess::UserLevel(getUserName(), -1) < 6)
 {
 	$groupesProteges = groupes_administration();
@@ -604,7 +604,7 @@ $user_etat = '';
 						left join ".TABLE_PREFIX."_j_site_area sa on a.id=sa.id_area
 						left join ".TABLE_PREFIX."_site s on sa.id_site=s.id
 						where s.id=?", "i", [(int)$row_site[0]]);
-					$req_room = "SELECT r.room_name FROM ".TABLE_PREFIX."_room r
+					$req_room = "SELECT DISTINCT r.room_name, r.id FROM ".TABLE_PREFIX."_room r
 					left join ".TABLE_PREFIX."_j_user_room j on r.id=j.id_room
 					left join ".TABLE_PREFIX."_area a on r.area_id=a.id
 					left join ".TABLE_PREFIX."_j_site_area sa on a.id=sa.id_area
@@ -697,7 +697,7 @@ $user_etat = '';
 				$nb_room = grr_sql_query1("SELECT count(r.room_name) FROM ".TABLE_PREFIX."_room r
 					left join ".TABLE_PREFIX."_area a on r.area_id=a.id
 					where a.id=?", "i", [(int)$row_area[0]]);
-				$req_room = "SELECT r.room_name FROM ".TABLE_PREFIX."_room r
+				$req_room = "SELECT DISTINCT r.room_name, r.id FROM ".TABLE_PREFIX."_room r
 				left join ".TABLE_PREFIX."_j_user_room j on r.id=j.id_room
 				left join ".TABLE_PREFIX."_area a on r.area_id=a.id
 				where j.login = ? and a.id=?";
