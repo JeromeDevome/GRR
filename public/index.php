@@ -1,11 +1,13 @@
 <?php
 
+use Devome\Grr\AppEnvironment;
 use Devome\Grr\AppSecret;
 use Devome\Grr\Kernel;
 use Symfony\Component\HttpFoundation\Request;
 
 require dirname(__DIR__).'/vendor/autoload.php';
 
+AppEnvironment::load(dirname(__DIR__));
 AppSecret::load(dirname(__DIR__));
 
 $environment = $_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? 'prod';

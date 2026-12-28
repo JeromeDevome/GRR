@@ -125,6 +125,10 @@ $gc_DebugPHPadm = 0;
 # Gestion de l'affichage des erreurs PHP dans l'interface utilisateur || 0: non ; 1: oui - Defaut 0
 $gc_DebugPHPresa = 0;
 
+# Mode développement de Symfony (barre de débogage, détail des erreurs), jamais sur un site public || 0: non ; 1: oui - Defaut 0
+# A définir dans personnalisation/configperso.inc.php, sur une ligne simple : $gc_symfonyDebug = 1;
+$gc_symfonyDebug = 0;
+
 # Sécurité coockies "None", "Lax" ou "Strict" - Defaut "Strict"
 # Peut être nécessaire de mettre "None" si GRR est utilisé dans un contexte de cross-site (ex: GRR intégré dans une iframe sur un autre site), ou Connexion SSO
 $gc_SameSite = "Strict";

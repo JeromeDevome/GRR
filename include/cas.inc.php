@@ -19,9 +19,9 @@
 // charger le script CAS.php, désormais inclus dans GRR
 include_once('vendor/autoload.php');
 //include_once('./include/CAS.php');
-// Journal et messages détaillés phpCAS uniquement si APP_DEBUG est actif (cf. .htaccess / public/index.php)
+// Journal et messages détaillés phpCAS uniquement si APP_DEBUG est actif (cf. $gc_symfonyDebug)
 $grrCasDebug = filter_var(
-	$_SERVER['APP_DEBUG'] ?? $_SERVER['REDIRECT_APP_DEBUG'] ?? $_ENV['APP_DEBUG'] ?? getenv('APP_DEBUG') ?: false,
+	$_SERVER['APP_DEBUG'] ?? $_SERVER['REDIRECT_APP_DEBUG'] ?? $_ENV['APP_DEBUG'] ?? getenv('APP_DEBUG') ?: ($GLOBALS['gc_symfonyDebug'] ?? false),
 	FILTER_VALIDATE_BOOL
 );
 if ($grrCasDebug) {

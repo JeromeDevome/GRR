@@ -82,9 +82,9 @@ Un premier socle Symfony et Twig est disponible sur `/_symfony` (Apache avec `mo
 
 `APP_SECRET` est une valeur aléatoire propre à chaque installation. L'assistant d'installation la génère et l'enregistre dans `personnalisation/connect.inc.php` (variable `$appSecret`), d'où elle est lue par `public/index.php` et `bin/console`. Pour une installation manuelle, ajoutez cette ligne en générant la valeur avec `php -r "echo bin2hex(random_bytes(32));"`. Une variable d'environnement `APP_SECRET` définie sur le serveur (par exemple `SetEnv APP_SECRET ...` dans le VirtualHost Apache) reste prioritaire.
 
-Le `.htaccess` fourni définit `APP_SECRET` (ainsi que `APP_ENV=dev` et `APP_DEBUG=1`) pour les accès depuis `localhost` uniquement ; cette valeur de développement ne doit pas être réutilisée en production.
+Par défaut, GRR s'exécute en production (`APP_ENV=prod`, sans débogage). Sur un poste de développement, ajoutez `$gc_symfonyDebug = 1;` dans `personnalisation/configperso.inc.php` pour passer en `dev` ; ne le faites jamais sur un site public.
 
-La barre de debug Symfony est installée et activée uniquement dans l'environnement `dev`. Configurez `APP_ENV=dev`, `APP_DEBUG=1` et `APP_SECRET` dans l'environnement du serveur de développement. Ses routes `/_wdt` et `/_profiler` sont transmises au point d'entrée Symfony ; n'activez pas le mode `dev` en production.
+La barre de debug Symfony est installée et activée uniquement dans l'environnement `dev`. Activez-la avec `$gc_symfonyDebug = 1;`, ou en définissant `APP_ENV=dev` et `APP_DEBUG=1` dans l'environnement du serveur de développement (prioritaire). Ses routes `/_wdt` et `/_profiler` sont transmises au point d'entrée Symfony ; n'activez pas le mode `dev` en production.
 
 La console Symfony est accessible avec `php bin/console`.
 

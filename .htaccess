@@ -51,10 +51,6 @@ ErrorDocument 504 /%{reqenv:GRR_BASE}erreur.php
 
 # Interdire l'accès aux dossiers sensibles
 # Utiliser RewriteRule au lieu de DirectoryMatch (plus compatible)
-<IfModule mod_setenvif.c>
-    SetEnvIf Remote_Addr "^(127\.0\.0\.1|::1)$" APP_ENV=dev APP_DEBUG=1 APP_SECRET=grr-local-dev-only-not-for-production-2026
-</IfModule>
-
 <IfModule mod_rewrite.c>
     RewriteEngine On
     # Chemin de base de l'installation sans "/" initial (ex. SITE/GRR/), utilisé par ErrorDocument
