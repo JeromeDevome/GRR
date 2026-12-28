@@ -199,6 +199,64 @@ function nom_sql_valide(?string $nom): bool
 	return is_string($nom) && preg_match('/^[A-Za-z0-9_]+$/D', $nom) === 1;
 }
 
+/**
+ * Vérifie par une ouverture réelle que connect.inc.php peut être écrit (is_writable() n'est pas fiable chez tous les hébergeurs).
+ * Le contenu existant n'est pas modifié ; un fichier créé pour le test est supprimé.
+ * @return string clé de traduction de l'erreur (installation.xx-xx.yaml), vide si l'écriture est possible
+ */
+function erreur_droits(string $fichier): string
+{
+	$existe = file_exists($fichier);
+	$fd = @fopen($fichier, 'ab');
+	if ($fd === false)
+		return $existe ? 'droits_ecriture' : 'droits_creation';
+	fclose($fd);
+	if (!$existe)
+		@unlink($fichier);
+	return '';
+}
+
+/** Crée puis supprime un fichier d'essai dans le dossier : vrai si le serveur web peut y écrire. */
+function dossier_inscriptible(string $dossier): bool
+{
+	$essai = $dossier.'/.grr_essai_'.bin2hex(random_bytes(6));
+	$fd = @fopen($essai, 'xb');
+	if ($fd === false)
+		return false;
+	fclose($fd);
+	return @unlink($essai);
+}
+
+/**
+ * Contrôle un dossier (chemin relatif à la racine de GRR, créé s'il manque) et ses sous-dossiers, sur deux niveaux.
+ * @return list<string> dossiers dans lesquels le serveur web ne peut pas écrire
+ */
+function dossiers_refuses(string $dossier): array
+{
+	$racine = dirname(__DIR__).'/';
+	if (!is_dir($racine.$dossier))
+		@mkdir($racine.$dossier, 0775, true);
+	$refuses = array();
+	$liste = array_merge(array($racine.$dossier), glob($racine.$dossier.'/*', GLOB_ONLYDIR) ?: array(), glob($racine.$dossier.'/*/*', GLOB_ONLYDIR) ?: array());
+	foreach ($liste as $chemin)
+		if (!dossier_inscriptible($chemin))
+			$refuses[] = substr($chemin, strlen($racine));
+	return $refuses;
+}
+
+/** Écrit connect.inc.php en entier ; en cas d'échec (disque plein...), remet l'état précédent et retourne false. */
+function ecrire_connexion(string $fichier, string $contenu): bool
+{
+	$ancien = file_exists($fichier) ? @file_get_contents($fichier) : false;
+	if (@file_put_contents($fichier, $contenu, LOCK_EX) === strlen($contenu))
+		return true;
+	if ($ancien !== false)
+		@file_put_contents($fichier, $ancien, LOCK_EX);
+	elseif (file_exists($fichier))
+		@unlink($fichier);
+	return false;
+}
+
 // ------------------------------------------------------------------------------------------
 // GRR déjà configuré (connect.inc.php présent et base joignable) : état de l'installation
 // ------------------------------------------------------------------------------------------
@@ -270,6 +328,15 @@ if ($etape === 4)
 	{
 		$d['etape'] = 3;
 		$d['erreurMDP'] = 1;
+		afficher_installation($twig, $d);
+	}
+
+	// Avant de créer (et donc de remplacer) les tables : connect.inc.php doit pouvoir être écrit
+	$erreur = erreur_droits($nom_fic);
+	if ($erreur != '')
+	{
+		$d['etape'] = 3;
+		$d['erreurDroits'] = $erreur;
 		afficher_installation($twig, $d);
 	}
 
@@ -377,8 +444,7 @@ if ($etape === 4)
 	}
 
 	// Fichier de connexion
-	$ok = !$erreursSql;
-	if ($ok)
+	if (!$erreursSql)
 	{
 		$conn = "<"."?php\n";
 		$conn .= "# Les quatre lignes suivantes sont à modifier selon votre configuration\n";
@@ -400,12 +466,13 @@ if ($etape === 4)
 		$conn .= "# ligne suivante : clé de chiffrement des mots de passe de configuration (SMTP...), à ne pas modifier\n";
 		$conn .= '$gx_cleSecrete=' . var_export(bin2hex(random_bytes(32)), true) . ";\n";
 		$conn .= "?".">";
-		$ok = @file_put_contents($nom_fic, $conn, LOCK_EX) !== false;
-	}
-
-	if ($ok)
-	{
-		$d['etape'] = 4;
+		if (ecrire_connexion($nom_fic, $conn))
+			$d['etape'] = 4;
+		else
+		{
+			$d['etape'] = 3;
+			$d['erreurDroits'] = file_exists($nom_fic) ? 'droits_ecriture' : 'droits_creation';
+		}
 		afficher_installation($twig, $d);
 	}
 
@@ -491,12 +558,7 @@ if ($etape === 1)
 if ($etape === NULL)
 {
 	$fichierExiste = @file_exists($nom_fic);
-	$erreur = '';
-	if ($fichierExiste && !is_writable($nom_fic))
-		$erreur = 'droits_ecriture';	// clé de traduction (installation.xx-xx.yaml)
-	elseif (!$fichierExiste && !is_writable(dirname($nom_fic)))
-		$erreur = 'droits_creation';
-
+	$erreur = erreur_droits($nom_fic);
 	if ($erreur != '')
 	{
 		$d['etape'] = 'droits';
@@ -540,5 +602,17 @@ $d['mysqltest'] = $gm_mysql_max_valide;
 $d['extensions'] = array();
 foreach (array('fileinfo', 'mbstring', 'mysqli', 'mysqlnd', 'xml', 'dom', 'gd', 'intl') as $extension)
 	$d['extensions'][$extension] = extension_loaded($extension);
+
+// Dossiers dans lesquels GRR écrit : configuration, images, documents, modules / cache de Symfony et des traductions /
+// fichiers temporaires / exports
+$d['dossiers'] = array();
+$d['installationBloquee'] = false;
+foreach (array('personnalisation', 'var/cache', 'temp', 'export') as $dossier)
+{
+	$d['dossiers'][$dossier] = dossiers_refuses($dossier);
+	// Sans ces dossiers, GRR ne peut pas démarrer ; les autres refus sont seulement signalés
+	if (array_intersect(array('personnalisation', 'var/cache', 'var/cache/prod'), $d['dossiers'][$dossier]))
+		$d['installationBloquee'] = true;
+}
 
 afficher_installation($twig, $d);

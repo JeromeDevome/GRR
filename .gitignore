@@ -59,7 +59,11 @@ personnalisation/config_CAS.inc.php
 
 # Fichiers en cours de développement à ignorer
 node_modules/
-/var/
+/CLAUDE.md
+/var/*
+!/var/cache/
+/var/cache/*
+!/var/cache/index.php
 /edit_entry_handler.ori.php
 /test_date.php
 /year-dev.php

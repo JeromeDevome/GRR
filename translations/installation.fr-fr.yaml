@@ -39,6 +39,9 @@ installer: 'Installer GRR'
 php_inferieur: 'Votre version de PHP est inférieure au prérequis.'
 php_non_validee: "Votre version de PHP semble correcte mais n'a pas encore été validée."
 php_incompatible: "GRR n'est pas encore compatible avec cette version de PHP."
+dossier_ecriture: 'Écriture dans « %dossier% »'
+dossier_refuse: 'Le serveur web ne peut pas écrire dans : %dossiers%. Donnez-lui les droits d’écriture sur ces dossiers.'
+verifier_nouveau: 'Vérifier à nouveau'
 connexion_titre: 'Connexion au serveur SQL :'
 connexion_echec: 'La connexion au serveur SQL a échoué.'
 connexion_reussie: 'La connexion au serveur SQL a réussi.'

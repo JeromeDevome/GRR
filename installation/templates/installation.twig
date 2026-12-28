@@ -202,11 +202,22 @@
 										<td></td>
 									</tr>
 								{% endfor %}
+								{% for dossier, refuses in d.dossiers %}
+									<tr>
+										<td>{{ 'dossier_ecriture'|trans({'%dossier%': dossier ~ '/'}) }}</td>
+										<td>{{ ui.statut(refuses is empty) }}</td>
+										<td>{{ refuses ? 'dossier_refuse'|trans({'%dossiers%': refuses|join(', ')}) : '' }}</td>
+									</tr>
+								{% endfor %}
 							</tbody>
 						</table>
 					</div>
 					<div class="card-footer text-center">
-						<a href="?etape=1" class="btn btn-success">{{ 'installer'|trans }}</a>
+						{% if d.installationBloquee %}
+							<a href="install_mysql.php" class="btn btn-warning">{{ 'verifier_nouveau'|trans }}</a>
+						{% else %}
+							<a href="?etape=1" class="btn btn-success">{{ 'installer'|trans }}</a>
+						{% endif %}
 					</div>
 				</div>
 
@@ -310,6 +321,9 @@
 
 				{% if d.SelectBase|default(false) %}
 					{{ ui.message('success', 'selection_titre'|trans, 'base_valide'|trans) }}
+				{% endif %}
+				{% if d.erreurDroits|default('') %}
+					{{ ui.message('danger', 'droits_titre'|trans(dbsys), d.erreurDroits|trans(fichier) ~ ' ' ~ 'droits_ftp'|trans) }}
 				{% endif %}
 				{% if d.erreurMDP|default(false) %}
 					{{ ui.message('danger', 'mdp_titre'|trans, 'mdp_erreur'|trans) }}
