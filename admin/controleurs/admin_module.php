@@ -234,6 +234,12 @@ foreach ($iter as $fileinfo) {
 }
 unset($iter);
 
+// Recherche des mises à jour des modules externes (désactivable par $gc_Recherche_MAJ)
+$majModules = AdminFonctions::RechercheMajModules(AdminFonctions::DescripteursMajModules());
+foreach ($modulesext as $i => $module) {
+	$modulesext[$i]['maj'] = $majModules[$module['dossier']] ?? null;
+}
+
 // Formulaire import module
 $d['upload_Module'] = $gc_upload_Module;
 

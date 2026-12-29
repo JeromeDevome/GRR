@@ -205,6 +205,247 @@ class AdminFonctions
 
         return array($resultText, $resultNum, $derniereVersion);
     }
+
+    /**
+     * Recherche des mises à jour des modules externes.
+     *
+     * Chaque module décrit ses versions publiées dans un JSON (format de maj.json) :
+     *   { "ref": "...", "versions": [ { "version", "date", "grr_mini", "grr_max", "url", "notes" }, ... ] }
+     * - $module_url_maj renseigné dans infos.php : GRR lit ce JSON (https uniquement) ;
+     * - $module_url_maj vide : GRR interroge en un seul appel le serveur officiel, qui renvoie
+     *   { "<ref>": { "ref": "...", "versions": [...] }, ... } pour les modules qu'il connaît.
+     * Les réponses sont mises en cache (24 h, 1 h en cas d'échec) dans var/cache/modules_maj.json.
+     *
+     * @param array $modules [dossier => ['ref' => ..., 'version' => ..., 'url_maj' => ...]]
+     * @return array [dossier => ['etat' => 'a_jour'|'dispo'|'incompatible'|'impossible', 'version', 'date', 'url', 'notes']]
+     *               Un module absent du résultat n'a pas pu être vérifié (recherche désactivée, module inconnu du serveur).
+     */
+    public static function RechercheMajModules(array $modules) {
+        global $gm_version_grr, $gm_grr_devel_url, $gc_Recherche_MAJ;
+
+        $resultats = array();
+        if ($gc_Recherche_MAJ != 1 || count($modules) == 0)
+            return $resultats;
+
+        $cache = self::MajModulesCacheLire();
+        $cacheModifie = false;
+
+        // 1. Modules sans URL propre : un seul appel au serveur officiel
+        $refsCentrales = array();
+        foreach ($modules as $module) {
+            if ($module['url_maj'] === '')
+                $refsCentrales[] = $module['ref'];
+        }
+        $central = null;
+        if (count($refsCentrales) > 0) {
+            $refsCentrales = array_values(array_unique($refsCentrales));
+            sort($refsCentrales);
+            $url = $gm_grr_devel_url."API/majmodules.php?".http_build_query(array('grr' => $gm_version_grr, 'ref' => $refsCentrales));
+            $central = self::MajModulesTelecharger('central:'.implode(',', $refsCentrales), $url, $cache, $cacheModifie, $refsCentrales);
+        }
+
+        // 2. Comparaison, module par module
+        foreach ($modules as $dossier => $module) {
+            if ($module['url_maj'] === '') {
+                if ($central === false) {
+                    $resultats[$dossier] = array('etat' => 'impossible');
+                    continue;
+                }
+                if (!is_array($central) || !isset($central[$module['ref']]) || !is_array($central[$module['ref']]))
+                    continue; // Module inconnu du serveur officiel : rien à afficher
+                $donnees = $central[$module['ref']];
+            } else {
+                if (!self::MajModulesUrlValide($module['url_maj'])) {
+                    $resultats[$dossier] = array('etat' => 'impossible');
+                    continue;
+                }
+                $donnees = self::MajModulesTelecharger('url:'.$module['url_maj'], $module['url_maj'], $cache, $cacheModifie);
+                if (!is_array($donnees)) {
+                    $resultats[$dossier] = array('etat' => 'impossible');
+                    continue;
+                }
+            }
+
+            // Le JSON doit concerner ce module
+            if (isset($donnees['ref']) && $donnees['ref'] !== $module['ref']) {
+                $resultats[$dossier] = array('etat' => 'impossible');
+                continue;
+            }
+
+            $resultats[$dossier] = self::MajModulesComparer($module['version'], $donnees, $gm_version_grr);
+        }
+
+        if ($cacheModifie)
+            self::MajModulesCacheEcrire($cache);
+
+        return $resultats;
+    }
+
+    /**
+     * Modules externes présents dans personnalisation/modules, décrits pour RechercheMajModules().
+     * infos.php est lu dans la portée de la fonction : ses variables ne passent pas d'un module à l'autre.
+     * @return array [dossier => ['ref' => ..., 'version' => ..., 'url_maj' => ...]]
+     */
+    public static function DescripteursMajModules() {
+        $modules = array();
+        $racine = dirname(__DIR__, 2).'/personnalisation/modules/';
+        if (!is_dir($racine))
+            return $modules;
+        foreach (new DirectoryIterator($racine) as $fichier) {
+            if (!$fichier->isDir() || $fichier->isDot())
+                continue;
+            $dossier = $fichier->getFilename();
+            $descripteur = self::DescripteurMajModule($racine.$dossier.'/infos.php', $dossier);
+            if ($descripteur !== null)
+                $modules[$dossier] = $descripteur;
+        }
+        return $modules;
+    }
+
+    private static function DescripteurMajModule($infos, $dossier) {
+        if (!is_file($infos))
+            return null;
+        $module_nom = "";
+        $module_ref = "";
+        $module_version = "";
+        $module_url_maj = "";
+        include $infos;
+        if ($module_nom == "")
+            return null;
+        return array(
+            'ref' => (is_string($module_ref) && $module_ref !== '') ? $module_ref : $dossier,
+            'version' => (string)$module_version,
+            'url_maj' => is_string($module_url_maj) ? trim($module_url_maj) : '',
+        );
+    }
+
+    /**
+     * Synthèse pour le tableau de bord : nombre de modules à mettre à jour et nombre de modules vérifiés.
+     * @return array ['dispo' => int, 'verifies' => int]
+     */
+    public static function SyntheseMajModules() {
+        $dispo = 0;
+        $verifies = 0;
+        foreach (self::RechercheMajModules(self::DescripteursMajModules()) as $maj) {
+            if ($maj['etat'] == 'dispo')
+                $dispo++;
+            if ($maj['etat'] == 'dispo' || $maj['etat'] == 'a_jour')
+                $verifies++;
+        }
+        return array('dispo' => $dispo, 'verifies' => $verifies);
+    }
+
+    // Choisit la version la plus récente compatible avec cette version de GRR et la compare à la version installée
+    private static function MajModulesComparer($versionInstallee, array $donnees, $versionGRR) {
+        if (!isset($donnees['versions']) || !is_array($donnees['versions']))
+            return array('etat' => 'impossible');
+
+        $meilleure = null;
+        $versionValide = false;
+        foreach ($donnees['versions'] as $v) {
+            if (!is_array($v) || !self::MajModulesVersionValide($v['version'] ?? null))
+                continue;
+            $versionValide = true;
+            $mini = $v['grr_mini'] ?? '';
+            $maxi = $v['grr_max'] ?? '';
+            if ($mini !== '' && (!self::MajModulesVersionValide($mini) || version_compare($versionGRR, $mini, '<')))
+                continue;
+            if ($maxi !== '' && (!self::MajModulesVersionValide($maxi) || version_compare($versionGRR, $maxi, '>')))
+                continue;
+            if ($meilleure === null || version_compare($v['version'], $meilleure['version'], '>'))
+                $meilleure = $v;
+        }
+
+        if (!$versionValide)
+            return array('etat' => 'impossible');
+        if ($meilleure === null)
+            return array('etat' => 'incompatible');
+
+        $date = (isset($meilleure['date']) && is_string($meilleure['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $meilleure['date'])) ? $meilleure['date'] : '';
+        $url = (isset($meilleure['url']) && self::MajModulesUrlValide($meilleure['url'])) ? $meilleure['url'] : '';
+        $notes = (isset($meilleure['notes']) && is_string($meilleure['notes'])) ? mb_substr(trim(strip_tags($meilleure['notes'])), 0, 300) : '';
+
+        return array(
+            'etat' => version_compare((string)$versionInstallee, $meilleure['version'], '<') ? 'dispo' : 'a_jour',
+            'version' => $meilleure['version'],
+            'date' => $date,
+            'url' => $url,
+            'notes' => $notes,
+        );
+    }
+
+    private static function MajModulesVersionValide($version) {
+        return is_string($version) && preg_match('/^[0-9][0-9A-Za-z.\-]{0,29}$/', $version);
+    }
+
+    private static function MajModulesUrlValide($url) {
+        return is_string($url) && strlen($url) <= 500 && filter_var($url, FILTER_VALIDATE_URL) !== false
+            && strtolower((string)parse_url($url, PHP_URL_SCHEME)) === 'https';
+    }
+
+    // Lit un JSON distant (via le cache) ; renvoie le tableau décodé, ou false en cas d'échec
+    // $refsAttendues (serveur officiel) : si l'une manque dans la réponse en cache, elle est revérifiée au bout d'1 h et non de 24 h,
+    // pour qu'un module ajouté au serveur après coup soit vu rapidement.
+    private static function MajModulesTelecharger($cle, $url, array &$cache, &$cacheModifie, array $refsAttendues = array()) {
+        $maintenant = time();
+        if (isset($cache[$cle]['t'])) {
+            $duree = $cache[$cle]['ok'] ? 86400 : 3600;
+            if ($cache[$cle]['ok']) {
+                foreach ($refsAttendues as $ref) {
+                    if (!is_array($cache[$cle]['data']) || !isset($cache[$cle]['data'][$ref])) {
+                        $duree = 3600;
+                        break;
+                    }
+                }
+            }
+            if ($maintenant - $cache[$cle]['t'] < $duree)
+                return $cache[$cle]['ok'] ? $cache[$cle]['data'] : false;
+        }
+
+        $ctx = stream_context_create(array(
+            'http' => array(
+                'method' => 'GET',
+                'timeout' => 2,
+                'follow_location' => 1,
+                'max_redirects' => 3, // GitHub redirige releases/latest/download vers le fichier
+                'header' => array('User-Agent: PHP', 'Accept: application/json'),
+            ),
+        ));
+        $json = @file_get_contents($url, false, $ctx, 0, 200000);
+        $donnees = ($json === false) ? null : json_decode($json, true);
+        $ok = is_array($donnees);
+
+        $cache[$cle] = array('t' => $maintenant, 'ok' => $ok, 'data' => $ok ? $donnees : null);
+        $cacheModifie = true;
+
+        return $ok ? $donnees : false;
+    }
+
+    private static function MajModulesCacheFichier() {
+        return dirname(__DIR__, 2).'/var/cache/modules_maj.json';
+    }
+
+    private static function MajModulesCacheLire() {
+        $fichier = self::MajModulesCacheFichier();
+        if (!is_file($fichier))
+            return array();
+        $cache = json_decode((string)@file_get_contents($fichier), true);
+        if (!is_array($cache))
+            return array();
+        // Purge des entrées de plus de 7 jours (modules supprimés, URL changées)
+        foreach ($cache as $cle => $entree) {
+            if (!isset($entree['t']) || time() - $entree['t'] > 604800)
+                unset($cache[$cle]);
+        }
+        return $cache;
+    }
+
+    private static function MajModulesCacheEcrire(array $cache) {
+        $fichier = self::MajModulesCacheFichier();
+        if (!is_dir(dirname($fichier)))
+            @mkdir(dirname($fichier), 0775, true);
+        @file_put_contents($fichier, json_encode($cache), LOCK_EX);
+    }
 }
 
 ?>

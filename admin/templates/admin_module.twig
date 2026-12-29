@@ -32,7 +32,26 @@
 									<tr>
 										<td>{{ module.nom }} ({{ module.dossier }})</td>
 										<td>{{ module.description }}</td>
-										<td>{{ module.version }}</td>
+										<td>
+											{{ module.version }}
+											{% if module.maj %}<!-- Recherche de mise à jour : données distantes, toujours échappées -->
+												<br>
+												{% if module.maj.etat == 'dispo' %}
+													{% if module.maj.url %}
+														<a href="{{ module.maj.url }}" target="_blank" rel="noopener noreferrer" class="badge badge-warning" title="{{ module.maj.notes }}">{{ trad.maj_module_dispo }} : {{ module.maj.version }}</a>
+													{% else %}
+														<span class="badge badge-warning" title="{{ module.maj.notes }}">{{ trad.maj_module_dispo }} : {{ module.maj.version }}</span>
+													{% endif %}
+													{% if module.maj.date %}<small class="text-muted">{{ module.maj.date }}</small>{% endif %}
+												{% elseif module.maj.etat == 'a_jour' %}
+													<span class="badge badge-success">{{ trad.maj_module_a_jour }}</span>
+												{% elseif module.maj.etat == 'incompatible' %}
+													<span class="badge badge-danger">{{ trad.maj_module_incompatible }}</span>
+												{% else %}
+													<span class="badge badge-secondary">{{ trad.maj_module_impossible }}</span>
+												{% endif %}
+											{% endif %}
+										</td>
 										<td>{{ module.auteur|raw }}</td>
 										<td>{{ module.copyright|raw }}</td>
 										<td>
@@ -68,7 +87,7 @@
 										<input type="hidden" name="p" value="admin_module" />
 										<div class="input-group">
 											<div class="custom-file">
-												<input type="file" class="custom-file-input" id="doc_file" name="doc_file" />
+												<input type="file" class="custom-file-input" id="doc_file" name="doc_file" required />
 												<label class="custom-file-label" for="doc_file" data-browse="{{ trad.fichier_joint_parcourir }}">{{ trad.select_fichier }}</label>
 											</div>
 											<div class="input-group-append">

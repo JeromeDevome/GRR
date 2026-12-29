@@ -369,7 +369,9 @@ class AdminTableauBord
 	{
 		global $gm_version_grr;
 		list($texte, $num, $version) = AdminFonctions::RechercheMajGRR();
-		return array('texte' => $texte, 'num' => $num, 'derniere' => $version, 'actuelle' => $gm_version_grr);
+		// Modules externes : réservé aux administrateurs généraux, comme la page des modules
+		$modules = ($this->niveauArea >= 6) ? AdminFonctions::SyntheseMajModules() : null;
+		return array('texte' => $texte, 'num' => $num, 'derniere' => $version, 'actuelle' => $gm_version_grr, 'modules' => $modules);
 	}
 
 	private function donneesRaccourcis()

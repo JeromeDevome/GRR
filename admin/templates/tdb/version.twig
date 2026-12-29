@@ -3,6 +3,11 @@
 	<div class="flex-grow-1">
 		<div><span class="text-muted">{{ trad.tdb_version_installee }}</span> <strong>{{ data.actuelle }}</strong></div>
 		{% if data.derniere %}<div><span class="text-muted">{{ trad.tdb_version_derniere }}</span> <strong>{{ data.derniere }}</strong></div>{% endif %}
+		{% if data.modules and data.modules.dispo > 0 %}
+			<div><a href="?p=admin_module" class="text-warning"><i class="fa-solid fa-puzzle-piece"></i> {{ (data.modules.dispo == 1 ? trad.tdb_modules_maj_un : trad.tdb_modules_maj_n)|replace({'%nb%': data.modules.dispo}) }}</a></div>
+		{% elseif data.modules and data.modules.verifies > 0 %}
+			<div class="text-success"><i class="fa-solid fa-puzzle-piece"></i> {{ trad.tdb_modules_a_jour }}</div>
+		{% endif %}
 	</div>
 	<a href="?p=admin_infos" class="btn btn-sm btn-outline-secondary">{{ trad.num_version_title }}</a>
 </div>
