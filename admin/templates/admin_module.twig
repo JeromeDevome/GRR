@@ -66,8 +66,15 @@
 									<form enctype="multipart/form-data" action="?p=admin_module" id="nom_formulaire" method="post">{{ csrf_champ() }}
 										{{ trad.Module_Ext_Import_Description }}
 										<input type="hidden" name="p" value="admin_module" />
-										<input type="file" name="doc_file" />
-										<button class="btn btn-primary" type="submit" name="p_ok" value="1">{{ trad.admin_import }}</button>
+										<div class="input-group">
+											<div class="custom-file">
+												<input type="file" class="custom-file-input" id="doc_file" name="doc_file" />
+												<label class="custom-file-label" for="doc_file" data-browse="{{ trad.fichier_joint_parcourir }}">{{ trad.select_fichier }}</label>
+											</div>
+											<div class="input-group-append">
+												<button class="btn btn-warning" type="submit" name="p_ok" value="1"><span class="fas fa-upload"></span> {{ trad.admin_import }}</button>
+											</div>
+										</div>
 									</form>
 								</div>
 							</div>
