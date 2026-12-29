@@ -4,6 +4,7 @@
 {% import 'champs.twig' as form %}
 
 {% block css %}
+<link rel="stylesheet" href="./jslib/datatables-bs5/css/dataTables.bootstrap5.min.css">
 {% endblock %}
 
 {% block content %}
@@ -95,7 +96,7 @@
                     <div class="card-body">
                         <div class="tab-content p-0">
                             <form method="POST" id="moderationForm">{{ csrf_champ() }}
-                                <table class="table table-condensed">
+                                <table class="table table-condensed" id="tableModeration">
                                     <thead>
                                         <tr>
                                             <th style="width: 30px;">
@@ -112,6 +113,14 @@
                                             <th>{{ 'nom_beneficiaire'|trans }}</th>
                                             <th></th>
                                         </tr>
+                                        {# Filtres par colonne : sans attribut name, ils ne sont pas envoyés avec le formulaire #}
+                                        <tr class="filtres-colonnes">
+                                            <th></th>
+                                            {% for libelle in [settings.module_multisite == 1 ? 'Site' : 'Domaine', 'room'|trans, 'start_date'|trans, 'created_by'|trans, 'nom_beneficiaire'|trans] %}
+                                            <th><input type="search" class="form-control form-control-sm" data-colonne="{{ loop.index }}" placeholder="{{ 'search_for'|trans }}" aria-label="{{ 'search_for'|trans }} - {{ libelle }}"></th>
+                                            {% endfor %}
+                                            <th></th>
+                                        </tr>
                                     </thead>
                                     <tbody>
                                         {% for resaMode in resas %}
@@ -125,10 +134,10 @@
                                                 <td>{{ resaMode.domaine }}</td>
                                                 {% endif %}
                                                 <td>{{ resaMode.ressource }}</td>
-                                                <td>{{ resaMode.debut }}</td>
+                                                <td data-order="{{ resaMode.debut_ts }}">{{ resaMode.debut }}</td>
                                                 <td>{{ resaMode.createur }}</td>
                                                 <td>{{ resaMode.beneficiaire }}</td>
-                                                <td><a href='{{ resaMode.lien }}'><span class='fa fa-eye'></span></a></td>
+                                                <td><a href="{{ resaMode.lien }}" class="btn btn-info btn-sm" title="{{ 'voir_details'|trans }}" aria-label="{{ 'voir_details'|trans }}"><span class="fa fa-eye" aria-hidden="true"></span></a></td>
                                             </tr>
                                         {% endfor %}
                                     </tbody>
@@ -158,6 +167,40 @@
 {% endblock %}
 
 {% block javascript %}
+{% if resas %}
+<script src="./jslib/datatables/dataTables.min.js"></script>
+<script src="./jslib/datatables-bs5/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    // Tri et filtres par colonne. Pas de pagination : les cases cochées sur une autre page ne seraient pas envoyées
+    $(function() {
+        const table = $('#tableModeration').DataTable({
+            paging: false,
+            autoWidth: false,
+            titleRow: 0, // le tri se fait sur la ligne des titres, pas sur celle des filtres
+            order: [[3, 'asc']],
+            layout: { topStart: null, topEnd: null, bottomStart: null, bottomEnd: null },
+            columnDefs: [
+                { orderable: false, searchable: false, targets: [0, -1] },
+                { className: 'text-start', targets: 3 }
+            ],
+            language: { zeroRecords: {{ 'nothing_found'|trans|json_encode|raw }} }
+        });
+
+        $('#tableModeration .filtres-colonnes input')
+            .on('input', function() {
+                table.column(this.dataset.colonne).search(this.value).draw();
+            })
+            // Entrée validerait le formulaire de modération
+            .on('keydown', function(e) {
+                if (e.key === 'Enter')
+                    e.preventDefault();
+            });
+
+        // Seules les lignes affichées sont envoyées : « Sélectionner tout » suit le filtre
+        table.on('draw', majSelectAll);
+    });
+</script>
+{% endif %}
 <script>
     // Sélectionner/Désélectionner tous les éléments
     // le bloc de modération n'est affiché que s'il y a des réservations à modérer
@@ -170,12 +213,13 @@
     });
 
     // Mettre à jour le bouton "Sélectionner tout" si une case est décochée
+    function majSelectAll() {
+        const total = document.querySelectorAll('.moderation-checkbox').length;
+        const coches = document.querySelectorAll('.moderation-checkbox:checked').length;
+        document.getElementById('selectAll').checked = total > 0 && coches === total;
+    }
     document.querySelectorAll('.moderation-checkbox').forEach(checkbox => {
-        checkbox.addEventListener('change', function() {
-            const allChecked = document.querySelectorAll('.moderation-checkbox:checked').length === 
-                                document.querySelectorAll('.moderation-checkbox').length;
-            document.getElementById('selectAll').checked = allChecked;
-        });
+        checkbox.addEventListener('change', majSelectAll);
     });
 
     // Fonction de confirmation avant action

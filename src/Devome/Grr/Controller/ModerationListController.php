@@ -119,6 +119,7 @@ final class ModerationListController
                     'id' => $reservation['id'],
                     'ressource' => $reservation['room'],
                     'debut' => time_date_string($reservation['start_time'], $context['dformat'] ?? ''),
+                    'debut_ts' => (int) $reservation['start_time'], // tri chronologique de la colonne
                     'createur' => $reservation['create_by'],
                     'beneficiaire' => $reservation['beneficiaire'],
                     'lien' => $link,
