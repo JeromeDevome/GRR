@@ -45,15 +45,6 @@ final class ReservationAjaxController
         }
 
         try {
-            if ($action === 'captcha.inc.php') {
-                return $this->response->capture(
-                    ['context' => [], 'headers' => [], 'status' => Response::HTTP_OK],
-                    static function () use ($projectDir, $action): void {
-                        include $projectDir.'/src/Devome/Grr/LegacyAjax/'.self::SCRIPTS[$action];
-                    },
-                );
-            }
-
             if ($action === 'edit_entry_champs_add.php'
                 && (!$request->query->has('id') || !$request->query->has('areas') || !$request->query->has('room'))
             ) {
