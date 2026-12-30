@@ -307,7 +307,7 @@ $gc_InfosDossier = true;
 # Taille maxi upload fichier import
 #################################
 
-$gc_TailleMaxDocResa = 20971520; // 2 Mo
+$gc_TailleMaxDocResa = 5242880; // en octets (5 Mo)
 
 ################################
 # Liens personnalisé admin

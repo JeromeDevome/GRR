@@ -60,6 +60,7 @@ Version 5.0.0 - En développement
 [Modification] Update libraires JS - @JeromeDevome
 [Modification] Update libraires PHP - @JeromeDevome
 [Modification] Gestion des salles par courrier : TCPDF remplacé par Dompdf, nouvelle mise en page du courrier - @JeromeDevome
+[Modification] Fichiers joints aux réservations : taille maximale par défaut de 5 Mo au lieu de 20 Mo ($gc_TailleMaxDocResa) - @JeromeDevome
 [Modification] Passage sous le framework Symfony 7.4 - a6e74c43e - @JeromeDevome
 [Modification] PHP 8.3 minimum, compatibilité avec PHP 8.6 - 6cfd905b8 - @JeromeDevome
 [Modification] Traductions : fichiers YAML uniques dans le dossier "translations" - a6e74c43e - @JeromeDevome

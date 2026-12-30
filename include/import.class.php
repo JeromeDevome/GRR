@@ -222,6 +222,8 @@ class Import {
             return array($msg);
         }
 
+        $enMo = fn($octets) => str_replace('.', ',', (string)round($octets / 1048576, 2)).' Mo';
+
         // traite chaque fichier
         for ($i = 0; $i < $nb; $i++) {
             $origName = $_FILES['myFiles']['name'][$i];
@@ -229,7 +231,7 @@ class Import {
             $tmpName = $_FILES['myFiles']['tmp_name'][$i];
 
             $msg .= "<p> Fichier : ".$origName;
-            $msg .= "<br>Taille : ".$size;
+            $msg .= "<br>Taille : ".$enMo($size);
 
             // rejette les fichiers à double extension
             if (count(explode('.', $origName)) > 2) {
@@ -245,7 +247,7 @@ class Import {
 
             // contrôle de la taille du fichier par rapport à $gc_TailleMaxDocResa
             if ($size > $gc_TailleMaxDocResa) {
-                $msg .= "<br><span style='color:red'>Erreur, fichier trop volumineux (max : ".$gc_TailleMaxDocResa." octets)</span>";
+                $msg .= "<br><span style='color:red'>Erreur, fichier trop volumineux (max : ".$enMo($gc_TailleMaxDocResa).")</span>";
                 continue;
             }
 
