@@ -192,7 +192,7 @@ class Import {
           $room_id = intval($row[1]);
         }
 
-        $uploadDir = realpath(".")."/personnalisation/".$gc_DossierDoc."/";
+        $uploadDir = dirname(__DIR__)."/personnalisation/".$gc_DossierDoc."/";
         $msg = "";
         // vérifie qu'une réservation est associée
         if ($idResa == -1) {
@@ -216,6 +216,7 @@ class Import {
         }
 
         $nb = count($_FILES['myFiles']['name']);
+        $nbEnregistres = 0;
         if ($nb <= 0) {
             $msg .= "<br><span style='color:red'>Erreur, aucun fichier envoyé</span></p>";
             return array($msg);
@@ -261,9 +262,8 @@ class Import {
 
             // prepare le rename du fichier
             $strf = ""; $chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_";
-            srand(time()*$idResa);
             for ($c = 0; $c < 12; $c++) {
-                $strf .= $chars[rand(0, strlen($chars)-1)];
+                $strf .= $chars[random_int(0, strlen($chars)-1)];
             }
             $fileName = $idResa.$strf.".".$fileExt;
 
@@ -274,6 +274,7 @@ class Import {
                     $msg .= "<br>erreur d'enregistrement sur base de donnée";
                 } else {
                     if ($copie) {
+                        $nbEnregistres++;
                         $msg .= "<br> <span style='color:green'>Fichier enregistré</span></p>";
                         header('Location: semaine?day='.$day.'&month='.$month.'&year='.$year.'&room='.$room_id);
                     } else {
@@ -288,7 +289,7 @@ class Import {
             }
         }
 
-        return array($msg);
+        return array($msg, $nbEnregistres === $nb);
     }
 
 }

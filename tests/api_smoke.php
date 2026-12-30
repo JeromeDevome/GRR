@@ -76,11 +76,19 @@ $response = $kernel->handle(Request::create('/api/v1/me', 'PUT'));
 $json = json_decode((string) $response->getContent(), true);
 check($response->getStatusCode() === 405 && ($json['error']['code'] ?? null) === 'method_not_allowed', '405 au format JSON');
 
-// Sans base de données configurée, le démarrage échoue : l'erreur doit rester du JSON, sans détail interne
+// Sans base de données configurée, le démarrage échoue : l'erreur doit rester du JSON, sans détail interne.
+// Sur un poste où GRR est installé et sa base joignable, l'API répond normalement : ce cas de panne ne peut pas être testé.
 $response = $kernel->handle(Request::create('/api/v1/status'));
 $json = json_decode((string) $response->getContent(), true);
-check(in_array($response->getStatusCode(), [500, 503], true) && isset($json['error']['code']), 'échec du démarrage legacy → JSON ('.$response->getStatusCode().' '.($json['error']['code'] ?? '?').')');
-check(!isset($json['error']['details']), 'pas de détail d\'exception hors mode debug');
+if (is_file($projectDir.'/personnalisation/connect.inc.php')
+    && $response->getStatusCode() === 200
+    && is_array($json) && !isset($json['error'])
+) {
+    echo '  ignoré échec du démarrage legacy → JSON : base de données disponible'.PHP_EOL;
+} else {
+    check(in_array($response->getStatusCode(), [500, 503], true) && isset($json['error']['code']), 'échec du démarrage legacy → JSON ('.$response->getStatusCode().' '.($json['error']['code'] ?? '?').')');
+    check(!isset($json['error']['details']), 'pas de détail d\'exception hors mode debug');
+}
 check(str_starts_with((string) $response->headers->get('Content-Type'), 'application/json'), 'Content-Type JSON');
 
 $html = $kernel->handle(Request::create('/page-inconnue-hors-api'));

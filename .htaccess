@@ -70,6 +70,8 @@ ErrorDocument 504 /%{reqenv:GRR_BASE}erreur.php
     RewriteRule ^\.env(/|$) - [F,L]
     RewriteRule ^\.svn(/|$) - [F,L]
     RewriteRule ^(?:vendor|include|outils|src|config|templates|translations|tests|bin|var|build|docker|node_modules)(/|$) - [F,L,NC]
+    # Fichiers joints aux réservations (docresa, ou <préfixe>docresa en multi-sites) : téléchargés par gestionfichier, qui contrôle les droits
+    RewriteRule ^personnalisation/[^/]*docresa(/|$) - [F,L,NC]
     RewriteRule ^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|[^/]+\.log)$ - [F,L,NC]
 </IfModule>
 

@@ -41,8 +41,6 @@ final class ReservationViewController
 
         $page = verif_page();
 
-        $d["gcDossierDoc"] = $gc_DossierDoc;
-
         /* $fin_session */
         $fin_session = 'n';
         if (!grr_resumeSession())
@@ -704,9 +702,13 @@ final class ReservationViewController
         if ($id != 0 && $droit_acces >= $user_right && $access_file==1){
             $d['accessFile'] = 1;
             $d['countFile'] = count($attached_files);
+            // Résultat d'un ajout ou d'une suppression de fichier, affiché une seule fois
+            $d['messageFichier'] = $_SESSION['grr_fichier_message'] ?? null;
+            unset($_SESSION['grr_fichier_message']);
 
 
-            if ($droit_acces >= $upload_file) { // droit de téléverser
+            // Ajouter ou supprimer un fichier : mêmes règles que ReservationFileController
+            if (!$was_del && $droit_acces >= $upload_file && SecuAccess::IsAllowedToModifyResa($userName, $id)) {
                 $d['uploadFile'] = 1;
             }
         }

@@ -87,7 +87,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     constructor?: string,
  *     from_callable?: CallbackType,
  * }
- * @psalm-type AliasType = string|array{
+ * @psalm-type AliasType = string|ReferenceConfigurator|array{
  *     alias: string,
  *     public?: bool,
  *     deprecated?: DeprecationType,
@@ -827,7 +827,7 @@ namespace Symfony\Component\Routing\Loader\Configurator;
  * @psalm-type AliasConfig = array{
  *     alias: string,
  *     deprecated?: array{package:string, version:string, message?:string},
- * }
+ * }
  * @psalm-type RoutesConfig = array{
  *     "when@dev"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     ...<string, RouteConfig|ImportConfig|AliasConfig>
