@@ -458,7 +458,7 @@ class XmlDescriptor extends Descriptor
                 $argumentXML->setAttribute('type', 'constant');
                 $argumentXML->appendChild(new \DOMText(ltrim(var_export($argument, true), '\\')));
             } else {
-                $argumentXML->appendChild(new \DOMText($argument));
+                $argumentXML->appendChild(new \DOMText($this->formatParameter($argument)));
             }
 
             $nodes[] = $argumentXML;
@@ -511,7 +511,7 @@ class XmlDescriptor extends Descriptor
             $this->appendEventListenerDocument($eventDispatcher, $event, $eventDispatcherXML, $registeredListeners);
         } else {
             // Try to see if "events" exists
-            $registeredListeners = \array_key_exists('events', $options) ? array_combine($options['events'], array_map(static fn ($event) => $eventDispatcher->getListeners($event), $options['events'])) : $eventDispatcher->getListeners();
+            $registeredListeners = \array_key_exists('events', $options) ? array_combine($options['events'], \array_map(static fn ($event) => $eventDispatcher->getListeners($event), $options['events'])) : $eventDispatcher->getListeners();
             ksort($registeredListeners);
 
             foreach ($registeredListeners as $eventListened => $eventListeners) {

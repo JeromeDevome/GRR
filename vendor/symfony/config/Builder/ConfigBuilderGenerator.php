@@ -25,6 +25,7 @@ use Symfony\Component\Config\Definition\PrototypedArrayNode;
 use Symfony\Component\Config\Definition\ScalarNode;
 use Symfony\Component\Config\Definition\VariableNode;
 use Symfony\Component\Config\Loader\ParamConfigurator;
+use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * Generate ConfigBuilders to help create valid config.
@@ -90,7 +91,8 @@ public function NAME(): string
 
     private function writeClasses(): void
     {
-        foreach ($this->classes as $class) {
+        $filesystem = new Filesystem();
+        foreach (array_reverse($this->classes) as $class) {
             $this->buildConstructor($class, $class->getNode());
             $this->buildToArray($class);
             if ($class->getProperties()) {
@@ -101,7 +103,7 @@ public function NAME(): string
             }
             $this->buildSetExtraKey($class);
 
-            file_put_contents($this->getFullPath($class), $class->build());
+            $filesystem->dumpFile($this->getFullPath($class), $class->build());
         }
 
         $this->classes = [];
@@ -464,7 +466,7 @@ public function NAME($value): static
             }
 
             if ($node instanceof EnumNode) {
-                $comment .= \sprintf('@param ParamConfigurator|%s $value', implode('|', array_unique(array_map(static fn ($a) => !$a instanceof \UnitEnum ? var_export($a, true) : '\\'.ltrim(var_export($a, true), '\\'), $node->getValues()))))."\n";
+                $comment .= \sprintf('@param ParamConfigurator|%s $value', implode('|', array_unique(\array_map(static fn ($a) => !$a instanceof \UnitEnum ? var_export($a, true) : '\\'.ltrim(var_export($a, true), '\\'), $node->getValues()))))."\n";
             } else {
                 $parameterTypes = $this->getParameterTypes($node);
                 $comment .= '@param ParamConfigurator|'.implode('|', $parameterTypes).' $value'."\n";

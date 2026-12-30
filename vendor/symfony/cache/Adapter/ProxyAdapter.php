@@ -49,7 +49,7 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
             }
         }
         $this->pool = $pool;
-        $this->poolHash = spl_object_id($pool);
+        $this->poolHash = spl_object_id($pool).':'.$this->namespace;
         $this->namespaceLen = \strlen($namespace);
         $this->defaultLifetime = $defaultLifetime;
         self::$createCacheItem ??= \Closure::bind(
@@ -95,7 +95,8 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
         return $this->pool->get($this->getId($key), function ($innerItem, bool &$save) use ($key, $callback) {
             $item = (self::$createCacheItem)($key, $innerItem, $this->poolHash);
             $item->set($value = $callback($item, $save));
-            (self::$setInnerItem)($innerItem, $item);
+            $expiry = ((array) $item)["\0*\0expiry"] ?? (0 < $this->defaultLifetime ? microtime(true) + $this->defaultLifetime : null);
+            (self::$setInnerItem)($innerItem, $item, $expiry);
 
             return $value;
         }, $beta, $metadata);
@@ -110,7 +111,7 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
 
     public function getItems(array $keys = []): iterable
     {
-        if ($this->namespaceLen) {
+        if ($this->namespaceLen || !$this->pool instanceof NamespacedPoolInterface) {
             foreach ($keys as $i => $key) {
                 $keys[$i] = $this->getId($key);
             }
@@ -140,7 +141,7 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
 
     public function deleteItems(array $keys): bool
     {
-        if ($this->namespaceLen) {
+        if ($this->namespaceLen || !$this->pool instanceof NamespacedPoolInterface) {
             foreach ($keys as $i => $key) {
                 $keys[$i] = $this->getId($key);
             }
@@ -171,9 +172,12 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
         if ($clone->pool instanceof NamespacedPoolInterface) {
             $clone->pool = $clone->pool->withSubNamespace($namespace);
         } else {
-            $clone->namespace .= CacheItem::validateKey($namespace);
+            // Keys can contain any separator that the pool accepts, so sub-namespaces are prefixed with a dot and their length
+            $clone->namespace .= '.'.\strlen(CacheItem::validateKey($namespace)).'.'.$namespace.'_';
             $clone->namespaceLen = \strlen($clone->namespace);
         }
+
+        $clone->poolHash = spl_object_id($clone->pool).':'.$clone->namespace;
 
         return $clone;
     }
@@ -194,9 +198,9 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
         } elseif ($this->pool instanceof AdapterInterface) {
             // this is an optimization specific for AdapterInterface implementations
             // so we can save a round-trip to the backend by just creating a new item
-            $innerItem = (self::$createCacheItem)($this->namespace.$castItem["\0*\0key"], null, $this->poolHash);
+            $innerItem = (self::$createCacheItem)($this->getId($castItem["\0*\0key"]), null, $this->poolHash);
         } else {
-            $innerItem = $this->pool->getItem($this->namespace.$castItem["\0*\0key"]);
+            $innerItem = $this->pool->getItem($this->getId($castItem["\0*\0key"]));
         }
 
         (self::$setInnerItem)($innerItem, $item, $castItem["\0*\0expiry"]);
@@ -212,6 +216,9 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
             if ($this->namespaceLen) {
                 $key = substr($key, $this->namespaceLen);
             }
+            if (\is_string($key) && str_starts_with($key, '..') && !$this->pool instanceof NamespacedPoolInterface) {
+                $key = substr($key, 1);
+            }
 
             yield $key => $f($key, $item, $this->poolHash);
         }
@@ -220,6 +227,11 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
     private function getId(mixed $key): string
     {
         \assert('' !== CacheItem::validateKey($key));
+
+        // Keys that start like a sub-namespace get one more dot
+        if (\is_string($key) && '.' === ($key[0] ?? null) && !$this->pool instanceof NamespacedPoolInterface && preg_match('/^\.[.\d]/', $key)) {
+            $key = '.'.$key;
+        }
 
         return $this->namespace.$key;
     }

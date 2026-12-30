@@ -47,7 +47,7 @@ class PropertyPathBuilder
         }
 
         for (; $offset < $end; ++$offset) {
-            $this->elements[] = $path->getElement($offset);
+            $this->elements[] = $this->getElement($path, $offset);
             $this->isIndex[] = $path->isIndex($offset);
         }
     }
@@ -81,7 +81,8 @@ class PropertyPathBuilder
             throw new OutOfBoundsException(\sprintf('The offset "%s" is not within the property path.', $offset));
         }
 
-        $this->resize($offset, $length, 0);
+        array_splice($this->elements, $offset, $length);
+        array_splice($this->isIndex, $offset, $length);
     }
 
     /**
@@ -108,13 +109,14 @@ class PropertyPathBuilder
             $pathLength = $path->getLength() - $pathOffset;
         }
 
-        $this->resize($offset, $length, $pathLength);
-
+        $elements = $isIndex = [];
         for ($i = 0; $i < $pathLength; ++$i) {
-            $this->elements[$offset + $i] = $path->getElement($pathOffset + $i);
-            $this->isIndex[$offset + $i] = $path->isIndex($pathOffset + $i);
+            $elements[] = $this->getElement($path, $pathOffset + $i);
+            $isIndex[] = $path->isIndex($pathOffset + $i);
         }
-        ksort($this->elements);
+
+        array_splice($this->elements, $offset, $length, $elements);
+        array_splice($this->isIndex, $offset, $length, $isIndex);
     }
 
     /**
@@ -148,6 +150,8 @@ class PropertyPathBuilder
 
         if (null !== $name) {
             $this->elements[$offset] = $name;
+        } elseif ($this->isIndex[$offset]) {
+            $this->elements[$offset] = self::escapeProperty($this->elements[$offset]);
         }
 
         $this->isIndex[$offset] = false;
@@ -191,71 +195,25 @@ class PropertyPathBuilder
         return $string;
     }
 
-    /**
-     * Resizes the path so that a chunk of length $cutLength is
-     * removed at $offset and another chunk of length $insertionLength
-     * can be inserted.
-     */
-    private function resize(int $offset, int $cutLength, int $insertionLength): void
+    private function getElement(PropertyPathInterface $path, int $offset): string
     {
-        // Nothing else to do in this case
-        if ($insertionLength === $cutLength) {
-            return;
+        $element = $path->getElement($offset);
+
+        if (!$path->isIndex($offset)) {
+            $element = self::escapeProperty($element);
         }
 
-        $length = \count($this->elements);
+        return $element.($path->isNullSafe($offset) ? '?' : '');
+    }
 
-        if ($cutLength > $insertionLength) {
-            // More elements should be removed than inserted
-            $diff = $cutLength - $insertionLength;
-            $newLength = $length - $diff;
+    private static function escapeProperty(string $element): string
+    {
+        $element = addcslashes($element, '.[');
 
-            // Shift elements to the left (left-to-right until the new end)
-            // Max allowed offset to be shifted is such that
-            // $offset + $diff < $length (otherwise invalid index access)
-            // i.e. $offset < $length - $diff = $newLength
-            for ($i = $offset; $i < $newLength; ++$i) {
-                $this->elements[$i] = $this->elements[$i + $diff];
-                $this->isIndex[$i] = $this->isIndex[$i + $diff];
-            }
-
-            // All remaining elements should be removed
-            $this->elements = \array_slice($this->elements, 0, $i);
-            $this->isIndex = \array_slice($this->isIndex, 0, $i);
-        } else {
-            $diff = $insertionLength - $cutLength;
-
-            $newLength = $length + $diff;
-            $indexAfterInsertion = $offset + $insertionLength;
-
-            // $diff <= $insertionLength
-            // $indexAfterInsertion >= $insertionLength
-            // => $diff <= $indexAfterInsertion
-
-            // In each of the following loops, $i >= $diff must hold,
-            // otherwise ($i - $diff) becomes negative.
-
-            // Shift old elements to the right to make up space for the
-            // inserted elements. This needs to be done left-to-right in
-            // order to preserve an ascending array index order
-            // Since $i = max($length, $indexAfterInsertion) and $indexAfterInsertion >= $diff,
-            // $i >= $diff is guaranteed.
-            for ($i = max($length, $indexAfterInsertion); $i < $newLength; ++$i) {
-                $this->elements[$i] = $this->elements[$i - $diff];
-                $this->isIndex[$i] = $this->isIndex[$i - $diff];
-            }
-
-            // Shift remaining elements to the right. Do this right-to-left
-            // so we don't overwrite elements before copying them
-            // The last written index is the immediate index after the inserted
-            // string, because the indices before that will be overwritten
-            // anyway.
-            // Since $i >= $indexAfterInsertion and $indexAfterInsertion >= $diff,
-            // $i >= $diff is guaranteed.
-            for ($i = $length - 1; $i >= $indexAfterInsertion; --$i) {
-                $this->elements[$i] = $this->elements[$i - $diff];
-                $this->isIndex[$i] = $this->isIndex[$i - $diff];
-            }
+        if (str_ends_with($element, '\\')) {
+            $element .= '\\';
         }
+
+        return $element;
     }
 }

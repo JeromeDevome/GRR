@@ -120,7 +120,8 @@ trait RedisTrait
             return 'file:'.($m[1] ?? '');
         }, $dsn);
 
-        if (false === $params = parse_url($params)) {
+        // parse_url() rejects "//" when no host nor path follows
+        if (false === $params = parse_url(preg_replace('#^file://\?#', 'file:?', $params))) {
             throw new InvalidArgumentException('Invalid Redis DSN.');
         }
 
@@ -145,6 +146,12 @@ trait RedisTrait
             if (isset($query['host'])) {
                 if (!\is_array($hosts = $query['host'])) {
                     throw new InvalidArgumentException('Invalid Redis DSN: query parameter "host" must be an array.');
+                }
+                if (preg_grep('#^(?:tls|ssl)://#i', array_keys($hosts))) {
+                    // a host written as "tls://host:port" asks for TLS on all connections, like "rediss:"
+                    $tls = true;
+                    $tcpScheme = 'tls';
+                    $hosts = array_combine(preg_replace('#^(?:tls|ssl)://#i', '', array_keys($hosts)), $hosts);
                 }
                 foreach ($hosts as $host => $parameters) {
                     if (\is_int($host)) {
@@ -405,7 +412,11 @@ trait RedisTrait
 
                 try {
                     $context = $params['cluster_relay_context'];
-                    $context['stream'] = self::filterSslOptions($params['ssl'] ?? []) ?: null;
+                    unset($context['stream']);
+
+                    if ($ssl = self::filterSslOptions($params['ssl'] ?? [])) {
+                        $context['stream'] = $ssl;
+                    }
 
                     foreach ($context as $name => $value) {
                         match ($name) {
@@ -595,6 +606,9 @@ trait RedisTrait
 
     protected function doClear(string $namespace): bool
     {
+        $prefix = '';
+        $prefixLen = 0;
+
         if ($this->redis instanceof \Predis\ClientInterface) {
             $prefix = $this->redis->getOptions()->prefix ? $this->redis->getOptions()->prefix->getPrefix() : '';
             $prefixLen = \strlen($prefix ?? '');
@@ -621,7 +635,7 @@ trait RedisTrait
                                 $keys[$i] = substr($key, $prefixLen);
                             }
                         }
-                        $this->doDelete($keys);
+                        $cleared = $this->doDelete($keys) && $cleared;
                     }
                 } while ($cursor);
             }
@@ -644,14 +658,6 @@ trait RedisTrait
         }
 
         foreach ($hosts as $host) {
-            if (!isset($namespace[0])) {
-                $cleared = $host->flushDb() && $cleared;
-                continue;
-            }
-
-            $info = $host->info('Server');
-            $info = !$info instanceof ErrorInterface ? $info['Server'] ?? $info : ['redis_version' => '2.0'];
-
             if ($host instanceof Relay) {
                 $prefix = Relay::SCAN_PREFIX & $host->getOption(Relay::OPT_SCAN) ? '' : $host->getOption(Relay::OPT_PREFIX);
                 $prefixLen = \strlen($host->getOption(Relay::OPT_PREFIX) ?? '');
@@ -659,6 +665,14 @@ trait RedisTrait
                 $prefix = \defined('Redis::SCAN_PREFIX') && (\Redis::SCAN_PREFIX & $host->getOption(\Redis::OPT_SCAN)) ? '' : $host->getOption(\Redis::OPT_PREFIX);
                 $prefixLen = \strlen($host->getOption(\Redis::OPT_PREFIX) ?? '');
             }
+
+            if (!isset($namespace[0]) && !$prefixLen) {
+                $cleared = $host->flushDb() && $cleared;
+                continue;
+            }
+
+            $info = $host->info('Server');
+            $info = !$info instanceof ErrorInterface ? $info['Server'] ?? $info : ['redis_version' => '2.0'];
             $pattern = addcslashes($prefix.$namespace, '*?[]\\').'*';
 
             if (!version_compare($info['redis_version'], '2.8', '>=')) {
@@ -684,7 +698,7 @@ trait RedisTrait
                             $keys[$i] = substr($key, $prefixLen);
                         }
                     }
-                    $this->doDelete($keys);
+                    $cleared = $this->doDelete($keys) && $cleared;
                 }
             } while ($cursor);
         }
@@ -811,7 +825,7 @@ trait RedisTrait
 
         if (!$redis instanceof \Predis\ClientInterface && 'eval' === $command && $redis->getLastError()) {
             $e = $redis instanceof Relay ? new \Relay\Exception($redis->getLastError()) : new \RedisException($redis->getLastError());
-            $results = array_map(static fn ($v) => false === $v ? $e : $v, (array) $results);
+            $results = \array_map(static fn ($v) => false === $v ? $e : $v, (array) $results);
         }
 
         if (\is_bool($results)) {

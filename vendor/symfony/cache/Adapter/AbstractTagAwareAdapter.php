@@ -33,7 +33,9 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
  */
 abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterface, AdapterInterface, NamespacedPoolInterface, LoggerAwareInterface, ResettableInterface
 {
-    use AbstractAdapterTrait;
+    use AbstractAdapterTrait {
+        getId as private doGetId;
+    }
     use ContractsTrait;
 
     /**
@@ -191,13 +193,19 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
         }
 
         $ok = true;
-        $byLifetime = (self::$mergeByLifetime)($this->deferred, $expiredIds, $this->getId(...), self::TAGS_PREFIX, $this->defaultLifetime, $this->rootNamespace);
+        foreach ($this->deferred as $key => $item) {
+            if (($key[0] ?? null) === self::TAGS_PREFIX[0] && str_starts_with($key, self::TAGS_PREFIX)) {
+                unset($this->deferred[$key]);
+                $ok = false;
+            }
+        }
+        $byLifetime = (self::$mergeByLifetime)($this->deferred, $expiredIds, $this->doGetId(...), self::TAGS_PREFIX, $this->defaultLifetime, $this->rootNamespace);
         $retry = $this->deferred = [];
 
         if ($expiredIds) {
             // Tags are not cleaned up in this case, however that is done on invalidateTags().
             try {
-                $this->doDelete($expiredIds);
+                $ok = $this->doDelete($expiredIds) && $ok;
             } catch (\Exception $e) {
                 $ok = false;
                 CacheItem::log($this->logger, 'Failed to delete expired items: '.$e->getMessage(), ['exception' => $e, 'cache-adapter' => get_debug_type($this)]);
@@ -260,13 +268,14 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
 
         foreach ($keys as $key) {
             $ids[$key] = $this->getId($key);
-            unset($this->deferred[$key]);
         }
+
+        $this->deferred = array_diff_key($this->deferred, $ids);
 
         try {
             foreach ($this->doDeleteYieldTags(array_values($ids)) as $id => $tags) {
                 foreach ($tags as $tag) {
-                    $tagData[$this->getId(self::TAGS_PREFIX.$tag, $this->rootNamespace)][] = $id;
+                    $tagData[$this->doGetId(self::TAGS_PREFIX.$tag, $this->rootNamespace)][] = $id;
                 }
             }
         } catch (\Exception) {
@@ -307,7 +316,7 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
 
         $tagIds = [];
         foreach (array_unique($tags) as $tag) {
-            $tagIds[] = $this->getId(self::TAGS_PREFIX.$tag, $this->rootNamespace);
+            $tagIds[] = $this->doGetId(self::TAGS_PREFIX.$tag, $this->rootNamespace);
         }
 
         try {
@@ -319,6 +328,18 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
         }
 
         return false;
+    }
+
+    /**
+     * @internal
+     */
+    protected function getId(mixed $key, ?string $namespace = null): string
+    {
+        if (\is_string($key) && ($key[0] ?? null) === self::TAGS_PREFIX[0] && str_starts_with($key, self::TAGS_PREFIX)) {
+            throw new InvalidArgumentException(\sprintf('Cache key "%s" is reserved to store tags.', $key));
+        }
+
+        return $this->doGetId($key, $namespace);
     }
 
     /**

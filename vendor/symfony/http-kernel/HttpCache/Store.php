@@ -24,8 +24,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class Store implements StoreInterface
 {
-    /** @var \SplObjectStorage<Request, string> */
-    private \SplObjectStorage $keyCache;
+    /** @var \WeakMap<Request, string> */
+    private \WeakMap $keyCache;
     /** @var array<string, resource> */
     private array $locks = [];
     private int|false $pid;
@@ -48,7 +48,7 @@ class Store implements StoreInterface
         if (!is_dir($this->root) && !@mkdir($this->root, 0o777, true) && !is_dir($this->root)) {
             throw new \RuntimeException(\sprintf('Unable to create the store directory (%s).', $this->root));
         }
-        $this->keyCache = new \SplObjectStorage();
+        $this->keyCache = new \WeakMap();
         $this->options['private_headers'] ??= ['Set-Cookie'];
     }
 
@@ -274,7 +274,12 @@ class Store implements StoreInterface
         foreach ($this->getMetadata($key) as $entry) {
             $response = $this->restoreResponse($entry[1]);
             if ($response->isFresh()) {
-                $response->expire();
+                // Response::expire() would store an Age header that never grows, as the age of stored responses is computed from their Date
+                $now = time();
+                $response->setDate(\DateTimeImmutable::createFromFormat('U', (string) ($now - $response->getMaxAge())));
+                if ($response->headers->has('Expires')) {
+                    $response->setExpires(\DateTimeImmutable::createFromFormat('U', (string) $now));
+                }
                 $modified = true;
                 $entries[] = [$entry[0], $this->persistResponse($response)];
             } else {
@@ -407,7 +412,7 @@ class Store implements StoreInterface
         @fwrite($fp, $data);
         @fclose($fp);
 
-        if ($data != file_get_contents($tmpFile)) {
+        if ($data !== file_get_contents($tmpFile)) {
             @unlink($tmpFile);
 
             return false;

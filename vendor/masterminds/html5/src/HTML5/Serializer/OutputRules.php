@@ -52,6 +52,11 @@ class OutputRules implements RulesInterface
 
     protected $encode = false;
 
+    /**
+     * Whether processing instructions are written unchanged.
+     */
+    private $rawProcessingInstructions = false;
+
     protected $out;
 
     protected $outputMode;
@@ -159,6 +164,10 @@ class OutputRules implements RulesInterface
     {
         if (isset($options['encode_entities'])) {
             $this->encode = $options['encode_entities'];
+        }
+
+        if (isset($options['raw_processing_instructions'])) {
+            $this->rawProcessingInstructions = $options['raw_processing_instructions'];
         }
 
         $this->outputMode = static::IM_IN_HTML;
@@ -371,9 +380,17 @@ class OutputRules implements RulesInterface
 
     public function comment($ele)
     {
-        // These produce identical output.
-        // $this->wr('<!--')->wr($ele->data)->wr('-->');
-        $this->wr($this->keepInNoscript($ele->ownerDocument->saveXML($ele)));
+        $data = $ele->data;
+
+        // Comments have no escape mechanism, so change the ">" of anything a browser reads as the end of one:
+        // "-->" and "--!>" anywhere, ">" and "->" at the start.
+        if (false !== strpos($data, '>')) {
+            $data = preg_replace('/(?:\A-?|--!?)\K>/', '&gt;', $data);
+        }
+
+        $this->wr('<!--')
+            ->wr($this->keepInNoscript($data))
+            ->wr('-->');
     }
 
     /**
@@ -392,10 +409,27 @@ class OutputRules implements RulesInterface
 
     public function processorInstruction($ele)
     {
+        $data = $ele->data;
+
+        // HTML has no processing instructions: browsers read one as a comment which ends at the first ">",
+        // so the only one written has to be the closing one. The target is an XML name, it cannot have any.
+        if (!$this->rawProcessingInstructions) {
+            $data = str_replace('>', '&gt;', $data);
+
+            // In these elements it is read as text instead, which must not contain an end tag.
+            $parent = $ele->parentNode;
+            if ($parent instanceof \DOMElement && $this->isHtmlContent($parent)) {
+                $name = strtolower($parent->localName);
+                if (Elements::isA($name, Elements::TEXT_RAW) || Elements::isA($name, Elements::TEXT_RCDATA)) {
+                    $data = str_replace('<', '&lt;', $data);
+                }
+            }
+        }
+
         $this->wr('<?')
             ->wr($ele->target)
             ->wr(' ')
-            ->wr($this->keepInNoscript($ele->data))
+            ->wr($this->keepInNoscript($data))
             ->wr('?>');
     }
 
@@ -410,15 +444,31 @@ class OutputRules implements RulesInterface
             $this->xpath = new \DOMXPath($ele->ownerDocument);
         }
 
-        foreach ($this->xpath->query('namespace::*[not(.=../../namespace::*)]', $ele) as $nsNode) {
-            if (!in_array($nsNode->nodeValue, $this->implicitNamespaces)) {
-                $val = $this->enc((string) $nsNode->nodeValue, true);
-                if ($this->noscriptDepth || 0 === strcasecmp($ele->localName, 'noscript')) {
-                    $val = str_replace('<', '&lt;', $val);
-                }
-
-                $this->wr(' ')->wr($nsNode->nodeName)->wr('="')->wr($val)->wr('"');
+        // libxml walks up to the root to list the namespaces in scope, which is quadratic on
+        // deeply nested markup. A detached copy only holds what the element declares or uses.
+        $parent = $ele->parentNode;
+        foreach ($this->xpath->query('namespace::*', $ele->cloneNode(false)) as $nsNode) {
+            $uri = (string) $nsNode->nodeValue;
+            if (in_array($uri, $this->implicitNamespaces)) {
+                continue;
             }
+
+            // Skip what is already declared above. The document would answer for its root element.
+            if ($parent instanceof \DOMElement) {
+                $inherited = 'xmlns' === $nsNode->nodeName
+                    ? $parent->isDefaultNamespace($uri)
+                    : $parent->lookupNamespaceUri($nsNode->localName) === $uri;
+                if ($inherited) {
+                    continue;
+                }
+            }
+
+            $val = $this->enc($uri, true);
+            if ($this->noscriptDepth || 0 === strcasecmp($ele->localName, 'noscript')) {
+                $val = str_replace('<', '&lt;', $val);
+            }
+
+            $this->wr(' ')->wr($nsNode->nodeName)->wr('="')->wr($val)->wr('"');
         }
     }
 
@@ -494,8 +544,19 @@ class OutputRules implements RulesInterface
     protected function nonBooleanAttribute(\DOMAttr $attr)
     {
         $ele = $attr->ownerElement;
+        $namespace = $ele->namespaceURI;
+        // Without a namespace (see the disable_html_ns option), go by what the element is written as.
+        if (!$namespace) {
+            if (static::IM_IN_SVG === $this->outputMode) {
+                $namespace = static::NAMESPACE_SVG;
+            } elseif (static::IM_IN_MATHML === $this->outputMode) {
+                $namespace = static::NAMESPACE_MATHML;
+            } else {
+                $namespace = static::NAMESPACE_HTML;
+            }
+        }
         foreach ($this->nonBooleanAttributes as $rule) {
-            if (isset($rule['nodeNamespace']) && $rule['nodeNamespace'] !== $ele->namespaceURI) {
+            if (isset($rule['nodeNamespace']) && $rule['nodeNamespace'] !== $namespace) {
                 continue;
             }
             if (isset($rule['attNamespace']) && $rule['attNamespace'] !== $attr->namespaceURI) {
@@ -625,7 +686,8 @@ class OutputRules implements RulesInterface
             return $this->escape($text, $attribute);
         }
 
-        return htmlentities($text, ENT_HTML5 | ENT_SUBSTITUTE | ENT_QUOTES, 'UTF-8', false);
+        // The text is already decoded, so an "&lt;" in it has to be read back as "&lt;" and not as "<".
+        return htmlentities($text, ENT_HTML5 | ENT_SUBSTITUTE | ENT_QUOTES, 'UTF-8');
     }
 
     /**

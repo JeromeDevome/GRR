@@ -167,6 +167,24 @@ class UrlGenerator implements UrlGeneratorInterface, ConfigurableRequirementsInt
             throw new MissingMandatoryParametersException($name, array_keys($diff));
         }
 
+        foreach (array_intersect_key($mergedParams, $variables) as $varName => $value) {
+            if (null === $value || \is_scalar($value) || (\is_object($value) && method_exists($value, '__toString'))) {
+                continue;
+            }
+
+            $message = 'Parameter "{parameter}" for route "{route}" must be a string ("{given}" given) to generate a corresponding URL.';
+
+            if ($this->strictRequirements) {
+                throw new InvalidParameterException(strtr($message, ['{parameter}' => $varName, '{route}' => $name, '{given}' => get_debug_type($value)]));
+            }
+
+            if ($this->logger) {
+                $this->logger->error($message, ['parameter' => $varName, 'route' => $name, 'given' => get_debug_type($value)]);
+            }
+
+            return '';
+        }
+
         $url = '';
         $optional = true;
         $message = 'Parameter "{parameter}" for route "{route}" must match "{expected}" ("{given}" given) to generate a corresponding URL.';
@@ -318,7 +336,14 @@ class UrlGenerator implements UrlGeneratorInterface, ConfigurableRequirementsInt
         }
 
         // add a query string if needed
-        $extra = array_udiff_assoc(array_diff_key($parameters, $variables), $defaults, static fn ($a, $b) => $a == $b ? 0 : 1);
+        $extra = array_udiff_assoc(array_diff_key($parameters, $variables), $defaults, static fn ($a, $b) => self::isSameValue($a, $b) ? 0 : 1);
+
+        $fragment = $extra['_fragment'] ?? $defaults['_fragment'] ?? '';
+        unset($extra['_fragment']);
+        if ($fragment instanceof \Stringable) {
+            $fragment = (string) $fragment;
+        }
+
         $extra = array_replace($extra, $queryParameters);
 
         $seen = [];
@@ -339,14 +364,6 @@ class UrlGenerator implements UrlGeneratorInterface, ConfigurableRequirementsInt
                 }
             }
         });
-
-        // extract fragment
-        $fragment = $defaults['_fragment'] ?? '';
-
-        if (isset($extra['_fragment'])) {
-            $fragment = $extra['_fragment'];
-            unset($extra['_fragment']);
-        }
 
         if ($extra && $query = http_build_query($extra, '', '&', \PHP_QUERY_RFC3986)) {
             $url .= '?'.strtr($query, self::QUERY_FRAGMENT_DECODED);
@@ -408,5 +425,31 @@ class UrlGenerator implements UrlGeneratorInterface, ConfigurableRequirementsInt
         return '' === $path || '/' === $path[0] || '\\' === $path[0] || \ord($path[0]) <= 0x20
             || false !== ($colonPos = strpos($path, ':')) && ($colonPos < ($slashPos = strpos($path, '/')) || false === $slashPos)
             ? "./$path" : $path;
+    }
+
+    private static function isSameValue(mixed $a, mixed $b): bool
+    {
+        if ($a != $b) {
+            return false;
+        }
+
+        if (\is_array($a) && \is_array($b)) {
+            foreach ($a as $k => $v) {
+                if (!self::isSameValue($v, $b[$k])) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        foreach ([$a, $b] as $v) {
+            if (\is_bool($v) || \is_array($v) || \is_object($v) && !$v instanceof \Stringable) {
+                return true;
+            }
+        }
+
+        // PHP compares numeric strings as numbers, so "1.10" == "1.1" and "0e1" == "0"
+        return (string) $a === (string) $b;
     }
 }

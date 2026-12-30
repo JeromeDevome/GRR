@@ -143,7 +143,7 @@ class YamlFileLoader extends FileLoader
                     throw new InvalidArgumentException(\sprintf('The "%s" key should contain an array in "%s".', $when, $path));
                 }
 
-                $this->loadContent($content[$when], $path);
+                $this->loadContent($content[$when], $path, $when);
             }
         } finally {
             --$this->importing;
@@ -153,7 +153,7 @@ class YamlFileLoader extends FileLoader
         return null;
     }
 
-    private function loadContent(array $content, string $path): void
+    private function loadContent(array $content, string $path, string $when = ''): void
     {
         // imports
         $this->parseImports($content, $path);
@@ -176,7 +176,7 @@ class YamlFileLoader extends FileLoader
         $this->anonymousServicesCount = 0;
         $projectDir = $this->container->hasParameter('kernel.project_dir') ? $this->container->getParameter('kernel.project_dir') : null;
         // hashing the path relative to the project keeps the ids independent from where the project is
-        $this->anonymousServicesSuffix = '~'.ContainerBuilder::hash(\is_string($projectDir) && str_starts_with($path, $projectDir) ? substr($path, \strlen($projectDir)) : $path);
+        $this->anonymousServicesSuffix = '~'.ContainerBuilder::hash((\is_string($projectDir) && str_starts_with($path, $projectDir) ? substr($path, \strlen($projectDir)) : $path).$when);
         $this->setCurrentDir(\dirname($path));
         try {
             $this->parseDefinitions($content, $path);
@@ -341,10 +341,14 @@ class YamlFileLoader extends FileLoader
     /**
      * @throws InvalidArgumentException When tags are invalid
      */
-    private function parseDefinition(string $id, array|string|null $service, string $file, array $defaults, bool $return = false, bool $trackBindings = true): Definition|Alias|null
+    private function parseDefinition(string $id, array|string|Reference|null $service, string $file, array $defaults, bool $return = false, bool $trackBindings = true): Definition|Alias|null
     {
         if (preg_match('/^_[a-zA-Z0-9_]*$/', $id)) {
             throw new InvalidArgumentException(\sprintf('Service names that start with an underscore are reserved. Rename the "%s" service or define it in XML instead.', $id));
+        }
+
+        if ($service instanceof Reference) {
+            $service = '@'.$service;
         }
 
         if (\is_string($service) && str_starts_with($service, '@')) {
@@ -730,6 +734,10 @@ class YamlFileLoader extends FileLoader
             return [$callable, '__invoke'];
         }
 
+        if ($callable instanceof Expression) {
+            $callable = '@='.$callable;
+        }
+
         if (\is_string($callable)) {
             if (str_starts_with($callable, '@=')) {
                 if ('factory' !== $parameter) {
@@ -819,7 +827,7 @@ class YamlFileLoader extends FileLoader
             }
 
             if (!$this->prepend && !$this->container->hasExtension($namespace)) {
-                $extensionNamespaces = array_filter(array_map(static fn (ExtensionInterface $ext) => $ext->getAlias(), $this->container->getExtensions()));
+                $extensionNamespaces = array_filter(\array_map(static fn (ExtensionInterface $ext) => $ext->getAlias(), $this->container->getExtensions()));
                 throw new InvalidArgumentException(UndefinedExtensionHandler::getErrorMessage($namespace, $file, $namespace, $extensionNamespaces));
             }
         }

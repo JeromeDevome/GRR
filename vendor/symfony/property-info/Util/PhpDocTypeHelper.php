@@ -18,6 +18,7 @@ use phpDocumentor\Reflection\PseudoTypes\List_;
 use phpDocumentor\Reflection\PseudoTypes\Scalar;
 use phpDocumentor\Reflection\Type as DocType;
 use phpDocumentor\Reflection\Types\Array_;
+use phpDocumentor\Reflection\Types\Callable_;
 use phpDocumentor\Reflection\Types\Collection;
 use phpDocumentor\Reflection\Types\Compound;
 use phpDocumentor\Reflection\Types\Expression;
@@ -165,7 +166,9 @@ final class PhpDocTypeHelper
                 $nullable = true;
             }
 
-            $type = $this->createType($varType);
+            if (!$type = $this->createType($varType)) {
+                return null;
+            }
 
             return $nullable ? Type::nullable($type) : $type;
         }
@@ -199,8 +202,9 @@ final class PhpDocTypeHelper
 
         $unionTypes = [];
         foreach ($varTypes as $varType) {
-            if (!$t = $this->createType($varType)) {
-                continue;
+            if (!$t = $varType instanceof Expression ? $this->getType($varType->getValueType()) : $this->createType($varType)) {
+                // It's safer to fall back to other extractors here, as a union without this type would be wrong
+                return null;
             }
 
             if ($t instanceof BuiltinType && TypeIdentifier::MIXED === $t->getTypeIdentifier()) {
@@ -360,7 +364,7 @@ final class PhpDocTypeHelper
                 return Type::collection($type, $value, $key);
             }
 
-            $variableTypes = array_map(fn ($t) => $this->getType($t), $genericTypes);
+            $variableTypes = \array_map(fn ($t) => $this->getType($t), $genericTypes);
 
             return Type::generic($type, ...array_filter($variableTypes));
         }
@@ -415,6 +419,10 @@ final class PhpDocTypeHelper
             return null;
         }
 
+        if ($docType instanceof Callable_) {
+            return Type::callable();
+        }
+
         if ($docType instanceof Array_ && $this->hasNoExplicitKeyType($docType) && str_starts_with($docTypeString, 'array<')) {
             return Type::array($this->getType($docType->getValueType()));
         }
@@ -459,7 +467,7 @@ final class PhpDocTypeHelper
         }
 
         if ($docType instanceof LegacyScalar || $docType instanceof Scalar) {
-            return Type::object('scalar');
+            return Type::union(Type::int(), Type::float(), Type::string(), Type::bool());
         }
 
         if ($docType instanceof PseudoType) {

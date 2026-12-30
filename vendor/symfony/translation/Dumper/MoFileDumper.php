@@ -27,10 +27,14 @@ class MoFileDumper extends FileDumper
         $offsets = [];
         $size = 0;
 
-        foreach ($messages->all($domain) as $source => $target) {
-            $offsets[] = array_map('strlen', [$sources, $source, $targets, $target]);
-            $sources .= "\0".$source;
-            $targets .= "\0".$target;
+        // gettext looks messages up with a binary search
+        $translations = $messages->all($domain);
+        ksort($translations, \SORT_STRING);
+
+        foreach ($translations as $source => $target) {
+            $offsets[] = \array_map('strlen', [$sources, $source, $targets, $target]);
+            $sources .= $source."\0";
+            $targets .= $target."\0";
             ++$size;
         }
 
@@ -45,7 +49,7 @@ class MoFileDumper extends FileDumper
         ];
 
         $sourcesSize = \strlen($sources);
-        $sourcesStart = $header['offsetHashes'] + 1;
+        $sourcesStart = $header['offsetHashes'];
 
         foreach ($offsets as $offset) {
             $sourceOffsets .= $this->writeLong($offset[1])
@@ -54,7 +58,7 @@ class MoFileDumper extends FileDumper
                           .$this->writeLong($offset[2] + $sourcesStart + $sourcesSize);
         }
 
-        return implode('', array_map($this->writeLong(...), $header))
+        return implode('', \array_map($this->writeLong(...), $header))
                .$sourceOffsets
                .$targetOffsets
                .$sources

@@ -22,6 +22,7 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
     private MarshallerInterface $marshaller;
     private \PDO $conn;
+    private int $connCheckedAt = 0;
     private string $dsn;
     private string $driver;
     private string $serverVersion;
@@ -141,8 +142,8 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
         try {
             $delete = $connection->prepare($deleteSql);
-        } catch (\PDOException) {
-            return true;
+        } catch (\PDOException $e) {
+            return $this->isTableMissing($e);
         }
         $delete->bindValue(':time', time(), \PDO::PARAM_INT);
 
@@ -150,9 +151,9 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
             $delete->bindValue(':namespace', \sprintf('%s%%', $this->namespace), \PDO::PARAM_STR);
         }
         try {
-            return $delete->execute();
-        } catch (\PDOException) {
-            return true;
+            return $this->executeInSavepoint($delete->execute(...));
+        } catch (\PDOException $e) {
+            return $this->isTableMissing($e);
         }
     }
 
@@ -170,14 +171,11 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         foreach ($ids as $id) {
             $stmt->bindValue(++$i, $id);
         }
-        $result = $stmt->execute();
+        $result = $this->executeInSavepoint(static function () use ($stmt) {
+            $stmt->execute();
 
-        if (\is_object($result)) {
-            $result = $result->iterateNumeric();
-        } else {
-            $stmt->setFetchMode(\PDO::FETCH_NUM);
-            $result = $stmt;
-        }
+            return $stmt->fetchAll(\PDO::FETCH_NUM);
+        });
 
         foreach ($result as $row) {
             if (null === $row[1]) {
@@ -195,7 +193,7 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
             foreach ($expired as $id) {
                 $stmt->bindValue(++$i, $id);
             }
-            $stmt->execute();
+            $this->executeInSavepoint($stmt->execute(...));
         }
     }
 
@@ -208,9 +206,12 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
         $stmt->bindValue(':id', $id);
         $stmt->bindValue(':time', time(), \PDO::PARAM_INT);
-        $stmt->execute();
 
-        return (bool) $stmt->fetchColumn();
+        return (bool) $this->executeInSavepoint(static function () use ($stmt) {
+            $stmt->execute();
+
+            return $stmt->fetchColumn();
+        });
     }
 
     protected function doClear(string $namespace): bool
@@ -218,12 +219,16 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         $conn = $this->getConnection();
 
         if ('' === $namespace) {
-            if ('sqlite' === $this->getDriver()) {
+            // In a transaction, TRUNCATE would commit it on MySQL, or lock the table until its end on PostgreSQL
+            if ('sqlite' === $this->getDriver() || $conn->inTransaction()) {
                 $sql = "DELETE FROM $this->table";
             } else {
                 $sql = "TRUNCATE TABLE $this->table";
             }
             $params = [];
+        } elseif ('sqlite' === $this->getDriver()) {
+            $sql = "DELETE FROM $this->table WHERE instr($this->idCol, ?) = 1";
+            $params = [$namespace];
         } else {
             // SQL Server also treats [ as a wildcard, while Oracle rejects an escape character followed by it
             $namespace = preg_replace('sqlsrv' === $this->getDriver() ? '/[!%_[]/' : '/[!%_]/', '!$0', $namespace);
@@ -233,11 +238,14 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
         try {
             if ($params) {
-                $conn->prepare($sql)->execute($params);
+                $this->executeInSavepoint(static fn () => $conn->prepare($sql)->execute($params));
             } else {
-                $conn->exec($sql);
+                $this->executeInSavepoint(static fn () => $conn->exec($sql));
             }
-        } catch (\PDOException) {
+        } catch (\PDOException $e) {
+            if (!$this->isTableMissing($e)) {
+                throw $e;
+            }
         }
 
         return true;
@@ -249,8 +257,11 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
         $sql = "DELETE FROM $this->table WHERE $this->idCol IN ($sql)";
         try {
             $stmt = $this->getConnection()->prepare($sql);
-            $stmt->execute(array_values($ids));
-        } catch (\PDOException) {
+            $this->executeInSavepoint(static fn () => $stmt->execute(array_values($ids)));
+        } catch (\PDOException $e) {
+            if (!$this->isTableMissing($e)) {
+                throw $e;
+            }
         }
 
         return true;
@@ -344,12 +355,12 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
                 $data = $dataStream;
             }
             try {
-                $stmt->execute();
+                $this->executeInSavepoint($stmt->execute(...));
             } catch (\PDOException $e) {
                 if ($this->isTableMissing($e) && (!$conn->inTransaction() || \in_array($driver, ['pgsql', 'sqlite', 'sqlsrv'], true))) {
                     $this->createTable();
                 }
-                $stmt->execute();
+                $this->executeInSavepoint($stmt->execute(...));
             }
             if (null === $driver && !$stmt->rowCount()) {
                 try {
@@ -381,9 +392,21 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
 
     private function getConnection(): \PDO
     {
+        // The server can end the connection of a long-running process, so check the one that was opened here at most once per second
+        if (isset($this->conn, $this->dsn) && $this->connCheckedAt < $now = time()) {
+            $this->connCheckedAt = $now;
+
+            try {
+                @$this->conn->query('oci' === $this->getDriver() ? 'SELECT 1 FROM DUAL' : 'SELECT 1');
+            } catch (\PDOException) {
+                unset($this->conn);
+            }
+        }
+
         if (!isset($this->conn)) {
             $this->conn = new \PDO($this->dsn, $this->username, $this->password, $this->connectionOptions);
             $this->conn->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+            $this->connCheckedAt = time();
         }
 
         return $this->conn;
@@ -420,9 +443,35 @@ class PdoAdapter extends AbstractAdapter implements PruneableInterface
             'pgsql' => '42P01' === $sqlState,
             'sqlite' => str_contains($exception->getMessage(), 'no such table:'),
             'oci' => 942 === $code,
-            'sqlsrv' => 208 === $code,
+            'sqlsrv' => \in_array($code, [208, 4701], true),
             'mysql' => 1146 === $code,
             default => false,
         };
+    }
+
+    /**
+     * Runs the callback in a savepoint when a transaction is active, since a failed statement aborts the whole transaction on PostgreSQL.
+     */
+    private function executeInSavepoint(\Closure $execute): mixed
+    {
+        $conn = $this->getConnection();
+
+        if ('pgsql' !== $this->getDriver() || !$conn->inTransaction()) {
+            return $execute();
+        }
+
+        $conn->exec('SAVEPOINT cache_save');
+
+        try {
+            $result = $execute();
+        } catch (\PDOException $e) {
+            $conn->exec('ROLLBACK TO SAVEPOINT cache_save');
+
+            throw $e;
+        }
+
+        $conn->exec('RELEASE SAVEPOINT cache_save');
+
+        return $result;
     }
 }

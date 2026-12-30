@@ -1730,7 +1730,7 @@ class Configuration implements ConfigurationInterface
                                                 'senders' => $v['senders'] ?? (\is_array($v) ? array_values($v) : [$v]),
                                             ];
                                         } else {
-                                            $newConfig[$v['message-class']]['senders'] = array_map(
+                                            $newConfig[$v['message-class']]['senders'] = \array_map(
                                                 static fn ($a) => \is_string($a) ? $a : $a['service'],
                                                 array_values($v['sender'])
                                             );
@@ -1832,7 +1832,7 @@ class Configuration implements ConfigurationInterface
                             ->beforeNormalization()
                                 ->ifArray()
                                 ->then(static function ($signals) {
-                                    return array_map(static function ($v) {
+                                    return \array_map(static function ($v) {
                                         if (\is_string($v) && str_starts_with($v, 'SIG') && \array_key_exists($v, get_defined_constants(true)['pcntl'])) {
                                             return \constant($v);
                                         }
@@ -1965,6 +1965,10 @@ class Configuration implements ConfigurationInterface
                             }
 
                             foreach ($config['scoped_clients'] as &$scopedConfig) {
+                                if (\is_string($scopedConfig)) {
+                                    $scopedConfig = ['base_uri' => $scopedConfig];
+                                }
+
                                 if ($hasDefaultRateLimiter) {
                                     if (!isset($scopedConfig['rate_limiter']) || true === $scopedConfig['rate_limiter']) {
                                         $scopedConfig['rate_limiter'] = $config['default_options']['rate_limiter'];
@@ -2326,7 +2330,7 @@ class Configuration implements ConfigurationInterface
                                     ->acceptAndWrap(['string'])
                                     ->beforeNormalization()
                                     ->ifArray()
-                                        ->then(static fn ($v) => array_map('strtoupper', $v))
+                                        ->then(static fn ($v) => \array_map('strtoupper', $v))
                                     ->end()
                                     ->stringPrototype()->end()
                                     ->info('A list of HTTP methods that triggers a retry for this status code. When empty, all methods are retried.')
@@ -2640,6 +2644,14 @@ class Configuration implements ConfigurationInterface
                                             ->integerNode('amount')->info('Amount of tokens to add each interval.')->defaultValue(1)->end()
                                         ->end()
                                     ->end()
+                                ->end()
+                                ->validate()
+                                    ->ifTrue(static fn ($v) => \in_array($v['policy'], ['fixed_window', 'sliding_window'], true) && !isset($v['interval']))
+                                    ->thenInvalid('An "interval" must be provided when using the "fixed_window" or "sliding_window" policy.')
+                                ->end()
+                                ->validate()
+                                    ->ifTrue(static fn ($v) => 'token_bucket' === $v['policy'] && !isset($v['rate']['interval']))
+                                    ->thenInvalid('A "rate" with an "interval" must be provided when using the "token_bucket" policy.')
                                 ->end()
                                 ->validate()
                                     ->ifTrue(static fn ($v) => !\in_array($v['policy'], ['no_limit', 'compound'], true) && !isset($v['limit']))

@@ -28,6 +28,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Serializer\Encoder\DecoderInterface;
 use Symfony\Component\Serializer\Exception\InvalidArgumentException as SerializerInvalidArgumentException;
 use Symfony\Component\Serializer\Exception\NotEncodableValueException;
+use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
 use Symfony\Component\Serializer\Exception\PartialDenormalizationException;
 use Symfony\Component\Serializer\Exception\UnexpectedPropertyException;
 use Symfony\Component\Serializer\Exception\UnsupportedFormatException;
@@ -162,13 +163,13 @@ class RequestPayloadValueResolver implements ValueResolverInterface, EventSubscr
                 }
 
                 if (\count($violations)) {
-                    throw HttpException::fromStatusCode($validationFailedCode, implode("\n", array_map(static fn ($e) => $e->getMessage(), iterator_to_array($violations))), new ValidationFailedException($payload, $violations));
+                    throw HttpException::fromStatusCode($validationFailedCode, implode("\n", \array_map(static fn ($e) => $e->getMessage(), iterator_to_array($violations))), new ValidationFailedException($payload, $violations));
                 }
             } else {
                 try {
                     $payload = $payloadMapper($request, $argument->metadata, $argument);
                 } catch (PartialDenormalizationException $e) {
-                    throw HttpException::fromStatusCode($validationFailedCode, implode("\n", array_map(static fn ($e) => $e->getMessage(), $e->getErrors())), $e);
+                    throw HttpException::fromStatusCode($validationFailedCode, implode("\n", \array_map(static fn ($e) => $e->getMessage(), $e->getErrors())), $e);
                 } catch (SerializerInvalidArgumentException $e) {
                     throw HttpException::fromStatusCode($validationFailedCode, $e->getMessage(), $e);
                 }
@@ -261,13 +262,33 @@ class RequestPayloadValueResolver implements ValueResolverInterface, EventSubscr
             throw new BadRequestHttpException(\sprintf('Request payload contains invalid "%s" data.', $format), $e);
         } catch (UnexpectedPropertyException $e) {
             throw new BadRequestHttpException(\sprintf('Request payload contains invalid "%s" property.', $e->property), $e);
+        } catch (NotNormalizableValueException $e) {
+            if (!str_ends_with($type, '[]') || !$this->serializer instanceof DecoderInterface || \is_array($data = $this->serializer->decode($data, $format, self::CONTEXT_DESERIALIZE + $attribute->serializationContext))) {
+                throw $e;
+            }
+
+            throw new PartialDenormalizationException(null, [NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Data expected to be of type "array" ("%s" given).', get_debug_type($data)), $data, ['array'], null, true, 0, $e)]);
         }
     }
 
     private function mapUploadedFile(Request $request, ArgumentMetadata $argument, MapUploadedFile $attribute): UploadedFile|array|null
     {
         if ($files = $request->files->get($attribute->name ?? $argument->getName())) {
-            return !\is_array($files) && $argument->isVariadic() ? [$files] : $files;
+            $isList = \in_array($argument->getType(), ['array', 'iterable'], true);
+
+            if (!\is_array($files)) {
+                return $argument->isVariadic() || $isList ? [$files] : $files;
+            }
+
+            if (!$isList && is_a($argument->getType(), \SplFileInfo::class, true)) {
+                foreach ($argument->isVariadic() ? $files : [$files] as $key => $file) {
+                    if (\is_array($file)) {
+                        throw new PartialDenormalizationException(null, [NotNormalizableValueException::createForUnexpectedDataType('Data expected to be of type "file" ("array" given).', $file, ['file'], $argument->getName().($argument->isVariadic() ? '['.$key.']' : ''), true)]);
+                    }
+                }
+            }
+
+            return $files;
         }
 
         if ($argument->isNullable() || $argument->hasDefaultValue()) {

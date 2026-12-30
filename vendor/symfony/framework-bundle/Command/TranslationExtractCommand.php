@@ -228,8 +228,8 @@ class TranslationExtractCommand extends Command
 
                 $list = array_merge(
                     array_diff($allKeys, $newKeys),
-                    array_map(static fn ($id) => \sprintf('<fg=green>%s</>', $id), $newKeys),
-                    array_map(static fn ($id) => \sprintf('<fg=red>%s</>', $id), array_keys($operation->getObsoleteMessages($domain)))
+                    \array_map(static fn ($id) => \sprintf('<fg=green>%s</>', $id), $newKeys),
+                    \array_map(static fn ($id) => \sprintf('<fg=red>%s</>', $id), array_keys($operation->getObsoleteMessages($domain)))
                 );
 
                 $domainMessagesCount = \count($list);
@@ -354,7 +354,7 @@ class TranslationExtractCommand extends Command
         }
 
         // extract all messages and subtract intl-icu messages
-        if ($messages = array_diff($catalogue->all($domain), $intlMessages)) {
+        if ($messages = array_diff_key($catalogue->all($domain), $intlMessages)) {
             $filteredCatalogue->add($messages, $domain);
         }
         foreach ($catalogue->getResources() as $resource) {
@@ -394,7 +394,7 @@ class TranslationExtractCommand extends Command
             }
 
             // extract all messages and subtract intl-icu messages
-            if ($messages = array_diff($catalogue->all($domain), $intlMessages)) {
+            if ($messages = array_diff_key($catalogue->all($domain), $intlMessages)) {
                 if (self::DESC === $sort) {
                     krsort($messages);
                 } elseif (self::ASC === $sort) {
@@ -440,7 +440,7 @@ class TranslationExtractCommand extends Command
 
     private function filterDuplicateTransPaths(array $transPaths): array
     {
-        $transPaths = array_filter(array_map('realpath', $transPaths));
+        $transPaths = array_filter(\array_map('realpath', $transPaths));
 
         sort($transPaths);
 

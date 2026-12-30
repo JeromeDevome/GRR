@@ -130,29 +130,29 @@ class TextDescriptor extends Descriptor
     {
         $rawOutput = isset($options['raw_text']) && $options['raw_text'];
 
-        $defaults = $route->getDefaults();
-        if (isset($defaults['_controller'])) {
-            $controllerText = $this->formatCallable($defaults['_controller']);
-            $defaults['_controller'] = $rawOutput ? $controllerText : $this->formatControllerLink($defaults['_controller'], $controllerText, $options['container'] ?? null);
+        $controllerText = null;
+        if (null !== $controller = $route->getDefault('_controller')) {
+            $controllerText = $this->formatCallable($controller);
+            $controllerText = $rawOutput ? $controllerText : $this->formatControllerLink($controller, $controllerText, $options['container'] ?? null);
         }
 
         $tableHeaders = ['Property', 'Value'];
         $tableRows = [
             ['Route Name', $options['name'] ?? ''],
             ['Path', $route->getPath()],
-            ['Path Regex', $route->compile()->getRegex()],
+            ['Path Regex', OutputFormatter::escape($route->compile()->getRegex())],
             ['Host', '' !== $route->getHost() ? $route->getHost() : 'ANY'],
-            ['Host Regex', '' !== $route->getHost() ? $route->compile()->getHostRegex() : ''],
+            ['Host Regex', '' !== $route->getHost() ? OutputFormatter::escape($route->compile()->getHostRegex()) : ''],
             ['Scheme', $route->getSchemes() ? implode('|', $route->getSchemes()) : 'ANY'],
             ['Method', $this->formatMethods($route->getMethods())],
             ['Requirements', $route->getRequirements() ? $this->formatRouterConfig($route->getRequirements()) : 'NO CUSTOM'],
             ['Class', $route::class],
-            ['Defaults', $this->formatRouterConfig($defaults)],
+            ['Defaults', $this->formatRouterConfig($route->getDefaults(), $controllerText)],
             ['Options', $this->formatRouterConfig($route->getOptions())],
         ];
 
         if ('' !== $route->getCondition()) {
-            $tableRows[] = ['Condition', $route->getCondition()];
+            $tableRows[] = ['Condition', OutputFormatter::escape($route->getCondition())];
         }
 
         $table = new Table($this->getOutput());
@@ -272,9 +272,7 @@ class TextDescriptor extends Descriptor
                             if (!isset($maxTags[$key])) {
                                 $maxTags[$key] = \strlen($key);
                             }
-                            if (\is_array($value)) {
-                                $value = $this->formatParameter($value);
-                            }
+                            $value = $this->formatParameter($value);
 
                             if (\strlen($value) > $maxTags[$key]) {
                                 $maxTags[$key] = \strlen($value);
@@ -300,11 +298,7 @@ class TextDescriptor extends Descriptor
                     foreach ($this->sortByPriority($services[$serviceId]) as $key => $tag) {
                         $tagValues = [];
                         foreach ($tagsNames as $tagName) {
-                            if (\is_array($tagValue = $tag[$tagName] ?? '')) {
-                                $tagValue = $this->formatParameter($tagValue);
-                            }
-
-                            $tagValues[] = $tagValue;
+                            $tagValues[] = \array_key_exists($tagName, $tag) ? $this->formatParameter($tag[$tagName]) : '';
                         }
                         if (0 === $key) {
                             $tableRows[] = array_merge([$serviceId], $tagValues, [$definition->getClass()]);
@@ -346,7 +340,7 @@ class TextDescriptor extends Descriptor
             $tagInformation = [];
             foreach ($tags as $tagName => $tagData) {
                 foreach ($tagData as $tagParameters) {
-                    $parameters = array_map(fn ($key, $value) => \sprintf('<info>%s</info>: %s', $key, \is_array($value) ? $this->formatParameter($value) : $value), array_keys($tagParameters), array_values($tagParameters));
+                    $parameters = \array_map(fn ($key, $value) => \sprintf('<info>%s</info>: %s', $key, $this->formatParameter($value)), array_keys($tagParameters), array_values($tagParameters));
                     $parameters = implode(', ', $parameters);
 
                     if ('' === $parameters) {
@@ -398,38 +392,8 @@ class TextDescriptor extends Descriptor
             }
         }
 
-        $argumentsInformation = [];
         if ($arguments = $definition->getArguments()) {
-            foreach ($arguments as $argument) {
-                if ($argument instanceof ServiceClosureArgument) {
-                    $argument = $argument->getValues()[0];
-                }
-                if ($argument instanceof Reference) {
-                    $argumentsInformation[] = \sprintf('Service(%s)', (string) $argument);
-                } elseif ($argument instanceof IteratorArgument) {
-                    if ($argument instanceof TaggedIteratorArgument) {
-                        $argumentsInformation[] = \sprintf('Tagged Iterator for "%s"%s', $argument->getTag(), $options['is_debug'] ? '' : \sprintf(' (%d element(s))', \count($argument->getValues())));
-                    } else {
-                        $argumentsInformation[] = \sprintf('Iterator (%d element(s))', \count($argument->getValues()));
-                    }
-
-                    foreach ($argument->getValues() as $ref) {
-                        $argumentsInformation[] = \sprintf('- Service(%s)', $ref);
-                    }
-                } elseif ($argument instanceof ServiceLocatorArgument) {
-                    $argumentsInformation[] = \sprintf('Service locator (%d element(s))', \count($argument->getValues()));
-                } elseif ($argument instanceof Definition) {
-                    $argumentsInformation[] = 'Inlined Service';
-                } elseif ($argument instanceof \UnitEnum) {
-                    $argumentsInformation[] = ltrim(var_export($argument, true), '\\');
-                } elseif ($argument instanceof AbstractArgument) {
-                    $argumentsInformation[] = \sprintf('Abstract argument (%s)', $argument->getText());
-                } else {
-                    $argumentsInformation[] = \is_array($argument) ? \sprintf('Array (%d element(s))', \count($argument)) : $argument;
-                }
-            }
-
-            $tableRows[] = ['Arguments', implode("\n", $argumentsInformation)];
+            $tableRows[] = ['Arguments', implode("\n", $this->formatArguments($arguments, $options))];
         }
 
         $inEdges = null !== $container && isset($options['id']) ? $this->getServiceEdges($container, $options['id']) : [];
@@ -498,7 +462,8 @@ class TextDescriptor extends Descriptor
 
     protected function describeContainerEnvVars(array $envs, array $options = []): void
     {
-        $dump = new Dumper($this->output);
+        $dumper = new Dumper($this->output);
+        $dump = static fn (mixed $value) => OutputFormatter::escape($dumper($value));
         $options['output']->title('Symfony Container Environment Variables');
 
         if (null !== $name = $options['name'] ?? null) {
@@ -575,7 +540,7 @@ class TextDescriptor extends Descriptor
         } else {
             $title .= ' Grouped by Event';
             // Try to see if "events" exists
-            $registeredListeners = \array_key_exists('events', $options) ? array_combine($options['events'], array_map(static fn ($event) => $eventDispatcher->getListeners($event), $options['events'])) : $eventDispatcher->getListeners();
+            $registeredListeners = \array_key_exists('events', $options) ? array_combine($options['events'], \array_map(static fn ($event) => $eventDispatcher->getListeners($event), $options['events'])) : $eventDispatcher->getListeners();
         }
 
         $options['output']->title($title);
@@ -595,6 +560,44 @@ class TextDescriptor extends Descriptor
         $this->writeText($this->formatCallable($callable), $options);
     }
 
+    /**
+     * @return string[]
+     */
+    private function formatArguments(array $arguments, array $options): array
+    {
+        $argumentsInformation = [];
+        foreach ($arguments as $argument) {
+            if ($argument instanceof ServiceClosureArgument) {
+                $argument = $argument->getValues()[0];
+            }
+            if ($argument instanceof Reference) {
+                $argumentsInformation[] = \sprintf('Service(%s)', (string) $argument);
+            } elseif ($argument instanceof IteratorArgument) {
+                if ($argument instanceof TaggedIteratorArgument) {
+                    $argumentsInformation[] = \sprintf('Tagged Iterator for "%s"%s', $argument->getTag(), $options['is_debug'] ? '' : \sprintf(' (%d element(s))', \count($argument->getValues())));
+                } else {
+                    $argumentsInformation[] = \sprintf('Iterator (%d element(s))', \count($argument->getValues()));
+                }
+
+                foreach ($this->formatArguments($argument->getValues(), $options) as $information) {
+                    $argumentsInformation[] = '- '.$information;
+                }
+            } elseif ($argument instanceof ServiceLocatorArgument) {
+                $argumentsInformation[] = \sprintf('Service locator (%d element(s))', \count($argument->getValues()));
+            } elseif ($argument instanceof Definition) {
+                $argumentsInformation[] = 'Inlined Service';
+            } elseif ($argument instanceof \UnitEnum) {
+                $argumentsInformation[] = ltrim(var_export($argument, true), '\\');
+            } elseif ($argument instanceof AbstractArgument) {
+                $argumentsInformation[] = \sprintf('Abstract argument (%s)', $argument->getText());
+            } else {
+                $argumentsInformation[] = \is_array($argument) ? \sprintf('Array (%d element(s))', \count($argument)) : $this->formatParameter($argument);
+            }
+        }
+
+        return $argumentsInformation;
+    }
+
     private function renderEventListenerTable(EventDispatcherInterface $eventDispatcher, string $event, array $eventListeners, SymfonyStyle $io): void
     {
         $tableHeaders = ['Order', 'Callable', 'Priority'];
@@ -607,7 +610,12 @@ class TextDescriptor extends Descriptor
         $io->table($tableHeaders, $tableRows);
     }
 
-    private function formatRouterConfig(array $config): string
+    protected function formatParameter(mixed $value): string
+    {
+        return OutputFormatter::escape(parent::formatParameter($value));
+    }
+
+    private function formatRouterConfig(array $config, ?string $controllerText = null): string
     {
         if (!$config) {
             return 'NONE';
@@ -617,7 +625,7 @@ class TextDescriptor extends Descriptor
 
         $configAsString = '';
         foreach ($config as $key => $value) {
-            $configAsString .= \sprintf("\n%s: %s", $key, $this->formatValue($value));
+            $configAsString .= \sprintf("\n%s: %s", $key, '_controller' === $key && null !== $controllerText ? $controllerText : OutputFormatter::escape($this->formatValue($value)));
         }
 
         return trim($configAsString);
@@ -632,7 +640,7 @@ class TextDescriptor extends Descriptor
             $methods = ['ANY'];
         }
 
-        return implode('|', array_map(
+        return implode('|', \array_map(
             static fn (string $method): string => \sprintf('<fg=%s>%s</>', self::VERB_COLORS[$method] ?? 'default', $method),
             $methods
         ));

@@ -63,6 +63,10 @@ class PoFileLoader extends FileLoader
     {
         $stream = fopen($resource, 'r');
 
+        if ("\xEF\xBB\xBF" !== fread($stream, 3)) {
+            rewind($stream);
+        }
+
         $defaults = [
             'ids' => [],
             'translated' => null,
@@ -76,15 +80,15 @@ class PoFileLoader extends FileLoader
         while ($line = fgets($stream)) {
             $line = trim($line);
 
-            if ('' === $line) {
-                // Whitespace indicated current item is done
+            if ('' === $line || str_starts_with($line, '#~')) {
+                // Whitespace or an obsolete entry indicates that the current item is done
                 $this->saveItem($messages, $item, $flags, $defaults);
             } elseif (str_starts_with($line, '#,')) {
                 // flags belong to the next entry, so the previous one ends here
                 if (null !== $item['translated']) {
                     $this->saveItem($messages, $item, $flags, $defaults);
                 }
-                $flags = array_map('trim', explode(',', substr($line, 2)));
+                array_push($flags, ...\array_map('trim', explode(',', substr($line, 2))));
             } elseif (str_starts_with($line, 'msgctxt "')) {
                 if (null !== $item['translated']) {
                     $this->saveItem($messages, $item, $flags, $defaults);
@@ -141,11 +145,12 @@ class PoFileLoader extends FileLoader
     {
         if (isset($item['ids']['singular'][0])) {
             $id = stripcslashes($item['ids']['singular']);
+            $translated = \array_map('stripcslashes', (array) $item['translated']);
             if (isset($item['ids']['plural'])) {
-                $id .= '|'.stripcslashes($item['ids']['plural']);
+                $id = str_replace('|', '||', $id).'|'.str_replace('|', '||', stripcslashes($item['ids']['plural']));
+                $translated = str_replace('|', '||', $translated);
             }
 
-            $translated = (array) $item['translated'];
             // PO are by definition indexed so sort by index.
             ksort($translated);
             // Make sure every index is filled.
@@ -156,7 +161,7 @@ class PoFileLoader extends FileLoader
             $translated += $empties;
             ksort($translated);
 
-            $messages[$id] = stripcslashes(implode('|', $translated));
+            $messages[$id] = implode('|', $translated);
         }
     }
 }

@@ -135,7 +135,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
                 continue;
             }
             if ('request_headers' === $key || 'response_headers' === $key) {
-                $this->data[$key] = array_map(static fn ($v) => isset($v[0]) && !isset($v[1]) ? $v[0] : $v, $value);
+                $this->data[$key] = \array_map(static fn ($v) => isset($v[0]) && !isset($v[1]) ? $v[0] : $v, $value);
             }
         }
 
@@ -274,7 +274,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
 
     public function isJsonRequest(): bool
     {
-        return 1 === preg_match('{^application/(?:\w+\++)*json$}i', $this->data['request_headers']['content-type']);
+        return 1 === preg_match('{^application/(?:[\w.-]++\+)*json\s*+(?:;|$)}i', $this->data['request_headers']['content-type'] ?? '');
     }
 
     public function getPrettyJson(): ?string

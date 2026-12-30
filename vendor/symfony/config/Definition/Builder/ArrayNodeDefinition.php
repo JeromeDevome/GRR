@@ -101,10 +101,10 @@ class ArrayNodeDefinition extends NodeDefinition implements ParentNodeDefinition
 
         foreach ($allowedTypes as $type) {
             $this->beforeNormalization()->ifTrue(match ($type) {
-                ExprBuilder::TYPE_INT => is_int(...),
-                ExprBuilder::TYPE_STRING => is_string(...),
-                ExprBuilder::TYPE_BOOL => is_bool(...),
-                ExprBuilder::TYPE_NULL => is_null(...),
+                ExprBuilder::TYPE_INT => \is_int(...),
+                ExprBuilder::TYPE_STRING => \is_string(...),
+                ExprBuilder::TYPE_BOOL => \is_bool(...),
+                ExprBuilder::TYPE_NULL => \is_null(...),
                 ExprBuilder::TYPE_BACKED_ENUM => static fn ($v) => $v instanceof \BackedEnum,
             })->then(static fn ($v) => [$key ?? 0 => $v]);
         }
@@ -552,6 +552,7 @@ class ArrayNodeDefinition extends NodeDefinition implements ParentNodeDefinition
         if (isset($this->merge)) {
             $node->setAllowOverwrite($this->merge->allowOverwrite);
             $node->setAllowFalse($this->merge->allowFalse);
+            $this->attribute('can_be_unset', $this->merge->allowFalse);
         }
 
         if (isset($this->validation)) {

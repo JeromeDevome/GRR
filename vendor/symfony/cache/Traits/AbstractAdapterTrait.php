@@ -105,8 +105,8 @@ trait AbstractAdapterTrait
 
     public function clear(string $prefix = ''): bool
     {
-        $this->deferred = [];
         if ($cleared = $this->versioningIsEnabled) {
+            $this->deferred = [];
             $rootNamespace = $this->rootNamespace ??= $this->namespace;
             if ('' === $namespaceVersionToClear = $this->namespaceVersion) {
                 foreach ($this->doFetch([static::NS_SEPARATOR.$rootNamespace]) as $v) {
@@ -132,6 +132,15 @@ trait AbstractAdapterTrait
 
             return false;
         } else {
+            if ('' === $prefix) {
+                $this->deferred = [];
+            } else {
+                foreach ($this->deferred as $key => $item) {
+                    if (str_starts_with($key, $prefix)) {
+                        unset($this->deferred[$key]);
+                    }
+                }
+            }
             $namespaceToClear = $this->namespace.$prefix;
         }
 
@@ -155,8 +164,9 @@ trait AbstractAdapterTrait
 
         foreach ($keys as $key) {
             $ids[$key] = $this->getId($key);
-            unset($this->deferred[$key]);
         }
+
+        $this->deferred = array_diff_key($this->deferred, $ids);
 
         try {
             if ($this->doDelete($ids)) {
@@ -258,6 +268,7 @@ trait AbstractAdapterTrait
         $this->rootNamespace ??= $this->namespace;
 
         $clone = clone $this;
+        $clone->ids = $clone->deferred = [];
         $clone->namespace .= CacheItem::validateKey($namespace).static::NS_SEPARATOR;
 
         return $clone;
@@ -380,13 +391,13 @@ trait AbstractAdapterTrait
                 return $id;
             }
 
-            // Use xxh128 to favor speed over security, which is not an issue here
-            $this->ids[$key] = $id = substr_replace(base64_encode(hash('xxh128', $key, true)), static::NS_SEPARATOR, -(\strlen($this->namespaceVersion) + 2));
+            // The hash must resist collisions, or two keys could share the same id
+            $this->ids[$key] = $id = substr_replace(base64_encode(substr(hash('sha256', $key, true), 0, 16)), static::NS_SEPARATOR, -(\strlen($this->namespaceVersion) + 2));
         }
         $id = $namespace.$id;
 
         if (null !== $this->maxIdLength && \strlen($id) > $this->maxIdLength) {
-            return base64_encode(hash('xxh128', $id, true));
+            return base64_encode(substr(hash('sha256', $id, true), 0, 16));
         }
 
         return $id;

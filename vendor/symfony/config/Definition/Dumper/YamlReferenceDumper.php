@@ -104,7 +104,7 @@ class YamlReferenceDumper
                 if (\is_array($default)) {
                     if (\count($defaultArray = $node->getDefaultValue())) {
                         $default = '';
-                    } elseif (!\is_array($example)) {
+                    } else {
                         $default = '[]';
                     }
                 } else {
@@ -124,7 +124,7 @@ class YamlReferenceDumper
         }
 
         // example
-        if ($example && !\is_array($example)) {
+        if (null !== $example && !\is_array($example)) {
             $comments[] = 'Example: '.Inline::dump($example);
         }
 
@@ -164,7 +164,7 @@ class YamlReferenceDumper
 
             $this->writeLine('# '.$message.':', $depth * 4 + 4);
 
-            $this->writeArray(array_map(Inline::dump(...), $example), $depth + 1, true);
+            $this->writeArray(\array_map(Inline::dump(...), $example), $depth + 1, true);
         }
 
         if ($children) {

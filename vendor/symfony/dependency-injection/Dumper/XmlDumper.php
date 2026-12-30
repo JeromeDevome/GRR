@@ -134,7 +134,7 @@ class XmlDumper extends Dumper
         $xml = [];
 
         $tags = $definition->getTags();
-        $tags['container.error'] = array_map(static fn ($e) => ['message' => $e], $definition->getErrors());
+        $tags['container.error'] = \array_map(static fn ($e) => ['message' => $e], $definition->getErrors());
         foreach ($tags as $name => $tags) {
             foreach ($tags as $attributes) {
                 // Check if we have recursive attributes
@@ -239,9 +239,9 @@ class XmlDumper extends Dumper
         }
     }
 
-    private function addServiceAlias(string $alias, Alias $id): iterable
+    private function addServiceAlias(string $alias, string $target, Alias $id): iterable
     {
-        $xmlAttr = \sprintf(' id="%s" alias="%s"%s', $this->encode($alias), $this->encode($id), $id->isPublic() ? ' public="true"' : '');
+        $xmlAttr = \sprintf(' id="%s" alias="%s"%s', $this->encode($alias), $this->encode($target), $id->isPublic() ? ' public="true"' : '');
 
         if ($id->isDeprecated()) {
             $deprecation = $id->getDeprecation('%alias_id%');
@@ -268,10 +268,11 @@ class XmlDumper extends Dumper
 
         $aliases = $this->container->getAliases();
         foreach ($aliases as $alias => $id) {
-            while (isset($aliases[(string) $id])) {
-                $id = $aliases[(string) $id];
+            $target = (string) $id;
+            while (isset($aliases[$target])) {
+                $target = (string) $aliases[$target];
             }
-            foreach ($this->addServiceAlias($alias, $id) as $line) {
+            foreach ($this->addServiceAlias($alias, $target, $id) as $line) {
                 yield '  '.$line;
             }
         }
@@ -307,13 +308,12 @@ class XmlDumper extends Dumper
 
                 if (null !== $tag->getIndexAttribute()) {
                     $xmlAttr .= \sprintf(' index-by="%s"', $this->encode($tag->getIndexAttribute()));
-
-                    if (null !== $tag->getDefaultIndexMethod()) {
-                        $xmlAttr .= \sprintf(' default-index-method="%s"', $this->encode($tag->getDefaultIndexMethod()));
-                    }
-                    if (null !== $tag->getDefaultPriorityMethod()) {
-                        $xmlAttr .= \sprintf(' default-priority-method="%s"', $this->encode($tag->getDefaultPriorityMethod()));
-                    }
+                }
+                if (null !== $tag->getDefaultIndexMethod()) {
+                    $xmlAttr .= \sprintf(' default-index-method="%s"', $this->encode($tag->getDefaultIndexMethod()));
+                }
+                if (null !== $tag->getDefaultPriorityMethod()) {
+                    $xmlAttr .= \sprintf(' default-priority-method="%s"', $this->encode($tag->getDefaultPriorityMethod()));
                 }
                 if (1 === \count($excludes = $tag->getExclude())) {
                     $xmlAttr .= \sprintf(' exclude="%s"', $this->encode($excludes[0]));

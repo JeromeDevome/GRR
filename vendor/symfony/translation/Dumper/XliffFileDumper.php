@@ -91,6 +91,10 @@ class XliffFileDumper extends FileDumper
 
         $xliffBody = $xliffFile->appendChild($dom->createElement('body'));
         foreach ($messages->all($domain) as $source => $target) {
+            if (str_contains($source, "\0") || str_contains($target, "\0")) {
+                throw new InvalidArgumentException('XLIFF message identifiers and translations cannot contain null bytes.');
+            }
+
             $translation = $dom->createElement('trans-unit');
 
             $translation->setAttribute('id', strtr(substr(base64_encode(hash('xxh128', $source, true)), 0, 7), '/+', '._'));
@@ -167,6 +171,10 @@ class XliffFileDumper extends FileDumper
         }
 
         foreach ($messages->all($domain) as $source => $target) {
+            if (str_contains($source, "\0") || str_contains($target, "\0")) {
+                throw new InvalidArgumentException('XLIFF message identifiers and translations cannot contain null bytes.');
+            }
+
             $translation = $dom->createElement('unit');
             $translation->setAttribute('id', strtr(substr(base64_encode(hash('xxh128', $source, true)), 0, 7), '/+', '._'));
 
@@ -182,10 +190,11 @@ class XliffFileDumper extends FileDumper
                 foreach ($metadata['notes'] as $note) {
                     $n = $dom->createElement('note');
                     $n->appendChild($dom->createTextNode($note['content'] ?? ''));
-                    unset($note['content']);
 
                     foreach ($note as $name => $value) {
-                        $n->setAttribute($name, $value);
+                        if (\in_array($name, ['id', 'appliesTo', 'category', 'priority'], true)) {
+                            $n->setAttribute($name, $value);
+                        }
                     }
                     $notesElement->appendChild($n);
                 }
@@ -209,7 +218,9 @@ class XliffFileDumper extends FileDumper
             $targetElement = $dom->createElement('target');
             if ($this->hasMetadataArrayInfo('target-attributes', $metadata)) {
                 foreach ($metadata['target-attributes'] as $name => $value) {
-                    $targetElement->setAttribute($name, $value);
+                    if (\in_array($name, ['order', 'xml:lang', 'xml:space'], true)) {
+                        $targetElement->setAttribute($name, $value);
+                    }
                 }
             }
             $t = $segment->appendChild($targetElement);
