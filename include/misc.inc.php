@@ -66,6 +66,7 @@ $gm_liste_tables = array(
 	"_calendrier_jours_cycle",
 	"_calendrier_vacances",
 	"_correspondance_statut",
+	"_demande_resa",
 	"_double_auth_appareil",
 	"_double_auth_code",
 	"_entry",

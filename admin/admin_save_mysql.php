@@ -155,10 +155,18 @@ if (isset($_SERVER['REMOTE_ADDR']))
 	$fd .= "# IP Client : ".$_SERVER['REMOTE_ADDR']."\n";
 $fd .= "# Fichier SQL compatible PHPMyadmin\n#\n";
 $fd .= "# ******* debut du fichier ********\n";
-$j = '0';
-while ($j < count($gm_liste_tables))
+// Tables de GRR, puis celles des modules : préfixe suivi de _y_ (modules DEVOME) ou de _x_ (modules tiers)
+$tablesSauvegarde = array();
+foreach ($gm_liste_tables as $table)
+	$tablesSauvegarde[] = $table_prefix.$table;
+$resTables = mysqli_query($GLOBALS['db_c'], "SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'");
+while ($resTables && ($rowTable = mysqli_fetch_row($resTables)))
 {
-	$temp = $table_prefix.$gm_liste_tables[$j];
+	if (preg_match('/^'.preg_quote($table_prefix, '/').'_[xy]_\w+$/iD', $rowTable[0]))
+		$tablesSauvegarde[] = $rowTable[0];
+}
+foreach ($tablesSauvegarde as $temp)
+{
 	if ($gc_structure)
 	{
 		$fd .= "#\n# Structure de la table $temp\n#\n";
@@ -218,7 +226,6 @@ while ($j < count($gm_liste_tables))
 			}
 		}
 	}
-	$j++;
 }
 $fd.="#********* fin du fichier ***********";
 echo $fd;
