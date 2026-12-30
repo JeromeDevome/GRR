@@ -1,0 +1,46 @@
+name: Docker
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: test-ci
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build
+      run: |
+        # Fichier de configuration factice : il ne doit pas être copié dans l'image
+        echo '<?php' > personnalisation/connect.inc.php
+        docker compose build
+        docker run --rm --entrypoint sh grr:local -c '! test -e personnalisation/connect.inc.php && test -e personnalisation/css/style.css'
+
+    - name: Start
+      run: docker compose up -d --wait
+
+    - name: Install GRR and open the login page
+      run: |
+        set -eu
+        for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8080/ && break; sleep 1; done
+        base=http://localhost:8080/installation/install_mysql.php
+        curl -fsS "$base?etape=1" | grep -q 'value="db"'
+        curl -fsS "$base?etape=4" \
+          -d adresse_db=db -d port_db=3306 -d login_db=grr -d "pass_db=$DB_PASSWORD" -d choix_db=grr -d table_prefix=grr \
+          -d mdp1=motdepasse-ci -d mdp2=motdepasse-ci -d company=CI -d grr_url=http://localhost:8080/ \
+          -d webmaster_email=a@example.org -d technical_support_email=b@example.org -d email=c@example.org -o /dev/null
+        docker compose exec -T grr test -s personnalisation/connect.inc.php
+        curl -fsS http://localhost:8080/login | grep -qi 'password'
+        test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/include/config.inc.php)" = 403
+
+    - name: Logs
+      if: failure()
+      run: docker compose logs

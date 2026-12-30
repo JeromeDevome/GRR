@@ -1,0 +1,46 @@
+# Fichiers à ne pas copier dans l'image Docker
+.git
+.github
+.gitattributes
+.gitignore
+.vscode
+.env
+.env.*
+.dockerignore
+CLAUDE.md
+compose.yaml
+compose.override.yaml
+build
+docker/*
+!docker/entrypoint.sh
+docs
+node_modules
+outils
+tests
+**/*.log
+
+# Données générées
+export/*
+!export/index.php
+temp/*
+!temp/index.php
+var/*
+!var/cache
+var/cache/*
+!var/cache/index.php
+
+# Données propres à une installation (mots de passe, documents) : seuls les fichiers d'origine sont copiés
+personnalisation/**
+!personnalisation/index.php
+!personnalisation/*.ori
+!personnalisation/css/index.php
+!personnalisation/css/perso.css
+!personnalisation/css/style.css
+!personnalisation/docresa/index.php
+!personnalisation/images/index.php
+!personnalisation/images/logos/index.php
+!personnalisation/images/logos/img_image_connexion.jpg
+!personnalisation/images/logos/img_logo.png
+!personnalisation/images/ressources/index.php
+!personnalisation/langue/index.php
+!personnalisation/modules/index.php

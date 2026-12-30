@@ -125,11 +125,12 @@ $table_prefix = isset($_POST["table_prefix"]) ? (string) $_POST["table_prefix"] 
 $d = array(
 	'dbsys'			=> $gc_dbsys,
 	'nom_fic'		=> $nom_fic,
-	'adresse_db'	=> $adresse_db,
+	'adresse_db'	=> $adresse_db ?? (getenv('GRR_DB_HOST') ?: NULL),
 	'port_db'		=> $port_db,
-	'login_db'		=> $login_db,
+	'login_db'		=> $login_db ?? (getenv('GRR_DB_USER') ?: NULL),
 	'pass_db'		=> $pass_db,
-	'choix_db'		=> $choix_db,
+	// Variables d'environnement facultatives (Docker) : valeurs proposées à la première saisie
+	'choix_db'		=> $choix_db ?? (getenv('GRR_DB_NAME') ?: NULL),
 	'table_new'		=> $table_new,
 	'table_prefix'	=> $table_prefix,
 	'version_grr'	=> $gm_version_grr,

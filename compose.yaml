@@ -1,0 +1,49 @@
+# GRR avec Docker : voir docker/README.md. Inutile pour une installation classique (FTP).
+services:
+  grr:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: grr:local
+    restart: unless-stopped
+    ports:
+      - "${GRR_PORT:-8080}:80"
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      # Valeurs proposées par l'assistant d'installation (le mot de passe est à saisir)
+      GRR_DB_HOST: db
+      GRR_DB_NAME: ${DB_NAME:-grr}
+      GRR_DB_USER: ${DB_USER:-grr}
+      GRR_TRUSTED_PROXY: ${GRR_TRUSTED_PROXY:-}
+    volumes:
+      - personnalisation:/var/www/html/personnalisation
+      - export:/var/www/html/export
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    # GRR n'est pas prévu pour le mode SQL strict
+    command: ["--sql-mode=NO_ENGINE_SUBSTITUTION"]
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      MYSQL_DATABASE: ${DB_NAME:-grr}
+      MYSQL_USER: ${DB_USER:-grr}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD dans le fichier .env (voir docker/env.example)}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1 : le serveur temporaire de la première initialisation n'écoute pas en TCP
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  personnalisation:
+  export:
+  db:
