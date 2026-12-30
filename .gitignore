@@ -51,11 +51,20 @@ personnalisation/docresa/*
 personnalisation/images/*
 personnalisation/langue/*.php
 personnalisation/modules/*
+# Multi-sites : mêmes dossiers, avec un préfixe (ex. localhost_docresa)
+personnalisation/*_css/
+personnalisation/*_docresa/
+personnalisation/*_images/
+personnalisation/*_langue/
+personnalisation/*_xml/
 
 personnalisation/connect.inc.php
 personnalisation/configperso.inc.php
 personnalisation/config_ldap.inc.php
 personnalisation/config_CAS.inc.php
+
+# Aide à l'autocomplétion régénérée par Symfony
+/config/reference.php
 
 # Configuration Docker locale (mot de passe de la base)
 /.env

@@ -169,6 +169,7 @@ admin_config12.php: Visualizzazioni
 admin_config2: 'Accesso e diritti'
 admin_config3: Interattività
 admin_config4: 'Sicurezza / Connessioni'
+admin_config5: Moduli
 admin_config6: Aspetto
 admin_config7: Funzionalità
 admin_calend_jour_cycle_debut_invalide: 'Il numero del primo giorno deve essere compreso tra 1 e il numero di giorni del ciclo.'
@@ -1606,6 +1607,7 @@ Nommer_journee_par_le_titre_suivant: 'Nominare la giornata con il seguente titol
 non_preciso: 'non specificato'
 non_precise: 'non specificato'
 nonattivo: 'Non attivare'
+nonActive: 'Non attivare'
 noreservation: 'La prenotazione richiesta non esiste. Probabilmente è stata eliminata.'
 norights: 'Non disponi di diritti sufficienti per eseguire questa operazione.'
 norooms: 'Nessuna risorsa è creata per questo settore.'
@@ -1688,6 +1690,7 @@ plusieurs_adresses_separees_points_virgules: 'È possibile indicare più indiriz
 'pop3 Port': 'POP3, porta predefinita 110'
 'pop3 SPort': 'POP3 sicuro, porta predefinita'
 pop3Port: 'POP3, porta predefinita: 110'
+pop3SPort: 'POP3 sicuro, porta predefinita'
 Portail_accueil: 'Portale home'
 portNo: 'Numero di porta'
 portUtilise: 'Porta in uso'
@@ -1865,6 +1868,7 @@ smtp_verify_peer: 'Verifica del nome del peer (Default true)'
 smtp_verify_peer_name: 'Verifica del certificato SSL utilizzato (Default true)'
 SSL: 'Utilizza SSL'
 SSLExplain: 'SSL: utilizza il Secure Socket Layer per crittografare la sessione'
+SSLexplain: 'SSL: utilizza Secure Socket Layer per cifrare la sessione'
 ssmenuadm_actif: 'Voce di sottomenu attiva'
 sso_actif_cacher_lien_deconnecter: 'Hai attivato il supporto di un SSO. Seleziona la casella a fianco se desideri che il link "Disconnetti" nella fascia superiore non appaia per le persone autenticate a GRR tramite SSO.'
 sso_active_correspondance_profil_statut: "Visualizzare l'interfaccia di corrispondenza LDAP <--> Stato in GRR."
@@ -2080,6 +2084,7 @@ users_connected: 'Utenti attualmente connessi'
 useTLS: 'Utilizza TLS'
 UTF8storage: 'I dati (nomi, cognomi, ecc.) vengono memorizzati in UTF-8 nella directory (configurazione predefinita)'
 duplicate_user: "Diversi utenti hanno lo stesso nome utente dell'utente sopra indicato. Segnala questo problema all'amministratore."
+utilisateur_doublon: 'Più utenti hanno lo stesso identificativo dell''utente sopra indicato. Segnalare il problema all''amministratore.'
 utilisateur_inconnu: 'Utente sconosciuto (identificativo: '
 utilisateur_inconnu_droits_insuffisants: 'Utente sconosciuto o diritti insufficienti'
 utilisateur_rendu_inactif: "Avviso: l'utente selezionato sopra è stato disattivato dall'amministratore."

@@ -169,6 +169,7 @@ admin_config12.php: Pantallas
 admin_config2: 'Acceso y derechos'
 admin_config3: Interactividad
 admin_config4: 'Seguridad/ Conexiones'
+admin_config5: Módulos
 admin_config6: Apariencia
 admin_config7: Características
 admin_calend_jour_cycle_debut_invalide: 'El número del primer día debe estar entre 1 y el número de días del ciclo.'

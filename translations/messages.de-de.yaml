@@ -163,6 +163,7 @@ admin_config12.php: Aussehen
 admin_config2: 'Zugriff und Rechte'
 admin_config3: Interaktion
 admin_config4: 'Sicherheit / Verbindungen'
+admin_config5: Module
 admin_config6: Aussehen
 admin_config7: Merkmale
 admin_calend_jour_cycle_debut_invalide: 'Die Nummer des ersten Tages muss zwischen 1 und der Anzahl der Tage im Zyklus liegen.'

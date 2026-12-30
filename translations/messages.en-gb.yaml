@@ -163,6 +163,7 @@ admin_config12.php: Displays
 admin_config2: 'Access and rights'
 admin_config3: Interactivity
 admin_config4: 'Security / Connections'
+admin_config5: Modules
 admin_config6: Appearance
 admin_config7: Features
 admin_calend_jour_cycle_debut_invalide: 'The number of the first day must be between 1 and the number of days in the cycle.'
@@ -1766,6 +1767,8 @@ reservations_supprimes: 'Deleted reservations'
 'reservations deleted': 'Reservations deleted'
 reserved_in_the_name_of: 'Reservation in the name of '
 reserve: Reserve
+reservee_au_nom_de: 'Reservation on behalf of '
+reserver: Book
 reset: 'Values by default'
 resolution_area: 'Smaller reservable block, in seconds (1800 seconds = 1/2 an hour)'
 ressource_actuellement_empruntee: ' The resource is currently borrowed.'

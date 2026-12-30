@@ -40,8 +40,17 @@ Version 5.0.0 - En développement
 [Ajout] Sécurité : protection CSRF des formulaires et des actions - bc5d7bd95 - @JeromeDevome
 [Ajout] Sécurité : chiffrement des mots de passe enregistrés dans les paramètres (clé secrète à définir dans connect.inc.php) - 98d092d6f - @JeromeDevome
 [Ajout] Sécurité : choix des sites autorisés à afficher GRR dans un cadre (iframe) - e9c26b196 - @JeromeDevome
+[Ajout] Planning : affichage du créateur de la réservation - 14e4609fa - @anteldan & @JeromeDevome
+[Ajout] Réservations à modérer : tri et recherche dans la liste - 2d64e5cf4 - @JeromeDevome
+[Ajout] Modules : contrôle des mises à jour disponibles, dans la page des modules et le tableau de bord - 916011431 - @JeromeDevome
+[Ajout] Image et configuration Docker - 1b0db3020 - @JeromeDevome
 [Correction] Délai d'inactivité : la session expirait à heure fixe malgré l'activité de l'utilisateur - 8f2af6dfa - @JeromeDevome
 [Correction] Suppression du dernier type de réservation désormais impossible - 882f8daab - @JeromeDevome
+[Correction] Réservations confidentielles : bénéficiaire et descriptions visibles dans le planning par des utilisateurs non autorisés - a901834d1 - @JeromeDevome
+[Correction] Sécurité : l'assistant d'installation ne se rouvre plus quand la base est injoignable, la mise à jour de la base, normale ou forcée, demande un code ($gc_codeMaj, sinon mot de passe de la base) - 29765b620 - @JeromeDevome
+[Correction] Sécurité : les fichiers joints aux réservations ne sont plus accessibles sans connexion ni droits - 3374b7f0c - @JeromeDevome
+[Correction] Sécurité : fichiers internes de l'administration et documentation inaccessibles depuis le web - @JeromeDevome
+[Correction] Page d'accueil : redirection vers la mise à jour quand la base n'est pas à jour - @JeromeDevome
 [Modification] La gestion de la brève description et la description complète son désormais géré au niveau du domaine au lieu de générale - @JeromeDevome
 [Modification] Séparation du calendrier jours fériés et des vacances - @JeromeDevome
 [Modification] Réorganisation des fonctions dans l'administration - @JeromeDevome
@@ -52,7 +61,7 @@ Version 5.0.0 - En développement
 [Modification] Update libraires PHP - @JeromeDevome
 [Modification] Gestion des salles par courrier : TCPDF remplacé par Dompdf, nouvelle mise en page du courrier - @JeromeDevome
 [Modification] Passage sous le framework Symfony 7.4 - a6e74c43e - @JeromeDevome
-[Modification] PHP 8.3 minimum - @JeromeDevome
+[Modification] PHP 8.3 minimum, compatibilité avec PHP 8.6 - 6cfd905b8 - @JeromeDevome
 [Modification] Traductions : fichiers YAML uniques dans le dossier "translations" - a6e74c43e - @JeromeDevome
 [Modification] Requêtes SQL passées en requêtes préparées - 473876da2 - @JeromeDevome
 [Modification] Suppression du fichier vacances.xml et du choix de la zone : l'import des vacances scolaires se fait désormais par un module - 91e4429b8 & 8fb3fdecb - @JeromeDevome
@@ -60,7 +69,7 @@ Version 5.0.0 - En développement
 [Modification] Réorganisation de la page "Mon compte" - b37171065 - @JeromeDevome
 [Modification] Amélioration du formulaire de demande de réservation - deac7713b - @JeromeDevome
 [Modification] Administration : affichage des journaux (réservations, connexions) et des types de réservation - c3435f450 & 53e5efa08 & 22cb5ce75 - @Larsene
-[Suppression] Authentification SSO Lasso (SAML / Liberty), obsolète : utiliser le SSO HTTP avec un module Apache (mod_auth_mellon...) - @JeromeDevome
+[Suppression] Authentification SSO Lasso (SAML / Liberty), obsolète : utiliser le SSO HTTP avec un module Apache (mod_auth_mellon...) - 9941df6ee - @JeromeDevome
 
 Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
 [Ajout] Modules : hook "hookReservation" appelé à chaque événement d'une réservation (création, modification, suppression, modération, retard) - 239460c63 - @JeromeDevome
@@ -68,10 +77,6 @@ Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
 [Ajout] Modules : page de configuration d'un module depuis l'administration (lien "Configurer") - 239460c63 - @JeromeDevome
 [Correction] Formulaire de réservation : la restriction "qui peut réserver" d'une ressource et l'accès restreint au domaine n'étaient pas contrôlés à l'enregistrement - @JeromeDevome
 [Correction] Sécurité : injections SQL et contrôles d'accès dans l'administration - 6e0b7a209 & 201f86554 - @JeromeDevome & @adityasunny06help-coder
-[Correction] Sécurité : l'assistant d'installation ne se rouvre plus quand la base est injoignable, la mise à jour de la base, normale ou forcée, demande un code ($gc_codeMaj, sinon mot de passe de la base) - @JeromeDevome
-[Correction] Sécurité : les fichiers joints aux réservations ne sont plus accessibles sans connexion ni droits - @JeromeDevome
-[Correction] Ajout et suppression d'un fichier joint depuis la fiche de réservation - @JeromeDevome
-[Correction] Sauvegarde de la base : la table des demandes de réservation et celles des modules (_y_ et _x_) étaient oubliées - @JeromeDevome
 [Correction] Réservations à modérer : prise en compte des administrateurs du domaine - 201f86554 - @JeromeDevome
 [Correction] Synchronisation des groupes : une seule ressource était attribuée - ad38ef3da & 201f86554 - @JeromeDevome & @Andrianarivelo
 [Correction] Accès refusé à un administrateur de site lors de la création d'un domaine - 13c844a90 - @JeromeDevome

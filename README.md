@@ -66,7 +66,7 @@ Pour obtenir une description complète de la procédure d'installation, veuillez
 > [!NOTE]  
 >**Requiert :**
 >
->PHP : >= 8.3.0 && <= 8.5; nécessite au moins les modules php-fileinfo, php-gd, php-intl, php-mbstring, php-mysqli, php-mysqlnd, php-xml, php-zip (*)
+>PHP : >= 8.3.0 && <= 8.6; nécessite au moins les modules php-fileinfo, php-gd, php-intl, php-mbstring, php-mysqli, php-mysqlnd, php-xml, php-zip (*)
 > 
 >MySQL: >= 5.4 && <= 9.6
 

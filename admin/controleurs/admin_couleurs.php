@@ -117,6 +117,10 @@ $default_color_tab=array('header_bgcolor' => '#FFF'
 );
 
 $msg = '';
+// Les fichiers CSS sont modifiés avant la première requête SQL : le jeton CSRF est contrôlé ici
+if ($p_theme != '' || $p_record == 1 || $p_cssperso == 1)
+	SecuCsrf::ControlerEcriture('UPDATE '.TABLE_PREFIX.'_setting');
+
 if($p_theme == 'defaut') // Reset CSS Prédéfini
 {
 	foreach($champs_couleur as $code_js => $code_css)

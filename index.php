@@ -53,15 +53,20 @@ if ($gc_dbsys == "mysql")
 						$flag = 'yes';
 					$j++;
 				}
-				$version = mysqli_query($db, "SELECT VALUE FROM ".$table_prefix."_setting WHERE NAME='version'");
+				$resVersion = mysqli_query($db, "SELECT VALUE FROM ".$table_prefix."_setting WHERE NAME='version'");
+				$ligneVersion = $resVersion ? mysqli_fetch_row($resVersion) : null;
+				$version = $ligneVersion ? (string)$ligneVersion[0] : '';
 
+				// Base d'une version antérieure (il lui manque souvent des tables) ; « . » : numérotation d'avant la version 4
+				$ancienne = strpos($version, '.') !== false || intval($version) < intval($gm_version_bdd);
+				if ($ancienne && ($ligneVersion || $flag != 'yes'))
+				{
+					header('Location: ./installation/maj.php');
+					exit;
+				}
 				if ($flag == 'yes')
 				{
 					$msg = "<p>La connexion au serveur $gc_dbsys est établie mais certaines tables sont absentes de la base $dbDb.</p>";
-					$correct_install = 'no';
-				} elseif($version < $gm_version_bdd)
-				{
-					$msg = "<p>Une mise à jour de la base de donnée est disponible ".$version ." => ". $gm_version_bdd."</p>";
 					$correct_install = 'no';
 				}
 			}

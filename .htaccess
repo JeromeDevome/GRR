@@ -69,13 +69,15 @@ ErrorDocument 504 /%{reqenv:GRR_BASE}erreur.php
     RewriteRule ^\.git(/|$) - [F,L]
     RewriteRule ^\.env(/|$) - [F,L]
     RewriteRule ^\.svn(/|$) - [F,L]
-    RewriteRule ^(?:vendor|include|outils|src|config|templates|translations|tests|bin|var|build|docker|node_modules)(/|$) - [F,L,NC]
+    RewriteRule ^(?:vendor|include|outils|src|config|templates|translations|tests|bin|var|build|docker|docs|node_modules)(/|$) - [F,L,NC]
+    # Administration : seulement inclus par admin.php
+    RewriteRule ^admin/(?:controleurs|modeles|templates)(/|$) - [F,L,NC]
     # Fichiers joints aux réservations (docresa, ou <préfixe>docresa en multi-sites) : téléchargés par gestionfichier, qui contrôle les droits
     RewriteRule ^personnalisation/[^/]*docresa(/|$) - [F,L,NC]
     # Dossier d'installation : seuls index.php, install_mysql.php et maj.php sont des pages
     RewriteRule ^installation/(?:fonctions|templates)(/|$) - [F,L,NC]
     RewriteRule ^installation/(?:CHANGELOG|[^/]+\.sql)$ - [F,L,NC]
-    RewriteRule ^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|[^/]+\.log)$ - [F,L,NC]
+    RewriteRule ^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|[^/]+\.(?:log|md))$ - [F,L,NC]
 </IfModule>
 
 # ======================================================================

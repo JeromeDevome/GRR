@@ -153,6 +153,7 @@ foreach($form_vars as $var => $params)
 
     // Suppression du logo
     if ($p_sup_img == 1 && Settings::get('logo') != '') {
+        SecuCsrf::ControlerEcriture('UPDATE '.TABLE_PREFIX.'_setting'); // jeton CSRF contrôlé avant d'effacer le fichier
         $ok1 = false;
         if ($f = @fopen("$dossier/.test", 'w')) {
             @fputs($f, '<'.'?php $ok1 = true; ?'.'>');
