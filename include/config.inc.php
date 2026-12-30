@@ -155,8 +155,12 @@ $gc_Recherche_MAJ = 1;
 # Identifiant du flux de news || Defaut Hkq45qzeuy74cw54sdf7
 $gc_FluxNewsDevome = "Hkq45qzeuy74cw54sdf7";
 
-#Activer la possibilité d'utiliser l'option forcer MAJ || 0: non ; 1: oui - Defaut 1
+#Activer la possibilité d'utiliser l'option forcer MAJ (le code $gc_codeMaj ou le mot de passe de la base est demandé) || 0: non ; 1: oui - Defaut 1
 $gc_forcer_MAJ = 1;
+
+# Code demandé par installation/maj.php avant de mettre à jour la base. Vide : le mot de passe de la base (connect.inc.php) est demandé
+# À définir dans personnalisation/configperso.inc.php, jamais ici (ce fichier est remplacé à chaque mise à jour)
+$gc_codeMaj = "";
 
 #Possibilité d'upload de module || 0: non ; 1: oui - Defaut 1
 $gc_upload_Module = 1;
@@ -291,6 +295,7 @@ $gc_insertComplet = false;
 $gc_DossierCss = "css";
 $gc_DossierImg = "images";
 $gc_DossierXml = "xml";
+# Fichiers joints aux réservations : le nom doit se terminer par « docresa », sinon le .htaccess n'en bloque pas l'accès direct
 $gc_DossierDoc = "docresa";
 $gc_DossierLangue = "langue";
 

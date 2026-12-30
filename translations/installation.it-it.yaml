@@ -105,6 +105,8 @@ etape5_erreur_titre: 'Passaggio 5 - Errore'
 erreur_tables: "L'installazione non è stata completata correttamente: mancano alcune tabelle."
 erreur_reglages: "L'installazione non è stata completata correttamente: la tabella %table% è vuota o non esiste."
 deja_installe: 'Accesso negato: GRR è già installato.'
+base_injoignable: 'GRR è già configurato, ma il suo database non è raggiungibile. Verificare che il server SQL sia in funzione e che il file «%fichier%» sia corretto.'
+base_injoignable_reinstaller: 'Per reinstallare GRR, eliminare prima il file «%fichier%» dal server (ad esempio tramite FTP).'
 etape5_titre: 'Passaggio 5 - Completato'
 termine_texte: 'Ora puoi iniziare a usare il sistema di Gestione e Prenotazione delle Risorse.'
 termine_connexion: "Per accedere la prima volta come amministratore, usa l'identificativo %identifiant% e la password scelta."

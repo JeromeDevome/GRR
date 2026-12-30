@@ -19,10 +19,18 @@
 
 header('X-XSS-Protection: 1; mode=block');
 header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header("Content-Security-Policy: frame-ancestors 'none'");
 
 $grr_script_name = "maj.php";
 $niveauDossier = 2;
 
+// GRR pas encore installé : la page d'accueil oriente vers l'assistant
+if (!is_file("../personnalisation/connect.inc.php"))
+{
+	header('Location: ../index.php');
+	exit;
+}
 require_once("../personnalisation/connect.inc.php");
 require_once("../include/config.inc.php");
 require_once("../include/misc.inc.php");
@@ -34,32 +42,90 @@ include("../include/language.inc.php");
 include("./fonctions/maj.php");
 
 //Chargement des valeurs de la table settings
-$settings = new Settings();
-if (!$settings)
+// (en cas d'échec, la version serait inconnue et toutes les mises à jour seraient rejouées depuis la première)
+if (!Settings::load())
 	die("Erreur chargement settings");
 
-
-$valid		= isset($_POST["valid"]) ? $_POST["valid"] : 'no';
 $majscript	= false;
 $force		= false;
 
-// Définition depuis quelle version on met à jour
-if (isset($_POST["version_depart"])) // Etape 2
+/*
+ * Aucune connexion à GRR n'est demandée (elle est impossible tant que la base n'est pas à jour), mais un code que seule une
+ * personne ayant accès aux fichiers du serveur connaît : maj_code_attendu(). Ce code, saisi à chaque fois, protège aussi du CSRF.
+ *  - mise à jour en attente (base plus ancienne que les fichiers) : la version de départ vient de la base. Si aucun code
+ *    n'existe, elle n'est acceptée que depuis la machine elle-même ;
+ *  - mise à jour forcée (?forcemaj=<version> : rejouer d'anciennes mises à jour, dont certaines recréent des tables) : option
+ *    $gc_forcer_MAJ active et code obligatoire, même depuis la machine elle-même. Possible aussi si une mise à jour est en
+ *    attente, pour repartir d'une version plus ancienne.
+ */
+
+/** Code demandé pour toute mise à jour : $gc_codeMaj s'il est défini, sinon le mot de passe de la base ; peut être vide. */
+function maj_code_attendu(): string
 {
-	// même filtrage que ?forcemaj= : la valeur est ensuite écrite en base (previousversion)
-	$version_depart = preg_replace('/[^0-9.]/', '', (string) $_POST["version_depart"]);
+	$code = (string) ($GLOBALS['gc_codeMaj'] ?? '');
+	return $code !== '' ? $code : (string) ($GLOBALS['dbPass'] ?? '');
 }
-elseif (isset($_GET["forcemaj"]) && $gc_forcer_MAJ == 1) // On force la MaJ en passant le numéro de la version de départ en paramètre  
+
+/** Requête venant de la machine elle-même, sans passer par un proxy : seule acceptée quand aucun code n'existe. */
+function maj_requete_locale(): bool
 {
-	$version_depart = preg_replace('/[^0-9.]/', '', $_GET["forcemaj"]);
-    if (empty($version_depart)) {
-        die("Version invalide");
-    }
-	$force			= true;
+	foreach (array('HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_FORWARDED', 'HTTP_X_FORWARDED_HOST', 'HTTP_X_FORWARDED_PROTO', 'HTTP_VIA') as $entete)
+		if (!empty($_SERVER[$entete]))
+			return false;
+	return in_array($_SERVER['REMOTE_ADDR'] ?? '', array('127.0.0.1', '::1'), true);
 }
-else // On prend la dernière version installée
+
+/**
+ * Vérifie le code saisi. Un seul essai à la fois par adresse IP (verrou MySQL), et 2 secondes d'attente après une erreur :
+ * envoyer plusieurs essais en parallèle ne permet pas d'aller plus vite.
+ */
+function maj_code_valide(string $saisi): bool
 {
-	$version_depart = Settings::get("version");
+	$attendu = maj_code_attendu();
+	if ($attendu === '')
+		return maj_requete_locale();
+	$verrou = 'grr_maj_'.md5((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+	if (grr_sql_query1("SELECT GET_LOCK(?, 5)", "s", [$verrou]) != 1)
+		return false;
+	$valide = hash_equals($attendu, $saisi);
+	if (!$valide)
+	{
+		error_log('GRR : code de mise à jour refusé, adresse='.($_SERVER['REMOTE_ADDR'] ?? '-'));
+		sleep(2);
+	}
+	grr_sql_query1("SELECT RELEASE_LOCK(?)", "s", [$verrou]);
+	return $valide;
+}
+
+$majEnAttente	= verif_version();
+$version_depart = Settings::get("version");
+$version_forcee = $_POST["forcemaj"] ?? $_GET["forcemaj"] ?? null;
+if ($version_forcee !== null)
+{
+	if ($gc_forcer_MAJ != 1)
+	{
+		http_response_code(403);
+		die("Mise à jour forcée désactivée (option \$gc_forcer_MAJ).");
+	}
+	$version_depart = is_string($version_forcee) ? preg_replace('/[^0-9.]/', '', $version_forcee) : '';
+	if (empty($version_depart))
+		die("Version invalide");
+	$force = true;
+}
+
+// Exécution : uniquement en POST, si une mise à jour est en attente ou forcée, et avec le bon code
+$executer	= $majscript || (isset($_POST['maj']) && ($majEnAttente || $force));
+$codeAbsent	= ($majEnAttente || $force) && maj_code_attendu() === '' && ($force || !maj_requete_locale());
+$codeRefuse	= false;
+if ($executer && !$majscript)
+{
+	$code_saisi = $_POST['code_maj'] ?? '';
+	if ($codeAbsent || !maj_code_valide(is_string($code_saisi) ? $code_saisi : ''))
+	{
+		$executer = false;
+		$codeRefuse = !$codeAbsent;
+		http_response_code(403);
+	}
 }
 
 if ($version_depart == "")
@@ -73,7 +139,7 @@ if(!$majscript)
 	echo '<head>';
 	echo '<meta http-equiv="content-type" content="text/html; charset=';
 	echo $charset_html;
-    echo '>';
+    echo '">';
 	echo '<link rel="stylesheet" href="../css/themes/default/css/style.css?v='.$gm_version_grr.'" type="text/css">';
 	echo '<link rel="shortcut icon" href="favicon.ico">';
 	echo '<title>GRR</title>';
@@ -84,31 +150,49 @@ if(!$majscript)
 	echo "<h3>".get_vocab("maj_bdd")."</h3>";
 
 	// Vérification du numéro de version
-	if (verif_version() || $force == true)
+	if ($executer)
+	{
+		// Résultat affiché plus bas
+	}
+	elseif ($codeAbsent)
+	{
+		echo "<p><span style=\"color:red;\"><b>".get_vocab("maj_bdd_not_update")."</b></span></p>";
+		echo "<p>".get_vocab("maj_code_absent")."</p>";
+	}
+	elseif ($majEnAttente || $force)
 	{
 		echo "<form action=\"maj.php\" method=\"post\">";
 		echo "<p><span style=\"color:red;\"><b>".get_vocab("maj_bdd_not_update");
 		echo " ".get_vocab("maj_version_bdd").htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8');
 		echo "</b></span><br />";
 		echo get_vocab("maj_do_update")."<b>".$gm_version_bdd."</b></p>";
+		if ($codeRefuse)
+			echo "<p><span style=\"color:red;\"><b>".get_vocab("maj_code_refus")."</b></span></p>";
+		if (maj_code_attendu() !== '')
+		{
+			echo "<p><label for=\"code_maj\">".get_vocab("maj_code")."</label> ";
+			echo "<input type=\"password\" id=\"code_maj\" name=\"code_maj\" autocomplete=\"off\" required /><br />";
+			echo "<small>".get_vocab("maj_code_aide")."</small></p>";
+		}
 		echo "<input type=\"submit\" value=\"".get_vocab("maj_submit_update")."\" />";
 		echo "<input type=\"hidden\" name=\"maj\" value=\"yes\" />";
-		// Version de départ (forcée par ?forcemaj=) transmise à l'étape 2, sinon la MaJ repartirait de la version enregistrée en base
-		echo "<input type=\"hidden\" name=\"version_depart\" value=\"".htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8')."\" />";
-		echo "<input type=\"hidden\" name=\"valid\" value=\"".htmlspecialchars($valid, ENT_QUOTES, 'UTF-8')."\" />";
+		// Version de départ forcée, transmise à l'exécution
+		if ($force)
+			echo "<input type=\"hidden\" name=\"forcemaj\" value=\"".htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8')."\" />";
 		echo "</form>";
 	}
 	else
 	{
 		echo "<p>".get_vocab("maj_no_update_to_do")."</p>";
-		echo "<p>Forcer MaJ (ATTENTION) <a href=\"maj.php?forcemaj=".htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8')."\">Cliquez ici</a></p>";
+		if ($gc_forcer_MAJ == 1)
+			echo "<p>Forcer MaJ (ATTENTION) <a href=\"maj.php?forcemaj=".htmlspecialchars($version_depart, ENT_QUOTES, 'UTF-8')."\">Cliquez ici</a></p>";
 		echo "<p style=\"text-align:center;\"><a href=\"../\">".get_vocab("welcome")."</a></p>";
 	}
 }
 
 
 // On effectue la MaJ
-if (isset($_POST['maj']) || isset($_GET['maj']) || $majscript)
+if ($executer)
 {
 	//Re-Chargement des valeurs de la table settings
 	if (!Settings::load())

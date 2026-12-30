@@ -303,6 +303,18 @@ foreach (['index.php', 'app.php', 'installation/install_mysql.php'] as $legacyEn
     }
 }
 
+// $gm_liste_tables (sauvegarde, contrôle des tables manquantes) doit contenir toutes les tables créées à l'installation
+$listeTables = (static function () use ($projectDir): array {
+    include $projectDir.'/include/misc.inc.php';
+
+    return $gm_liste_tables;
+})();
+preg_match_all('/^CREATE TABLE grr(_\w+)/m', (string) file_get_contents($projectDir.'/installation/tables.my.sql'), $tablesSql);
+$ecartTables = array_merge(array_diff($tablesSql[1], $listeTables), array_diff($listeTables, $tablesSql[1]));
+if ($tablesSql[1] === [] || $ecartTables !== []) {
+    throw new RuntimeException('$gm_liste_tables and tables.my.sql differ: '.implode(', ', $ecartTables));
+}
+
 // Traducteur GRR : décore le traducteur Symfony (langue de l'utilisateur, textes personnalisés)
 if (!$translator instanceof \Devome\Grr\Service\Translation\GrrTranslator) {
     throw new RuntimeException('The translator service must be decorated by Devome\Grr\Service\Translation\GrrTranslator.');

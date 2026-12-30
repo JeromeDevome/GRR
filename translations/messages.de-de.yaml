@@ -1433,6 +1433,10 @@ mail_user_unique_error_admin: 'Eine oder mehrere E-Mail-Adressen sind doppelt vo
 maj_base_locale: Datenbankbereinigung
 maj_bdd: 'Update der Datenbank'
 maj_bdd_not_update: 'ACTUNG: Ihre Datenbank scheint nicht update zu sein.'
+maj_code: 'Update-Code:'
+maj_code_absent: 'Um das Update zu starten, legen Sie zuerst einen Code fest: Fügen Sie $gc_codeMaj = "Ihr Code"; in die Datei personnalisation/configperso.inc.php ein und laden Sie diese Seite neu.'
+maj_code_aide: 'Wert von $gc_codeMaj (personnalisation/configperso.inc.php), falls definiert, sonst das Datenbankpasswort (personnalisation/connect.inc.php).'
+maj_code_refus: 'Falscher Update-Code.'
 maj_dispo: 'Ein Update ist verfügbar.'
 maj_dispo_aucune: 'Es sind keine Updates verfügbar..'
 maj_do_update: 'Klicken Sie auf die folgende Schaltfläche, um das Update der GRR-Version auszuführen'

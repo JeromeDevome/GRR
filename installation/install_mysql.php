@@ -111,6 +111,10 @@ foreach (glob(__DIR__.'/../translations/installation.*.yaml') ?: array() as $fic
 $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(__DIR__ . '/templates'));
 $twig->addExtension(new \Symfony\Bridge\Twig\Extension\TranslationExtension($translator));
 
+// L'assistant ne doit pas pouvoir être affiché dans un cadre d'un autre site (clickjacking)
+header('X-Frame-Options: DENY');
+header("Content-Security-Policy: frame-ancestors 'none'");
+
 $nom_fic	= "../personnalisation/connect.inc.php";
 // Étape demandée : null (arrivée sur l'assistant) ou 0 à 5
 $etape		= (isset($_GET["etape"]) && ctype_digit((string) $_GET["etape"])) ? (int) $_GET["etape"] : NULL;
@@ -258,12 +262,33 @@ function ecrire_connexion(string $fichier, string $contenu): bool
 	return false;
 }
 
-// ------------------------------------------------------------------------------------------
-// GRR déjà configuré (connect.inc.php présent et base joignable) : état de l'installation
-// ------------------------------------------------------------------------------------------
-if (@file_exists($nom_fic))
+/**
+ * GRR est-il déjà configuré ? Oui dès que connect.inc.php a un contenu, même si la base est injoignable : sinon, une panne
+ * de MySQL suffirait à rouvrir l'assistant à n'importe quel visiteur, qui pourrait relier GRR à sa propre base.
+ * Un fichier vide, ou identique au modèle connect.inc.php.ori (renommé à la main), n'est pas une configuration.
+ */
+function configuration_presente(string $fichier): bool
 {
-	$table_prefix_from_user = $table_prefix;
+	if (!file_exists($fichier))
+		return false;
+	$contenu = @file_get_contents($fichier);
+	if ($contenu === false)
+		return true;	// illisible : dans le doute, l'assistant reste fermé
+	$normaliser = fn(string $texte): string => trim(str_replace("\r\n", "\n", $texte));
+	$contenu = $normaliser($contenu);
+	$modele = is_file($fichier.'.ori') ? $normaliser((string) @file_get_contents($fichier.'.ori')) : '';
+	return $contenu !== '' && $contenu !== $modele;
+}
+
+// ------------------------------------------------------------------------------------------
+// GRR déjà configuré (connect.inc.php renseigné) : état de l'installation, l'assistant n'est plus accessible.
+// Pour réinstaller, il faut d'abord supprimer connect.inc.php sur le serveur.
+// ------------------------------------------------------------------------------------------
+if (configuration_presente($nom_fic))
+{
+	// Ancien connect.inc.php sans préfixe : celui du formulaire, inséré tel quel dans les requêtes ci-dessous
+	$table_prefix_from_user = nom_sql_valide($table_prefix) ? $table_prefix : NULL;
+	$table_prefix = NULL;
 	include $nom_fic;	// définit $dbHost, $dbDb, $dbUser, $dbPass, $table_prefix, $dbPort
 	if (empty($table_prefix) && $table_prefix_from_user !== NULL)
 		$table_prefix = $table_prefix_from_user;
@@ -303,8 +328,10 @@ if (@file_exists($nom_fic))
 		$d['etape'] = 5;
 		afficher_installation($twig, $d);
 	}
-	// Fichier présent mais connexion impossible : on laisse l'assistant le réécrire
-	$table_prefix = $table_prefix_from_user;
+	// Base injoignable (panne, identifiants modifiés...) : l'assistant ne réécrit jamais une configuration existante
+	$d['erreurE5'] = 4;
+	$d['etape'] = 5;
+	afficher_installation($twig, $d);
 }
 
 // ------------------------------------------------------------------------------------------

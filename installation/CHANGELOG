@@ -68,6 +68,10 @@ Version 4.6.9 - 06/12/2026 Généré par @JeromeDevome
 [Ajout] Modules : page de configuration d'un module depuis l'administration (lien "Configurer") - 239460c63 - @JeromeDevome
 [Correction] Formulaire de réservation : la restriction "qui peut réserver" d'une ressource et l'accès restreint au domaine n'étaient pas contrôlés à l'enregistrement - @JeromeDevome
 [Correction] Sécurité : injections SQL et contrôles d'accès dans l'administration - 6e0b7a209 & 201f86554 - @JeromeDevome & @adityasunny06help-coder
+[Correction] Sécurité : l'assistant d'installation ne se rouvre plus quand la base est injoignable, la mise à jour de la base, normale ou forcée, demande un code ($gc_codeMaj, sinon mot de passe de la base) - @JeromeDevome
+[Correction] Sécurité : les fichiers joints aux réservations ne sont plus accessibles sans connexion ni droits - @JeromeDevome
+[Correction] Ajout et suppression d'un fichier joint depuis la fiche de réservation - @JeromeDevome
+[Correction] Sauvegarde de la base : la table des demandes de réservation et celles des modules (_y_ et _x_) étaient oubliées - @JeromeDevome
 [Correction] Réservations à modérer : prise en compte des administrateurs du domaine - 201f86554 - @JeromeDevome
 [Correction] Synchronisation des groupes : une seule ressource était attribuée - ad38ef3da & 201f86554 - @JeromeDevome & @Andrianarivelo
 [Correction] Accès refusé à un administrateur de site lors de la création d'un domaine - 13c844a90 - @JeromeDevome

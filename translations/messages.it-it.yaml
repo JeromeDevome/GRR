@@ -1441,6 +1441,10 @@ mail_user_unique_error_admin: 'Una o più indirizzi email sono duplicati, si pre
 maj_base_locale: 'Pulizia del database locale'
 maj_bdd: 'Aggiornamento del database'
 maj_bdd_not_update: 'ATTENZIONE: Il vostro database non sembra essere aggiornato.'
+maj_code: 'Codice di aggiornamento:'
+maj_code_absent: 'Per avviare l’aggiornamento, definire prima un codice aggiungendo $gc_codeMaj = "il codice"; nel file personnalisation/configperso.inc.php, poi ricaricare questa pagina.'
+maj_code_aide: 'Valore di $gc_codeMaj (personnalisation/configperso.inc.php) se definito, altrimenti la password del database (personnalisation/connect.inc.php).'
+maj_code_refus: 'Codice di aggiornamento errato.'
 maj_dispo: 'Un aggiornamento è disponibile.'
 maj_dispo_aucune: 'Nessun aggiornamento disponibile.'
 maj_do_update: "Cliccare sul pulsante seguente per effettuare l'aggiornamento alla versione "

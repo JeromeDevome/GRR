@@ -411,6 +411,9 @@
 								<p>{{ 'erreur_reglages'|trans({'%table%': d.table_prefix ~ '_setting'}) }}</p>
 							{% elseif d.erreurE5 == 3 %}
 								<p>{{ 'deja_installe'|trans }}</p>
+							{% elseif d.erreurE5 == 4 %}
+								<p>{{ 'base_injoignable'|trans(fichier) }}</p>
+								<p>{{ 'base_injoignable_reinstaller'|trans(fichier) }}</p>
 							{% endif %}
 						</div>
 						<div class="card-footer text-right">

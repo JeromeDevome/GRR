@@ -1442,6 +1442,10 @@ mail_user_unique_error_admin: 'Une ou plusieurs adresses mail sont en double, ve
 maj_base_locale: 'Nettoyage de la base locale'
 maj_bdd: 'Mise à jour de la base de données'
 maj_bdd_not_update: 'ATTENTION : Votre base de données ne semble pas être à jour.'
+maj_code: 'Code de mise à jour :'
+maj_code_absent: 'Pour lancer la mise à jour, définissez d’abord un code en ajoutant $gc_codeMaj = "votre code"; dans le fichier personnalisation/configperso.inc.php, puis rechargez cette page.'
+maj_code_aide: 'Valeur de $gc_codeMaj (personnalisation/configperso.inc.php) si elle est définie, sinon mot de passe de la base de données (personnalisation/connect.inc.php).'
+maj_code_refus: 'Code de mise à jour incorrect.'
 maj_dispo: 'Une mise à jour est disponible.'
 maj_dispo_aucune: "Aucune mise à jour n'est disponible."
 maj_do_update: 'Cliquez sur le bouton suivant pour effectuer la mise à jour vers la version '

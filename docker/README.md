@@ -53,7 +53,7 @@ Sauvegarder, récupérer la nouvelle version, puis :
 docker compose up -d --build
 ```
 
-Ouvrir ensuite `/installation/maj.php` pour mettre la base à jour. Le cache Symfony est recréé avec le conteneur.
+Ouvrir ensuite `/installation/maj.php` pour mettre la base à jour ; le code demandé est `$gc_codeMaj` (`configperso.inc.php`) s'il est défini, sinon `DB_PASSWORD`. Le cache Symfony est recréé avec le conteneur.
 
 HTTPS et reverse proxy
 ----------------------
