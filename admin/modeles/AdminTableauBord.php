@@ -42,6 +42,42 @@ class AdminTableauBord
 	 */
 	public static function registre()
 	{
+		return self::registreGrr() + self::registreModules();
+	}
+
+	/**
+	 * Point d'accroche "hookTableauBord" pour les modules : widgets supplémentaires.
+	 * Le module ajoute à la liste $CtnHook['hookTableauBord'], seulement si l'utilisateur y a droit, des
+	 * array('id' => lettres minuscules, chiffres et _, unique et stable, 'titre' => texte, 'icone' => classe Font Awesome, 'w' => largeur (3, 6, 9 ou 12),
+	 *       'donnees' => fonction sans paramètre, appelée uniquement si le widget est affiché).
+	 * La fonction renvoie des données, mises en forme par templates/tdb/module.twig (textes bruts, échappés à l'affichage) ; tout est facultatif :
+	 * - 'chiffres' => liste de array('valeur', 'label', 'icone', 'couleur', 'lien')
+	 * - 'barres'   => liste de array('label', 'nb' => nombre positif, 'texte' => valeur affichée au survol)
+	 * - 'liste'    => liste de array('texte', 'detail', 'valeur', 'couleur', 'lien')
+	 * - 'pied'     => array('texte', 'lien')
+	 * Couleurs : celles de Bootstrap (success, warning, danger...). Liens : depuis la racine de GRR.
+	 */
+	private static function registreModules()
+	{
+		static $widgets = null;
+		if ($widgets !== null)
+			return $widgets;
+		$widgets = array();
+		try {
+			$resulHook = Hook::Appel('hookTableauBord');
+			if (is_array($resulHook['hookTableauBord'] ?? null))
+				foreach ($resulHook['hookTableauBord'] as $w)
+					if (preg_match('/^[a-z0-9_]{1,50}$/D', (string) ($w['id'] ?? '')) && is_callable($w['donnees'] ?? null))
+						$widgets['mod_'.$w['id']] = array('titre' => (string) ($w['titre'] ?? $w['id']), 'icone' => (string) ($w['icone'] ?? 'fa-puzzle-piece'),
+							'w' => self::largeurProche((int) ($w['w'] ?? 6)), 'gabarit' => 'module', 'donnees' => $w['donnees']);
+		} catch (Throwable $e) {
+			error_log("GRR hookTableauBord : ".$e->getMessage()); // un module ne doit jamais bloquer le tableau de bord
+		}
+		return $widgets;
+	}
+
+	private static function registreGrr()
+	{
 		return array(
 			'chiffres'       => array('titre' => 'tdb_w_chiffres',                    'icone' => 'fa-gauge-high',          'w' => 12),
 			'atraiter'       => array('titre' => 'a_traiter',                         'icone' => 'fa-list-check',          'w' => 6),
@@ -203,6 +239,16 @@ class AdminTableauBord
 	/** Données d'un widget (calculées uniquement s'il est affiché) */
 	public function donnees($id)
 	{
+		$module = self::registre()[$id]['donnees'] ?? null;
+		if ($module !== null)
+		{
+			try {
+				return (array) $module();
+			} catch (Throwable $e) {
+				error_log("GRR hookTableauBord ".$id." : ".$e->getMessage());
+				return array();
+			}
+		}
 		$methode = 'donnees'.ucfirst($id);
 		return method_exists($this, $methode) ? $this->$methode() : array();
 	}
@@ -242,6 +288,8 @@ class AdminTableauBord
 			$nb = max(0, (int) grr_sql_query1("SELECT COUNT(*) FROM ".TABLE_PREFIX."_utilisateurs_demandes WHERE etat = 0"));
 			$items[] = array('nb' => $nb, 'label' => get_vocab('demande_compte_titre'), 'icone' => 'fa-user-plus', 'lien' => '?p=admin_user_demandes');
 		}
+		foreach (elements_a_traiter_modules() as $e)
+			$items[] = array('lien' => '../'.$e['lien']) + $e;
 		return $items;
 	}
 

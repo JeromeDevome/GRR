@@ -1229,7 +1229,8 @@ function print_header_twig($day = '', $month = '', $year = '', $type_session = '
                         $d['mess_comptes'] = $nbDemandesComptes.' '.get_vocab('demande_compte_titre');
                 }
                 // Compteur global des éléments à traiter (bandeau : menu regroupé)
-                $d['nbATraiter'] = $nbResaAModerer + max(0, (int) $nbDemandesResa) + $nbDemandesComptes;
+                $d['aTraiterModules'] = array_filter(elements_a_traiter_modules(), static fn ($e) => $e['nb'] > 0);
+                $d['nbATraiter'] = $nbResaAModerer + max(0, (int) $nbDemandesResa) + $nbDemandesComptes + array_sum(array_column($d['aTraiterModules'], 'nb'));
 				if ((SecuAccess::UserLevel($user_name, -1, 'area') >= 4) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1) || ($d['mess_resa'] != ''))
 				{
 					if ((SecuAccess::UserLevel($user_name, -1, 'area') >= 4) || (SecuAccess::UserLevel($user_name, -1, 'user') == 1))
@@ -1994,6 +1995,9 @@ function show_icon_keyTwig($area_id)
 	$icones[] = array('fa-solid fa-xmark', 'legende_icone_impossible', 'color:red;');
 
 	$affichage = '';
+	foreach (etats_planning_modules() as $module)
+		foreach ($module['legende'] ?? array() as $etat)
+			$affichage .= '<tr><td class="text-left">'.icone_etat_planning($etat).htmlspecialchars((string) $etat['titre'], ENT_QUOTES).'</td></tr>';
 	foreach ($icones as $icone)
 	{
 		$libelle = htmlspecialchars(get_vocab($icone[1]), ENT_QUOTES);
@@ -2868,6 +2872,76 @@ function make_room_item_html($link, $current_area, $current_room, $year, $month,
     }
 }
 // end make_room_item_html
+
+/**
+ * Point d'accroche "hookATraiter" pour les modules : éléments ajoutés à « À traiter » (bandeau et tableau de bord de l'administration).
+ * Le module place dans $CtnHook['hookATraiter'] une liste de array('nb' => nombre, 'label' => texte, 'icone' => classe Font Awesome, 'lien' => adresse depuis la racine de GRR).
+ * Appelé à chaque page : le module doit répondre vite.
+ */
+function elements_a_traiter_modules()
+{
+	$elements = array();
+	try {
+		$resulHook = Hook::Appel('hookATraiter');
+		if (is_array($resulHook['hookATraiter'] ?? null))
+			foreach ($resulHook['hookATraiter'] as $e)
+				$elements[] = array('nb' => max(0, (int) $e['nb']), 'label' => (string) $e['label'], 'icone' => (string) ($e['icone'] ?? 'fa-bell'), 'lien' => (string) $e['lien']);
+	} catch (Throwable $e) {
+		error_log("GRR hookATraiter : ".$e->getMessage()); // un module ne doit jamais bloquer les pages
+	}
+	return $elements;
+}
+
+/**
+ * Point d'accroche "hookPlanningResa" pour les modules : état affiché en icône dans chaque réservation des plannings, et dans leur légende.
+ * Le module ajoute à la liste $CtnHook['hookPlanningResa'], seulement si l'utilisateur y a droit, un
+ * array('etat' => fonction recevant la ligne de réservation des plannings ([0] : start_time, [1] : end_time, [2] : id, [17] : room_id) et renvoyant un état ou null,
+ *       'legende' => liste d'états).
+ * Un état : array('icone' => classe Font Awesome, 'couleur' => success, warning, danger, info ou secondary, 'titre' => texte brut).
+ * La fonction est appelée pour chaque réservation affichée : le module doit lire ses données par lots.
+ */
+function etats_planning_modules()
+{
+	static $modules = null;
+	if ($modules === null)
+	{
+		$modules = array();
+		try {
+			$resulHook = Hook::Appel('hookPlanningResa');
+			if (is_array($resulHook['hookPlanningResa'] ?? null))
+				$modules = $resulHook['hookPlanningResa'];
+		} catch (Throwable $e) {
+			error_log("GRR hookPlanningResa : ".$e->getMessage()); // un module ne doit jamais bloquer les plannings
+		}
+	}
+	return $modules;
+}
+
+function icone_etat_planning($etat)
+{
+	// Icône blanche sur fond de couleur : lisible quelle que soit la couleur du type de réservation
+	$couleurs = array('success' => '#198754', 'warning' => '#c2410c', 'danger' => '#dc3545', 'info' => '#0b7285', 'secondary' => '#6c757d');
+	$titre = htmlspecialchars((string) $etat['titre'], ENT_QUOTES);
+	return '<span title="'.$titre.'" style="display:inline-block;min-width:1.5em;padding:.15em .3em;margin-right:.25em;border-radius:.25em;text-align:center;line-height:1;color:#fff;background:'.($couleurs[$etat['couleur'] ?? ''] ?? $couleurs['secondary']).'">'
+		.'<i class="fa-solid '.htmlspecialchars((string) $etat['icone'], ENT_QUOTES).'" role="img" aria-label="'.$titre.'"></i></span>';
+}
+
+/* Icônes des modules pour une réservation des plannings */
+function icones_resa_modules($resa)
+{
+	$affichage = '';
+	foreach (etats_planning_modules() as $module)
+	{
+		try {
+			$etat = $module['etat']($resa);
+			if ($etat)
+				$affichage .= icone_etat_planning($etat);
+		} catch (Throwable $e) {
+			error_log("GRR hookPlanningResa : ".$e->getMessage());
+		}
+	}
+	return $affichage;
+}
 
 /**
  * Point d'accroche "hookReservation" pour les modules : appelé à chaque événement de réservation,
@@ -4961,6 +5035,9 @@ function affichage_resa_planning_complet($ofl, $vue, $resa, $heures)
 		}
 	}
 
+	// États fournis par les modules
+	$affichage .= icones_resa_modules($resa);
+
 	// Emprunte
 	if($resa[7] != "-")
 		$affichage .= "<i class=\"icone fa-solid fa-hand\" title=\"".get_vocab("ressource_actuellement_empruntee")."\"></i> ";
@@ -5241,6 +5318,9 @@ function lien_compact($resa)
 		$affichage .= htmlspecialchars($resa[8],ENT_NOQUOTES);
     // on coupe aux quatre premiers caractères
     $affichage = substr($affichage,0,4)."<br />";
+
+	// États fournis par les modules
+	$affichage .= icones_resa_modules($resa);
 
 	// Emprunte
 	if($resa[7] != "-")

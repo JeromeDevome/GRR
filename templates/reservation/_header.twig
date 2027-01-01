@@ -20,7 +20,7 @@
 		</div>
 
 		<nav id="grr-header-nav" class="grr-header__nav">
-			{% if d.lienFormaulaireResa|default(0) == 1 or d.lienAdmin|default('') != '' or d.nbConnecte|default('') or d.mess_resa|default('') or d.mess_demandes|default('') or d.mess_comptes|default('') %}
+			{% if d.lienFormaulaireResa|default(0) == 1 or d.lienAdmin|default('') != '' or d.nbConnecte|default('') or d.mess_resa|default('') or d.mess_demandes|default('') or d.mess_comptes|default('') or d.aTraiterModules|default([]) %}
 			<div class="grr-header__group grr-header__group--actions">
 				{% if d.lienFormaulaireResa|default(0) == 1 %}
 					<a class="grr-header__btn" href="contactresa{{ d.paramUrlAccueil|default('')|raw }}"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>{{ 'reserver'|trans }}</a>
@@ -36,6 +36,9 @@
 				{% if d.mess_comptes|default('') %}
 					{% set aTraiter = aTraiter|merge([{url: './admin/admin.php?p=admin_user_demandes', icon: 'fa-user-plus', label: d.mess_comptes}]) %}
 				{% endif %}
+				{% for e in d.aTraiterModules|default([]) %}
+					{% set aTraiter = aTraiter|merge([{url: './' ~ e.lien, icon: e.icone, label: e.nb ~ ' ' ~ e.label}]) %}
+				{% endfor %}
 				{% if aTraiter|length == 1 %}
 					{% set item = aTraiter|first %}
 					<a class="grr-header__link grr-header__link--alert" href="{{ item.url }}"><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}</a>

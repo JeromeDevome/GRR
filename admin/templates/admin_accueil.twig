@@ -95,7 +95,7 @@
 							<button type="button" class="btn btn-sm btn-outline-danger tdb-masquer" title="{{ trad.tdb_masquer }}" aria-label="{{ trad.tdb_masquer }}"><i class="fa-solid fa-eye-slash"></i></button>
 						</div>
 					</div>
-					{% include 'tdb/' ~ w.id ~ '.twig' with {data: w.data} %}
+					{% include 'tdb/' ~ (w.gabarit ?? w.id) ~ '.twig' with {data: w.data} %}
 				</div>
 			</div>
 		{% else %}

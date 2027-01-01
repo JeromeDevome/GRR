@@ -1,0 +1,41 @@
+{# Widget fourni par un module (hookTableauBord) : format décrit dans AdminTableauBord::registreModules() #}
+{% set chiffres = data.chiffres ?? [] %}
+{% set barres = data.barres ?? [] %}
+{% set liste = data.liste ?? [] %}
+{% if chiffres %}
+<div class="card-body">
+	<div class="row g-3">
+		{% for c in chiffres %}
+			<div class="col-6{% if w.w >= 9 %} col-xl-3{% elseif w.w == 3 %} col-lg-12{% endif %}">
+				<{{ c.lien is defined ? 'a' : 'div' }} class="tdb-chiffre"{% if c.lien is defined %} href="../{{ c.lien }}"{% endif %}>
+					<i class="fa-solid {{ c.icone ?? 'fa-circle-info' }} text-{{ c.couleur ?? 'primary' }}"></i>
+					<span><span class="tdb-nombre d-block">{{ c.valeur }}</span><span class="tdb-libelle">{{ c.label }}</span></span>
+				</{{ c.lien is defined ? 'a' : 'div' }}>
+			</div>
+		{% endfor %}
+	</div>
+</div>
+{% endif %}
+{% if barres %}
+{% set max = max(barres|column('nb')) %}
+<div class="card-body">
+	<div class="tdb-barres" role="img" aria-label="{% for b in barres %}{{ b.label }} : {{ b.texte ?? b.nb }}{{ loop.last ? '' : ', ' }}{% endfor %}">
+		{% for b in barres %}
+			<div class="tdb-barre" style="height: {{ max > 0 ? (b.nb * 100 / max)|round : 0 }}%" title="{{ b.label }} : {{ b.texte ?? b.nb }}"></div>
+		{% endfor %}
+	</div>
+	<div class="tdb-barres-legende"><span>{{ (barres|first).label }}</span><span>{{ (barres|last).label }}</span></div>
+</div>
+{% endif %}
+{% if liste %}
+<div class="list-group list-group-flush">
+	{% for l in liste %}
+		<{{ l.lien is defined ? 'a' : 'div' }} class="list-group-item{% if l.lien is defined %} list-group-item-action{% endif %} d-flex align-items-center gap-3"{% if l.lien is defined %} href="../{{ l.lien }}"{% endif %}>
+			<span class="flex-grow-1">{{ l.texte }}{% if l.detail is defined %}<br><small class="text-muted">{{ l.detail }}</small>{% endif %}</span>
+			{% if l.valeur is defined %}<span class="font-weight-bold text-nowrap{% if l.couleur is defined %} text-{{ l.couleur }}{% endif %}">{{ l.valeur }}</span>{% endif %}
+		</{{ l.lien is defined ? 'a' : 'div' }}>
+	{% endfor %}
+</div>
+{% endif %}
+{% if not chiffres and not barres and not liste %}<div class="card-body text-muted">{{ trad.tdb_aucune_donnee }}</div>{% endif %}
+{% if data.pied is defined %}<div class="card-footer text-right"><a href="../{{ data.pied.lien }}">{{ data.pied.texte }}</a></div>{% endif %}

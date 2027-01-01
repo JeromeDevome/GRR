@@ -131,6 +131,12 @@ $grrDateThemes = @filemtime($projectDir.'/css/themes/default/css/style.css').'-'
 $d['versionCache'] = hash('sha256', $gm_version_grr.Settings::get('tokenpublic').$grrDateThemes);
 unset($grrDateThemes);
 $d['liensPerso1'] = liensPerso(1, $d['levelUser']);
+// Point d'accroche "hookLienBandeau" pour les modules : HTML (déjà échappé) ajouté aux liens du bandeau
+try {
+    $d['liensPerso1'] .= (string) (Hook::Appel('hookLienBandeau')['hookLienBandeau'] ?? '');
+} catch (\Throwable $e) {
+    error_log('GRR hookLienBandeau : '.$e->getMessage()); // un module ne doit jamais bloquer les pages
+}
 
 
 if (($GLOBALS['grr_symfony_twig'] ?? null) instanceof \Twig\Environment) {

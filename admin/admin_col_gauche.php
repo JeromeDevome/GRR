@@ -329,4 +329,16 @@ function indexRechercheAdmin($menuAdminT, $menuAdminTN2)
 
 $twig->addGlobal('rechercheAdmin', indexRechercheAdmin($menuAdminT, $menuAdminTN2));
 
+// Point d'accroche "hookMenuAdmin" pour les modules : entrées ajoutées à la fin du menu.
+// Le module place dans $CtnHook['hookMenuAdmin'] une liste de array('nom' => texte, 'lien' => url, 'image' => classes de l'icône).
+// Après l'index de recherche, limité aux pages de admin.php.
+try {
+	$resulHook = Hook::Appel('hookMenuAdmin');
+	if (is_array($resulHook['hookMenuAdmin'] ?? null))
+		foreach ($resulHook['hookMenuAdmin'] as $entree)
+			$menuAdminT[] = array('niveau' => 1, 'nom' => (string) $entree['nom'], 'lien' => (string) $entree['lien'], 'classLi' => '', 'image' => (string) ($entree['image'] ?? 'fa fa-puzzle-piece'));
+} catch (Throwable $e) {
+	error_log('GRR hookMenuAdmin : '.$e->getMessage()); // un module ne doit jamais bloquer l'administration
+}
+
 ?>
