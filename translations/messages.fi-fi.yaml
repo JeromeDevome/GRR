@@ -1800,7 +1800,7 @@ pwd_msg_warning: 'Huomio: salasanassa on oltava vähintään %pass_leng% merkki�
 pwd_msg_warning2: 'Käytä turvallisuussyistä salasanan vaihtamiseen etusivulta löytyvää "Hallinnoi tiliäni" -moduulia!'
 pwd_strength: 'Salasanasi vahvuus'
 pwd_too_short: 'Salasana (vähintään %pass_leng% merkkiä)'
-pwd_toot_short: 'Vähintään: 8 merkkiä '
+pwd_toot_short: 'Vähintään: %pass_leng% merkkiä '
 qui_peut_reserver_pour_autre_utilisateur: 'Määritä viereen, millä käyttäjätyypeillä ylläpitäjien lisäksi on oikeus tehdä varauksia muiden käyttäjien nimissä.'
 qui_peut_voir_ressource: 'Kuka voi nähdä tämän resurssin (ja mahdollisesti varata sen myönnettyjen oikeuksien mukaan)?'
 rappel_de_la_demande: 'Muistutus pyynnöstä'

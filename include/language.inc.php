@@ -49,8 +49,8 @@ else
 //
 $dbDb = (isset($dbDb))? $dbDb : '';
 $pass_leng = "";
-if (isset($fichier_mysql_inc_est_present))
-	$pass_leng = grr_sql_query1("select VALUE from ".TABLE_PREFIX."_setting where NAME = 'pass_leng'");
+if (class_exists('Settings', false)) // absent pendant l'installation
+	$pass_leng = (string) Settings::get('pass_leng');
 
 $prefixeChemin = cheminDetermination($niveauDossier);
 // Dans le cas où le script verif_auto_grr.php est utilisé en tâche cron, il faut ici, donner le chemin complet.

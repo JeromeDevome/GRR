@@ -1697,7 +1697,7 @@ pwd_msg_warning: 'Caution: password is to consist of %pass_leng% minimum charact
 pwd_msg_warning2: 'For safety reasons, please use module accessible from homepage "Managing my account" if you wish to change your password!'
 pwd_strength: 'Password strength'
 pwd_too_short: 'Password (%pass_leng% characters minimum)'
-pwd_toot_short: 'Minimum : %pass_leng% caractères '
+pwd_toot_short: 'Minimum: %pass_leng% characters '
 qui_peut_reserver_pour_autre_utilisateur: "Except the administrators, specify opposite which users' types have the right to make reservations in the name of the other users."
 qui_peut_voir_ressource: 'Who can see this resource (and possibly reserve according to the attributed rights)?'
 rappel_de_la_demande: 'Reminder of the request'

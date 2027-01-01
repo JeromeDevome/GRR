@@ -1800,7 +1800,7 @@ pwd_msg_warning: 'Observera: lösenordet måste innehålla minst %pass_leng% tec
 pwd_msg_warning2: 'Av säkerhetsskäl, använd modulen "Hantera mitt konto" som nås från startsidan för att byta lösenord!'
 pwd_strength: 'Lösenordets styrka'
 pwd_too_short: 'Lösenord (minst %pass_leng% tecken)'
-pwd_toot_short: 'Minst: 8 tecken '
+pwd_toot_short: 'Minst: %pass_leng% tecken '
 qui_peut_reserver_pour_autre_utilisateur: 'Ange bredvid vilka typer av användare, utöver administratörerna, som har rätt att göra bokningar i andra användares namn.'
 qui_peut_voir_ressource: 'Vem kan se denna resurs (och eventuellt boka enligt tilldelade rättigheter)?'
 rappel_de_la_demande: 'Påminnelse om begäran'

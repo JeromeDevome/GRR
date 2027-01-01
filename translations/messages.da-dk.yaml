@@ -1800,7 +1800,7 @@ pwd_msg_warning: 'Bemærk: adgangskoden skal indeholde mindst %pass_leng% tegn (
 pwd_msg_warning2: 'Af sikkerhedsmæssige årsager skal du bruge modulet "Administrér min konto", som er tilgængeligt fra forsiden, til at ændre din adgangskode!'
 pwd_strength: 'Din adgangskodes styrke'
 pwd_too_short: 'Adgangskode (mindst %pass_leng% tegn)'
-pwd_toot_short: 'Minimum: 8 tegn '
+pwd_toot_short: 'Minimum: %pass_leng% tegn '
 qui_peut_reserver_pour_autre_utilisateur: 'Angiv ved siden af, hvilke brugertyper ud over administratorerne der har ret til at foretage reservationer i andre brugeres navn.'
 qui_peut_voir_ressource: 'Hvem kan se denne ressource (og eventuelt reservere i henhold til de tildelte rettigheder)?'
 rappel_de_la_demande: 'Påmindelse om anmodningen'

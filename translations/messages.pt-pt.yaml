@@ -1697,7 +1697,7 @@ pwd_msg_warning: 'Atenção: a palavra-passe deve ter no mínimo %pass_leng% car
 pwd_msg_warning2: 'Por motivos de segurança, utilize o módulo "Gerir a minha conta", acessível a partir da página inicial, para alterar a sua palavra-passe!'
 pwd_strength: 'Complexidade da sua palavra-passe'
 pwd_too_short: 'Palavra-passe (mínimo %pass_leng% caracteres)'
-pwd_toot_short: 'Mínimo: 8 caracteres '
+pwd_toot_short: 'Mínimo: %pass_leng% caracteres '
 qui_peut_reserver_pour_autre_utilisateur: 'Além dos administradores, indique ao lado que tipos de utilizadores têm o direito de fazer reservas em nome de outros utilizadores.'
 qui_peut_voir_ressource: 'Quem pode ver este recurso (e eventualmente reservar de acordo com os direitos atribuídos)?'
 rappel_de_la_demande: 'Lembrete do pedido'

@@ -1800,7 +1800,7 @@ pwd_msg_warning: 'Let op: het wachtwoord moet minimaal %pass_leng% tekens bevatt
 pwd_msg_warning2: 'Gebruik om veiligheidsredenen de module "Mijn account beheren", bereikbaar vanaf de startpagina, om uw wachtwoord te wijzigen!'
 pwd_strength: 'Sterkte van uw wachtwoord'
 pwd_too_short: 'Wachtwoord (minimaal %pass_leng% tekens)'
-pwd_toot_short: 'Minimaal: 8 tekens '
+pwd_toot_short: 'Minimaal: %pass_leng% tekens '
 qui_peut_reserver_pour_autre_utilisateur: 'Geef hiernaast aan welke typen gebruikers, naast de beheerders, reserveringen mogen maken op naam van andere gebruikers.'
 qui_peut_voir_ressource: 'Wie kan dit middel zien (en eventueel reserveren volgens de toegekende rechten)?'
 rappel_de_la_demande: 'Herinnering aan de aanvraag'

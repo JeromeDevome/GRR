@@ -1800,7 +1800,7 @@ pwd_msg_warning: 'Uwaga: hasło musi mieć co najmniej %pass_leng% znaków (lite
 pwd_msg_warning2: 'Ze względów bezpieczeństwa użyj modułu "Zarządzaj moim kontem" dostępnego ze strony głównej, aby zmienić hasło!'
 pwd_strength: 'Złożoność hasła'
 pwd_too_short: 'Hasło (co najmniej %pass_leng% znaków)'
-pwd_toot_short: 'Minimum: 8 znaków '
+pwd_toot_short: 'Minimum: %pass_leng% znaków '
 qui_peut_reserver_pour_autre_utilisateur: 'Oprócz administratorów wskaż obok, jakie typy użytkowników mają prawo dokonywać rezerwacji w imieniu innych użytkowników.'
 qui_peut_voir_ressource: 'Kto może widzieć ten zasób (i ewentualnie go rezerwować zgodnie z przyznanymi uprawnieniami)?'
 rappel_de_la_demande: 'Przypomnienie prośby'
